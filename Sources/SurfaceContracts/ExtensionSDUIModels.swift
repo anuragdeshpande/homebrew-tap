@@ -489,6 +489,11 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
     case calendarBadge(id: String, payload: ExtensionSDUICalendarBadgePayload)
     case calendarEventBanner(id: String, payload: ExtensionSDUICalendarEventBannerPayload)
     case calendarMonthAgenda(id: String, payload: ExtensionSDUICalendarMonthAgendaPayload)
+    case toolBar(id: String, payload: ExtensionSDUIToolBarPayload)
+    case liveTimer(id: String, payload: ExtensionSDUILiveTimerPayload)
+    case toolBarComposer(id: String, payload: ExtensionSDUIToolBarComposerPayload)
+    case waveformTile(id: String, payload: ExtensionSDUIWaveformTilePayload)
+    case mediaPlayer(id: String, payload: ExtensionSDUIMediaPlayerPayload)
 
     public var id: String {
         switch self {
@@ -529,6 +534,11 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         case .calendarBadge(let id, _): return id
         case .calendarEventBanner(let id, _): return id
         case .calendarMonthAgenda(let id, _): return id
+        case .toolBar(let id, _): return id
+        case .liveTimer(let id, _): return id
+        case .toolBarComposer(let id, _): return id
+        case .waveformTile(let id, _): return id
+        case .mediaPlayer(let id, _): return id
         }
     }
 }

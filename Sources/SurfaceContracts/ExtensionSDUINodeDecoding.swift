@@ -463,6 +463,26 @@ private extension ExtensionSDUINode {
             let payload = try c.decode(ExtensionSDUICalendarMonthAgendaPayload.self, forKey: .payload)
             return .calendarMonthAgenda(id: id, payload: payload)
 
+        case "tool_bar", "toolBar":
+            let payload = try c.decode(ExtensionSDUIToolBarPayload.self, forKey: .payload)
+            return .toolBar(id: id, payload: payload)
+
+        case "live_timer", "liveTimer":
+            let payload = try c.decode(ExtensionSDUILiveTimerPayload.self, forKey: .payload)
+            return .liveTimer(id: id, payload: payload)
+
+        case "tool_bar_composer", "toolBarComposer":
+            let payload = try c.decode(ExtensionSDUIToolBarComposerPayload.self, forKey: .payload)
+            return .toolBarComposer(id: id, payload: payload)
+
+        case "waveform_tile", "waveformTile":
+            let payload = try c.decode(ExtensionSDUIWaveformTilePayload.self, forKey: .payload)
+            return .waveformTile(id: id, payload: payload)
+
+        case "media_player", "mediaPlayer":
+            let payload = try c.decode(ExtensionSDUIMediaPlayerPayload.self, forKey: .payload)
+            return .mediaPlayer(id: id, payload: payload)
+
         default:
             return nil
         }

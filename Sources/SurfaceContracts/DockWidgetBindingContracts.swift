@@ -61,9 +61,43 @@ public enum DockWidgetPlacementMode: String, Codable, Equatable, Hashable, CaseI
     }
 }
 
-/// Declares whether a Dock Widget binds to a fixed app or lets the user pick any app in Settings.
+/// Identifies a single macOS application target for Dock Widget app binding.
+public struct DockIconAppTarget: Codable, Equatable, Hashable, Sendable {
+    public let appName: String
+    public let bundleIdentifier: String?
+
+    enum CodingKeys: String, CodingKey {
+        case appName = "app_name"
+        case camelAppName = "appName"
+        case bundleId = "bundle_id"
+        case camelBundleId = "bundleIdentifier"
+    }
+
+    public init(appName: String, bundleIdentifier: String? = nil) {
+        self.appName = appName
+        self.bundleIdentifier = bundleIdentifier
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.appName = try c.decodeIfPresent(String.self, forKey: .appName)
+            ?? c.decode(String.self, forKey: .camelAppName)
+        self.bundleIdentifier = try c.decodeIfPresent(String.self, forKey: .bundleId)
+            ?? c.decodeIfPresent(String.self, forKey: .camelBundleId)
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(appName, forKey: .appName)
+        try c.encodeIfPresent(bundleIdentifier, forKey: .bundleId)
+    }
+}
+
+/// Declares whether a Dock Widget binds to a fixed app, multiple apps (opt-in via `AllowMultipleAppBindings`),
+/// or lets the user pick any app in Settings.
 public enum DockIconBindingTarget: Codable, Equatable, Hashable, Sendable {
     case fixedApp(appName: String, bundleIdentifier: String?)
+    case multipleApps(apps: [DockIconAppTarget])
     case anyUserSelectedApp(suggestedAppName: String?, suggestedBundleIdentifier: String?)
 
     enum CodingKeys: String, CodingKey {
@@ -72,6 +106,7 @@ public enum DockIconBindingTarget: Codable, Equatable, Hashable, Sendable {
         case camelAppName = "appName"
         case bundleId = "bundle_id"
         case camelBundleId = "bundleIdentifier"
+        case apps
         case suggestedAppName = "suggested_app_name"
         case camelSuggestedAppName = "suggestedAppName"
         case suggestedBundleId = "suggested_bundle_id"
@@ -88,6 +123,9 @@ public enum DockIconBindingTarget: Codable, Equatable, Hashable, Sendable {
             let bundle = try c.decodeIfPresent(String.self, forKey: .bundleId)
                 ?? c.decodeIfPresent(String.self, forKey: .camelBundleId)
             self = .fixedApp(appName: name, bundleIdentifier: bundle)
+        case "multiple_apps", "multipleApps":
+            let apps = try c.decodeIfPresent([DockIconAppTarget].self, forKey: .apps) ?? []
+            self = .multipleApps(apps: apps)
         default:
             let suggestedName = try c.decodeIfPresent(String.self, forKey: .suggestedAppName)
                 ?? c.decodeIfPresent(String.self, forKey: .camelSuggestedAppName)
@@ -107,6 +145,9 @@ public enum DockIconBindingTarget: Codable, Equatable, Hashable, Sendable {
             try c.encode("fixed_app", forKey: .kind)
             try c.encode(appName, forKey: .appName)
             try c.encodeIfPresent(bundleIdentifier, forKey: .bundleId)
+        case .multipleApps(let apps):
+            try c.encode("multiple_apps", forKey: .kind)
+            try c.encode(apps, forKey: .apps)
         case .anyUserSelectedApp(let suggestedAppName, let suggestedBundleIdentifier):
             try c.encode("any_user_selected_app", forKey: .kind)
             try c.encodeIfPresent(suggestedAppName, forKey: .suggestedAppName)
@@ -116,10 +157,13 @@ public enum DockIconBindingTarget: Codable, Equatable, Hashable, Sendable {
 }
 
 /// Wire & native specification for associating a Dock Widget with a Dock app icon (`IBindToDockIcon`).
+/// Widgets that explicitly declare `allowsMultipleAppBindings = true` (via `AllowMultipleAppBindings`)
+/// may bind to multiple applications simultaneously and coexist with other widgets on shared Dock apps.
 public struct DockIconBindingSpec: Codable, Equatable, Hashable, Sendable {
     public let target: DockIconBindingTarget
     public let placementCapability: DockWidgetPlacementCapability
     public let supportsDynamicTint: Bool
+    public let allowsMultipleAppBindings: Bool
 
     enum CodingKeys: String, CodingKey {
         case target
@@ -127,16 +171,20 @@ public struct DockIconBindingSpec: Codable, Equatable, Hashable, Sendable {
         case camelPlacementCapability = "placementCapability"
         case supportsDynamicTint = "supports_dynamic_tint"
         case camelSupportsDynamicTint = "supportsDynamicTint"
+        case allowsMultipleAppBindings = "allows_multiple_app_bindings"
+        case camelAllowsMultipleAppBindings = "allowsMultipleAppBindings"
     }
 
     public init(
         target: DockIconBindingTarget,
         placementCapability: DockWidgetPlacementCapability = .both,
-        supportsDynamicTint: Bool = true
+        supportsDynamicTint: Bool = true,
+        allowsMultipleAppBindings: Bool = false
     ) {
         self.target = target
         self.placementCapability = placementCapability
         self.supportsDynamicTint = supportsDynamicTint
+        self.allowsMultipleAppBindings = allowsMultipleAppBindings
     }
 
     public static func fixedApp(
@@ -148,7 +196,22 @@ public struct DockIconBindingSpec: Codable, Equatable, Hashable, Sendable {
         DockIconBindingSpec(
             target: .fixedApp(appName: appName, bundleIdentifier: bundleIdentifier),
             placementCapability: placementCapability,
-            supportsDynamicTint: supportsDynamicTint
+            supportsDynamicTint: supportsDynamicTint,
+            allowsMultipleAppBindings: false
+        )
+    }
+
+    /// Declares a multi-app binding spec (`AllowMultipleAppBindings` / `IAllowMultipleAppBindings`).
+    public static func multipleApps(
+        _ apps: [DockIconAppTarget],
+        placementCapability: DockWidgetPlacementCapability = .both,
+        supportsDynamicTint: Bool = true
+    ) -> DockIconBindingSpec {
+        DockIconBindingSpec(
+            target: .multipleApps(apps: apps),
+            placementCapability: placementCapability,
+            supportsDynamicTint: supportsDynamicTint,
+            allowsMultipleAppBindings: true
         )
     }
 
@@ -164,7 +227,8 @@ public struct DockIconBindingSpec: Codable, Equatable, Hashable, Sendable {
                 suggestedBundleIdentifier: suggestedBundleIdentifier
             ),
             placementCapability: placementCapability,
-            supportsDynamicTint: supportsDynamicTint
+            supportsDynamicTint: supportsDynamicTint,
+            allowsMultipleAppBindings: false
         )
     }
 
@@ -177,6 +241,9 @@ public struct DockIconBindingSpec: Codable, Equatable, Hashable, Sendable {
         self.supportsDynamicTint = try c.decodeIfPresent(Bool.self, forKey: .supportsDynamicTint)
             ?? c.decodeIfPresent(Bool.self, forKey: .camelSupportsDynamicTint)
             ?? true
+        self.allowsMultipleAppBindings = try c.decodeIfPresent(Bool.self, forKey: .allowsMultipleAppBindings)
+            ?? c.decodeIfPresent(Bool.self, forKey: .camelAllowsMultipleAppBindings)
+            ?? false
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -184,11 +251,30 @@ public struct DockIconBindingSpec: Codable, Equatable, Hashable, Sendable {
         try c.encode(target, forKey: .target)
         try c.encode(placementCapability, forKey: .placementCapability)
         try c.encode(supportsDynamicTint, forKey: .supportsDynamicTint)
+        if allowsMultipleAppBindings {
+            try c.encode(allowsMultipleAppBindings, forKey: .allowsMultipleAppBindings)
+        }
+    }
+
+    /// Returns the effective statically/dynamically declared app targets, strictly enforcing
+    /// single-app restriction unless `allowsMultipleAppBindings` is explicitly declared.
+    public var effectiveDeclaredTargets: [DockIconAppTarget] {
+        switch target {
+        case .fixedApp(let appName, let bundleIdentifier):
+            return [DockIconAppTarget(appName: appName, bundleIdentifier: bundleIdentifier)]
+        case .multipleApps(let apps):
+            if allowsMultipleAppBindings {
+                return apps
+            }
+            return Array(apps.prefix(1))
+        case .anyUserSelectedApp:
+            return []
+        }
     }
 
     /// Resolves the effective placement mode given an optional user-selected preference.
-    /// Fixed-app specs default to `.both` (when capability is `.both`) so the widget attaches
-    /// automatically when that app icon is present in the Dock without extra configuration.
+    /// Fixed-app and multi-app specs default to `.both` (when capability is `.both`) so the widget attaches
+    /// automatically when matching app icons are present in the Dock without extra configuration.
     public func effectivePlacementMode(userPreference: DockWidgetPlacementMode?) -> DockWidgetPlacementMode {
         switch placementCapability {
         case .standaloneOnly:
@@ -199,10 +285,12 @@ public struct DockIconBindingSpec: Codable, Equatable, Hashable, Sendable {
             if let userPreference {
                 return userPreference
             }
-            if case .fixedApp = target {
+            switch target {
+            case .fixedApp, .multipleApps:
                 return .both
+            case .anyUserSelectedApp:
+                return .standalone
             }
-            return .standalone
         }
     }
 
@@ -217,6 +305,31 @@ public struct DockIconBindingSpec: Codable, Equatable, Hashable, Sendable {
 /// Idiomatic Swift protocol equivalent of `IBindToDockIcon`.
 public protocol DockIconBindableWidget {
     var dockIconBindingSpec: DockIconBindingSpec { get }
+}
+
+/// Explicit opt-in protocol (`IAllowMultipleAppBindings`) declaring that a Dock Widget class
+/// is authorized to bind to more than one application simultaneously and coexist with other
+/// widgets on shared Dock application icons.
+///
+/// Widgets that do NOT conform to `AllowMultipleAppBindings` remain strictly restricted to
+/// single-app binding by the core binding store.
+public protocol AllowMultipleAppBindings: DockIconBindableWidget {
+    var multipleAppBindingTargets: [DockIconAppTarget] { get }
+    var multipleAppPlacementCapability: DockWidgetPlacementCapability { get }
+    var multipleAppSupportsDynamicTint: Bool { get }
+}
+
+public extension AllowMultipleAppBindings {
+    var multipleAppPlacementCapability: DockWidgetPlacementCapability { .both }
+    var multipleAppSupportsDynamicTint: Bool { true }
+
+    var dockIconBindingSpec: DockIconBindingSpec {
+        DockIconBindingSpec.multipleApps(
+            multipleAppBindingTargets,
+            placementCapability: multipleAppPlacementCapability,
+            supportsDynamicTint: multipleAppSupportsDynamicTint
+        )
+    }
 }
 
 /// Persisted per-widget app binding and Dynamic Tint configuration.

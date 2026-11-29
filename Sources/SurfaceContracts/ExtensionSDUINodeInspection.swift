@@ -40,6 +40,11 @@ public extension ExtensionSDUINode {
         case .calendarBadge: return "calendar_badge"
         case .calendarEventBanner: return "calendar_event_banner"
         case .calendarMonthAgenda: return "calendar_month_agenda"
+        case .toolBar: return "tool_bar"
+        case .liveTimer: return "live_timer"
+        case .toolBarComposer: return "tool_bar_composer"
+        case .waveformTile: return "waveform_tile"
+        case .mediaPlayer: return "media_player"
         }
     }
 

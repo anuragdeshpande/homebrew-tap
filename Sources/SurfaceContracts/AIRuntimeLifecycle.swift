@@ -5,6 +5,24 @@ import Foundation
 public enum AIRuntimeLifecycle: Sendable {
     public static let parakeetRuntimeId = "parakeet-mlx"
     public static let omlxRuntimeId = "omlx"
+    public static let idleUnloadMinutesDefaultsKey = "archipelago.ai.idleUnloadMinutes"
+    public static let defaultIdleUnloadMinutes = 20
+    public static let maxIdleUnloadMinutes = 240
+
+    public static func clampedIdleUnloadMinutes(_ minutes: Int) -> Int {
+        max(0, min(maxIdleUnloadMinutes, minutes))
+    }
+
+    public static func configuredIdleUnloadMinutes(defaults: UserDefaults = .standard) -> Int {
+        guard defaults.object(forKey: idleUnloadMinutesDefaultsKey) != nil else {
+            return defaultIdleUnloadMinutes
+        }
+        return clampedIdleUnloadMinutes(defaults.integer(forKey: idleUnloadMinutesDefaultsKey))
+    }
+
+    public static func configuredIdleUnloadSeconds(defaults: UserDefaults = .standard) -> Int {
+        configuredIdleUnloadMinutes(defaults: defaults) * 60
+    }
 
     public static func canonicalRuntimeId(_ runtimeId: String) -> String {
         let normalized = runtimeId.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()

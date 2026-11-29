@@ -684,6 +684,7 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
     public let defaultSquare: ExtensionSDUINode
     public let hoverExpanded: ExtensionSDUINode?
     public let verticalExpanded: ExtensionSDUINode?
+    public let allowsVerticalExpansion: Bool
     public let dockIconBinding: DockIconBindingSpec?
 
     enum CodingKeys: String, CodingKey {
@@ -701,6 +702,8 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         case camelHoverExpanded = "hoverExpanded"
         case verticalExpanded = "vertical_expanded"
         case camelVerticalExpanded = "verticalExpanded"
+        case allowsVerticalExpansion = "allows_vertical_expansion"
+        case camelAllowsVerticalExpansion = "allowsVerticalExpansion"
         case dockIconBinding = "dock_icon_binding"
         case camelDockIconBinding = "dockIconBinding"
     }
@@ -714,6 +717,7 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         defaultSquare: ExtensionSDUINode,
         hoverExpanded: ExtensionSDUINode? = nil,
         verticalExpanded: ExtensionSDUINode? = nil,
+        allowsVerticalExpansion: Bool? = nil,
         dockIconBinding: DockIconBindingSpec? = nil
     ) {
         self.id = id
@@ -724,6 +728,7 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         self.defaultSquare = defaultSquare
         self.hoverExpanded = hoverExpanded
         self.verticalExpanded = verticalExpanded
+        self.allowsVerticalExpansion = allowsVerticalExpansion ?? (verticalExpanded != nil)
         self.dockIconBinding = dockIconBinding
     }
 
@@ -744,8 +749,12 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
             ?? c.decode(ExtensionSDUINode.self, forKey: .camelDefaultSquare)
         self.hoverExpanded = try c.decodeIfPresent(ExtensionSDUINode.self, forKey: .hoverExpanded)
             ?? c.decodeIfPresent(ExtensionSDUINode.self, forKey: .camelHoverExpanded)
-        self.verticalExpanded = try c.decodeIfPresent(ExtensionSDUINode.self, forKey: .verticalExpanded)
+        let decodedVertical = try c.decodeIfPresent(ExtensionSDUINode.self, forKey: .verticalExpanded)
             ?? c.decodeIfPresent(ExtensionSDUINode.self, forKey: .camelVerticalExpanded)
+        self.verticalExpanded = decodedVertical
+        self.allowsVerticalExpansion = try c.decodeIfPresent(Bool.self, forKey: .allowsVerticalExpansion)
+            ?? c.decodeIfPresent(Bool.self, forKey: .camelAllowsVerticalExpansion)
+            ?? (decodedVertical != nil)
         self.dockIconBinding = try c.decodeIfPresent(DockIconBindingSpec.self, forKey: .dockIconBinding)
             ?? c.decodeIfPresent(DockIconBindingSpec.self, forKey: .camelDockIconBinding)
     }
@@ -760,6 +769,7 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         try c.encode(defaultSquare, forKey: .defaultSquare)
         try c.encodeIfPresent(hoverExpanded, forKey: .hoverExpanded)
         try c.encodeIfPresent(verticalExpanded, forKey: .verticalExpanded)
+        try c.encode(allowsVerticalExpansion, forKey: .allowsVerticalExpansion)
         try c.encodeIfPresent(dockIconBinding, forKey: .dockIconBinding)
     }
 }

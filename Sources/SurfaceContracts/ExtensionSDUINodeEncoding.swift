@@ -312,6 +312,21 @@ private extension ExtensionSDUINode {
         case .calendarMonthAgenda(_, let payload):
             try c.encode("calendar_month_agenda", forKey: .type)
             try c.encode(payload, forKey: .payload)
+        case .toolBar(_, let payload):
+            try c.encode("tool_bar", forKey: .type)
+            try c.encode(payload, forKey: .payload)
+        case .liveTimer(_, let payload):
+            try c.encode("live_timer", forKey: .type)
+            try c.encode(payload, forKey: .payload)
+        case .toolBarComposer(_, let payload):
+            try c.encode("tool_bar_composer", forKey: .type)
+            try c.encode(payload, forKey: .payload)
+        case .waveformTile(_, let payload):
+            try c.encode("waveform_tile", forKey: .type)
+            try c.encode(payload, forKey: .payload)
+        case .mediaPlayer(_, let payload):
+            try c.encode("media_player", forKey: .type)
+            try c.encode(payload, forKey: .payload)
         default:
             break
         }
