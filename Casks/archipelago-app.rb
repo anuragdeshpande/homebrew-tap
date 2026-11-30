@@ -1,6 +1,6 @@
 cask "archipelago-app" do
-  version "0.17.2,426"
-  sha256 "8976a64c1c3ce1f606b765b586d6e4673518548b83d9d567d1a3dd148cce5f0f"
+  version "0.17.3,428"
+  sha256 "275bc289a2e2c389bd63c7f43d14556ef9692d99ea8a3f04d4e180b86fcb49d3"
 
   url "https://github.com/anuragdeshpande/homebrew-tap/releases/download/v#{version.csv.first}-build.#{version.csv.second}/Archipelago.dmg"
   name "Archipelago"
