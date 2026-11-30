@@ -1,36 +1,49 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-11-30T04:40:22Z",
+  "generatedAt": "2026-11-30T18:14:58Z",
   "latest": {
-    "version": "0.17.1",
-    "build": "420",
-    "tag": "v0.17.1-build.420",
+    "version": "0.17.2",
+    "build": "426",
+    "tag": "v0.17.2-build.426",
     "channel": "stable",
-    "commit": "36f9e853a4cf8fdd0ccdaf1d72be182b3e3e3fab",
-    "shortCommit": "36f9e85",
-    "publishedAt": "2026-11-30T04:40:22Z",
+    "commit": "92a769def61635e2931a11240046842e59e3224e",
+    "shortCommit": "92a769d",
+    "publishedAt": "2026-11-30T18:14:58Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 17191197,
-    "sha256": "54c97540edce695395395aede7346b5a1fbeee5fd677037eedeec364be48537f",
+    "contentLength": 17241251,
+    "sha256": "8976a64c1c3ce1f606b765b586d6e4673518548b83d9d567d1a3dd148cce5f0f",
     "categories": [
       {
         "key": "feat",
         "title": "Features",
         "entries": [
           {
-            "sha": "2b9080506f456729638f5f41833e39d899280546",
-            "short_sha": "2b90805",
+            "sha": "c5c2db1be72aa5b26480d9a14f093e58e0ffbb6c",
+            "short_sha": "c5c2db1",
             "category": "feat",
             "commit_type": "feat",
-            "scope": "sdui",
-            "subject": "render searchable popover grid for icon and emoji pickers",
-            "raw_subject": "feat(sdui): render searchable popover grid for icon and emoji pickers",
+            "scope": "glass,island",
+            "subject": "add Island-only toggle to disable black melt for full Liquid Glass",
+            "raw_subject": "feat(glass,island): add Island-only toggle to disable black melt for full Liquid Glass",
             "breaking": false,
-            "date": "2026-11-29T21:26:25-07:00",
-            "description": "Add SDUIIconPickerPopoverButton so any SDUI menu picker whose options carry icons or emojis opens a searchable 5-column popover grid instead of a plain text dropdown.",
-            "preview_surface": "dockPreview"
+            "date": "2026-11-30T11:09:53-07:00",
+            "description": "Added an Island-only 'Disable Black Melt on Island' setting for external monitors so you can render full translucent Liquid Glass across the Island surface instead of an opaque dark backdrop.\nAlso improved Island Liquid Glass reveal responsiveness, preserved the unclipped specular highlight rim, and locked dark appearance consistency across Island surfaces.\nRefs #198",
+            "preview_surface": "notification"
+          },
+          {
+            "sha": "922955d0698ec8218da526b33f26c021bbf008aa",
+            "short_sha": "922955d",
+            "category": "feat",
+            "commit_type": "feat",
+            "scope": "store",
+            "subject": "list Build Tracker v0.1.0 in curated Store catalog",
+            "raw_subject": "feat(store): list Build Tracker v0.1.0 in curated Store catalog",
+            "breaking": false,
+            "date": "2026-11-29T21:49:48-07:00",
+            "description": "Register Build Tracker (com.archipelago.build-tracker v0.1.0) in the built-in curated Extension Store catalog with its published macOS universal archive URL, byte size, SHA-256 checksum, capabilities, preview card, and hammer Store icon styling.",
+            "preview_surface": null
           }
         ]
       },
@@ -39,16 +52,48 @@
         "title": "Bug Fixes",
         "entries": [
           {
-            "sha": "17458ed6ddd1a186898985ad8b9da515cbe3ef0f",
-            "short_sha": "17458ed",
+            "sha": "f596b74c84af721b734c1ab5ec80c4551339cfba",
+            "short_sha": "f596b74",
             "category": "fix",
             "commit_type": "fix",
-            "scope": "ui",
-            "subject": "anchor SDUI log viewer to bottom and keep SDK releases off latest",
-            "raw_subject": "fix(ui): anchor SDUI log viewer to bottom and keep SDK releases off latest",
+            "scope": "island",
+            "subject": "eliminate notification clipping, jitter, overlapping transitions, and invisible DMG install progress",
+            "raw_subject": "fix(island): eliminate notification clipping, jitter, overlapping transitions, and invisible DMG install progress",
             "breaking": false,
-            "date": "2026-11-29T20:43:00-07:00",
-            "description": "Anchor the build and stage log viewer scroll container to the bottom by default so the newest output and failure lines are visible immediately without manual scrolling down.\nPass --latest=false when publishing SDK registry releases to homebrew-tap so Sparkle's /releases/latest/download/appcast.xml endpoint always points to the newest app release rather than SDK package tags.",
+            "date": "2026-11-30T11:09:58-07:00",
+            "description": "Island notifications now measure rounded label widths, button pills, and transfer labels accurately so long filenames and action buttons are never clipped or jittery, and hover-to-compact transitions crossfade smoothly in place without overlapping text.\nClicking Install on a downloaded DMG also immediately switches the Island to a live mounting and installation progress state followed by an Open App prompt, backed by coordinate-level E2E structural verification.\nRefs #199",
+            "preview_surface": "notification"
+          },
+          {
+            "sha": "59f5568fd7de764bd0ffe8148259bd37868e7a4a",
+            "short_sha": "59f5568",
+            "category": "fix",
+            "commit_type": "fix",
+            "scope": "store",
+            "subject": "host first-party extension artifacts publicly and surface install progress and errors",
+            "raw_subject": "fix(store): host first-party extension artifacts publicly and surface install progress and errors",
+            "breaking": false,
+            "date": "2026-11-30T11:09:48-07:00",
+            "description": "First-party extensions now download reliably from a shared public release repository while keeping source repositories private, and Build Tracker and Meetings catalog metadata are fixed so extensions appear in the right categories and install cleanly.\nThe Extension Store also surfaces live installation progress on action buttons and presents a dismissible, copyable error banner whenever a download or extraction fails.\nRefs #197",
+            "preview_surface": null
+          }
+        ]
+      },
+      {
+        "key": "perf",
+        "title": "Performance",
+        "entries": [
+          {
+            "sha": "e8daa8b82afaa1ad83583a07183844797ba8cfdf",
+            "short_sha": "e8daa8b",
+            "category": "perf",
+            "commit_type": "perf",
+            "scope": "menubar,dock",
+            "subject": "eliminate redundant menu bar captures and idle Dock accessibility polling",
+            "raw_subject": "perf(menubar,dock): eliminate redundant menu bar captures and idle Dock accessibility polling",
+            "breaking": false,
+            "date": "2026-11-30T11:10:02-07:00",
+            "description": "Resolved background CPU spikes by skipping redundant ScreenCaptureKit menu bar captures when top-edge windows have not changed, filtering and debouncing Dock preference and accessibility notifications, and gating Dock preview pointer inspections to when the cursor is near the Dock.\nAlso disabled compact Dock Widget marquee scrolling and paused indeterminate progress animations when hidden or Reduced Motion is enabled.\nRefs #200",
             "preview_surface": "dockPreview"
           }
         ]
@@ -58,16 +103,16 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "36f9e853a4cf8fdd0ccdaf1d72be182b3e3e3fab",
-            "short_sha": "36f9e85",
+            "sha": "92a769def61635e2931a11240046842e59e3224e",
+            "short_sha": "92a769d",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.17.1 and upgrade GitHub Actions to Node 24-native versions",
-            "raw_subject": "chore(release): bump version to 0.17.1 and upgrade GitHub Actions to Node 24-native versions",
+            "subject": "bump version to 0.17.2",
+            "raw_subject": "chore(release): bump version to 0.17.2",
             "breaking": false,
-            "date": "2026-11-29T21:34:43-07:00",
-            "description": "Bump host version to 0.17.1 and upgrade actions/checkout to v7, actions/cache to v6, and actions/upload-artifact to v7 in the release workflow.",
+            "date": "2026-11-30T11:10:12-07:00",
+            "description": "",
             "preview_surface": null
           }
         ]
@@ -75,47 +120,283 @@
     ],
     "commits": [
       {
-        "sha": "36f9e853a4cf8fdd0ccdaf1d72be182b3e3e3fab",
-        "short_sha": "36f9e85",
+        "sha": "92a769def61635e2931a11240046842e59e3224e",
+        "short_sha": "92a769d",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.17.1 and upgrade GitHub Actions to Node 24-native versions",
-        "raw_subject": "chore(release): bump version to 0.17.1 and upgrade GitHub Actions to Node 24-native versions",
+        "subject": "bump version to 0.17.2",
+        "raw_subject": "chore(release): bump version to 0.17.2",
         "breaking": false,
-        "date": "2026-11-29T21:34:43-07:00",
-        "description": "Bump host version to 0.17.1 and upgrade actions/checkout to v7, actions/cache to v6, and actions/upload-artifact to v7 in the release workflow.",
+        "date": "2026-11-30T11:10:12-07:00",
+        "description": "",
         "preview_surface": null
       },
       {
-        "sha": "2b9080506f456729638f5f41833e39d899280546",
-        "short_sha": "2b90805",
-        "category": "feat",
-        "commit_type": "feat",
-        "scope": "sdui",
-        "subject": "render searchable popover grid for icon and emoji pickers",
-        "raw_subject": "feat(sdui): render searchable popover grid for icon and emoji pickers",
+        "sha": "e8daa8b82afaa1ad83583a07183844797ba8cfdf",
+        "short_sha": "e8daa8b",
+        "category": "perf",
+        "commit_type": "perf",
+        "scope": "menubar,dock",
+        "subject": "eliminate redundant menu bar captures and idle Dock accessibility polling",
+        "raw_subject": "perf(menubar,dock): eliminate redundant menu bar captures and idle Dock accessibility polling",
         "breaking": false,
-        "date": "2026-11-29T21:26:25-07:00",
-        "description": "Add SDUIIconPickerPopoverButton so any SDUI menu picker whose options carry icons or emojis opens a searchable 5-column popover grid instead of a plain text dropdown.",
+        "date": "2026-11-30T11:10:02-07:00",
+        "description": "Resolved background CPU spikes by skipping redundant ScreenCaptureKit menu bar captures when top-edge windows have not changed, filtering and debouncing Dock preference and accessibility notifications, and gating Dock preview pointer inspections to when the cursor is near the Dock.\nAlso disabled compact Dock Widget marquee scrolling and paused indeterminate progress animations when hidden or Reduced Motion is enabled.\nRefs #200",
         "preview_surface": "dockPreview"
       },
       {
-        "sha": "17458ed6ddd1a186898985ad8b9da515cbe3ef0f",
-        "short_sha": "17458ed",
+        "sha": "f596b74c84af721b734c1ab5ec80c4551339cfba",
+        "short_sha": "f596b74",
         "category": "fix",
         "commit_type": "fix",
-        "scope": "ui",
-        "subject": "anchor SDUI log viewer to bottom and keep SDK releases off latest",
-        "raw_subject": "fix(ui): anchor SDUI log viewer to bottom and keep SDK releases off latest",
+        "scope": "island",
+        "subject": "eliminate notification clipping, jitter, overlapping transitions, and invisible DMG install progress",
+        "raw_subject": "fix(island): eliminate notification clipping, jitter, overlapping transitions, and invisible DMG install progress",
         "breaking": false,
-        "date": "2026-11-29T20:43:00-07:00",
-        "description": "Anchor the build and stage log viewer scroll container to the bottom by default so the newest output and failure lines are visible immediately without manual scrolling down.\nPass --latest=false when publishing SDK registry releases to homebrew-tap so Sparkle's /releases/latest/download/appcast.xml endpoint always points to the newest app release rather than SDK package tags.",
-        "preview_surface": "dockPreview"
+        "date": "2026-11-30T11:09:58-07:00",
+        "description": "Island notifications now measure rounded label widths, button pills, and transfer labels accurately so long filenames and action buttons are never clipped or jittery, and hover-to-compact transitions crossfade smoothly in place without overlapping text.\nClicking Install on a downloaded DMG also immediately switches the Island to a live mounting and installation progress state followed by an Open App prompt, backed by coordinate-level E2E structural verification.\nRefs #199",
+        "preview_surface": "notification"
+      },
+      {
+        "sha": "c5c2db1be72aa5b26480d9a14f093e58e0ffbb6c",
+        "short_sha": "c5c2db1",
+        "category": "feat",
+        "commit_type": "feat",
+        "scope": "glass,island",
+        "subject": "add Island-only toggle to disable black melt for full Liquid Glass",
+        "raw_subject": "feat(glass,island): add Island-only toggle to disable black melt for full Liquid Glass",
+        "breaking": false,
+        "date": "2026-11-30T11:09:53-07:00",
+        "description": "Added an Island-only 'Disable Black Melt on Island' setting for external monitors so you can render full translucent Liquid Glass across the Island surface instead of an opaque dark backdrop.\nAlso improved Island Liquid Glass reveal responsiveness, preserved the unclipped specular highlight rim, and locked dark appearance consistency across Island surfaces.\nRefs #198",
+        "preview_surface": "notification"
+      },
+      {
+        "sha": "59f5568fd7de764bd0ffe8148259bd37868e7a4a",
+        "short_sha": "59f5568",
+        "category": "fix",
+        "commit_type": "fix",
+        "scope": "store",
+        "subject": "host first-party extension artifacts publicly and surface install progress and errors",
+        "raw_subject": "fix(store): host first-party extension artifacts publicly and surface install progress and errors",
+        "breaking": false,
+        "date": "2026-11-30T11:09:48-07:00",
+        "description": "First-party extensions now download reliably from a shared public release repository while keeping source repositories private, and Build Tracker and Meetings catalog metadata are fixed so extensions appear in the right categories and install cleanly.\nThe Extension Store also surfaces live installation progress on action buttons and presents a dismissible, copyable error banner whenever a download or extraction fails.\nRefs #197",
+        "preview_surface": null
+      },
+      {
+        "sha": "922955d0698ec8218da526b33f26c021bbf008aa",
+        "short_sha": "922955d",
+        "category": "feat",
+        "commit_type": "feat",
+        "scope": "store",
+        "subject": "list Build Tracker v0.1.0 in curated Store catalog",
+        "raw_subject": "feat(store): list Build Tracker v0.1.0 in curated Store catalog",
+        "breaking": false,
+        "date": "2026-11-29T21:49:48-07:00",
+        "description": "Register Build Tracker (com.archipelago.build-tracker v0.1.0) in the built-in curated Extension Store catalog with its published macOS universal archive URL, byte size, SHA-256 checksum, capabilities, preview card, and hammer Store icon styling.",
+        "preview_surface": null
       }
     ]
   },
   "releases": [
+    {
+      "version": "0.17.2",
+      "build": "426",
+      "tag": "v0.17.2-build.426",
+      "channel": "stable",
+      "commit": "92a769def61635e2931a11240046842e59e3224e",
+      "shortCommit": "92a769d",
+      "publishedAt": "2026-11-30T18:14:58Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 17241251,
+      "sha256": "8976a64c1c3ce1f606b765b586d6e4673518548b83d9d567d1a3dd148cce5f0f",
+      "categories": [
+        {
+          "key": "feat",
+          "title": "Features",
+          "entries": [
+            {
+              "sha": "c5c2db1be72aa5b26480d9a14f093e58e0ffbb6c",
+              "short_sha": "c5c2db1",
+              "category": "feat",
+              "commit_type": "feat",
+              "scope": "glass,island",
+              "subject": "add Island-only toggle to disable black melt for full Liquid Glass",
+              "raw_subject": "feat(glass,island): add Island-only toggle to disable black melt for full Liquid Glass",
+              "breaking": false,
+              "date": "2026-11-30T11:09:53-07:00",
+              "description": "Added an Island-only 'Disable Black Melt on Island' setting for external monitors so you can render full translucent Liquid Glass across the Island surface instead of an opaque dark backdrop.\nAlso improved Island Liquid Glass reveal responsiveness, preserved the unclipped specular highlight rim, and locked dark appearance consistency across Island surfaces.\nRefs #198",
+              "preview_surface": "notification"
+            },
+            {
+              "sha": "922955d0698ec8218da526b33f26c021bbf008aa",
+              "short_sha": "922955d",
+              "category": "feat",
+              "commit_type": "feat",
+              "scope": "store",
+              "subject": "list Build Tracker v0.1.0 in curated Store catalog",
+              "raw_subject": "feat(store): list Build Tracker v0.1.0 in curated Store catalog",
+              "breaking": false,
+              "date": "2026-11-29T21:49:48-07:00",
+              "description": "Register Build Tracker (com.archipelago.build-tracker v0.1.0) in the built-in curated Extension Store catalog with its published macOS universal archive URL, byte size, SHA-256 checksum, capabilities, preview card, and hammer Store icon styling.",
+              "preview_surface": null
+            }
+          ]
+        },
+        {
+          "key": "fix",
+          "title": "Bug Fixes",
+          "entries": [
+            {
+              "sha": "f596b74c84af721b734c1ab5ec80c4551339cfba",
+              "short_sha": "f596b74",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "island",
+              "subject": "eliminate notification clipping, jitter, overlapping transitions, and invisible DMG install progress",
+              "raw_subject": "fix(island): eliminate notification clipping, jitter, overlapping transitions, and invisible DMG install progress",
+              "breaking": false,
+              "date": "2026-11-30T11:09:58-07:00",
+              "description": "Island notifications now measure rounded label widths, button pills, and transfer labels accurately so long filenames and action buttons are never clipped or jittery, and hover-to-compact transitions crossfade smoothly in place without overlapping text.\nClicking Install on a downloaded DMG also immediately switches the Island to a live mounting and installation progress state followed by an Open App prompt, backed by coordinate-level E2E structural verification.\nRefs #199",
+              "preview_surface": "notification"
+            },
+            {
+              "sha": "59f5568fd7de764bd0ffe8148259bd37868e7a4a",
+              "short_sha": "59f5568",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "store",
+              "subject": "host first-party extension artifacts publicly and surface install progress and errors",
+              "raw_subject": "fix(store): host first-party extension artifacts publicly and surface install progress and errors",
+              "breaking": false,
+              "date": "2026-11-30T11:09:48-07:00",
+              "description": "First-party extensions now download reliably from a shared public release repository while keeping source repositories private, and Build Tracker and Meetings catalog metadata are fixed so extensions appear in the right categories and install cleanly.\nThe Extension Store also surfaces live installation progress on action buttons and presents a dismissible, copyable error banner whenever a download or extraction fails.\nRefs #197",
+              "preview_surface": null
+            }
+          ]
+        },
+        {
+          "key": "perf",
+          "title": "Performance",
+          "entries": [
+            {
+              "sha": "e8daa8b82afaa1ad83583a07183844797ba8cfdf",
+              "short_sha": "e8daa8b",
+              "category": "perf",
+              "commit_type": "perf",
+              "scope": "menubar,dock",
+              "subject": "eliminate redundant menu bar captures and idle Dock accessibility polling",
+              "raw_subject": "perf(menubar,dock): eliminate redundant menu bar captures and idle Dock accessibility polling",
+              "breaking": false,
+              "date": "2026-11-30T11:10:02-07:00",
+              "description": "Resolved background CPU spikes by skipping redundant ScreenCaptureKit menu bar captures when top-edge windows have not changed, filtering and debouncing Dock preference and accessibility notifications, and gating Dock preview pointer inspections to when the cursor is near the Dock.\nAlso disabled compact Dock Widget marquee scrolling and paused indeterminate progress animations when hidden or Reduced Motion is enabled.\nRefs #200",
+              "preview_surface": "dockPreview"
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "92a769def61635e2931a11240046842e59e3224e",
+              "short_sha": "92a769d",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.17.2",
+              "raw_subject": "chore(release): bump version to 0.17.2",
+              "breaking": false,
+              "date": "2026-11-30T11:10:12-07:00",
+              "description": "",
+              "preview_surface": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "92a769def61635e2931a11240046842e59e3224e",
+          "short_sha": "92a769d",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.17.2",
+          "raw_subject": "chore(release): bump version to 0.17.2",
+          "breaking": false,
+          "date": "2026-11-30T11:10:12-07:00",
+          "description": "",
+          "preview_surface": null
+        },
+        {
+          "sha": "e8daa8b82afaa1ad83583a07183844797ba8cfdf",
+          "short_sha": "e8daa8b",
+          "category": "perf",
+          "commit_type": "perf",
+          "scope": "menubar,dock",
+          "subject": "eliminate redundant menu bar captures and idle Dock accessibility polling",
+          "raw_subject": "perf(menubar,dock): eliminate redundant menu bar captures and idle Dock accessibility polling",
+          "breaking": false,
+          "date": "2026-11-30T11:10:02-07:00",
+          "description": "Resolved background CPU spikes by skipping redundant ScreenCaptureKit menu bar captures when top-edge windows have not changed, filtering and debouncing Dock preference and accessibility notifications, and gating Dock preview pointer inspections to when the cursor is near the Dock.\nAlso disabled compact Dock Widget marquee scrolling and paused indeterminate progress animations when hidden or Reduced Motion is enabled.\nRefs #200",
+          "preview_surface": "dockPreview"
+        },
+        {
+          "sha": "f596b74c84af721b734c1ab5ec80c4551339cfba",
+          "short_sha": "f596b74",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "island",
+          "subject": "eliminate notification clipping, jitter, overlapping transitions, and invisible DMG install progress",
+          "raw_subject": "fix(island): eliminate notification clipping, jitter, overlapping transitions, and invisible DMG install progress",
+          "breaking": false,
+          "date": "2026-11-30T11:09:58-07:00",
+          "description": "Island notifications now measure rounded label widths, button pills, and transfer labels accurately so long filenames and action buttons are never clipped or jittery, and hover-to-compact transitions crossfade smoothly in place without overlapping text.\nClicking Install on a downloaded DMG also immediately switches the Island to a live mounting and installation progress state followed by an Open App prompt, backed by coordinate-level E2E structural verification.\nRefs #199",
+          "preview_surface": "notification"
+        },
+        {
+          "sha": "c5c2db1be72aa5b26480d9a14f093e58e0ffbb6c",
+          "short_sha": "c5c2db1",
+          "category": "feat",
+          "commit_type": "feat",
+          "scope": "glass,island",
+          "subject": "add Island-only toggle to disable black melt for full Liquid Glass",
+          "raw_subject": "feat(glass,island): add Island-only toggle to disable black melt for full Liquid Glass",
+          "breaking": false,
+          "date": "2026-11-30T11:09:53-07:00",
+          "description": "Added an Island-only 'Disable Black Melt on Island' setting for external monitors so you can render full translucent Liquid Glass across the Island surface instead of an opaque dark backdrop.\nAlso improved Island Liquid Glass reveal responsiveness, preserved the unclipped specular highlight rim, and locked dark appearance consistency across Island surfaces.\nRefs #198",
+          "preview_surface": "notification"
+        },
+        {
+          "sha": "59f5568fd7de764bd0ffe8148259bd37868e7a4a",
+          "short_sha": "59f5568",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "store",
+          "subject": "host first-party extension artifacts publicly and surface install progress and errors",
+          "raw_subject": "fix(store): host first-party extension artifacts publicly and surface install progress and errors",
+          "breaking": false,
+          "date": "2026-11-30T11:09:48-07:00",
+          "description": "First-party extensions now download reliably from a shared public release repository while keeping source repositories private, and Build Tracker and Meetings catalog metadata are fixed so extensions appear in the right categories and install cleanly.\nThe Extension Store also surfaces live installation progress on action buttons and presents a dismissible, copyable error banner whenever a download or extraction fails.\nRefs #197",
+          "preview_surface": null
+        },
+        {
+          "sha": "922955d0698ec8218da526b33f26c021bbf008aa",
+          "short_sha": "922955d",
+          "category": "feat",
+          "commit_type": "feat",
+          "scope": "store",
+          "subject": "list Build Tracker v0.1.0 in curated Store catalog",
+          "raw_subject": "feat(store): list Build Tracker v0.1.0 in curated Store catalog",
+          "breaking": false,
+          "date": "2026-11-29T21:49:48-07:00",
+          "description": "Register Build Tracker (com.archipelago.build-tracker v0.1.0) in the built-in curated Extension Store catalog with its published macOS universal archive URL, byte size, SHA-256 checksum, capabilities, preview card, and hammer Store icon styling.",
+          "preview_surface": null
+        }
+      ]
+    },
     {
       "version": "0.17.1",
       "build": "420",
