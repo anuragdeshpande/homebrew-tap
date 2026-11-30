@@ -1,126 +1,35 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-11-30T03:07:53Z",
+  "generatedAt": "2026-11-30T04:40:22Z",
   "latest": {
-    "version": "0.17.0",
-    "build": "417",
-    "tag": "v0.17.0-build.417",
+    "version": "0.17.1",
+    "build": "420",
+    "tag": "v0.17.1-build.420",
     "channel": "stable",
-    "commit": "a7198b48edb6c7d1526a5d25de4bc916215c2ddb",
-    "shortCommit": "a7198b4",
-    "publishedAt": "2026-11-30T03:07:53Z",
+    "commit": "36f9e853a4cf8fdd0ccdaf1d72be182b3e3e3fab",
+    "shortCommit": "36f9e85",
+    "publishedAt": "2026-11-30T04:40:22Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 17165602,
-    "sha256": "8bb44df917f07dc48b4fd4985e585e76c18a950b602210575ff759d2a48c910a",
+    "contentLength": 17191197,
+    "sha256": "54c97540edce695395395aede7346b5a1fbeee5fd677037eedeec364be48537f",
     "categories": [
       {
         "key": "feat",
         "title": "Features",
         "entries": [
           {
-            "sha": "915e83355bf11a27808de1ec6d3fca7ac9313a43",
-            "short_sha": "915e833",
-            "category": "feat",
-            "commit_type": "feat",
-            "scope": "sdui,dock",
-            "subject": "add accordion hover summary strip, provider icons, and shared adaptive pill bar",
-            "raw_subject": "feat(sdui,dock): add accordion hover summary strip, provider icons, and shared adaptive pill bar",
-            "breaking": false,
-            "date": "2026-11-29T19:45:13-07:00",
-            "description": "Replaces cramped bordered hover cells with borderless equal-width tiles that expand accordion-style on hover to reveal account and build details. Extracts AdaptiveSegmentedPillBar so both Dock Preview and SDUI compact navigation bars auto-size to content and respond on a single click, and adds monochrome asset:<name> SVG icon rendering.",
-            "preview_surface": "dockPreview"
-          },
-          {
-            "sha": "603a0398a42d4609d53732eadaec1e123bf37651",
-            "short_sha": "603a039",
-            "category": "feat",
-            "commit_type": "feat",
-            "scope": "sdui,dock,sdk",
-            "subject": "add compact icon-first segmented nav, hover action popovers, and horizontal summary strip",
-            "raw_subject": "feat(sdui,dock,sdk): add compact icon-first segmented nav, hover action popovers, and horizontal summary strip",
-            "breaking": false,
-            "date": "2026-11-29T19:13:14-07:00",
-            "description": "Segmented controls now support compact_labels so inactive tabs show icon-only pills with hover labels while the active tab smoothly reveals icon and text. ListRow hover action buttons now open instant explanation popovers on hover, and a new summary_strip primitive lets Dock Widget hover previews display scrollable account summary cells with automatic edge-fade overflow indicators.",
-            "preview_surface": "dockPreview"
-          },
-          {
-            "sha": "1a43bc926f7965efed08ddcb64939bed99bada27",
-            "short_sha": "1a43bc9",
-            "category": "feat",
-            "commit_type": "feat",
-            "scope": "dock,sdui,sdk",
-            "subject": "bake Dock Widget top loading bar into core host & add full-height LogViewer",
-            "raw_subject": "feat(dock,sdui,sdk): bake Dock Widget top loading bar into core host & add full-height LogViewer",
-            "breaking": false,
-            "date": "2026-11-29T17:58:23-07:00",
-            "description": "Expanded extension Dock Widgets now show a standard indeterminate loading bar automatically during slow extension interactions or when an extension sets is_loading, without extensions injecting ad-hoc progress nodes. LogViewer also supports full-height main-surface rendering (max_height <= 0) without an inset card box and with scrollbars when overflowing.",
-            "preview_surface": "dockPreview"
-          },
-          {
-            "sha": "146a431a580561d3916f678c7f6d5c102fdb4089",
-            "short_sha": "146a431",
+            "sha": "2b9080506f456729638f5f41833e39d899280546",
+            "short_sha": "2b90805",
             "category": "feat",
             "commit_type": "feat",
             "scope": "sdui",
-            "subject": "render minimal indeterminate linear bar for unlabelled progress nodes",
-            "raw_subject": "feat(sdui): render minimal indeterminate linear bar for unlabelled progress nodes",
+            "subject": "render searchable popover grid for icon and emoji pickers",
+            "raw_subject": "feat(sdui): render searchable popover grid for icon and emoji pickers",
             "breaking": false,
-            "date": "2026-11-29T17:52:01-07:00",
-            "description": "Unlabelled SDUI Progress nodes with no total now render a compact 2.5pt animated indeterminate loading bar instead of a small circular spinner, letting extensions signal background fetches at the top edge of Dock Widgets cleanly.",
-            "preview_surface": "dockPreview"
-          },
-          {
-            "sha": "8659d7791557abd7452f2c2be629c43cf83d08a7",
-            "short_sha": "8659d77",
-            "category": "feat",
-            "commit_type": "feat",
-            "scope": "dock,sdui,sdk",
-            "subject": "add expand_dock_widget IPC, scrollable segmented bars, and emoji/image icons",
-            "raw_subject": "feat(dock,sdui,sdk): add expand_dock_widget IPC, scrollable segmented bars, and emoji/image icons",
-            "breaking": false,
-            "date": "2026-11-29T17:22:44-07:00",
-            "description": "Extensions can now programmatically expand their Dock Widget vertically (for direct open buttons in horizontal hover previews), render plain borderless header buttons, display emojis or custom uploaded image files inside segmented and disclosure icons, and automatically scroll overflowing segmented navigation bars horizontally.",
-            "preview_surface": "dockPreview"
-          },
-          {
-            "sha": "82e6ae6c5a0f536391b5f136e973e3208f22a86b",
-            "short_sha": "82e6ae6",
-            "category": "feat",
-            "commit_type": "feat",
-            "scope": "dock,sdui",
-            "subject": "add horizontal preview marquee and full-height ScrollContainer",
-            "raw_subject": "feat(dock,sdui): add horizontal preview marquee and full-height ScrollContainer",
-            "breaking": false,
-            "date": "2026-11-29T16:39:51-07:00",
-            "description": "Enables smooth MarqueeTitleText scrolling for overflowing bold titles inside extension Dock Widget horizontal hover previews and updates SDUIScrollContainerView with layoutPriority(1) so unbounded scroll areas expand cleanly to fill available panel space above pinned footers.\nRefs #196",
-            "preview_surface": "dockPreview"
-          },
-          {
-            "sha": "87fac745f912472a32b07f843489112a0c561311",
-            "short_sha": "87fac74",
-            "category": "feat",
-            "commit_type": "feat",
-            "scope": "sdui,dock",
-            "subject": "add listRow hover actions and stabilize Dock Widget picker/hover behavior",
-            "raw_subject": "feat(sdui,dock): add listRow hover actions and stabilize Dock Widget picker/hover behavior",
-            "breaking": false,
-            "date": "2026-11-29T16:30:37-07:00",
-            "description": "Adds optional right-edge frosted-glass hover_actions on SDUI listRow nodes, keeps Dock Widgets open when interacting with popup Picker menus inside expanded panels, stabilizes ScrollContainer height across live updates, and prevents hover preview overflow on extension Dock Widgets.\nRefs #196",
-            "preview_surface": "dockPreview"
-          },
-          {
-            "sha": "9d5fe39e622297a976345ce4dee42fde723a38ad",
-            "short_sha": "9d5fe39",
-            "category": "feat",
-            "commit_type": "feat",
-            "scope": "sdui,sdk",
-            "subject": "add vertical timeline, ANSI logs, and test report SDUI primitives",
-            "raw_subject": "feat(sdui,sdk): add vertical timeline, ANSI logs, and test report SDUI primitives",
-            "breaking": false,
-            "date": "2026-11-29T15:45:51-07:00",
-            "description": "Add native Liquid Glass SDUI v2 components for vertical step timelines, searchable ANSI color-coded log viewers, structured unit test result panels, and scrollable dock widget containers. This enables extensions such as Build Tracker to present rich pipeline stages, clickable stage logs, and human-readable test reports natively across Archipelago surfaces.\nRefs #196",
+            "date": "2026-11-29T21:26:25-07:00",
+            "description": "Add SDUIIconPickerPopoverButton so any SDUI menu picker whose options carry icons or emojis opens a searchable 5-column popover grid instead of a plain text dropdown.",
             "preview_surface": "dockPreview"
           }
         ]
@@ -130,49 +39,17 @@
         "title": "Bug Fixes",
         "entries": [
           {
-            "sha": "fc7127c1feff9f011e5a57eca7af5825ce8d5497",
-            "short_sha": "fc7127c",
+            "sha": "17458ed6ddd1a186898985ad8b9da515cbe3ef0f",
+            "short_sha": "17458ed",
             "category": "fix",
             "commit_type": "fix",
-            "scope": "dock-widget",
-            "subject": "square hover summary cells and expand cleanly on cell click",
-            "raw_subject": "fix(dock-widget): square hover summary cells and expand cleanly on cell click",
+            "scope": "ui",
+            "subject": "anchor SDUI log viewer to bottom and keep SDK releases off latest",
+            "raw_subject": "fix(ui): anchor SDUI log viewer to bottom and keep SDK releases off latest",
             "breaking": false,
-            "date": "2026-11-29T19:23:50-07:00",
-            "description": "Renders hover SummaryStrip cells as compact equal-sized squares fitting the dock thickness, replaces click-intercepting hover popovers with native tooltips, expands the widget when a cell is clicked, and prevents the compact tap gesture from collapsing an already-expanded widget.",
+            "date": "2026-11-29T20:43:00-07:00",
+            "description": "Anchor the build and stage log viewer scroll container to the bottom by default so the newest output and failure lines are visible immediately without manual scrolling down.\nPass --latest=false when publishing SDK registry releases to homebrew-tap so Sparkle's /releases/latest/download/appcast.xml endpoint always points to the newest app release rather than SDK package tags.",
             "preview_surface": "dockPreview"
-          },
-          {
-            "sha": "a78160eaf95cdf4b95765aed45d0d6a145b67a0e",
-            "short_sha": "a78160e",
-            "category": "fix",
-            "commit_type": "fix",
-            "scope": "sdui,sdk",
-            "subject": "fix FormValues flat IPC decoding and show form hints only when active",
-            "raw_subject": "fix(sdui,sdk): fix FormValues flat IPC decoding and show form hints only when active",
-            "breaking": false,
-            "date": "2026-11-29T16:00:43-07:00",
-            "description": "Fixes Rust SDK FormValues deserialization to accept the flat JSON object emitted by the host's form submission event, unblocking all extension form submissions such as adding GitLab/GitHub accounts. Also streamlines SDUI form text fields so resting inputs stay compact and display helper hints only while focused.\nRefs #196",
-            "preview_surface": null
-          }
-        ]
-      },
-      {
-        "key": "improvement",
-        "title": "Improvements & Refactoring",
-        "entries": [
-          {
-            "sha": "93cc85cd9458ac4024bc1d406313c163d4a856ab",
-            "short_sha": "93cc85c",
-            "category": "improvement",
-            "commit_type": "refactor",
-            "scope": "sdk,sdui,docs",
-            "subject": "decompose oversized files and document post-commit line-count checks",
-            "raw_subject": "refactor(sdk,sdui,docs): decompose oversized files and document post-commit line-count checks",
-            "breaking": false,
-            "date": "2026-11-29T20:00:03-07:00",
-            "description": "Extracts SDUI icon and picker/chip rows into dedicated SurfaceUI views, splits archipelago-sdk traits and SDUI settings structs into smaller submodules with full re-export compatibility, and records post-commit file-length and package organization checks in AGENTS.md.",
-            "preview_surface": null
           }
         ]
       },
@@ -181,16 +58,16 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "a7198b48edb6c7d1526a5d25de4bc916215c2ddb",
-            "short_sha": "a7198b4",
+            "sha": "36f9e853a4cf8fdd0ccdaf1d72be182b3e3e3fab",
+            "short_sha": "36f9e85",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.17.0",
-            "raw_subject": "chore(release): bump version to 0.17.0",
+            "subject": "bump version to 0.17.1 and upgrade GitHub Actions to Node 24-native versions",
+            "raw_subject": "chore(release): bump version to 0.17.1 and upgrade GitHub Actions to Node 24-native versions",
             "breaking": false,
-            "date": "2026-11-29T20:03:38-07:00",
-            "description": "",
+            "date": "2026-11-29T21:34:43-07:00",
+            "description": "Bump host version to 0.17.1 and upgrade actions/checkout to v7, actions/cache to v6, and actions/upload-artifact to v7 in the release workflow.",
             "preview_surface": null
           }
         ]
@@ -198,164 +75,160 @@
     ],
     "commits": [
       {
-        "sha": "a7198b48edb6c7d1526a5d25de4bc916215c2ddb",
-        "short_sha": "a7198b4",
+        "sha": "36f9e853a4cf8fdd0ccdaf1d72be182b3e3e3fab",
+        "short_sha": "36f9e85",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.17.0",
-        "raw_subject": "chore(release): bump version to 0.17.0",
+        "subject": "bump version to 0.17.1 and upgrade GitHub Actions to Node 24-native versions",
+        "raw_subject": "chore(release): bump version to 0.17.1 and upgrade GitHub Actions to Node 24-native versions",
         "breaking": false,
-        "date": "2026-11-29T20:03:38-07:00",
-        "description": "",
+        "date": "2026-11-29T21:34:43-07:00",
+        "description": "Bump host version to 0.17.1 and upgrade actions/checkout to v7, actions/cache to v6, and actions/upload-artifact to v7 in the release workflow.",
         "preview_surface": null
       },
       {
-        "sha": "93cc85cd9458ac4024bc1d406313c163d4a856ab",
-        "short_sha": "93cc85c",
-        "category": "improvement",
-        "commit_type": "refactor",
-        "scope": "sdk,sdui,docs",
-        "subject": "decompose oversized files and document post-commit line-count checks",
-        "raw_subject": "refactor(sdk,sdui,docs): decompose oversized files and document post-commit line-count checks",
-        "breaking": false,
-        "date": "2026-11-29T20:00:03-07:00",
-        "description": "Extracts SDUI icon and picker/chip rows into dedicated SurfaceUI views, splits archipelago-sdk traits and SDUI settings structs into smaller submodules with full re-export compatibility, and records post-commit file-length and package organization checks in AGENTS.md.",
-        "preview_surface": null
-      },
-      {
-        "sha": "915e83355bf11a27808de1ec6d3fca7ac9313a43",
-        "short_sha": "915e833",
-        "category": "feat",
-        "commit_type": "feat",
-        "scope": "sdui,dock",
-        "subject": "add accordion hover summary strip, provider icons, and shared adaptive pill bar",
-        "raw_subject": "feat(sdui,dock): add accordion hover summary strip, provider icons, and shared adaptive pill bar",
-        "breaking": false,
-        "date": "2026-11-29T19:45:13-07:00",
-        "description": "Replaces cramped bordered hover cells with borderless equal-width tiles that expand accordion-style on hover to reveal account and build details. Extracts AdaptiveSegmentedPillBar so both Dock Preview and SDUI compact navigation bars auto-size to content and respond on a single click, and adds monochrome asset:<name> SVG icon rendering.",
-        "preview_surface": "dockPreview"
-      },
-      {
-        "sha": "fc7127c1feff9f011e5a57eca7af5825ce8d5497",
-        "short_sha": "fc7127c",
-        "category": "fix",
-        "commit_type": "fix",
-        "scope": "dock-widget",
-        "subject": "square hover summary cells and expand cleanly on cell click",
-        "raw_subject": "fix(dock-widget): square hover summary cells and expand cleanly on cell click",
-        "breaking": false,
-        "date": "2026-11-29T19:23:50-07:00",
-        "description": "Renders hover SummaryStrip cells as compact equal-sized squares fitting the dock thickness, replaces click-intercepting hover popovers with native tooltips, expands the widget when a cell is clicked, and prevents the compact tap gesture from collapsing an already-expanded widget.",
-        "preview_surface": "dockPreview"
-      },
-      {
-        "sha": "603a0398a42d4609d53732eadaec1e123bf37651",
-        "short_sha": "603a039",
-        "category": "feat",
-        "commit_type": "feat",
-        "scope": "sdui,dock,sdk",
-        "subject": "add compact icon-first segmented nav, hover action popovers, and horizontal summary strip",
-        "raw_subject": "feat(sdui,dock,sdk): add compact icon-first segmented nav, hover action popovers, and horizontal summary strip",
-        "breaking": false,
-        "date": "2026-11-29T19:13:14-07:00",
-        "description": "Segmented controls now support compact_labels so inactive tabs show icon-only pills with hover labels while the active tab smoothly reveals icon and text. ListRow hover action buttons now open instant explanation popovers on hover, and a new summary_strip primitive lets Dock Widget hover previews display scrollable account summary cells with automatic edge-fade overflow indicators.",
-        "preview_surface": "dockPreview"
-      },
-      {
-        "sha": "1a43bc926f7965efed08ddcb64939bed99bada27",
-        "short_sha": "1a43bc9",
-        "category": "feat",
-        "commit_type": "feat",
-        "scope": "dock,sdui,sdk",
-        "subject": "bake Dock Widget top loading bar into core host & add full-height LogViewer",
-        "raw_subject": "feat(dock,sdui,sdk): bake Dock Widget top loading bar into core host & add full-height LogViewer",
-        "breaking": false,
-        "date": "2026-11-29T17:58:23-07:00",
-        "description": "Expanded extension Dock Widgets now show a standard indeterminate loading bar automatically during slow extension interactions or when an extension sets is_loading, without extensions injecting ad-hoc progress nodes. LogViewer also supports full-height main-surface rendering (max_height <= 0) without an inset card box and with scrollbars when overflowing.",
-        "preview_surface": "dockPreview"
-      },
-      {
-        "sha": "146a431a580561d3916f678c7f6d5c102fdb4089",
-        "short_sha": "146a431",
+        "sha": "2b9080506f456729638f5f41833e39d899280546",
+        "short_sha": "2b90805",
         "category": "feat",
         "commit_type": "feat",
         "scope": "sdui",
-        "subject": "render minimal indeterminate linear bar for unlabelled progress nodes",
-        "raw_subject": "feat(sdui): render minimal indeterminate linear bar for unlabelled progress nodes",
+        "subject": "render searchable popover grid for icon and emoji pickers",
+        "raw_subject": "feat(sdui): render searchable popover grid for icon and emoji pickers",
         "breaking": false,
-        "date": "2026-11-29T17:52:01-07:00",
-        "description": "Unlabelled SDUI Progress nodes with no total now render a compact 2.5pt animated indeterminate loading bar instead of a small circular spinner, letting extensions signal background fetches at the top edge of Dock Widgets cleanly.",
+        "date": "2026-11-29T21:26:25-07:00",
+        "description": "Add SDUIIconPickerPopoverButton so any SDUI menu picker whose options carry icons or emojis opens a searchable 5-column popover grid instead of a plain text dropdown.",
         "preview_surface": "dockPreview"
       },
       {
-        "sha": "8659d7791557abd7452f2c2be629c43cf83d08a7",
-        "short_sha": "8659d77",
-        "category": "feat",
-        "commit_type": "feat",
-        "scope": "dock,sdui,sdk",
-        "subject": "add expand_dock_widget IPC, scrollable segmented bars, and emoji/image icons",
-        "raw_subject": "feat(dock,sdui,sdk): add expand_dock_widget IPC, scrollable segmented bars, and emoji/image icons",
-        "breaking": false,
-        "date": "2026-11-29T17:22:44-07:00",
-        "description": "Extensions can now programmatically expand their Dock Widget vertically (for direct open buttons in horizontal hover previews), render plain borderless header buttons, display emojis or custom uploaded image files inside segmented and disclosure icons, and automatically scroll overflowing segmented navigation bars horizontally.",
-        "preview_surface": "dockPreview"
-      },
-      {
-        "sha": "82e6ae6c5a0f536391b5f136e973e3208f22a86b",
-        "short_sha": "82e6ae6",
-        "category": "feat",
-        "commit_type": "feat",
-        "scope": "dock,sdui",
-        "subject": "add horizontal preview marquee and full-height ScrollContainer",
-        "raw_subject": "feat(dock,sdui): add horizontal preview marquee and full-height ScrollContainer",
-        "breaking": false,
-        "date": "2026-11-29T16:39:51-07:00",
-        "description": "Enables smooth MarqueeTitleText scrolling for overflowing bold titles inside extension Dock Widget horizontal hover previews and updates SDUIScrollContainerView with layoutPriority(1) so unbounded scroll areas expand cleanly to fill available panel space above pinned footers.\nRefs #196",
-        "preview_surface": "dockPreview"
-      },
-      {
-        "sha": "87fac745f912472a32b07f843489112a0c561311",
-        "short_sha": "87fac74",
-        "category": "feat",
-        "commit_type": "feat",
-        "scope": "sdui,dock",
-        "subject": "add listRow hover actions and stabilize Dock Widget picker/hover behavior",
-        "raw_subject": "feat(sdui,dock): add listRow hover actions and stabilize Dock Widget picker/hover behavior",
-        "breaking": false,
-        "date": "2026-11-29T16:30:37-07:00",
-        "description": "Adds optional right-edge frosted-glass hover_actions on SDUI listRow nodes, keeps Dock Widgets open when interacting with popup Picker menus inside expanded panels, stabilizes ScrollContainer height across live updates, and prevents hover preview overflow on extension Dock Widgets.\nRefs #196",
-        "preview_surface": "dockPreview"
-      },
-      {
-        "sha": "a78160eaf95cdf4b95765aed45d0d6a145b67a0e",
-        "short_sha": "a78160e",
+        "sha": "17458ed6ddd1a186898985ad8b9da515cbe3ef0f",
+        "short_sha": "17458ed",
         "category": "fix",
         "commit_type": "fix",
-        "scope": "sdui,sdk",
-        "subject": "fix FormValues flat IPC decoding and show form hints only when active",
-        "raw_subject": "fix(sdui,sdk): fix FormValues flat IPC decoding and show form hints only when active",
+        "scope": "ui",
+        "subject": "anchor SDUI log viewer to bottom and keep SDK releases off latest",
+        "raw_subject": "fix(ui): anchor SDUI log viewer to bottom and keep SDK releases off latest",
         "breaking": false,
-        "date": "2026-11-29T16:00:43-07:00",
-        "description": "Fixes Rust SDK FormValues deserialization to accept the flat JSON object emitted by the host's form submission event, unblocking all extension form submissions such as adding GitLab/GitHub accounts. Also streamlines SDUI form text fields so resting inputs stay compact and display helper hints only while focused.\nRefs #196",
-        "preview_surface": null
-      },
-      {
-        "sha": "9d5fe39e622297a976345ce4dee42fde723a38ad",
-        "short_sha": "9d5fe39",
-        "category": "feat",
-        "commit_type": "feat",
-        "scope": "sdui,sdk",
-        "subject": "add vertical timeline, ANSI logs, and test report SDUI primitives",
-        "raw_subject": "feat(sdui,sdk): add vertical timeline, ANSI logs, and test report SDUI primitives",
-        "breaking": false,
-        "date": "2026-11-29T15:45:51-07:00",
-        "description": "Add native Liquid Glass SDUI v2 components for vertical step timelines, searchable ANSI color-coded log viewers, structured unit test result panels, and scrollable dock widget containers. This enables extensions such as Build Tracker to present rich pipeline stages, clickable stage logs, and human-readable test reports natively across Archipelago surfaces.\nRefs #196",
+        "date": "2026-11-29T20:43:00-07:00",
+        "description": "Anchor the build and stage log viewer scroll container to the bottom by default so the newest output and failure lines are visible immediately without manual scrolling down.\nPass --latest=false when publishing SDK registry releases to homebrew-tap so Sparkle's /releases/latest/download/appcast.xml endpoint always points to the newest app release rather than SDK package tags.",
         "preview_surface": "dockPreview"
       }
     ]
   },
   "releases": [
+    {
+      "version": "0.17.1",
+      "build": "420",
+      "tag": "v0.17.1-build.420",
+      "channel": "stable",
+      "commit": "36f9e853a4cf8fdd0ccdaf1d72be182b3e3e3fab",
+      "shortCommit": "36f9e85",
+      "publishedAt": "2026-11-30T04:40:22Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 17191197,
+      "sha256": "54c97540edce695395395aede7346b5a1fbeee5fd677037eedeec364be48537f",
+      "categories": [
+        {
+          "key": "feat",
+          "title": "Features",
+          "entries": [
+            {
+              "sha": "2b9080506f456729638f5f41833e39d899280546",
+              "short_sha": "2b90805",
+              "category": "feat",
+              "commit_type": "feat",
+              "scope": "sdui",
+              "subject": "render searchable popover grid for icon and emoji pickers",
+              "raw_subject": "feat(sdui): render searchable popover grid for icon and emoji pickers",
+              "breaking": false,
+              "date": "2026-11-29T21:26:25-07:00",
+              "description": "Add SDUIIconPickerPopoverButton so any SDUI menu picker whose options carry icons or emojis opens a searchable 5-column popover grid instead of a plain text dropdown.",
+              "preview_surface": "dockPreview"
+            }
+          ]
+        },
+        {
+          "key": "fix",
+          "title": "Bug Fixes",
+          "entries": [
+            {
+              "sha": "17458ed6ddd1a186898985ad8b9da515cbe3ef0f",
+              "short_sha": "17458ed",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "ui",
+              "subject": "anchor SDUI log viewer to bottom and keep SDK releases off latest",
+              "raw_subject": "fix(ui): anchor SDUI log viewer to bottom and keep SDK releases off latest",
+              "breaking": false,
+              "date": "2026-11-29T20:43:00-07:00",
+              "description": "Anchor the build and stage log viewer scroll container to the bottom by default so the newest output and failure lines are visible immediately without manual scrolling down.\nPass --latest=false when publishing SDK registry releases to homebrew-tap so Sparkle's /releases/latest/download/appcast.xml endpoint always points to the newest app release rather than SDK package tags.",
+              "preview_surface": "dockPreview"
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "36f9e853a4cf8fdd0ccdaf1d72be182b3e3e3fab",
+              "short_sha": "36f9e85",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.17.1 and upgrade GitHub Actions to Node 24-native versions",
+              "raw_subject": "chore(release): bump version to 0.17.1 and upgrade GitHub Actions to Node 24-native versions",
+              "breaking": false,
+              "date": "2026-11-29T21:34:43-07:00",
+              "description": "Bump host version to 0.17.1 and upgrade actions/checkout to v7, actions/cache to v6, and actions/upload-artifact to v7 in the release workflow.",
+              "preview_surface": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "36f9e853a4cf8fdd0ccdaf1d72be182b3e3e3fab",
+          "short_sha": "36f9e85",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.17.1 and upgrade GitHub Actions to Node 24-native versions",
+          "raw_subject": "chore(release): bump version to 0.17.1 and upgrade GitHub Actions to Node 24-native versions",
+          "breaking": false,
+          "date": "2026-11-29T21:34:43-07:00",
+          "description": "Bump host version to 0.17.1 and upgrade actions/checkout to v7, actions/cache to v6, and actions/upload-artifact to v7 in the release workflow.",
+          "preview_surface": null
+        },
+        {
+          "sha": "2b9080506f456729638f5f41833e39d899280546",
+          "short_sha": "2b90805",
+          "category": "feat",
+          "commit_type": "feat",
+          "scope": "sdui",
+          "subject": "render searchable popover grid for icon and emoji pickers",
+          "raw_subject": "feat(sdui): render searchable popover grid for icon and emoji pickers",
+          "breaking": false,
+          "date": "2026-11-29T21:26:25-07:00",
+          "description": "Add SDUIIconPickerPopoverButton so any SDUI menu picker whose options carry icons or emojis opens a searchable 5-column popover grid instead of a plain text dropdown.",
+          "preview_surface": "dockPreview"
+        },
+        {
+          "sha": "17458ed6ddd1a186898985ad8b9da515cbe3ef0f",
+          "short_sha": "17458ed",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "ui",
+          "subject": "anchor SDUI log viewer to bottom and keep SDK releases off latest",
+          "raw_subject": "fix(ui): anchor SDUI log viewer to bottom and keep SDK releases off latest",
+          "breaking": false,
+          "date": "2026-11-29T20:43:00-07:00",
+          "description": "Anchor the build and stage log viewer scroll container to the bottom by default so the newest output and failure lines are visible immediately without manual scrolling down.\nPass --latest=false when publishing SDK registry releases to homebrew-tap so Sparkle's /releases/latest/download/appcast.xml endpoint always points to the newest app release rather than SDK package tags.",
+          "preview_surface": "dockPreview"
+        }
+      ]
+    },
     {
       "version": "0.17.0",
       "build": "417",
