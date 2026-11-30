@@ -348,6 +348,7 @@ public enum StoreCatalogError: Error, Equatable, Sendable, LocalizedError {
     case artifactRevoked(String)
     case artifactHashMismatch(expected: String, actual: String)
     case downloadFailed(String)
+    case extractionFailed(String)
 
     public var errorDescription: String? {
         switch self {
@@ -369,6 +370,8 @@ public enum StoreCatalogError: Error, Equatable, Sendable, LocalizedError {
             return "Artifact SHA-256 mismatch (expected \(expected), got \(actual))."
         case .downloadFailed(let message):
             return "Artifact download failed: \(message)"
+        case .extractionFailed(let message):
+            return "Artifact extraction failed: \(message)"
         }
     }
 }

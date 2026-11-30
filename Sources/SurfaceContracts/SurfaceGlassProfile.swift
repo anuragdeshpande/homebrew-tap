@@ -19,6 +19,9 @@ public struct SurfaceGlassProfile: Codable, Equatable, Sendable {
     public var liquidGlassCustomTintAmount: Double
     public var liquidGlassActiveTintEnabled: Bool
     public var liquidGlassAtRestTintAmount: Double
+    /// When true on Island (notchless primary surface), bypasses the top black melt overlay
+    /// so Liquid Glass renders across the entire surface in every state.
+    public var islandDisableBlackMelt: Bool
 
     public init(
         theme: ArchipelagoTheme = .dynamicGlass,
@@ -33,7 +36,8 @@ public struct SurfaceGlassProfile: Codable, Equatable, Sendable {
         liquidGlassTintMode: ArchipelagoLiquidGlassTintMode = .systemDefault,
         liquidGlassCustomTintAmount: Double = 0.65,
         liquidGlassActiveTintEnabled: Bool = false,
-        liquidGlassAtRestTintAmount: Double = 0.40
+        liquidGlassAtRestTintAmount: Double = 0.40,
+        islandDisableBlackMelt: Bool = false
     ) {
         self.theme = theme
         self.frostMode = frostMode
@@ -48,6 +52,7 @@ public struct SurfaceGlassProfile: Codable, Equatable, Sendable {
         self.liquidGlassCustomTintAmount = min(1.0, max(0.0, liquidGlassCustomTintAmount))
         self.liquidGlassActiveTintEnabled = liquidGlassActiveTintEnabled
         self.liquidGlassAtRestTintAmount = min(1.0, max(0.0, liquidGlassAtRestTintAmount))
+        self.islandDisableBlackMelt = islandDisableBlackMelt
     }
 
     public init(from decoder: Decoder) throws {
@@ -65,6 +70,7 @@ public struct SurfaceGlassProfile: Codable, Equatable, Sendable {
         self.liquidGlassCustomTintAmount = min(1.0, max(0.0, try c.decodeIfPresent(Double.self, forKey: .liquidGlassCustomTintAmount) ?? 0.65))
         self.liquidGlassActiveTintEnabled = try c.decodeIfPresent(Bool.self, forKey: .liquidGlassActiveTintEnabled) ?? false
         self.liquidGlassAtRestTintAmount = min(1.0, max(0.0, try c.decodeIfPresent(Double.self, forKey: .liquidGlassAtRestTintAmount) ?? 0.40))
+        self.islandDisableBlackMelt = try c.decodeIfPresent(Bool.self, forKey: .islandDisableBlackMelt) ?? false
     }
 
     public func enforcingNotchRestriction(
