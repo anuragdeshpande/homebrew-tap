@@ -34,6 +34,10 @@ public extension ExtensionSDUINode {
         case .buttonGroup: return "button_group"
         case .progress: return "progress"
         case .logViewer: return "log_viewer"
+        case .timelineList: return "timeline_list"
+        case .testReportView: return "test_report_view"
+        case .scrollContainer: return "scroll_container"
+        case .summaryStrip: return "summary_strip"
         case .navigationLink: return "navigation_link"
         case .aiModelCard: return "ai_model_card"
         case .aiProviderPicker: return "ai_provider_picker"
@@ -52,17 +56,18 @@ public extension ExtensionSDUINode {
         switch self {
         case .container(_, _, _, _, let children),
              .section(_, _, _, _, let children),
-             .disclosureGroup(_, _, _, _, _, _, _, _, _, _, let children):
+             .disclosureGroup(_, _, _, _, _, _, _, _, _, _, let children),
+             .scrollContainer(_, _, let children):
             return children
         case .infoPopover(_, _, _, _, let content):
             return content
         case .metricRow(_, _, _, _, _, _, let trailingNodes):
             return trailingNodes
-        case .listRow(_, _, _, _, _, let leading, let trailing, _):
+        case .listRow(_, _, _, _, _, let leading, let trailing, _, _):
             return leading + trailing
         case .navigationLink(_, _, _, _, _, _, _, let destinationNodes, _, _):
             return destinationNodes
-        case .segmentedControl(_, _, _, _, let options, _, _, _):
+        case .segmentedControl(_, _, _, _, let options, _, _, _, _):
             return options.flatMap { $0.popoverNodes ?? [] }
         default:
             return []
@@ -101,7 +106,7 @@ public extension ExtensionSDUINode {
         case .button(_, _, _, let actionId, _),
              .extensionHeader(_, _, _, _, _, _, let actionId, _),
              .toggle(_, _, _, _, _, let actionId, _, _),
-             .segmentedControl(_, _, _, _, _, let actionId, _, _),
+             .segmentedControl(_, _, _, _, _, let actionId, _, _, _),
              .picker(_, _, _, _, _, _, _, let actionId, _, _),
              .stepper(_, _, _, _, _, _, _, _, _, let actionId, _),
              .labeledSlider(_, _, _, _, _, _, _, _, _, _, let actionId, _, _),
@@ -114,7 +119,7 @@ public extension ExtensionSDUINode {
             return actionId
         case .slider(_, _, _, _, _, let actionId),
              .callout(_, _, _, _, _, _, let actionId),
-             .listRow(_, _, _, _, _, _, _, let actionId),
+             .listRow(_, _, _, _, _, _, _, let actionId, _),
              .disclosureGroup(_, _, _, _, _, _, _, _, _, let actionId, _):
             return actionId
         case .form(_, let submitActionId, _, _):

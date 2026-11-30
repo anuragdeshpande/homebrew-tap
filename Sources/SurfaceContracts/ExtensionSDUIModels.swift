@@ -348,7 +348,8 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         tintColor: String?,
         leading: [ExtensionSDUINode],
         trailing: [ExtensionSDUINode],
-        actionId: String?
+        actionId: String?,
+        hoverActions: [ExtensionSDUIButtonItem] = []
     )
 
     // Immediate interactive controls
@@ -370,7 +371,8 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         options: [ExtensionSDUISegmentedOption],
         actionId: String,
         infoText: String?,
-        isDisabled: Bool
+        isDisabled: Bool,
+        compactLabels: Bool = false
     )
     case picker(
         id: String,
@@ -460,7 +462,20 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         alignment: ExtensionSDUIAlignment
     )
     case progress(id: String, label: String?, value: Double?, total: Double?, subtitle: String?, tone: ExtensionSDUITone)
-    case logViewer(id: String, title: String?, lines: [String], maxHeight: Double, monospaced: Bool)
+    case logViewer(
+        id: String,
+        title: String?,
+        lines: [String],
+        maxHeight: Double,
+        monospaced: Bool,
+        ansiColors: Bool = true,
+        showLineNumbers: Bool = false,
+        searchable: Bool = false
+    )
+    case timelineList(id: String, items: [ExtensionSDUITimelineItem])
+    case testReportView(id: String, payload: ExtensionSDUITestReportPayload)
+    case scrollContainer(id: String, maxHeight: Double?, children: [ExtensionSDUINode])
+    case summaryStrip(id: String, items: [ExtensionSDUISummaryCellItem])
     case navigationLink(
         id: String,
         title: String,
@@ -514,9 +529,9 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         case .infoPopover(let id, _, _, _, _): return id
         case .ratingScale(let id, _, _, _, _, _, _): return id
         case .metricRow(let id, _, _, _, _, _, _): return id
-        case .listRow(let id, _, _, _, _, _, _, _): return id
+        case .listRow(let id, _, _, _, _, _, _, _, _): return id
         case .toggle(let id, _, _, _, _, _, _, _): return id
-        case .segmentedControl(let id, _, _, _, _, _, _, _): return id
+        case .segmentedControl(let id, _, _, _, _, _, _, _, _): return id
         case .picker(let id, _, _, _, _, _, _, _, _, _): return id
         case .stepper(let id, _, _, _, _, _, _, _, _, _, _): return id
         case .labeledSlider(let id, _, _, _, _, _, _, _, _, _, _, _, _): return id
@@ -527,7 +542,11 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         case .filePicker(let id, _, _, _, _, _, _, _): return id
         case .buttonGroup(let id, _, _, _): return id
         case .progress(let id, _, _, _, _, _): return id
-        case .logViewer(let id, _, _, _, _): return id
+        case .logViewer(let id, _, _, _, _, _, _, _): return id
+        case .timelineList(let id, _): return id
+        case .testReportView(let id, _): return id
+        case .scrollContainer(let id, _, _): return id
+        case .summaryStrip(let id, _): return id
         case .navigationLink(let id, _, _, _, _, _, _, _, _, _): return id
         case .aiModelCard(let id, _, _, _, _, _): return id
         case .aiProviderPicker(let id, _, _, _, _, _, _, _): return id

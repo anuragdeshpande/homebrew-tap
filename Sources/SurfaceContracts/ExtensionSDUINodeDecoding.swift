@@ -23,9 +23,11 @@ internal enum ExtensionSDUINodeCodingKey: String, CodingKey {
     case filledSymbol = "filled_symbol", emptySymbol = "empty_symbol"
     case valueText = "value_text", trailingNodes = "trailing_nodes"
     case leading, trailing
+    case hoverActions = "hover_actions", camelHoverActions = "hoverActions"
     case isOn = "is_on", camelIsOn = "isOn"
     case infoText = "info_text", camelInfoText = "infoText"
     case isDisabled = "is_disabled", camelIsDisabled = "isDisabled"
+    case compactLabels = "compact_labels", camelCompactLabels = "compactLabels"
     case selectedId = "selected_id", camelSelectedId = "selectedId"
     case options
     case pickerStyle = "picker_style", camelPickerStyle = "pickerStyle"
@@ -36,7 +38,11 @@ internal enum ExtensionSDUINodeCodingKey: String, CodingKey {
     case selectedIds = "selected_ids", multiSelect = "multi_select"
     case hexColor = "hex_color", supportsOpacity = "supports_opacity"
     case path, allowedExtensions = "allowed_extensions", selectDirectories = "select_directories"
-    case buttons, lines, maxHeight = "max_height", monospaced
+    case buttons, lines, maxHeight = "max_height", camelMaxHeight = "maxHeight", monospaced
+    case ansiColors = "ansi_colors", camelAnsiColors = "ansiColors"
+    case showLineNumbers = "show_line_numbers", camelShowLineNumbers = "showLineNumbers"
+    case searchable
+    case items
     case destinationTitle = "destination_title", destinationNodes = "destination_nodes"
     case modelId = "model_id", showDangerZone = "show_danger_zone", showLogs = "show_logs"
     case scope, selectedProviderId = "selected_provider_id", selectedModelId = "selected_model_id"
@@ -262,7 +268,10 @@ private extension ExtensionSDUINode {
             let leading = try c.decodeIfPresent([ExtensionSDUINode].self, forKey: .leading) ?? []
             let trailing = try c.decodeIfPresent([ExtensionSDUINode].self, forKey: .trailing) ?? []
             let actionId = try decodeOptionalString(c, .actionId, .camelActionId)
-            return .listRow(id: id, title: title, subtitle: subtitle, icon: icon, tintColor: tintColor, leading: leading, trailing: trailing, actionId: actionId)
+            let hoverActions = try c.decodeIfPresent([ExtensionSDUIButtonItem].self, forKey: .hoverActions)
+                ?? c.decodeIfPresent([ExtensionSDUIButtonItem].self, forKey: .camelHoverActions)
+                ?? []
+            return .listRow(id: id, title: title, subtitle: subtitle, icon: icon, tintColor: tintColor, leading: leading, trailing: trailing, actionId: actionId, hoverActions: hoverActions)
 
         default:
             return nil
@@ -289,7 +298,8 @@ private extension ExtensionSDUINode {
             let actionId = try decodeOptionalString(c, .actionId, .camelActionId) ?? id
             let infoText = try decodeOptionalString(c, .infoText, .camelInfoText)
             let isDisabled = try decodeBool(c, .isDisabled, .camelIsDisabled, default: false)
-            return .segmentedControl(id: id, label: label, subtitle: subtitle, selectedId: selectedId, options: options, actionId: actionId, infoText: infoText, isDisabled: isDisabled)
+            let compactLabels = try decodeBool(c, .compactLabels, .camelCompactLabels, default: false)
+            return .segmentedControl(id: id, label: label, subtitle: subtitle, selectedId: selectedId, options: options, actionId: actionId, infoText: infoText, isDisabled: isDisabled, compactLabels: compactLabels)
 
         case "picker":
             let label = try c.decodeIfPresent(String.self, forKey: .label) ?? ""
@@ -399,9 +409,41 @@ private extension ExtensionSDUINode {
         case "log_viewer", "logViewer":
             let title = try c.decodeIfPresent(String.self, forKey: .title)
             let lines = try c.decodeIfPresent([String].self, forKey: .lines) ?? []
-            let maxHeight = try c.decodeIfPresent(Double.self, forKey: .maxHeight) ?? 160
+            let maxHeight = try c.decodeIfPresent(Double.self, forKey: .maxHeight)
+                ?? c.decodeIfPresent(Double.self, forKey: .camelMaxHeight)
+                ?? 160
             let monospaced = try c.decodeIfPresent(Bool.self, forKey: .monospaced) ?? true
-            return .logViewer(id: id, title: title, lines: lines, maxHeight: maxHeight, monospaced: monospaced)
+            let ansiColors = try decodeBool(c, .ansiColors, .camelAnsiColors, default: true)
+            let showLineNumbers = try decodeBool(c, .showLineNumbers, .camelShowLineNumbers, default: false)
+            let searchable = try c.decodeIfPresent(Bool.self, forKey: .searchable) ?? false
+            return .logViewer(
+                id: id,
+                title: title,
+                lines: lines,
+                maxHeight: maxHeight,
+                monospaced: monospaced,
+                ansiColors: ansiColors,
+                showLineNumbers: showLineNumbers,
+                searchable: searchable
+            )
+
+        case "timeline_list", "timelineList":
+            let items = try c.decodeIfPresent([ExtensionSDUITimelineItem].self, forKey: .items) ?? []
+            return .timelineList(id: id, items: items)
+
+        case "test_report_view", "testReportView":
+            let payload = try c.decode(ExtensionSDUITestReportPayload.self, forKey: .payload)
+            return .testReportView(id: id, payload: payload)
+
+        case "scroll_container", "scrollContainer":
+            let maxHeight = try c.decodeIfPresent(Double.self, forKey: .maxHeight)
+                ?? c.decodeIfPresent(Double.self, forKey: .camelMaxHeight)
+            let children = try c.decodeIfPresent([ExtensionSDUINode].self, forKey: .children) ?? []
+            return .scrollContainer(id: id, maxHeight: maxHeight, children: children)
+
+        case "summary_strip", "summaryStrip":
+            let items = try c.decodeIfPresent([ExtensionSDUISummaryCellItem].self, forKey: .items) ?? []
+            return .summaryStrip(id: id, items: items)
 
         case "navigation_link", "navigationLink":
             let title = try c.decodeIfPresent(String.self, forKey: .title) ?? ""

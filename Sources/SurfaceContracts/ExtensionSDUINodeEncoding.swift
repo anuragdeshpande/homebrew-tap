@@ -136,7 +136,7 @@ private extension ExtensionSDUINode {
             try c.encodeIfPresent(icon, forKey: .icon)
             try c.encodeIfPresent(tone, forKey: .tone)
             try c.encode(trailingNodes, forKey: .trailingNodes)
-        case .listRow(_, let title, let subtitle, let icon, let tintColor, let leading, let trailing, let actionId):
+        case .listRow(_, let title, let subtitle, let icon, let tintColor, let leading, let trailing, let actionId, let hoverActions):
             try c.encode("list_row", forKey: .type)
             try c.encode(title, forKey: .title)
             try c.encodeIfPresent(subtitle, forKey: .subtitle)
@@ -145,6 +145,9 @@ private extension ExtensionSDUINode {
             try c.encode(leading, forKey: .leading)
             try c.encode(trailing, forKey: .trailing)
             try c.encodeIfPresent(actionId, forKey: .actionId)
+            if !hoverActions.isEmpty {
+                try c.encode(hoverActions, forKey: .hoverActions)
+            }
         default:
             return false
         }
@@ -162,7 +165,7 @@ private extension ExtensionSDUINode {
             try c.encode(actionId, forKey: .actionId)
             try c.encodeIfPresent(infoText, forKey: .infoText)
             if isDisabled { try c.encode(isDisabled, forKey: .isDisabled) }
-        case .segmentedControl(_, let label, let subtitle, let selectedId, let options, let actionId, let infoText, let isDisabled):
+        case .segmentedControl(_, let label, let subtitle, let selectedId, let options, let actionId, let infoText, let isDisabled, let compactLabels):
             try c.encode("segmented_control", forKey: .type)
             try c.encodeIfPresent(label, forKey: .label)
             try c.encodeIfPresent(subtitle, forKey: .subtitle)
@@ -171,6 +174,7 @@ private extension ExtensionSDUINode {
             try c.encode(actionId, forKey: .actionId)
             try c.encodeIfPresent(infoText, forKey: .infoText)
             if isDisabled { try c.encode(isDisabled, forKey: .isDisabled) }
+            if compactLabels { try c.encode(compactLabels, forKey: .compactLabels) }
         case .picker(_, let label, let subtitle, let icon, let selectedId, let options, let pickerStyle, let actionId, let infoText, let isDisabled):
             try c.encode("picker", forKey: .type)
             try c.encode(label, forKey: .label)
@@ -262,12 +266,28 @@ private extension ExtensionSDUINode {
             try c.encodeIfPresent(total, forKey: .total)
             try c.encodeIfPresent(subtitle, forKey: .subtitle)
             try c.encode(tone, forKey: .tone)
-        case .logViewer(_, let title, let lines, let maxHeight, let monospaced):
+        case .logViewer(_, let title, let lines, let maxHeight, let monospaced, let ansiColors, let showLineNumbers, let searchable):
             try c.encode("log_viewer", forKey: .type)
             try c.encodeIfPresent(title, forKey: .title)
             try c.encode(lines, forKey: .lines)
             try c.encode(maxHeight, forKey: .maxHeight)
             try c.encode(monospaced, forKey: .monospaced)
+            try c.encode(ansiColors, forKey: .ansiColors)
+            try c.encode(showLineNumbers, forKey: .showLineNumbers)
+            try c.encode(searchable, forKey: .searchable)
+        case .timelineList(_, let items):
+            try c.encode("timeline_list", forKey: .type)
+            try c.encode(items, forKey: .items)
+        case .testReportView(_, let payload):
+            try c.encode("test_report_view", forKey: .type)
+            try c.encode(payload, forKey: .payload)
+        case .scrollContainer(_, let maxHeight, let children):
+            try c.encode("scroll_container", forKey: .type)
+            try c.encodeIfPresent(maxHeight, forKey: .maxHeight)
+            try c.encode(children, forKey: .children)
+        case .summaryStrip(_, let items):
+            try c.encode("summary_strip", forKey: .type)
+            try c.encode(items, forKey: .items)
         case .navigationLink(_, let title, let subtitle, let icon, let tintColor, let badgeText, let destinationTitle, let destinationNodes, let toggleValue, let toggleActionId):
             try c.encode("navigation_link", forKey: .type)
             try c.encode(title, forKey: .title)

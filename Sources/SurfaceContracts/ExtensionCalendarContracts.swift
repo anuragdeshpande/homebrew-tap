@@ -686,6 +686,7 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
     public let verticalExpanded: ExtensionSDUINode?
     public let allowsVerticalExpansion: Bool
     public let dockIconBinding: DockIconBindingSpec?
+    public let isLoading: Bool
 
     enum CodingKeys: String, CodingKey {
         case id
@@ -706,6 +707,8 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         case camelAllowsVerticalExpansion = "allowsVerticalExpansion"
         case dockIconBinding = "dock_icon_binding"
         case camelDockIconBinding = "dockIconBinding"
+        case isLoading = "is_loading"
+        case camelIsLoading = "isLoading"
     }
 
     public init(
@@ -718,7 +721,8 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         hoverExpanded: ExtensionSDUINode? = nil,
         verticalExpanded: ExtensionSDUINode? = nil,
         allowsVerticalExpansion: Bool? = nil,
-        dockIconBinding: DockIconBindingSpec? = nil
+        dockIconBinding: DockIconBindingSpec? = nil,
+        isLoading: Bool = false
     ) {
         self.id = id
         self.title = title
@@ -730,6 +734,7 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         self.verticalExpanded = verticalExpanded
         self.allowsVerticalExpansion = allowsVerticalExpansion ?? (verticalExpanded != nil)
         self.dockIconBinding = dockIconBinding
+        self.isLoading = isLoading
     }
 
     public init(from decoder: Decoder) throws {
@@ -757,6 +762,9 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
             ?? (decodedVertical != nil)
         self.dockIconBinding = try c.decodeIfPresent(DockIconBindingSpec.self, forKey: .dockIconBinding)
             ?? c.decodeIfPresent(DockIconBindingSpec.self, forKey: .camelDockIconBinding)
+        self.isLoading = try c.decodeIfPresent(Bool.self, forKey: .isLoading)
+            ?? c.decodeIfPresent(Bool.self, forKey: .camelIsLoading)
+            ?? false
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -771,6 +779,9 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         try c.encodeIfPresent(verticalExpanded, forKey: .verticalExpanded)
         try c.encode(allowsVerticalExpansion, forKey: .allowsVerticalExpansion)
         try c.encodeIfPresent(dockIconBinding, forKey: .dockIconBinding)
+        if isLoading {
+            try c.encode(isLoading, forKey: .isLoading)
+        }
     }
 }
 
