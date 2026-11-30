@@ -1,35 +1,35 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-11-30T18:34:40Z",
+  "generatedAt": "2026-11-30T18:56:11Z",
   "latest": {
-    "version": "0.17.3",
-    "build": "428",
-    "tag": "v0.17.3-build.428",
+    "version": "0.17.4",
+    "build": "430",
+    "tag": "v0.17.4-build.430",
     "channel": "stable",
-    "commit": "2a0ec41d52142b5af04ef05e46fcfbef660f2583",
-    "shortCommit": "2a0ec41",
-    "publishedAt": "2026-11-30T18:34:40Z",
+    "commit": "f7832998e7029b759f724a2e99224b8807242c28",
+    "shortCommit": "f783299",
+    "publishedAt": "2026-11-30T18:56:11Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 17249033,
-    "sha256": "275bc289a2e2c389bd63c7f43d14556ef9692d99ea8a3f04d4e180b86fcb49d3",
+    "contentLength": 17251762,
+    "sha256": "128a32e12c6387567eea6197ab3f511fde5e13a4a59bf188c569c53c3681ca12",
     "categories": [
       {
-        "key": "fix",
-        "title": "Bug Fixes",
+        "key": "feat",
+        "title": "Features",
         "entries": [
           {
-            "sha": "6264df6b3735bcaba016b8a5d4125ed2254805aa",
-            "short_sha": "6264df6",
-            "category": "fix",
-            "commit_type": "fix",
-            "scope": "island",
-            "subject": "measure full compact leading and trailing nodes to prevent High CPU alert text clipping",
-            "raw_subject": "fix(island): measure full compact leading and trailing nodes to prevent High CPU alert text clipping",
+            "sha": "ebce83cfea25902b9ef0bef02558f57f9ad547a8",
+            "short_sha": "ebce83c",
+            "category": "feat",
+            "commit_type": "feat",
+            "scope": "glass,ui",
+            "subject": "keep primary surface expanded live during Glass Tuning and remove typewriter card fill",
+            "raw_subject": "feat(glass,ui): keep primary surface expanded live during Glass Tuning and remove typewriter card fill",
             "breaking": false,
-            "date": "2026-11-30T11:29:56-07:00",
-            "description": "Island alerts with trailing icons or compact progress indicators (such as High CPU spike alerts and AirPods notifications) now measure every leading and trailing element and spacing interval accurately so the Island expands to fit the full label without clipping into ellipses.\nAlso added direct 'highCPU' simulation support in 'hud.trigger' and fixed Accessibility subtree inspection for coordinate-level Island E2E tests.\nRefs #199",
+            "date": "2026-11-30T11:51:04-07:00",
+            "description": "Adjusting Glass Appearance controls now keeps the primary surface expanded in real time without outside clicks in Settings collapsing it, so you can preview clarity, tint, and wallpaper bleed changes directly on the live glass.\nAlso removed the translucent white card backdrop inside the expanded greeting view so the Liquid Glass surface stays pristine.\nRefs #198",
             "preview_surface": "notification"
           }
         ]
@@ -39,15 +39,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "2a0ec41d52142b5af04ef05e46fcfbef660f2583",
-            "short_sha": "2a0ec41",
+            "sha": "f7832998e7029b759f724a2e99224b8807242c28",
+            "short_sha": "f783299",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.17.3",
-            "raw_subject": "chore(release): bump version to 0.17.3",
+            "subject": "bump version to 0.17.4",
+            "raw_subject": "chore(release): bump version to 0.17.4",
             "breaking": false,
-            "date": "2026-11-30T11:30:14-07:00",
+            "date": "2026-11-30T11:51:19-07:00",
             "description": "",
             "preview_surface": null
           }
@@ -56,34 +56,115 @@
     ],
     "commits": [
       {
-        "sha": "2a0ec41d52142b5af04ef05e46fcfbef660f2583",
-        "short_sha": "2a0ec41",
+        "sha": "f7832998e7029b759f724a2e99224b8807242c28",
+        "short_sha": "f783299",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.17.3",
-        "raw_subject": "chore(release): bump version to 0.17.3",
+        "subject": "bump version to 0.17.4",
+        "raw_subject": "chore(release): bump version to 0.17.4",
         "breaking": false,
-        "date": "2026-11-30T11:30:14-07:00",
+        "date": "2026-11-30T11:51:19-07:00",
         "description": "",
         "preview_surface": null
       },
       {
-        "sha": "6264df6b3735bcaba016b8a5d4125ed2254805aa",
-        "short_sha": "6264df6",
-        "category": "fix",
-        "commit_type": "fix",
-        "scope": "island",
-        "subject": "measure full compact leading and trailing nodes to prevent High CPU alert text clipping",
-        "raw_subject": "fix(island): measure full compact leading and trailing nodes to prevent High CPU alert text clipping",
+        "sha": "ebce83cfea25902b9ef0bef02558f57f9ad547a8",
+        "short_sha": "ebce83c",
+        "category": "feat",
+        "commit_type": "feat",
+        "scope": "glass,ui",
+        "subject": "keep primary surface expanded live during Glass Tuning and remove typewriter card fill",
+        "raw_subject": "feat(glass,ui): keep primary surface expanded live during Glass Tuning and remove typewriter card fill",
         "breaking": false,
-        "date": "2026-11-30T11:29:56-07:00",
-        "description": "Island alerts with trailing icons or compact progress indicators (such as High CPU spike alerts and AirPods notifications) now measure every leading and trailing element and spacing interval accurately so the Island expands to fit the full label without clipping into ellipses.\nAlso added direct 'highCPU' simulation support in 'hud.trigger' and fixed Accessibility subtree inspection for coordinate-level Island E2E tests.\nRefs #199",
+        "date": "2026-11-30T11:51:04-07:00",
+        "description": "Adjusting Glass Appearance controls now keeps the primary surface expanded in real time without outside clicks in Settings collapsing it, so you can preview clarity, tint, and wallpaper bleed changes directly on the live glass.\nAlso removed the translucent white card backdrop inside the expanded greeting view so the Liquid Glass surface stays pristine.\nRefs #198",
         "preview_surface": "notification"
       }
     ]
   },
   "releases": [
+    {
+      "version": "0.17.4",
+      "build": "430",
+      "tag": "v0.17.4-build.430",
+      "channel": "stable",
+      "commit": "f7832998e7029b759f724a2e99224b8807242c28",
+      "shortCommit": "f783299",
+      "publishedAt": "2026-11-30T18:56:11Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 17251762,
+      "sha256": "128a32e12c6387567eea6197ab3f511fde5e13a4a59bf188c569c53c3681ca12",
+      "categories": [
+        {
+          "key": "feat",
+          "title": "Features",
+          "entries": [
+            {
+              "sha": "ebce83cfea25902b9ef0bef02558f57f9ad547a8",
+              "short_sha": "ebce83c",
+              "category": "feat",
+              "commit_type": "feat",
+              "scope": "glass,ui",
+              "subject": "keep primary surface expanded live during Glass Tuning and remove typewriter card fill",
+              "raw_subject": "feat(glass,ui): keep primary surface expanded live during Glass Tuning and remove typewriter card fill",
+              "breaking": false,
+              "date": "2026-11-30T11:51:04-07:00",
+              "description": "Adjusting Glass Appearance controls now keeps the primary surface expanded in real time without outside clicks in Settings collapsing it, so you can preview clarity, tint, and wallpaper bleed changes directly on the live glass.\nAlso removed the translucent white card backdrop inside the expanded greeting view so the Liquid Glass surface stays pristine.\nRefs #198",
+              "preview_surface": "notification"
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "f7832998e7029b759f724a2e99224b8807242c28",
+              "short_sha": "f783299",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.17.4",
+              "raw_subject": "chore(release): bump version to 0.17.4",
+              "breaking": false,
+              "date": "2026-11-30T11:51:19-07:00",
+              "description": "",
+              "preview_surface": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "f7832998e7029b759f724a2e99224b8807242c28",
+          "short_sha": "f783299",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.17.4",
+          "raw_subject": "chore(release): bump version to 0.17.4",
+          "breaking": false,
+          "date": "2026-11-30T11:51:19-07:00",
+          "description": "",
+          "preview_surface": null
+        },
+        {
+          "sha": "ebce83cfea25902b9ef0bef02558f57f9ad547a8",
+          "short_sha": "ebce83c",
+          "category": "feat",
+          "commit_type": "feat",
+          "scope": "glass,ui",
+          "subject": "keep primary surface expanded live during Glass Tuning and remove typewriter card fill",
+          "raw_subject": "feat(glass,ui): keep primary surface expanded live during Glass Tuning and remove typewriter card fill",
+          "breaking": false,
+          "date": "2026-11-30T11:51:04-07:00",
+          "description": "Adjusting Glass Appearance controls now keeps the primary surface expanded in real time without outside clicks in Settings collapsing it, so you can preview clarity, tint, and wallpaper bleed changes directly on the live glass.\nAlso removed the translucent white card backdrop inside the expanded greeting view so the Liquid Glass surface stays pristine.\nRefs #198",
+          "preview_surface": "notification"
+        }
+      ]
+    },
     {
       "version": "0.17.3",
       "build": "428",
