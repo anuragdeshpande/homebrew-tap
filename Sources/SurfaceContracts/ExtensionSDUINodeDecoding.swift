@@ -23,6 +23,7 @@ internal enum ExtensionSDUINodeCodingKey: String, CodingKey {
     case filledSymbol = "filled_symbol", emptySymbol = "empty_symbol"
     case valueText = "value_text", trailingNodes = "trailing_nodes"
     case leading, trailing
+    case tooltip
     case hoverActions = "hover_actions", camelHoverActions = "hoverActions"
     case isOn = "is_on", camelIsOn = "isOn"
     case infoText = "info_text", camelInfoText = "infoText"
@@ -43,7 +44,13 @@ internal enum ExtensionSDUINodeCodingKey: String, CodingKey {
     case showLineNumbers = "show_line_numbers", camelShowLineNumbers = "showLineNumbers"
     case searchable
     case items
+    case columns, tileHeight = "tile_height", camelTileHeight = "tileHeight"
     case destinationTitle = "destination_title", destinationNodes = "destination_nodes"
+    case header, compactHeader = "compact_header", camelCompactHeader = "compactHeader"
+    case body, navigation
+    case subNavigation = "sub_navigation", camelSubNavigation = "subNavigation"
+    case loadMoreActionId = "load_more_action_id", camelLoadMoreActionId = "loadMoreActionId"
+    case defaultHeaderCondensed = "default_header_condensed", camelDefaultHeaderCondensed = "defaultHeaderCondensed"
     case modelId = "model_id", showDangerZone = "show_danger_zone", showLogs = "show_logs"
     case scope, selectedProviderId = "selected_provider_id", selectedModelId = "selected_model_id"
     case allowSystemDefault = "allow_system_default"
@@ -100,7 +107,9 @@ private extension ExtensionSDUINode {
             let icon = try c.decodeIfPresent(String.self, forKey: .icon)
             let actionId = try decodeOptionalString(c, .actionId, .camelActionId) ?? id
             let style = try c.decodeIfPresent(ExtensionSDUIButtonStyle.self, forKey: .style) ?? .default
-            return .button(id: id, title: title, icon: icon, actionId: actionId, style: style)
+            let tooltip = try c.decodeIfPresent(String.self, forKey: .tooltip)
+            let tone = try c.decodeIfPresent(ExtensionSDUITone.self, forKey: .tone)
+            return .button(id: id, title: title, icon: icon, actionId: actionId, style: style, tooltip: tooltip, tone: tone)
 
         case "image":
             let source = try c.decode(ExtensionSDUIImageSource.self, forKey: .source)
@@ -273,6 +282,15 @@ private extension ExtensionSDUINode {
                 ?? []
             return .listRow(id: id, title: title, subtitle: subtitle, icon: icon, tintColor: tintColor, leading: leading, trailing: trailing, actionId: actionId, hoverActions: hoverActions)
 
+        case "photo_grid", "photoGrid":
+            let columns = max(1, min(6, try c.decodeIfPresent(Int.self, forKey: .columns) ?? 3))
+            let spacing = max(0, try c.decodeIfPresent(Double.self, forKey: .spacing) ?? 6.0)
+            let tileHeight = max(24.0, try c.decodeIfPresent(Double.self, forKey: .tileHeight)
+                ?? c.decodeIfPresent(Double.self, forKey: .camelTileHeight)
+                ?? 72.0)
+            let items = try c.decodeIfPresent([ExtensionSDUIPhotoGridItem].self, forKey: .items) ?? []
+            return .photoGrid(id: id, columns: columns, spacing: spacing, tileHeight: tileHeight, items: items)
+
         default:
             return nil
         }
@@ -441,6 +459,27 @@ private extension ExtensionSDUINode {
             let children = try c.decodeIfPresent([ExtensionSDUINode].self, forKey: .children) ?? []
             return .scrollContainer(id: id, maxHeight: maxHeight, children: children)
 
+        case "dock_surface_layout", "dockSurfaceLayout":
+            let header = try c.decodeIfPresent(ExtensionSDUINode.self, forKey: .header)
+            let compactHeader = try c.decodeIfPresent(ExtensionSDUINode.self, forKey: .compactHeader)
+                ?? c.decodeIfPresent(ExtensionSDUINode.self, forKey: .camelCompactHeader)
+            let body = try c.decodeIfPresent([ExtensionSDUINode].self, forKey: .body) ?? []
+            let subNavigation = try c.decodeIfPresent(ExtensionSDUINode.self, forKey: .subNavigation)
+                ?? c.decodeIfPresent(ExtensionSDUINode.self, forKey: .camelSubNavigation)
+            let navigation = try c.decodeIfPresent(ExtensionSDUINode.self, forKey: .navigation)
+            let loadMoreActionId = try decodeOptionalString(c, .loadMoreActionId, .camelLoadMoreActionId)
+            let defaultHeaderCondensed = try decodeBool(c, .defaultHeaderCondensed, .camelDefaultHeaderCondensed, default: false)
+            return .dockSurfaceLayout(
+                id: id,
+                header: header,
+                compactHeader: compactHeader,
+                body: body,
+                subNavigation: subNavigation,
+                navigation: navigation,
+                loadMoreActionId: loadMoreActionId,
+                defaultHeaderCondensed: defaultHeaderCondensed
+            )
+
         case "summary_strip", "summaryStrip":
             let items = try c.decodeIfPresent([ExtensionSDUISummaryCellItem].self, forKey: .items) ?? []
             return .summaryStrip(id: id, items: items)
@@ -524,6 +563,14 @@ private extension ExtensionSDUINode {
         case "media_player", "mediaPlayer":
             let payload = try c.decode(ExtensionSDUIMediaPlayerPayload.self, forKey: .payload)
             return .mediaPlayer(id: id, payload: payload)
+
+        case "file_browser", "fileBrowser":
+            let payload = try c.decode(ExtensionSDUIFileBrowserPayload.self, forKey: .payload)
+            return .fileBrowser(id: id, payload: payload)
+
+        case "phone_control_center", "phoneControlCenter":
+            let payload = try c.decode(ExtensionSDUIPhoneControlCenterPayload.self, forKey: .payload)
+            return .phoneControlCenter(id: id, payload: payload)
 
         default:
             return nil

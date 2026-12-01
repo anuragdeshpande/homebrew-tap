@@ -237,6 +237,7 @@ public struct ExtensionSDUIButtonItem: Codable, Equatable, Identifiable, Sendabl
     public let style: ExtensionSDUIButtonStyle
     public let isDisabled: Bool
     public let tooltip: String?
+    public let tone: ExtensionSDUITone?
 
     enum CodingKeys: String, CodingKey {
         case id
@@ -246,6 +247,7 @@ public struct ExtensionSDUIButtonItem: Codable, Equatable, Identifiable, Sendabl
         case style
         case isDisabled = "is_disabled"
         case tooltip
+        case tone
     }
 
     public init(
@@ -255,7 +257,8 @@ public struct ExtensionSDUIButtonItem: Codable, Equatable, Identifiable, Sendabl
         actionId: String,
         style: ExtensionSDUIButtonStyle = .default,
         isDisabled: Bool = false,
-        tooltip: String? = nil
+        tooltip: String? = nil,
+        tone: ExtensionSDUITone? = nil
     ) {
         self.id = id
         self.title = title
@@ -264,6 +267,7 @@ public struct ExtensionSDUIButtonItem: Codable, Equatable, Identifiable, Sendabl
         self.style = style
         self.isDisabled = isDisabled
         self.tooltip = tooltip
+        self.tone = tone
     }
 
     public init(from decoder: Decoder) throws {
@@ -275,5 +279,6 @@ public struct ExtensionSDUIButtonItem: Codable, Equatable, Identifiable, Sendabl
         self.style = try container.decodeIfPresent(ExtensionSDUIButtonStyle.self, forKey: .style) ?? .default
         self.isDisabled = try container.decodeIfPresent(Bool.self, forKey: .isDisabled) ?? false
         self.tooltip = try container.decodeIfPresent(String.self, forKey: .tooltip)
+        self.tone = try container.decodeIfPresent(ExtensionSDUITone.self, forKey: .tone)
     }
 }

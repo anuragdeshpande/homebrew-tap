@@ -193,7 +193,9 @@ public final class ExtensionIPCWriter: @unchecked Sendable {
         name: String,
         icon: String? = nil,
         surfaces: [String] = [],
-        permissions: [ExtensionPermissionDeclaration] = []
+        permissions: [ExtensionPermissionDeclaration] = [],
+        credits: ExtensionCreditsMetadata? = nil,
+        encoder: JSONEncoder = JSONEncoder()
     ) throws {
         var payload: [String: Any] = [
             "name": name,
@@ -204,6 +206,10 @@ public final class ExtensionIPCWriter: @unchecked Sendable {
         }
         if !surfaces.isEmpty {
             payload["surfaces"] = surfaces
+        }
+        if let credits, credits.hasContent {
+            let creditsData = try encoder.encode(credits)
+            payload["credits"] = try JSONSerialization.jsonObject(with: creditsData)
         }
         try writeJSONObject([
             "kind": "handshake",

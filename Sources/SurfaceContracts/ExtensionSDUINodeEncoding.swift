@@ -22,12 +22,14 @@ private extension ExtensionSDUINode {
             try c.encode(content, forKey: .content)
             try c.encode(style, forKey: .style)
             try c.encode(bold, forKey: .bold)
-        case .button(_, let title, let icon, let actionId, let style):
+        case .button(_, let title, let icon, let actionId, let style, let tooltip, let tone):
             try c.encode("button", forKey: .type)
             try c.encodeIfPresent(title, forKey: .title)
             try c.encodeIfPresent(icon, forKey: .icon)
             try c.encode(actionId, forKey: .actionId)
             try c.encode(style, forKey: .style)
+            try c.encodeIfPresent(tooltip, forKey: .tooltip)
+            try c.encodeIfPresent(tone, forKey: .tone)
         case .image(_, let source, let width, let height, let cornerRadius):
             try c.encode("image", forKey: .type)
             try c.encode(source, forKey: .source)
@@ -148,6 +150,12 @@ private extension ExtensionSDUINode {
             if !hoverActions.isEmpty {
                 try c.encode(hoverActions, forKey: .hoverActions)
             }
+        case .photoGrid(_, let columns, let spacing, let tileHeight, let items):
+            try c.encode("photo_grid", forKey: .type)
+            try c.encode(columns, forKey: .columns)
+            try c.encode(spacing, forKey: .spacing)
+            try c.encode(tileHeight, forKey: .tileHeight)
+            try c.encode(items, forKey: .items)
         default:
             return false
         }
@@ -285,6 +293,15 @@ private extension ExtensionSDUINode {
             try c.encode("scroll_container", forKey: .type)
             try c.encodeIfPresent(maxHeight, forKey: .maxHeight)
             try c.encode(children, forKey: .children)
+        case .dockSurfaceLayout(_, let header, let compactHeader, let body, let subNavigation, let navigation, let loadMoreActionId, let defaultHeaderCondensed):
+            try c.encode("dock_surface_layout", forKey: .type)
+            try c.encodeIfPresent(header, forKey: .header)
+            try c.encodeIfPresent(compactHeader, forKey: .compactHeader)
+            try c.encode(body, forKey: .body)
+            try c.encodeIfPresent(subNavigation, forKey: .subNavigation)
+            try c.encodeIfPresent(navigation, forKey: .navigation)
+            try c.encodeIfPresent(loadMoreActionId, forKey: .loadMoreActionId)
+            if defaultHeaderCondensed { try c.encode(defaultHeaderCondensed, forKey: .defaultHeaderCondensed) }
         case .summaryStrip(_, let items):
             try c.encode("summary_strip", forKey: .type)
             try c.encode(items, forKey: .items)
@@ -346,6 +363,12 @@ private extension ExtensionSDUINode {
             try c.encode(payload, forKey: .payload)
         case .mediaPlayer(_, let payload):
             try c.encode("media_player", forKey: .type)
+            try c.encode(payload, forKey: .payload)
+        case .fileBrowser(_, let payload):
+            try c.encode("file_browser", forKey: .type)
+            try c.encode(payload, forKey: .payload)
+        case .phoneControlCenter(_, let payload):
+            try c.encode("phone_control_center", forKey: .type)
             try c.encode(payload, forKey: .payload)
         default:
             break

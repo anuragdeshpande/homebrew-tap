@@ -264,10 +264,73 @@ public enum ExtensionSDUIWaveformColorMode: Codable, Equatable, Sendable {
     }
 }
 
+public struct ExtensionSDUIPhotoGridItem: Codable, Equatable, Identifiable, Sendable {
+    public let id: String
+    public let thumbnailPath: String
+    public let dragFilePath: String?
+    public let title: String?
+    public let actionId: String?
+    public let downloadActionId: String?
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case thumbnailPath = "thumbnail_path"
+        case camelThumbnailPath = "thumbnailPath"
+        case dragFilePath = "drag_file_path"
+        case camelDragFilePath = "dragFilePath"
+        case title
+        case actionId = "action_id"
+        case camelActionId = "actionId"
+        case downloadActionId = "download_action_id"
+        case camelDownloadActionId = "downloadActionId"
+    }
+
+    public init(
+        id: String,
+        thumbnailPath: String,
+        dragFilePath: String? = nil,
+        title: String? = nil,
+        actionId: String? = nil,
+        downloadActionId: String? = nil
+    ) {
+        self.id = id
+        self.thumbnailPath = thumbnailPath
+        self.dragFilePath = dragFilePath
+        self.title = title
+        self.actionId = actionId
+        self.downloadActionId = downloadActionId
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        thumbnailPath = try c.decodeIfPresent(String.self, forKey: .thumbnailPath)
+            ?? c.decodeIfPresent(String.self, forKey: .camelThumbnailPath)
+            ?? ""
+        dragFilePath = try c.decodeIfPresent(String.self, forKey: .dragFilePath)
+            ?? c.decodeIfPresent(String.self, forKey: .camelDragFilePath)
+        title = try c.decodeIfPresent(String.self, forKey: .title)
+        actionId = try c.decodeIfPresent(String.self, forKey: .actionId)
+            ?? c.decodeIfPresent(String.self, forKey: .camelActionId)
+        downloadActionId = try c.decodeIfPresent(String.self, forKey: .downloadActionId)
+            ?? c.decodeIfPresent(String.self, forKey: .camelDownloadActionId)
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(id, forKey: .id)
+        try c.encode(thumbnailPath, forKey: .thumbnailPath)
+        try c.encodeIfPresent(dragFilePath, forKey: .dragFilePath)
+        try c.encodeIfPresent(title, forKey: .title)
+        try c.encodeIfPresent(actionId, forKey: .actionId)
+        try c.encodeIfPresent(downloadActionId, forKey: .downloadActionId)
+    }
+}
+
 public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
     // Existing primitives (associated value signatures preserved for backward compatibility)
     case text(id: String, content: String, style: ExtensionSDUITextStyle, bold: Bool)
-    case button(id: String, title: String?, icon: String?, actionId: String, style: ExtensionSDUIButtonStyle)
+    case button(id: String, title: String?, icon: String?, actionId: String, style: ExtensionSDUIButtonStyle, tooltip: String? = nil, tone: ExtensionSDUITone? = nil)
     case image(id: String, source: ExtensionSDUIImageSource, width: Double?, height: Double?, cornerRadius: Double)
     case container(id: String, axis: ExtensionSDUIAxis, alignment: ExtensionSDUIAlignment, spacing: Double, children: [ExtensionSDUINode])
     case slider(id: String, value: Double, min: Double, max: Double, step: Double?, actionId: String?)
@@ -350,6 +413,13 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         trailing: [ExtensionSDUINode],
         actionId: String?,
         hoverActions: [ExtensionSDUIButtonItem] = []
+    )
+    case photoGrid(
+        id: String,
+        columns: Int,
+        spacing: Double,
+        tileHeight: Double,
+        items: [ExtensionSDUIPhotoGridItem]
     )
 
     // Immediate interactive controls
@@ -475,6 +545,16 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
     case timelineList(id: String, items: [ExtensionSDUITimelineItem])
     case testReportView(id: String, payload: ExtensionSDUITestReportPayload)
     case scrollContainer(id: String, maxHeight: Double?, children: [ExtensionSDUINode])
+    case dockSurfaceLayout(
+        id: String,
+        header: ExtensionSDUINode?,
+        compactHeader: ExtensionSDUINode?,
+        body: [ExtensionSDUINode],
+        subNavigation: ExtensionSDUINode?,
+        navigation: ExtensionSDUINode?,
+        loadMoreActionId: String? = nil,
+        defaultHeaderCondensed: Bool = false
+    )
     case summaryStrip(id: String, items: [ExtensionSDUISummaryCellItem])
     case navigationLink(
         id: String,
@@ -509,11 +589,13 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
     case toolBarComposer(id: String, payload: ExtensionSDUIToolBarComposerPayload)
     case waveformTile(id: String, payload: ExtensionSDUIWaveformTilePayload)
     case mediaPlayer(id: String, payload: ExtensionSDUIMediaPlayerPayload)
+    case fileBrowser(id: String, payload: ExtensionSDUIFileBrowserPayload)
+    case phoneControlCenter(id: String, payload: ExtensionSDUIPhoneControlCenterPayload)
 
     public var id: String {
         switch self {
         case .text(let id, _, _, _): return id
-        case .button(let id, _, _, _, _): return id
+        case .button(let id, _, _, _, _, _, _): return id
         case .image(let id, _, _, _, _): return id
         case .container(let id, _, _, _, _): return id
         case .slider(let id, _, _, _, _, _): return id
@@ -530,6 +612,7 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         case .ratingScale(let id, _, _, _, _, _, _): return id
         case .metricRow(let id, _, _, _, _, _, _): return id
         case .listRow(let id, _, _, _, _, _, _, _, _): return id
+        case .photoGrid(let id, _, _, _, _): return id
         case .toggle(let id, _, _, _, _, _, _, _): return id
         case .segmentedControl(let id, _, _, _, _, _, _, _, _): return id
         case .picker(let id, _, _, _, _, _, _, _, _, _): return id
@@ -546,6 +629,7 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         case .timelineList(let id, _): return id
         case .testReportView(let id, _): return id
         case .scrollContainer(let id, _, _): return id
+        case .dockSurfaceLayout(let id, _, _, _, _, _, _, _): return id
         case .summaryStrip(let id, _): return id
         case .navigationLink(let id, _, _, _, _, _, _, _, _, _): return id
         case .aiModelCard(let id, _, _, _, _, _): return id
@@ -558,6 +642,8 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         case .toolBarComposer(let id, _): return id
         case .waveformTile(let id, _): return id
         case .mediaPlayer(let id, _): return id
+        case .fileBrowser(let id, _): return id
+        case .phoneControlCenter(let id, _): return id
         }
     }
 }

@@ -21,6 +21,7 @@ public extension ExtensionSDUINode {
         case .ratingScale: return "rating_scale"
         case .metricRow: return "metric_row"
         case .listRow: return "list_row"
+        case .photoGrid: return "photo_grid"
         case .toggle: return "toggle"
         case .segmentedControl: return "segmented_control"
         case .picker: return "picker"
@@ -37,6 +38,7 @@ public extension ExtensionSDUINode {
         case .timelineList: return "timeline_list"
         case .testReportView: return "test_report_view"
         case .scrollContainer: return "scroll_container"
+        case .dockSurfaceLayout: return "dock_surface_layout"
         case .summaryStrip: return "summary_strip"
         case .navigationLink: return "navigation_link"
         case .aiModelCard: return "ai_model_card"
@@ -49,6 +51,8 @@ public extension ExtensionSDUINode {
         case .toolBarComposer: return "tool_bar_composer"
         case .waveformTile: return "waveform_tile"
         case .mediaPlayer: return "media_player"
+        case .fileBrowser: return "file_browser"
+        case .phoneControlCenter: return "phone_control_center"
         }
     }
 
@@ -59,6 +63,8 @@ public extension ExtensionSDUINode {
              .disclosureGroup(_, _, _, _, _, _, _, _, _, _, let children),
              .scrollContainer(_, _, let children):
             return children
+        case .dockSurfaceLayout(_, let header, let compactHeader, let body, let subNavigation, let navigation, _, _):
+            return [header, compactHeader].compactMap { $0 } + body + [subNavigation, navigation].compactMap { $0 }
         case .infoPopover(_, _, _, _, let content):
             return content
         case .metricRow(_, _, _, _, _, _, let trailingNodes):
@@ -103,7 +109,7 @@ public extension ExtensionSDUINode {
 
     var actionIdentifier: String? {
         switch self {
-        case .button(_, _, _, let actionId, _),
+        case .button(_, _, _, let actionId, _, _, _),
              .extensionHeader(_, _, _, _, _, _, let actionId, _),
              .toggle(_, _, _, _, _, let actionId, _, _),
              .segmentedControl(_, _, _, _, _, let actionId, _, _, _),
@@ -124,6 +130,8 @@ public extension ExtensionSDUINode {
             return actionId
         case .form(_, let submitActionId, _, _):
             return submitActionId
+        case .dockSurfaceLayout(_, _, _, _, _, _, let loadMoreActionId, _):
+            return loadMoreActionId
         default:
             return nil
         }

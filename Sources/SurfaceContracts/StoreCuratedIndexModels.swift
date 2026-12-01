@@ -53,13 +53,23 @@ public struct StoreCuratedUsageFacts: Codable, Equatable, Sendable {
 public struct StoreCuratedPrivacyAndAttributions: Codable, Equatable, Sendable {
     public let hostCapabilities: [StoreCuratedIconFact]
     public let attributions: [StoreCuratedIconFact]
+    public let basedOn: ExtensionSourceRepositoryCredit?
 
     public init(
         hostCapabilities: [StoreCuratedIconFact] = [],
-        attributions: [StoreCuratedIconFact] = []
+        attributions: [StoreCuratedIconFact] = [],
+        basedOn: ExtensionSourceRepositoryCredit? = nil
     ) {
         self.hostCapabilities = hostCapabilities
         self.attributions = attributions
+        self.basedOn = basedOn
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        hostCapabilities = try container.decodeIfPresent([StoreCuratedIconFact].self, forKey: .hostCapabilities) ?? []
+        attributions = try container.decodeIfPresent([StoreCuratedIconFact].self, forKey: .attributions) ?? []
+        basedOn = try container.decodeIfPresent(ExtensionSourceRepositoryCredit.self, forKey: .basedOn)
     }
 }
 
