@@ -119,6 +119,16 @@ public enum SurfacePartialExpansionTrigger: String, Codable, Equatable, CaseIter
     case programmatic
 }
 
+/// Configured surface expansion behavior for extension live activities (such as mirrored phone notifications).
+public enum ExtensionLiveActivityPresentationMode: String, Codable, Equatable, CaseIterable, Sendable {
+    /// Compact wings/island summary only; hovering reveals the detail preview.
+    case minimal
+    /// Automatically expands the partial detail card with notification summary and action buttons.
+    case partial
+    /// Automatically expands the full card with full body text, inline reply (if supported), and action buttons.
+    case full
+}
+
 public enum SurfaceTransferPhase: String, Codable, Equatable, Sendable {
     case prompt
     case downloading

@@ -37,17 +37,20 @@ public struct SystemEventRuleConfig: Codable, Equatable, Sendable {
     public var customDismissDuration: Double?
     public var isPersistentOverride: Bool?
     public var resurfaceOnPreemptOverride: Bool?
+    public var presentationModeOverride: ExtensionLiveActivityPresentationMode?
 
     public init(
         isEnabled: Bool = true,
         customDismissDuration: Double? = nil,
         isPersistentOverride: Bool? = nil,
-        resurfaceOnPreemptOverride: Bool? = nil
+        resurfaceOnPreemptOverride: Bool? = nil,
+        presentationModeOverride: ExtensionLiveActivityPresentationMode? = nil
     ) {
         self.isEnabled = isEnabled
         self.customDismissDuration = customDismissDuration
         self.isPersistentOverride = isPersistentOverride
         self.resurfaceOnPreemptOverride = resurfaceOnPreemptOverride
+        self.presentationModeOverride = presentationModeOverride
     }
 
     public static let `default` = SystemEventRuleConfig()
