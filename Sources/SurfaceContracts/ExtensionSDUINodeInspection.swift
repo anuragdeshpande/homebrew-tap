@@ -41,6 +41,7 @@ public extension ExtensionSDUINode {
         case .dockSurfaceLayout: return "dock_surface_layout"
         case .summaryStrip: return "summary_strip"
         case .navigationLink: return "navigation_link"
+        case .livingQr: return "living_qr"
         case .aiModelCard: return "ai_model_card"
         case .aiProviderPicker: return "ai_provider_picker"
         case .calendarBadge: return "calendar_badge"

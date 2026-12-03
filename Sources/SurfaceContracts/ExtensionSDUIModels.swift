@@ -31,6 +31,24 @@ public enum ExtensionSDUIButtonStyle: String, Codable, Sendable {
     case plain
 }
 
+public enum ExtensionSDUILivingQRTheme: String, Codable, CaseIterable, Sendable {
+    case cherryBlossom = "cherry_blossom"
+    case coconutBeach = "coconut_beach"
+    case classic = "classic"
+
+    public init(from decoder: Decoder) throws {
+        let raw = (try? decoder.singleValueContainer().decode(String.self))?.lowercased() ?? "cherry_blossom"
+        switch raw {
+        case "coconut_beach", "coconutbeach", "coconut", "beach":
+            self = .coconutBeach
+        case "classic", "qr":
+            self = .classic
+        default:
+            self = .cherryBlossom
+        }
+    }
+}
+
 public struct ExtensionSDUIImageSource: Codable, Equatable, Sendable {
     public let kind: String
     public let name: String?
@@ -568,6 +586,14 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         toggleValue: Bool? = nil,
         toggleActionId: String? = nil
     )
+    case livingQr(
+        id: String,
+        payload: String,
+        theme: ExtensionSDUILivingQRTheme = .cherryBlossom,
+        caption: String? = nil,
+        fallbackCode: String? = nil,
+        defaultExpanded: Bool = false
+    )
 
     // Declarative host-bound slots (rendered natively by Core)
     case aiModelCard(id: String, modelId: String, title: String?, subtitle: String?, showDangerZone: Bool, showLogs: Bool)
@@ -632,6 +658,7 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         case .dockSurfaceLayout(let id, _, _, _, _, _, _, _): return id
         case .summaryStrip(let id, _): return id
         case .navigationLink(let id, _, _, _, _, _, _, _, _, _): return id
+        case .livingQr(let id, _, _, _, _, _): return id
         case .aiModelCard(let id, _, _, _, _, _): return id
         case .aiProviderPicker(let id, _, _, _, _, _, _, _): return id
         case .calendarBadge(let id, _): return id

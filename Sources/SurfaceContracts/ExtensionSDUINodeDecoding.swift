@@ -55,6 +55,9 @@ internal enum ExtensionSDUINodeCodingKey: String, CodingKey {
     case scope, selectedProviderId = "selected_provider_id", selectedModelId = "selected_model_id"
     case allowSystemDefault = "allow_system_default"
     case payload
+    case theme, caption
+    case fallbackCode = "fallback_code", camelFallbackCode = "fallbackCode"
+    case defaultExpanded = "default_expanded", camelDefaultExpanded = "defaultExpanded"
 }
 
 extension ExtensionSDUINode: Decodable {
@@ -512,6 +515,21 @@ private extension ExtensionSDUINode {
                 destinationNodes: destinationNodes,
                 toggleValue: toggleValue,
                 toggleActionId: toggleActionId
+            )
+
+        case "living_qr", "livingQr":
+            let payload = try c.decodeIfPresent(String.self, forKey: .payload) ?? ""
+            let theme = try c.decodeIfPresent(ExtensionSDUILivingQRTheme.self, forKey: .theme) ?? .cherryBlossom
+            let caption = try c.decodeIfPresent(String.self, forKey: .caption)
+            let fallbackCode = try decodeOptionalString(c, .fallbackCode, .camelFallbackCode)
+            let defaultExpanded = try decodeBool(c, .defaultExpanded, .camelDefaultExpanded, default: false)
+            return .livingQr(
+                id: id,
+                payload: payload,
+                theme: theme,
+                caption: caption,
+                fallbackCode: fallbackCode,
+                defaultExpanded: defaultExpanded
             )
 
         default:

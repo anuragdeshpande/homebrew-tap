@@ -317,6 +317,13 @@ private extension ExtensionSDUINode {
             try c.encode(destinationNodes, forKey: .destinationNodes)
             try c.encodeIfPresent(toggleValue, forKey: .toggleValue)
             try c.encodeIfPresent(toggleActionId, forKey: .toggleActionId)
+        case .livingQr(_, let payload, let theme, let caption, let fallbackCode, let defaultExpanded):
+            try c.encode("living_qr", forKey: .type)
+            try c.encode(payload, forKey: .payload)
+            try c.encode(theme, forKey: .theme)
+            try c.encodeIfPresent(caption, forKey: .caption)
+            try c.encodeIfPresent(fallbackCode, forKey: .fallbackCode)
+            if defaultExpanded { try c.encode(defaultExpanded, forKey: .defaultExpanded) }
         default:
             return false
         }
