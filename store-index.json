@@ -632,11 +632,11 @@
       "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.2.0/relay-0.2.0-macos-universal.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.relay",
-        "artifactSHA256": "369c0c8b68a24b9eb8ba5c3ece467a4a64e1246da4e077abc47230ce5189c277",
+        "artifactSHA256": "75ab3a183ca1535d96b4de577d2c799182deaac0c4fcca3d142eec817e3e70f6",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.relay",
-          "artifactSHA256": "369c0c8b68a24b9eb8ba5c3ece467a4a64e1246da4e077abc47230ce5189c277",
+          "artifactSHA256": "75ab3a183ca1535d96b4de577d2c799182deaac0c4fcca3d142eec817e3e70f6",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -662,8 +662,8 @@
           "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.2.0/relay-0.2.0-linux-x64.tar.gz"
         },
         "macos-universal": {
-          "sha256": "369c0c8b68a24b9eb8ba5c3ece467a4a64e1246da4e077abc47230ce5189c277",
-          "sizeBytes": 7974618,
+          "sha256": "75ab3a183ca1535d96b4de577d2c799182deaac0c4fcca3d142eec817e3e70f6",
+          "sizeBytes": 10424327,
           "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.2.0/relay-0.2.0-macos-universal.tar.gz"
         },
         "windows-x64": {
@@ -752,7 +752,7 @@
           }
         ]
       },
-      "sizeBytes": 7974618,
+      "sizeBytes": 10424327,
       "subtitle": "Multi-device phone bridge for files, notifications, calls, clipboard & mirroring",
       "supportedSurfaces": [
         "Notch",
@@ -785,7 +785,7 @@
       ]
     }
   ],
-  "revision": 6,
+  "revision": 7,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
