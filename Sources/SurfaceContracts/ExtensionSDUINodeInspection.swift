@@ -128,7 +128,7 @@ public extension ExtensionSDUINode {
              .listRow(_, _, _, _, _, _, _, let actionId, _),
              .disclosureGroup(_, _, _, _, _, _, _, _, _, let actionId, _):
             return actionId
-        case .form(_, let submitActionId, _, _):
+        case .form(_, let submitActionId, _, _, _):
             return submitActionId
         case .dockSurfaceLayout(_, _, _, _, _, _, let loadMoreActionId, _):
             return loadMoreActionId

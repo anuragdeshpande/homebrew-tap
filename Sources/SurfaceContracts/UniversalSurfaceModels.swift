@@ -1043,6 +1043,18 @@ public enum ArchipelagoGlassColorTintPreset: String, Codable, CaseIterable, Send
     }
 }
 
+public enum SurfaceInactiveHideMode: String, Codable, CaseIterable, Sendable {
+    case minimal
+    case complete
+
+    public var title: String {
+        switch self {
+        case .minimal: return "Minimal Bar"
+        case .complete: return "Complete Hide"
+        }
+    }
+}
+
 public struct UniversalSurfaceSnapshot: Codable, Equatable, Sendable {
     public var theme: ArchipelagoTheme
     public var globalGlassProfile: SurfaceGlassProfile
@@ -1061,6 +1073,7 @@ public struct UniversalSurfaceSnapshot: Codable, Equatable, Sendable {
     public var liquidGlassActiveTintEnabled: Bool
     public var liquidGlassAtRestTintAmount: Double
     public var hideWhenInactive: Bool
+    public var inactiveHideMode: SurfaceInactiveHideMode
     public var inactiveDismissDelay: Double
     public var appIconLocation: ArchipelagoAppIconLocation
     public var surfaceStyle: ArchipelagoSurfaceStyle
@@ -1094,6 +1107,7 @@ public struct UniversalSurfaceSnapshot: Codable, Equatable, Sendable {
         liquidGlassActiveTintEnabled: Bool = false,
         liquidGlassAtRestTintAmount: Double = 0.40,
         hideWhenInactive: Bool = false,
+        inactiveHideMode: SurfaceInactiveHideMode = .minimal,
         inactiveDismissDelay: Double = 1.0,
         appIconLocation: ArchipelagoAppIconLocation = .menuBar,
         surfaceStyle: ArchipelagoSurfaceStyle = .island,
@@ -1145,6 +1159,7 @@ public struct UniversalSurfaceSnapshot: Codable, Equatable, Sendable {
         self.liquidGlassActiveTintEnabled = self.globalGlassProfile.liquidGlassActiveTintEnabled
         self.liquidGlassAtRestTintAmount = self.globalGlassProfile.liquidGlassAtRestTintAmount
         self.hideWhenInactive = hideWhenInactive
+        self.inactiveHideMode = inactiveHideMode
         self.inactiveDismissDelay = min(5.0, max(0.1, inactiveDismissDelay))
         self.appIconLocation = appIconLocation
         self.surfaceStyle = surfaceStyle
@@ -1207,6 +1222,7 @@ public struct UniversalSurfaceSnapshot: Codable, Equatable, Sendable {
         self.liquidGlassActiveTintEnabled = decodedLiquidGlassActiveTintEnabled
         self.liquidGlassAtRestTintAmount = decodedLiquidGlassAtRestTintAmount
         self.hideWhenInactive = try container.decodeIfPresent(Bool.self, forKey: .hideWhenInactive) ?? false
+        self.inactiveHideMode = try container.decodeIfPresent(SurfaceInactiveHideMode.self, forKey: .inactiveHideMode) ?? .minimal
         self.inactiveDismissDelay = try container.decodeIfPresent(Double.self, forKey: .inactiveDismissDelay) ?? 1.0
         self.appIconLocation = try container.decodeIfPresent(ArchipelagoAppIconLocation.self, forKey: .appIconLocation) ?? .menuBar
         self.surfaceStyle = try container.decodeIfPresent(ArchipelagoSurfaceStyle.self, forKey: .surfaceStyle) ?? .island

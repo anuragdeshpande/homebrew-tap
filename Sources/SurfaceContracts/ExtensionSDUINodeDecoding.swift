@@ -12,7 +12,7 @@ internal enum ExtensionSDUINodeCodingKey: String, CodingKey {
     case source, width, height, cornerRadius = "corner_radius"
     case axis, alignment, spacing, minLength = "min_length", children
     case value, min, max, step, precision, total, maxValue = "max_value"
-    case submitActionId = "submit_action_id", submitButtonTitle = "submit_button_title", fields
+    case submitActionId = "submit_action_id", submitButtonTitle = "submit_button_title", fields, submitShortcut = "submit_shortcut"
     case bars, colorMode = "color_mode", barWidth = "bar_width", barSpacing = "bar_spacing", animated
     case tintColor = "tint_color", camelTintColor = "tintColor"
     case isEnabled = "is_enabled", camelIsEnabled = "isEnabled"
@@ -137,7 +137,14 @@ private extension ExtensionSDUINode {
             let submitActionId = try c.decodeIfPresent(String.self, forKey: .submitActionId) ?? "submit"
             let submitButtonTitle = try c.decodeIfPresent(String.self, forKey: .submitButtonTitle) ?? "Submit"
             let fields = try c.decodeIfPresent([ExtensionSDUIFormField].self, forKey: .fields) ?? []
-            return .form(id: id, submitActionId: submitActionId, submitButtonTitle: submitButtonTitle, fields: fields)
+            let submitShortcut = try c.decodeIfPresent(String.self, forKey: .submitShortcut)
+            return .form(
+                id: id,
+                submitActionId: submitActionId,
+                submitButtonTitle: submitButtonTitle,
+                fields: fields,
+                submitShortcut: submitShortcut
+            )
 
         case "waveform":
             let bars = try c.decodeIfPresent([Double].self, forKey: .bars) ?? []

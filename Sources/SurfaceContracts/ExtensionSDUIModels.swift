@@ -334,7 +334,7 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
     case image(id: String, source: ExtensionSDUIImageSource, width: Double?, height: Double?, cornerRadius: Double)
     case container(id: String, axis: ExtensionSDUIAxis, alignment: ExtensionSDUIAlignment, spacing: Double, children: [ExtensionSDUINode])
     case slider(id: String, value: Double, min: Double, max: Double, step: Double?, actionId: String?)
-    case form(id: String, submitActionId: String, submitButtonTitle: String, fields: [ExtensionSDUIFormField])
+    case form(id: String, submitActionId: String, submitButtonTitle: String, fields: [ExtensionSDUIFormField], submitShortcut: String? = nil)
     case waveform(
         id: String,
         bars: [Double],
@@ -599,7 +599,7 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         case .image(let id, _, _, _, _): return id
         case .container(let id, _, _, _, _): return id
         case .slider(let id, _, _, _, _, _): return id
-        case .form(let id, _, _, _): return id
+        case .form(let id, _, _, _, _): return id
         case .waveform(let id, _, _, _, _, _, _): return id
         case .section(let id, _, _, _, _): return id
         case .extensionHeader(let id, _, _, _, _, _, _, _): return id

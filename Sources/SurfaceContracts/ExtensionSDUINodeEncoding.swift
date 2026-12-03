@@ -49,11 +49,12 @@ private extension ExtensionSDUINode {
             try c.encode(max, forKey: .max)
             try c.encodeIfPresent(step, forKey: .step)
             try c.encodeIfPresent(actionId, forKey: .actionId)
-        case .form(_, let submitActionId, let submitButtonTitle, let fields):
+        case .form(_, let submitActionId, let submitButtonTitle, let fields, let submitShortcut):
             try c.encode("form", forKey: .type)
             try c.encode(submitActionId, forKey: .submitActionId)
             try c.encode(submitButtonTitle, forKey: .submitButtonTitle)
             try c.encode(fields, forKey: .fields)
+            try c.encodeIfPresent(submitShortcut, forKey: .submitShortcut)
         case .waveform(_, let bars, let colorMode, let barWidth, let barSpacing, let cornerRadius, let animated):
             try c.encode("waveform", forKey: .type)
             try c.encode(bars, forKey: .bars)
