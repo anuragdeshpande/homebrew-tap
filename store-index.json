@@ -1,0 +1,792 @@
+{
+  "anchorID": "archipelago-operator-root",
+  "channel": "stable",
+  "entries": [
+    {
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.8.0/quill-1.8.0.tar.gz",
+      "catalogEntry": {
+        "artifactID": "com.archipelago.quill",
+        "artifactSHA256": "136d035e75b165adb011d6ba0a428da36aa2a990a7945b430d8ca764aec8d797",
+        "channel": "stable",
+        "trust": {
+          "artifactID": "com.archipelago.quill",
+          "artifactSHA256": "136d035e75b165adb011d6ba0a428da36aa2a990a7945b430d8ca764aec8d797",
+          "operatorKeyID": "op-key-1",
+          "publisherID": "pub.archipelago",
+          "revoked": false,
+          "tier": "approved",
+          "trustAnchorID": "archipelago-operator-root"
+        },
+        "version": {
+          "major": 1,
+          "minor": 8
+        }
+      },
+      "category": "AI & Writing",
+      "dependencies": [
+        {
+          "identifier": "omlx-runtime",
+          "required": true,
+          "sha256": "136d035e75b165adb011d6ba0a428da36aa2a990a7945b430d8ca764aec8d797",
+          "source": "https://github.com/anuragdeshpande/homebrew-tap/releases/tag/ext-quill-v1.8.0"
+        }
+      ],
+      "description": "Real-time spelling, grammar squiggles, cursor-anchored word completion, and local NVIDIA Parakeet voice transcription.",
+      "developer": "Archipelago",
+      "id": "com.archipelago.quill",
+      "licenseSPDX": "Proprietary",
+      "name": "Quill",
+      "platformArtifacts": {
+        "macos-universal": {
+          "sha256": "136d035e75b165adb011d6ba0a428da36aa2a990a7945b430d8ca764aec8d797",
+          "sizeBytes": 1673584,
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.8.0/quill-1.8.0.tar.gz"
+        }
+      },
+      "platforms": [
+        "macOS 26+ (Win/Linux planned)"
+      ],
+      "previewScenes": [
+        {
+          "hoverDetailValue": "Friendly \u2022 4.2/5",
+          "id": "q1",
+          "isVideo": false,
+          "leadingIcon": "pencil.and.outline",
+          "leadingText": "Quill",
+          "subtitle": "Inline rewrite & grammar",
+          "title": "Caret Tone Pill",
+          "trailingIcon": "",
+          "trailingText": "2 fixes"
+        },
+        {
+          "hoverDetailValue": "Parakeet TDT 0.6B",
+          "id": "q2",
+          "isVideo": false,
+          "leadingIcon": "waveform.and.mic",
+          "leadingText": "Listening",
+          "subtitle": "Live notch transcription",
+          "title": "Voice Waveform",
+          "trailingIcon": "",
+          "trailingText": "0:08"
+        }
+      ],
+      "pricingTier": "free",
+      "privacyAndAttributions": {
+        "attributions": [
+          {
+            "detail": "CC-BY-4.0",
+            "iconName": "cpu",
+            "id": "qa1",
+            "title": "NVIDIA Parakeet"
+          },
+          {
+            "detail": "Apache-2.0",
+            "iconName": "cube",
+            "id": "qa2",
+            "title": "sherpa-onnx"
+          },
+          {
+            "detail": "MPL-2.0",
+            "iconName": "book.closed",
+            "id": "qa3",
+            "title": "Hunspell"
+          }
+        ],
+        "hostCapabilities": [
+          {
+            "detail": "Text caret & rewrite",
+            "iconName": "accessibility",
+            "id": "qp1",
+            "title": "Accessibility"
+          },
+          {
+            "detail": "Live dictation",
+            "iconName": "mic.fill",
+            "id": "qp2",
+            "title": "Microphone"
+          },
+          {
+            "detail": "Tone pill & waveform",
+            "iconName": "rectangle.topthird.inset.filled",
+            "id": "qp3",
+            "title": "Overlay Surface"
+          },
+          {
+            "detail": "Local disk storage",
+            "iconName": "internaldrive",
+            "id": "qp4",
+            "title": "Model Cache"
+          }
+        ]
+      },
+      "sizeBytes": 1673584,
+      "subtitle": "Writing assistant & voice transcription",
+      "supportedSurfaces": [
+        "Notch",
+        "Island",
+        "Pill",
+        "Fast-Select",
+        "Overlay"
+      ],
+      "usageFacts": {
+        "cpu": "Medium",
+        "externalDownloads": [
+          {
+            "detail": "~640 MB AI model",
+            "iconName": "waveform",
+            "id": "qf1",
+            "title": "Parakeet-TDT-0.6B"
+          },
+          {
+            "detail": "~980 MB AI model",
+            "iconName": "brain",
+            "id": "qf2",
+            "title": "Qwen-2.5-1.5B"
+          },
+          {
+            "detail": "Apache-2.0",
+            "iconName": "shippingbox",
+            "id": "qf3",
+            "title": "omlx-runtime"
+          },
+          {
+            "detail": "Apache-2.0",
+            "iconName": "shippingbox",
+            "id": "qf4",
+            "title": "sherpa-onnx"
+          }
+        ],
+        "gpu": "Medium",
+        "ram": "High"
+      },
+      "versionHistory": [
+        {
+          "changes": [
+            "Adds Archipelago menu bar controls to ignore any currently open app with one click or pause Quill for 15m, 30m, 1h, or until resumed."
+          ],
+          "dateLabel": "Latest",
+          "version": "1.8.0"
+        },
+        {
+          "changes": [
+            "Migrates Quill IPC framing and handshake onto the official Archipelago Swift SDK (SurfaceSDK).",
+            "Adds automated GitHub Actions and GitLab CI Store packaging."
+          ],
+          "dateLabel": "Previous",
+          "version": "1.7.2"
+        },
+        {
+          "changes": [
+            "Restores the original floating Liquid Glass real-time audio waveform bubble and crisp single-dot Tone Temperature pill.",
+            "Uses the clean Transcribing + target app icon notch live activity and reliably dismisses it when dictation ends or cancels."
+          ],
+          "dateLabel": "Previous",
+          "version": "1.7.1"
+        },
+        {
+          "changes": [
+            "Connects live Right Option hold & double-tap dictation to Core's host audio capture bridge and local NVIDIA Parakeet transcription.",
+            "Enables live focused-text inspection across apps with red/blue spelling and grammar squiggles, hover Fix tooltips, anchored Tone Temperature pill, caret completions, and local Gemma/Qwen refinement."
+          ],
+          "dateLabel": "Previous",
+          "version": "1.7.0"
+        },
+        {
+          "changes": [
+            "Rebuilds the unified Quill & Voice Transcribe Settings UI via Archipelago's generic Liquid Glass SDUI controls.",
+            "Adds live bidirectional settings reactivity, hover tier pricing/benchmark popovers, shortcut recorders, AIModelKit cards, and the live writing sandbox."
+          ],
+          "dateLabel": "Previous",
+          "version": "1.6.0"
+        },
+        {
+          "changes": [
+            "Moved full writing analysis, tone temperature, benchmarks, and voice dictation state out-of-process.",
+            "Announces oMLX & Parakeet models to Core AIModelKit."
+          ],
+          "dateLabel": "Previous",
+          "version": "1.5.0"
+        }
+      ]
+    },
+    {
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-calendar-v0.1.0/calendar-0.1.0.tar.gz",
+      "catalogEntry": {
+        "artifactID": "com.archipelago.calendar",
+        "artifactSHA256": "9f30e4d1311db314fba3be134ac13fcbbf0ce0ad2a12beacdaa5700d4f6c32d6",
+        "channel": "stable",
+        "trust": {
+          "artifactID": "com.archipelago.calendar",
+          "artifactSHA256": "9f30e4d1311db314fba3be134ac13fcbbf0ce0ad2a12beacdaa5700d4f6c32d6",
+          "operatorKeyID": "op-key-1",
+          "publisherID": "pub.archipelago",
+          "revoked": false,
+          "tier": "approved",
+          "trustAnchorID": "archipelago-operator-root"
+        },
+        "version": {
+          "major": 0,
+          "minor": 1
+        }
+      },
+      "category": "Productivity",
+      "dependencies": [],
+      "description": "Native Apple Calendar integration with synced source colors, a 3-state Liquid Glass Dock Widget, Dock app icon binding, and upcoming meeting countdown Live Activities.",
+      "developer": "Archipelago",
+      "id": "com.archipelago.calendar",
+      "licenseSPDX": "Proprietary",
+      "name": "Calendar",
+      "platformArtifacts": {
+        "macos-universal": {
+          "sha256": "9f30e4d1311db314fba3be134ac13fcbbf0ce0ad2a12beacdaa5700d4f6c32d6",
+          "sizeBytes": 1501313,
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-calendar-v0.1.0/calendar-0.1.0.tar.gz"
+        }
+      },
+      "platforms": [
+        "macOS 26+ (Win/Linux planned)"
+      ],
+      "previewScenes": [
+        {
+          "hoverDetailValue": "10:00 AM \u2022 Work",
+          "id": "c1",
+          "isVideo": false,
+          "leadingIcon": "calendar",
+          "leadingText": "Design Sync",
+          "subtitle": "Live countdown & one-click join",
+          "title": "Upcoming Event",
+          "trailingIcon": "",
+          "trailingText": "in 5m"
+        }
+      ],
+      "pricingTier": "free",
+      "privacyAndAttributions": {
+        "attributions": [],
+        "hostCapabilities": [
+          {
+            "detail": "Read events & synced colors via host bridge",
+            "iconName": "calendar",
+            "id": "cp1",
+            "title": "Calendar"
+          },
+          {
+            "detail": "3-state agenda & month grid",
+            "iconName": "dock.rectangle",
+            "id": "cp2",
+            "title": "Dock Widget"
+          },
+          {
+            "detail": "Upcoming meeting countdowns",
+            "iconName": "bell.badge",
+            "id": "cp3",
+            "title": "Live Activity"
+          }
+        ]
+      },
+      "sizeBytes": 1501313,
+      "subtitle": "Apple Calendar Dock Widget & upcoming event Live Activities",
+      "supportedSurfaces": [
+        "Notch",
+        "Island",
+        "Pill",
+        "Dock Widget"
+      ],
+      "usageFacts": {
+        "cpu": "Insignificant",
+        "externalDownloads": [],
+        "gpu": "Insignificant",
+        "ram": "Low"
+      },
+      "versionHistory": [
+        {
+          "changes": [
+            "Initial standalone Store release with Apple Calendar integration, 3-state Dock Widget, Dock icon binding, and upcoming event Live Activities."
+          ],
+          "dateLabel": "Latest",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    {
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-meetings-v1.0.0/meetings-1.0.0.tar.gz",
+      "catalogEntry": {
+        "artifactID": "com.archipelago.meetings",
+        "artifactSHA256": "0632e5ccb8573edb0d864d66353319b69830622d50981b3732433f59686b23b0",
+        "channel": "stable",
+        "trust": {
+          "artifactID": "com.archipelago.meetings",
+          "artifactSHA256": "0632e5ccb8573edb0d864d66353319b69830622d50981b3732433f59686b23b0",
+          "operatorKeyID": "op-key-1",
+          "publisherID": "pub.archipelago",
+          "revoked": false,
+          "tier": "approved",
+          "trustAnchorID": "archipelago-operator-root"
+        },
+        "version": {
+          "major": 1,
+          "minor": 0
+        }
+      },
+      "category": "Productivity",
+      "dependencies": [],
+      "description": "Unified meeting controls across Microsoft Teams, Zoom, Google Meet, WhatsApp, and Telegram with real-time speaker waveforms, multi-app Dock widget binding, Meeting Notes, screen-share privacy, media auto-pause, and left/right call edge lighting.",
+      "developer": "Archipelago",
+      "id": "com.archipelago.meetings",
+      "licenseSPDX": "Proprietary",
+      "name": "Calls & Meetings",
+      "platformArtifacts": {
+        "macos-universal": {
+          "sha256": "0632e5ccb8573edb0d864d66353319b69830622d50981b3732433f59686b23b0",
+          "sizeBytes": 1503906,
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-meetings-v1.0.0/meetings-1.0.0.tar.gz"
+        },
+        "windows-arm64": {
+          "sha256": "",
+          "sizeBytes": 0,
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-meetings-v1.0.0/meetings-1.0.0-windows-arm64.zip"
+        },
+        "windows-x64": {
+          "sha256": "",
+          "sizeBytes": 0,
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-meetings-v1.0.0/meetings-1.0.0-windows-x64.zip"
+        }
+      },
+      "platforms": [
+        "macOS 26+",
+        "Windows 11"
+      ],
+      "previewScenes": [
+        {
+          "hoverDetailValue": "Mute \u2022 Camera \u2022 Share \u2022 End Call",
+          "id": "m1",
+          "isVideo": false,
+          "leadingIcon": "video.fill",
+          "leadingText": "12:08",
+          "subtitle": "Live timer, speaker waveform & hover controls",
+          "title": "Active Meeting HUD",
+          "trailingIcon": "",
+          "trailingText": "Live"
+        }
+      ],
+      "pricingTier": "free",
+      "privacyAndAttributions": {
+        "attributions": [],
+        "hostCapabilities": [
+          {
+            "detail": "Detect active calls and dispatch mute, camera, share, and end-call actions",
+            "iconName": "hand.raised",
+            "id": "mp1",
+            "title": "Accessibility"
+          },
+          {
+            "detail": "Real-time local speaker waveform and left-edge call visualizer",
+            "iconName": "mic.fill",
+            "id": "mp2",
+            "title": "Microphone"
+          },
+          {
+            "detail": "Binds dynamically to open meeting apps with notes & controls",
+            "iconName": "dock.rectangle",
+            "id": "mp3",
+            "title": "Multi-App Dock Widget"
+          }
+        ]
+      },
+      "sizeBytes": 1503906,
+      "subtitle": "Live call HUD controls, speaker waveforms & Dock widget",
+      "supportedSurfaces": [
+        "Notch",
+        "Island",
+        "Pill",
+        "Dock Widget"
+      ],
+      "usageFacts": {
+        "cpu": "Low",
+        "externalDownloads": [],
+        "gpu": "Insignificant",
+        "ram": "Low"
+      },
+      "versionHistory": [
+        {
+          "changes": [
+            "Initial Store release with Microsoft Teams, Zoom, Google Meet, WhatsApp, and Telegram support.",
+            "Real-time active-speaker waveforms, participant color cataloging, and left/right call edge lighting.",
+            "3-state Dock Widget with multi-app binding, embedded elapsed timer, Meeting Notes, and drag-and-drop button customization."
+          ],
+          "dateLabel": "Latest",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    {
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-music-v1.1.0/music-1.1.0.tar.gz",
+      "catalogEntry": {
+        "artifactID": "com.archipelago.music",
+        "artifactSHA256": "9e0e6ed131ec55d61658fdc9e9783e7ce9f386904541963fa69607256478f3b6",
+        "channel": "stable",
+        "trust": {
+          "artifactID": "com.archipelago.music",
+          "artifactSHA256": "9e0e6ed131ec55d61658fdc9e9783e7ce9f386904541963fa69607256478f3b6",
+          "operatorKeyID": "op-key-1",
+          "publisherID": "pub.archipelago",
+          "revoked": false,
+          "tier": "approved",
+          "trustAnchorID": "archipelago-operator-root"
+        },
+        "version": {
+          "major": 1,
+          "minor": 1
+        }
+      },
+      "category": "Media",
+      "dependencies": [],
+      "description": "Control Apple Music, Spotify, Kaset, Sonara, Sonora, System MediaRemote, and user-defined Custom Apps (via AppleScript or CLI commands) through one constant native Now Playing UI with Playing Next queue, playlists, scrubber, and multi-app Dock widget.",
+      "developer": "Archipelago",
+      "id": "com.archipelago.music",
+      "licenseSPDX": "Proprietary",
+      "name": "Music",
+      "platformArtifacts": {
+        "macos-universal": {
+          "sha256": "9e0e6ed131ec55d61658fdc9e9783e7ce9f386904541963fa69607256478f3b6",
+          "sizeBytes": 1508019,
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-music-v1.1.0/music-1.1.0.tar.gz"
+        },
+        "windows-arm64": {
+          "sha256": "",
+          "sizeBytes": 0,
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-music-v1.1.0/music-1.1.0-windows-arm64.zip"
+        },
+        "windows-x64": {
+          "sha256": "",
+          "sizeBytes": 0,
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-music-v1.1.0/music-1.1.0-windows-x64.zip"
+        }
+      },
+      "platforms": [
+        "macOS 26+",
+        "Windows 11"
+      ],
+      "previewScenes": [
+        {
+          "hoverDetailValue": "Play \u2022 Queue \u2022 Playlists \u2022 Audio Output",
+          "id": "mu1",
+          "isVideo": false,
+          "leadingIcon": "music.note",
+          "leadingText": "Now Playing",
+          "subtitle": "Artwork-tinted scrubber, queue & playlists",
+          "title": "Now Playing Player",
+          "trailingIcon": "",
+          "trailingText": "Live"
+        }
+      ],
+      "pricingTier": "free",
+      "privacyAndAttributions": {
+        "attributions": [],
+        "hostCapabilities": [
+          {
+            "detail": "Reads Now Playing metadata, artwork, and dispatches unified playback controls",
+            "iconName": "music.note",
+            "id": "mup1",
+            "title": "Media Coordination"
+          },
+          {
+            "detail": "Runs AppleScript or user-configured CLI commands for built-in and custom music apps",
+            "iconName": "terminal.fill",
+            "id": "mup2",
+            "title": "App Automation"
+          },
+          {
+            "detail": "Binds dynamically to enabled music apps with Now Playing controls & queue",
+            "iconName": "dock.rectangle",
+            "id": "mup3",
+            "title": "Multi-App Dock Widget"
+          }
+        ]
+      },
+      "sizeBytes": 1508019,
+      "subtitle": "Unified player across Apple Music, Spotify, YouTube Music & Custom Apps",
+      "supportedSurfaces": [
+        "Notch",
+        "Island",
+        "Pill",
+        "Dock Widget"
+      ],
+      "usageFacts": {
+        "cpu": "Low",
+        "externalDownloads": [],
+        "gpu": "Insignificant",
+        "ram": "Low"
+      },
+      "versionHistory": [
+        {
+          "changes": [
+            "Initial release with unified MusicSourceAdapter across Apple Music, Spotify, Kaset, Sonara, and System MediaRemote.",
+            "Custom App support letting users supply AppleScript or CLI commands for every player operation with inline testing.",
+            "Constant native Now Playing player UI with scrubbable timeline, Playing Next queue, playlists, audio outputs, and 3-state Dock Widget."
+          ],
+          "dateLabel": "Latest",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    {
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-build-tracker-v0.1.0/build-tracker-0.1.0.tar.gz",
+      "catalogEntry": {
+        "artifactID": "com.archipelago.build-tracker",
+        "artifactSHA256": "36d915ebd472ec6a2d32d2de99df40027dd35dac71045fe37d5d336f9f3a7d6e",
+        "channel": "stable",
+        "trust": {
+          "artifactID": "com.archipelago.build-tracker",
+          "artifactSHA256": "36d915ebd472ec6a2d32d2de99df40027dd35dac71045fe37d5d336f9f3a7d6e",
+          "operatorKeyID": "op-key-1",
+          "publisherID": "pub.archipelago",
+          "revoked": false,
+          "tier": "approved",
+          "trustAnchorID": "archipelago-operator-root"
+        },
+        "version": {
+          "major": 0,
+          "minor": 1
+        }
+      },
+      "category": "Developer Tools",
+      "dependencies": [],
+      "description": "Track local Docker, Xcode, SwiftPM, IntelliJ, VS Code, and CLI builds alongside GitHub Actions and GitLab CI pipelines (cloud and self-hosted) with live pipeline timelines, disk-backed lazy ANSI logs, JUnit test reports, artifacts, and an interactive 3-state Dock Widget.",
+      "developer": "Archipelago",
+      "id": "com.archipelago.build-tracker",
+      "licenseSPDX": "Proprietary",
+      "name": "Build Tracker",
+      "platformArtifacts": {
+        "macos-universal": {
+          "sha256": "36d915ebd472ec6a2d32d2de99df40027dd35dac71045fe37d5d336f9f3a7d6e",
+          "sizeBytes": 5772874,
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-build-tracker-v0.1.0/build-tracker-0.1.0.tar.gz"
+        }
+      },
+      "platforms": [
+        "macOS 26+ (Win/Linux planned)"
+      ],
+      "previewScenes": [
+        {
+          "hoverDetailValue": "GitHub \u2022 GitLab \u2022 Local \u2022 Docker",
+          "id": "bt1",
+          "isVideo": false,
+          "leadingIcon": "hammer.fill",
+          "leadingText": "All Green",
+          "subtitle": "Per-account status, jobs, test reports & ANSI tail",
+          "title": "Pipeline Timeline & Logs",
+          "trailingIcon": "",
+          "trailingText": "3 repos"
+        }
+      ],
+      "pricingTier": "free",
+      "privacyAndAttributions": {
+        "attributions": [],
+        "hostCapabilities": [
+          {
+            "detail": "Aligns and animates the 3-state Build Tracker Dock Widget smoothly",
+            "iconName": "accessibility",
+            "id": "btp1",
+            "title": "Dock Widget Layout"
+          },
+          {
+            "detail": "Polls configured GitHub Actions and GitLab CI endpoints with ETag caching",
+            "iconName": "network",
+            "id": "btp2",
+            "title": "CI API Access"
+          },
+          {
+            "detail": "Detects active Docker, Xcode, SwiftPM, IntelliJ, VS Code, and CLI builds",
+            "iconName": "terminal.fill",
+            "id": "btp3",
+            "title": "Local Build Detection"
+          }
+        ]
+      },
+      "sizeBytes": 5772874,
+      "subtitle": "Local IDE/Docker builds & GitHub/GitLab CI pipelines",
+      "supportedSurfaces": [
+        "Notch",
+        "Island",
+        "Pill",
+        "Dock"
+      ],
+      "usageFacts": {
+        "cpu": "Low",
+        "externalDownloads": [],
+        "gpu": "Insignificant",
+        "ram": "Low"
+      },
+      "versionHistory": [
+        {
+          "changes": [
+            "Initial release supporting local Docker, Xcode, SwiftPM, IDE, and CLI build detection plus GitHub Actions and GitLab CI (cloud & self-hosted).",
+            "Low-quota ETag-cached polling with configurable per-account intervals, on-demand build/stage detail loading, disk-backed lazy ANSI logs, and interactive 3-state Dock Widget navigation."
+          ],
+          "dateLabel": "Latest",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    {
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.2.0/relay-0.2.0-macos-universal.tar.gz",
+      "catalogEntry": {
+        "artifactID": "com.archipelago.relay",
+        "artifactSHA256": "5b75622f942c2984fe62ab152ea4e8ce3c887a72bbdef46c85ac3fa4fb8f914a",
+        "channel": "stable",
+        "trust": {
+          "artifactID": "com.archipelago.relay",
+          "artifactSHA256": "5b75622f942c2984fe62ab152ea4e8ce3c887a72bbdef46c85ac3fa4fb8f914a",
+          "operatorKeyID": "op-key-1",
+          "publisherID": "pub.archipelago",
+          "revoked": false,
+          "tier": "approved",
+          "trustAnchorID": "archipelago-operator-root"
+        },
+        "version": {
+          "major": 0,
+          "minor": 2
+        }
+      },
+      "category": "Utilities",
+      "dependencies": [],
+      "description": "Connect multiple Android and iOS devices over mutually authenticated Wi-Fi LAN (mTLS 1.3) directly into Archipelago surfaces: live notification/call/transfer events, 3-state Dock Widgets, Finder file sending, SDUI v2 multi-device settings, CLI automation, and screen mirroring.",
+      "developer": "Archipelago",
+      "id": "com.archipelago.relay",
+      "licenseSPDX": "Proprietary",
+      "name": "Relay",
+      "platformArtifacts": {
+        "linux-x64": {
+          "sha256": "cda7224b4cf0641819a07c88b850d0b1075a23dc0af05aa162a0e3b9358129a1",
+          "sizeBytes": 8523471,
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.2.0/relay-0.2.0-linux-x64.tar.gz"
+        },
+        "macos-universal": {
+          "sha256": "5b75622f942c2984fe62ab152ea4e8ce3c887a72bbdef46c85ac3fa4fb8f914a",
+          "sizeBytes": 8495641,
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.2.0/relay-0.2.0-macos-universal.tar.gz"
+        },
+        "windows-x64": {
+          "sha256": "54779c4cb7054ce0a4e2ce685ccb158e0c854c6156d42507a923fab73b3cd136",
+          "sizeBytes": 8424505,
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.2.0/relay-0.2.0-windows-x64.tar.gz"
+        }
+      },
+      "platforms": [
+        "macOS 14+",
+        "Windows 11",
+        "Linux"
+      ],
+      "previewScenes": [
+        {
+          "hoverDetailValue": "Multi-Device \u2022 Files \u2022 Notifications \u2022 Mirror",
+          "id": "relp1",
+          "isVideo": false,
+          "leadingIcon": "iphone.and.arrow.left.and.arrow.right",
+          "leadingText": "Relay",
+          "subtitle": "Files, notifications, calls, clipboard & screen mirror",
+          "title": "Multi-Phone Bridge",
+          "trailingIcon": "",
+          "trailingText": "LAN mTLS"
+        }
+      ],
+      "pricingTier": "free",
+      "privacyAndAttributions": {
+        "attributions": [
+          {
+            "detail": "Venu005 \u00b7 MIT \u00b7 https://github.com/Venu005/unison",
+            "iconName": "iphone.and.arrow.left.and.arrow.right",
+            "id": "rel-attr-1",
+            "title": "Unison (MacDroid)"
+          },
+          {
+            "detail": "Hummingbird Project \u00b7 Apache-2.0 \u00b7 https://github.com/hummingbird-project/hummingbird",
+            "iconName": "server.rack",
+            "id": "rel-attr-2",
+            "title": "Hummingbird 2"
+          },
+          {
+            "detail": "Apple Inc. \u00b7 Apache-2.0 \u00b7 https://github.com/apple/swift-nio",
+            "iconName": "lock.shield",
+            "id": "rel-attr-3",
+            "title": "SwiftNIO & SwiftNIO SSL"
+          },
+          {
+            "detail": "Apple Inc. \u00b7 Apache-2.0 \u00b7 https://github.com/apple/swift-crypto",
+            "iconName": "key.fill",
+            "id": "rel-attr-4",
+            "title": "Swift Crypto & Certificates"
+          },
+          {
+            "detail": "jamesjingyi \u00b7 Open Source \u00b7 https://github.com/jamesjingyi/mockup-device-frames",
+            "iconName": "iphone",
+            "id": "rel-attr-5",
+            "title": "jamesjingyi/mockup-device-frames"
+          }
+        ],
+        "basedOn": {
+          "author": "Venu005",
+          "license": "MIT",
+          "name": "Unison",
+          "notes": "Ground-up AGPL-3.0-or-later multi-device refactor of Unison (MacDroid), preserving upstream MIT copyright notices.",
+          "repository_url": "https://github.com/Venu005/unison"
+        },
+        "hostCapabilities": [
+          {
+            "detail": "Pairs and communicates with phones over your local Wi-Fi network using certificate pinning",
+            "iconName": "wifi",
+            "id": "rel1",
+            "title": "Local Network (mTLS)"
+          },
+          {
+            "detail": "Mirrors phone alerts, inline replies, and ringing/active calls into Archipelago live events",
+            "iconName": "bell.badge",
+            "id": "rel2",
+            "title": "Notifications & Calls"
+          },
+          {
+            "detail": "Writes incoming files from phones into your configured download folder",
+            "iconName": "folder",
+            "id": "rel3",
+            "title": "Received Files Folder"
+          }
+        ]
+      },
+      "sizeBytes": 8495641,
+      "subtitle": "Multi-device phone bridge for files, notifications, calls, clipboard & mirroring",
+      "supportedSurfaces": [
+        "Notch",
+        "Island",
+        "Pill",
+        "Dock Widget"
+      ],
+      "usageFacts": {
+        "cpu": "Low",
+        "externalDownloads": [],
+        "gpu": "Insignificant",
+        "ram": "Low"
+      },
+      "versionHistory": [
+        {
+          "changes": [
+            "Complete cross-platform Rust rewrite powering macOS Universal, Windows 11 x64, and Linux x64 from one shared TLS + KDE Connect core.",
+            "Seamless zero-re-pair migration preserving existing v0.1.0 paired devices, TLS identities, and certificates."
+          ],
+          "dateLabel": "Latest",
+          "version": "0.2.0"
+        },
+        {
+          "changes": [
+            "Initial Relay extension release with multi-device mTLS 1.3 isolation, SDUI v2 settings with live QR pairing, and full CLI parity."
+          ],
+          "dateLabel": "Previous",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  ],
+  "revision": 2,
+  "schemaVersion": 1,
+  "signature": "AQID",
+  "signerKeyID": "op-key-1"
+}
