@@ -41,12 +41,39 @@ public enum LocalAIProviderKind: String, CaseIterable, Codable, Identifiable, Se
     }
 }
 
+/// Live load-lifecycle status for on-demand local AI runtimes (Parakeet, oMLX, custom).
+public enum AIRuntimeLoadState: Equatable, Sendable {
+    case idle
+    case loading(status: String)
+    case loaded
+    case unloading
+    case failed(message: String)
+
+    public var label: String {
+        switch self {
+        case .idle: return "Unloaded"
+        case .loading(let status): return status
+        case .loaded: return "Loaded in memory"
+        case .unloading: return "Unloading…"
+        case .failed(let message): return message
+        }
+    }
+
+    public var isTransitioning: Bool {
+        switch self {
+        case .loading, .unloading: return true
+        default: return false
+        }
+    }
+}
+
 /// Configuration for a single local OpenAI-compatible AI endpoint (users may configure multiple).
 public struct LocalAIProviderConfig: Codable, Equatable, Identifiable, Sendable {
     public let id: String
     public var name: String
     public var kind: LocalAIProviderKind
     public var baseURL: String
+    public var customBaseURLEnabled: Bool
     public var isEnabled: Bool
     public var defaultModel: String?
     public var discoveredModels: [String]
@@ -57,19 +84,42 @@ public struct LocalAIProviderConfig: Codable, Equatable, Identifiable, Sendable 
         name: String,
         kind: LocalAIProviderKind,
         baseURL: String? = nil,
+        customBaseURLEnabled: Bool? = nil,
         isEnabled: Bool = true,
         defaultModel: String? = nil,
         discoveredModels: [String] = [],
         isReachable: Bool = false
     ) {
+        let resolvedURL = baseURL ?? kind.defaultBaseURL
         self.id = id
         self.name = name
         self.kind = kind
-        self.baseURL = baseURL ?? kind.defaultBaseURL
+        self.baseURL = resolvedURL
+        self.customBaseURLEnabled = customBaseURLEnabled ?? (resolvedURL != kind.defaultBaseURL)
         self.isEnabled = isEnabled
         self.defaultModel = defaultModel
         self.discoveredModels = discoveredModels
         self.isReachable = isReachable
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, name, kind, baseURL, customBaseURLEnabled, isEnabled, defaultModel, discoveredModels, isReachable
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let kind = try c.decode(LocalAIProviderKind.self, forKey: .kind)
+        let baseURL = try c.decodeIfPresent(String.self, forKey: .baseURL) ?? kind.defaultBaseURL
+        self.id = try c.decode(String.self, forKey: .id)
+        self.name = try c.decode(String.self, forKey: .name)
+        self.kind = kind
+        self.baseURL = baseURL
+        self.customBaseURLEnabled = try c.decodeIfPresent(Bool.self, forKey: .customBaseURLEnabled)
+            ?? (baseURL != kind.defaultBaseURL)
+        self.isEnabled = try c.decodeIfPresent(Bool.self, forKey: .isEnabled) ?? true
+        self.defaultModel = try c.decodeIfPresent(String.self, forKey: .defaultModel)
+        self.discoveredModels = try c.decodeIfPresent([String].self, forKey: .discoveredModels) ?? []
+        self.isReachable = try c.decodeIfPresent(Bool.self, forKey: .isReachable) ?? false
     }
 }
 
@@ -103,13 +153,33 @@ public enum CloudAIProviderKind: String, CaseIterable, Codable, Identifiable, Se
         }
     }
 
+    public var defaultBaseURL: String {
+        switch self {
+        case .openai: return "https://api.openai.com/v1"
+        case .claude: return "https://api.anthropic.com/v1"
+        case .gemini: return "https://generativelanguage.googleapis.com/v1beta"
+        case .openrouter: return "https://openrouter.ai/api/v1"
+        case .githubCopilot: return "copilot://acp"
+        }
+    }
+
+    public var iconName: String {
+        switch self {
+        case .openai: return "brain.head.profile"
+        case .claude: return "text.bubble.fill"
+        case .gemini: return "sparkles"
+        case .openrouter: return "point.3.connected.trianglepath.dotted"
+        case .githubCopilot: return "chevron.left.forwardslash.chevron.right"
+        }
+    }
+
     public var suggestedModels: [String] {
         switch self {
         case .openai: return ["gpt-5.4", "gpt-5.4-mini", "gpt-4.1", "whisper-1"]
         case .claude: return ["claude-opus-4-6", "claude-sonnet-4-6", "claude-haiku-4-5"]
         case .gemini: return ["gemini-2.5-pro", "gemini-2.5-flash", "gemini-2.5-flash-lite"]
         case .openrouter: return ["openai/gpt-5.4", "anthropic/claude-sonnet-4-6", "nvidia/parakeet-tdt-0.6b-v2"]
-        case .githubCopilot: return ["gpt-5.4", "claude-sonnet-4-6", "gemini-2.5-pro"]
+        case .githubCopilot: return ["auto", "claude-sonnet-5", "gpt-6-luna", "gemini-4-neon"]
         }
     }
 }
@@ -125,26 +195,60 @@ public enum CloudAIAuthStatus: String, Codable, Equatable, Sendable {
 public struct CloudAIProviderConfig: Codable, Equatable, Identifiable, Sendable {
     public var id: String { provider.rawValue }
     public let provider: CloudAIProviderKind
+    public var isAdded: Bool
     public var isEnabled: Bool
     public var authStatus: CloudAIAuthStatus
     public var accountLabel: String?
+    public var baseURL: String
+    public var customBaseURLEnabled: Bool
     public var defaultModel: String?
     public var availableModels: [String]
 
     public init(
         provider: CloudAIProviderKind,
+        isAdded: Bool? = nil,
         isEnabled: Bool = false,
         authStatus: CloudAIAuthStatus = .notConfigured,
         accountLabel: String? = nil,
+        baseURL: String? = nil,
+        customBaseURLEnabled: Bool = false,
         defaultModel: String? = nil,
         availableModels: [String]? = nil
     ) {
         self.provider = provider
+        self.isAdded = isAdded ?? (isEnabled || authStatus == .authenticated)
         self.isEnabled = isEnabled
         self.authStatus = authStatus
         self.accountLabel = accountLabel
-        self.defaultModel = defaultModel ?? provider.suggestedModels.first
-        self.availableModels = availableModels ?? provider.suggestedModels
+        let resolvedURL = baseURL ?? provider.defaultBaseURL
+        self.baseURL = resolvedURL
+        self.customBaseURLEnabled = customBaseURLEnabled || (resolvedURL != provider.defaultBaseURL)
+        self.defaultModel = defaultModel
+        self.availableModels = availableModels ?? []
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case provider, isAdded, isEnabled, authStatus, accountLabel, baseURL, customBaseURLEnabled, defaultModel, availableModels
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let provider = try c.decode(CloudAIProviderKind.self, forKey: .provider)
+        let isEnabled = try c.decodeIfPresent(Bool.self, forKey: .isEnabled) ?? false
+        let authStatus = try c.decodeIfPresent(CloudAIAuthStatus.self, forKey: .authStatus) ?? .notConfigured
+        let resolvedURL = try c.decodeIfPresent(String.self, forKey: .baseURL) ?? provider.defaultBaseURL
+        self.provider = provider
+        self.isAdded = try c.decodeIfPresent(Bool.self, forKey: .isAdded) ?? (isEnabled || authStatus == .authenticated)
+        self.isEnabled = isEnabled
+        self.authStatus = authStatus
+        self.accountLabel = try c.decodeIfPresent(String.self, forKey: .accountLabel)
+        self.baseURL = resolvedURL
+        self.customBaseURLEnabled = try c.decodeIfPresent(Bool.self, forKey: .customBaseURLEnabled)
+            ?? (resolvedURL != provider.defaultBaseURL)
+        let decodedModels = try c.decodeIfPresent([String].self, forKey: .availableModels) ?? []
+        self.availableModels = authStatus == .authenticated ? decodedModels : []
+        let decodedDefault = try c.decodeIfPresent(String.self, forKey: .defaultModel)
+        self.defaultModel = authStatus == .authenticated ? decodedDefault : nil
     }
 }
 
@@ -220,23 +324,56 @@ public struct AIPendingRequest: Codable, Equatable, Identifiable, Sendable {
     }
 }
 
+/// Metered AI token & request counters for a single configured provider.
+public struct AIProviderUsage: Codable, Equatable, Sendable {
+    public var requests: Int
+    public var promptTokens: Int
+    public var completionTokens: Int
+
+    public init(
+        requests: Int = 0,
+        promptTokens: Int = 0,
+        completionTokens: Int = 0
+    ) {
+        self.requests = requests
+        self.promptTokens = promptTokens
+        self.completionTokens = completionTokens
+    }
+}
+
 /// Metered AI usage counters across callers and providers.
 public struct AIUsageSummary: Codable, Equatable, Sendable {
     public var totalRequests: Int
     public var totalPromptTokens: Int
     public var totalCompletionTokens: Int
     public var requestsByCaller: [String: Int]
+    public var usageByProvider: [String: AIProviderUsage]
 
     public init(
         totalRequests: Int = 0,
         totalPromptTokens: Int = 0,
         totalCompletionTokens: Int = 0,
-        requestsByCaller: [String: Int] = [:]
+        requestsByCaller: [String: Int] = [:],
+        usageByProvider: [String: AIProviderUsage] = [:]
     ) {
         self.totalRequests = totalRequests
         self.totalPromptTokens = totalPromptTokens
         self.totalCompletionTokens = totalCompletionTokens
         self.requestsByCaller = requestsByCaller
+        self.usageByProvider = usageByProvider
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case totalRequests, totalPromptTokens, totalCompletionTokens, requestsByCaller, usageByProvider
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.totalRequests = try c.decodeIfPresent(Int.self, forKey: .totalRequests) ?? 0
+        self.totalPromptTokens = try c.decodeIfPresent(Int.self, forKey: .totalPromptTokens) ?? 0
+        self.totalCompletionTokens = try c.decodeIfPresent(Int.self, forKey: .totalCompletionTokens) ?? 0
+        self.requestsByCaller = try c.decodeIfPresent([String: Int].self, forKey: .requestsByCaller) ?? [:]
+        self.usageByProvider = try c.decodeIfPresent([String: AIProviderUsage].self, forKey: .usageByProvider) ?? [:]
     }
 }
 
