@@ -530,14 +530,14 @@
       ]
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-build-tracker-v0.1.0/build-tracker-0.1.0.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-build-tracker-v0.2.0/build-tracker-0.2.0.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.build-tracker",
-        "artifactSHA256": "36d915ebd472ec6a2d32d2de99df40027dd35dac71045fe37d5d336f9f3a7d6e",
+        "artifactSHA256": "35de54e6ca46b27018be7e84528c4fd160aff6bffc828abd9f1e18842100d1d3",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.build-tracker",
-          "artifactSHA256": "36d915ebd472ec6a2d32d2de99df40027dd35dac71045fe37d5d336f9f3a7d6e",
+          "artifactSHA256": "35de54e6ca46b27018be7e84528c4fd160aff6bffc828abd9f1e18842100d1d3",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -546,7 +546,7 @@
         },
         "version": {
           "major": 0,
-          "minor": 1
+          "minor": 2
         }
       },
       "category": "Developer Tools",
@@ -558,9 +558,9 @@
       "name": "Build Tracker",
       "platformArtifacts": {
         "macos-universal": {
-          "sha256": "36d915ebd472ec6a2d32d2de99df40027dd35dac71045fe37d5d336f9f3a7d6e",
-          "sizeBytes": 5772874,
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-build-tracker-v0.1.0/build-tracker-0.1.0.tar.gz"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-build-tracker-v0.2.0/build-tracker-0.2.0.tar.gz",
+          "sizeBytes": 5882337,
+          "sha256": "35de54e6ca46b27018be7e84528c4fd160aff6bffc828abd9f1e18842100d1d3"
         }
       },
       "platforms": [
@@ -603,7 +603,7 @@
           }
         ]
       },
-      "sizeBytes": 5772874,
+      "sizeBytes": 5882337,
       "subtitle": "Local IDE/Docker builds & GitHub/GitLab CI pipelines",
       "supportedSurfaces": [
         "Notch",
@@ -619,11 +619,18 @@
       },
       "versionHistory": [
         {
+          "version": "0.2.0",
+          "dateLabel": "Latest",
+          "changes": [
+            "Track active and recent local GitHub Actions self-hosted runner jobs with per-step timelines, live diagnostic log tailing, and process/Xcode deduplication."
+          ]
+        },
+        {
           "changes": [
             "Initial release supporting local Docker, Xcode, SwiftPM, IDE, and CLI build detection plus GitHub Actions and GitLab CI (cloud & self-hosted).",
             "Low-quota ETag-cached polling with configurable per-account intervals, on-demand build/stage detail loading, disk-backed lazy ANSI logs, and interactive 3-state Dock Widget navigation."
           ],
-          "dateLabel": "Latest",
+          "dateLabel": "Previous",
           "version": "0.1.0"
         }
       ]
@@ -792,7 +799,7 @@
       ]
     }
   ],
-  "revision": 9,
+  "revision": 10,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
