@@ -629,14 +629,14 @@
       ]
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.2.0/relay-0.2.0-macos-universal.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.3.0/relay-0.3.0-macos-universal.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.relay",
-        "artifactSHA256": "75ab3a183ca1535d96b4de577d2c799182deaac0c4fcca3d142eec817e3e70f6",
+        "artifactSHA256": "ab7afcc65bd241ee263d17a421b27f7f225f7fbdee88775c2d31b36641db0444",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.relay",
-          "artifactSHA256": "75ab3a183ca1535d96b4de577d2c799182deaac0c4fcca3d142eec817e3e70f6",
+          "artifactSHA256": "ab7afcc65bd241ee263d17a421b27f7f225f7fbdee88775c2d31b36641db0444",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -645,7 +645,7 @@
         },
         "version": {
           "major": 0,
-          "minor": 2
+          "minor": 3
         }
       },
       "category": "Utilities",
@@ -657,19 +657,19 @@
       "name": "Relay",
       "platformArtifacts": {
         "linux-x64": {
-          "sha256": "cda7224b4cf0641819a07c88b850d0b1075a23dc0af05aa162a0e3b9358129a1",
-          "sizeBytes": 8523471,
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.2.0/relay-0.2.0-linux-x64.tar.gz"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.3.0/relay-0.3.0-linux-x64.tar.gz",
+          "sizeBytes": 12529547,
+          "sha256": "738abe1ab10a0d746cb21c587fe5741fb897deec9c05b1169b07df6b536db0d0"
         },
         "macos-universal": {
-          "sha256": "75ab3a183ca1535d96b4de577d2c799182deaac0c4fcca3d142eec817e3e70f6",
-          "sizeBytes": 10424327,
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.2.0/relay-0.2.0-macos-universal.tar.gz"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.3.0/relay-0.3.0-macos-universal.tar.gz",
+          "sizeBytes": 11321558,
+          "sha256": "ab7afcc65bd241ee263d17a421b27f7f225f7fbdee88775c2d31b36641db0444"
         },
         "windows-x64": {
-          "sha256": "54779c4cb7054ce0a4e2ce685ccb158e0c854c6156d42507a923fab73b3cd136",
-          "sizeBytes": 8424505,
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.2.0/relay-0.2.0-windows-x64.tar.gz"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.3.0/relay-0.3.0-windows-x64.tar.gz",
+          "sizeBytes": 12014293,
+          "sha256": "37958f26fce614814481f3711941ebca9bf2e631886fda07b0eb046c408a8ed6"
         }
       },
       "platforms": [
@@ -752,7 +752,7 @@
           }
         ]
       },
-      "sizeBytes": 10424327,
+      "sizeBytes": 11321558,
       "subtitle": "Multi-device phone bridge for files, notifications, calls, clipboard & mirroring",
       "supportedSurfaces": [
         "Notch",
@@ -768,11 +768,18 @@
       },
       "versionHistory": [
         {
+          "version": "0.3.0",
+          "dateLabel": "Latest",
+          "changes": [
+            "Ad-hoc encrypted LAN mesh networking with reverse-QR commissioning, Living QR themes (Cherry Blossom & Coconut Beach), per-machine notification filters, broadcast/targeted clipboard, and unified Mesh Dock hub."
+          ]
+        },
+        {
           "changes": [
             "Complete cross-platform Rust rewrite powering macOS Universal, Windows 11 x64, and Linux x64 from one shared TLS + KDE Connect core.",
             "Seamless zero-re-pair migration preserving existing v0.1.0 paired devices, TLS identities, and certificates."
           ],
-          "dateLabel": "Latest",
+          "dateLabel": "Previous",
           "version": "0.2.0"
         },
         {
@@ -785,7 +792,7 @@
       ]
     }
   ],
-  "revision": 7,
+  "revision": 8,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
