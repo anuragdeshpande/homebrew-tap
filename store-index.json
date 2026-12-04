@@ -639,11 +639,11 @@
       "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.4.0/relay-0.4.0-macos-universal.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.relay",
-        "artifactSHA256": "cb7208670e670091003478c646aa91d6865911037c0182a9bbe8218141e050b7",
+        "artifactSHA256": "e2c1f484c36a0687659363282ed72bf99d7f61d1a496198ce660dccfdc754247",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.relay",
-          "artifactSHA256": "cb7208670e670091003478c646aa91d6865911037c0182a9bbe8218141e050b7",
+          "artifactSHA256": "e2c1f484c36a0687659363282ed72bf99d7f61d1a496198ce660dccfdc754247",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -663,10 +663,20 @@
       "licenseSPDX": "Proprietary",
       "name": "Relay",
       "platformArtifacts": {
+        "linux-x64": {
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.4.0/relay-0.4.0-linux-x64.tar.gz",
+          "sizeBytes": 12507035,
+          "sha256": "358a414954fa3db5ad1562be8846c6144266baca8bde504e4a3f50e37797f36b"
+        },
         "macos-universal": {
           "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.4.0/relay-0.4.0-macos-universal.tar.gz",
-          "sizeBytes": 11279545,
-          "sha256": "cb7208670e670091003478c646aa91d6865911037c0182a9bbe8218141e050b7"
+          "sizeBytes": 11279523,
+          "sha256": "e2c1f484c36a0687659363282ed72bf99d7f61d1a496198ce660dccfdc754247"
+        },
+        "windows-x64": {
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.4.0/relay-0.4.0-windows-x64.tar.gz",
+          "sizeBytes": 12027619,
+          "sha256": "fe1508187a25feb386207f77de7684997bbe6b42c25b12fb6713208ea7682f2f"
         }
       },
       "platforms": [
@@ -749,7 +759,7 @@
           }
         ]
       },
-      "sizeBytes": 11279545,
+      "sizeBytes": 11279523,
       "subtitle": "Multi-device phone bridge for files, notifications, calls, clipboard & mirroring",
       "supportedSurfaces": [
         "Notch",
@@ -803,7 +813,7 @@
       ]
     }
   ],
-  "revision": 12,
+  "revision": 13,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
