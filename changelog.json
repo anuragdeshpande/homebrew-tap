@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-04T02:15:12Z",
+  "generatedAt": "2026-12-04T04:27:27Z",
   "latest": {
-    "version": "0.22.2",
-    "build": "549",
-    "tag": "v0.22.2-build.549",
+    "version": "0.22.3",
+    "build": "552",
+    "tag": "v0.22.3-build.552",
     "channel": "stable",
-    "commit": "0186a0c781e2383f85b8380f33e811e1a0ac17d7",
-    "shortCommit": "0186a0c",
-    "publishedAt": "2026-12-04T02:15:12Z",
+    "commit": "129dfbf03ab05a0383b41d0847f60c92eeed6492",
+    "shortCommit": "129dfbf",
+    "publishedAt": "2026-12-04T04:27:27Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 28179207,
-    "sha256": "b02eaf81847a4354e7a7407c904f66c94d5e95f5c1293e4fc87864c02d2637b1",
+    "contentLength": 28100118,
+    "sha256": "996bd54f56b7248281ccf65628b8adee9acdba412a73cadb6a647a22f11632d8",
     "categories": [
       {
-        "key": "feat",
-        "title": "Features",
+        "key": "fix",
+        "title": "Bug Fixes",
         "entries": [
           {
-            "sha": "97e6ed6e5144a57bed9d722dddfdd4b30df142e6",
-            "short_sha": "97e6ed6",
-            "category": "feat",
-            "commit_type": "feat",
-            "scope": "sdui",
-            "subject": "auto-pop removed extension subpages and add Windows navigation_link parity",
-            "raw_subject": "feat(sdui): auto-pop removed extension subpages and add Windows navigation_link parity",
+            "sha": "91ebae7f1ce76083b8fb546cb920c518aa7f001f",
+            "short_sha": "91ebae7",
+            "category": "fix",
+            "commit_type": "fix",
+            "scope": "surfaces,system-events",
+            "subject": "standardize vertical roll animations and partial-expansion card layout (#263)",
+            "raw_subject": "fix(surfaces,system-events): standardize vertical roll animations and partial-expansion card layout (#263)",
             "breaking": false,
-            "date": "2026-12-03T19:08:50-07:00",
-            "description": "Extension settings sub-panels automatically close when their backing item or device is removed and keep pushed titles synchronized after renames. Adds WinUI 3 rendering support for navigation_link, text_input, and button_group controls on Windows 11. Refs #262.",
-            "preview_surface": null
+            "date": "2026-12-03T21:21:03-07:00",
+            "description": "System events, mirrored notifications, and numeric counters now follow a consistent vertical motion grammar across Notch, Dynamic Island, Pill, and Windows 11: incoming content rolls smoothly downward from the top while fading in alongside shell expansion, and outgoing or replaced content rolls upward while fading out ahead of collapse with zero sideways sliding or text squashing.\nPartial-expansion event cards now use a strict 4px/8px spatial grid with leading-aligned semantic icons, clear separation between headlines and subtext, deduplicated copy across battery, Wi-Fi, VPN, Focus, media, and drive events, and end-to-end pixel and frame-by-frame motion telemetry verification (`surface.contentMotionTrace`).",
+            "preview_surface": "notification"
           }
         ]
       },
@@ -39,15 +39,28 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "0186a0c781e2383f85b8380f33e811e1a0ac17d7",
-            "short_sha": "0186a0c",
+            "sha": "129dfbf03ab05a0383b41d0847f60c92eeed6492",
+            "short_sha": "129dfbf",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.22.2",
-            "raw_subject": "chore(release): bump version to 0.22.2",
+            "subject": "bump version to 0.22.3",
+            "raw_subject": "chore(release): bump version to 0.22.3",
             "breaking": false,
-            "date": "2026-12-03T19:08:51-07:00",
+            "date": "2026-12-03T21:21:13-07:00",
+            "description": "",
+            "preview_surface": null
+          },
+          {
+            "sha": "6751a8755e17a4f1f0904e111fd4609a1ee3894e",
+            "short_sha": "6751a87",
+            "category": "maintenance",
+            "commit_type": "docs",
+            "scope": "agents",
+            "subject": "add plan-first anti-duplication and diff-hygiene gate",
+            "raw_subject": "docs(agents): add plan-first anti-duplication and diff-hygiene gate",
+            "breaking": false,
+            "date": "2026-12-03T21:20:55-07:00",
             "description": "",
             "preview_surface": null
           }
@@ -56,34 +69,154 @@
     ],
     "commits": [
       {
-        "sha": "0186a0c781e2383f85b8380f33e811e1a0ac17d7",
-        "short_sha": "0186a0c",
+        "sha": "129dfbf03ab05a0383b41d0847f60c92eeed6492",
+        "short_sha": "129dfbf",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.22.2",
-        "raw_subject": "chore(release): bump version to 0.22.2",
+        "subject": "bump version to 0.22.3",
+        "raw_subject": "chore(release): bump version to 0.22.3",
         "breaking": false,
-        "date": "2026-12-03T19:08:51-07:00",
+        "date": "2026-12-03T21:21:13-07:00",
         "description": "",
         "preview_surface": null
       },
       {
-        "sha": "97e6ed6e5144a57bed9d722dddfdd4b30df142e6",
-        "short_sha": "97e6ed6",
-        "category": "feat",
-        "commit_type": "feat",
-        "scope": "sdui",
-        "subject": "auto-pop removed extension subpages and add Windows navigation_link parity",
-        "raw_subject": "feat(sdui): auto-pop removed extension subpages and add Windows navigation_link parity",
+        "sha": "91ebae7f1ce76083b8fb546cb920c518aa7f001f",
+        "short_sha": "91ebae7",
+        "category": "fix",
+        "commit_type": "fix",
+        "scope": "surfaces,system-events",
+        "subject": "standardize vertical roll animations and partial-expansion card layout (#263)",
+        "raw_subject": "fix(surfaces,system-events): standardize vertical roll animations and partial-expansion card layout (#263)",
         "breaking": false,
-        "date": "2026-12-03T19:08:50-07:00",
-        "description": "Extension settings sub-panels automatically close when their backing item or device is removed and keep pushed titles synchronized after renames. Adds WinUI 3 rendering support for navigation_link, text_input, and button_group controls on Windows 11. Refs #262.",
+        "date": "2026-12-03T21:21:03-07:00",
+        "description": "System events, mirrored notifications, and numeric counters now follow a consistent vertical motion grammar across Notch, Dynamic Island, Pill, and Windows 11: incoming content rolls smoothly downward from the top while fading in alongside shell expansion, and outgoing or replaced content rolls upward while fading out ahead of collapse with zero sideways sliding or text squashing.\nPartial-expansion event cards now use a strict 4px/8px spatial grid with leading-aligned semantic icons, clear separation between headlines and subtext, deduplicated copy across battery, Wi-Fi, VPN, Focus, media, and drive events, and end-to-end pixel and frame-by-frame motion telemetry verification (`surface.contentMotionTrace`).",
+        "preview_surface": "notification"
+      },
+      {
+        "sha": "6751a8755e17a4f1f0904e111fd4609a1ee3894e",
+        "short_sha": "6751a87",
+        "category": "maintenance",
+        "commit_type": "docs",
+        "scope": "agents",
+        "subject": "add plan-first anti-duplication and diff-hygiene gate",
+        "raw_subject": "docs(agents): add plan-first anti-duplication and diff-hygiene gate",
+        "breaking": false,
+        "date": "2026-12-03T21:20:55-07:00",
+        "description": "",
         "preview_surface": null
       }
     ]
   },
   "releases": [
+    {
+      "version": "0.22.3",
+      "build": "552",
+      "tag": "v0.22.3-build.552",
+      "channel": "stable",
+      "commit": "129dfbf03ab05a0383b41d0847f60c92eeed6492",
+      "shortCommit": "129dfbf",
+      "publishedAt": "2026-12-04T04:27:27Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 28100118,
+      "sha256": "996bd54f56b7248281ccf65628b8adee9acdba412a73cadb6a647a22f11632d8",
+      "categories": [
+        {
+          "key": "fix",
+          "title": "Bug Fixes",
+          "entries": [
+            {
+              "sha": "91ebae7f1ce76083b8fb546cb920c518aa7f001f",
+              "short_sha": "91ebae7",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "surfaces,system-events",
+              "subject": "standardize vertical roll animations and partial-expansion card layout (#263)",
+              "raw_subject": "fix(surfaces,system-events): standardize vertical roll animations and partial-expansion card layout (#263)",
+              "breaking": false,
+              "date": "2026-12-03T21:21:03-07:00",
+              "description": "System events, mirrored notifications, and numeric counters now follow a consistent vertical motion grammar across Notch, Dynamic Island, Pill, and Windows 11: incoming content rolls smoothly downward from the top while fading in alongside shell expansion, and outgoing or replaced content rolls upward while fading out ahead of collapse with zero sideways sliding or text squashing.\nPartial-expansion event cards now use a strict 4px/8px spatial grid with leading-aligned semantic icons, clear separation between headlines and subtext, deduplicated copy across battery, Wi-Fi, VPN, Focus, media, and drive events, and end-to-end pixel and frame-by-frame motion telemetry verification (`surface.contentMotionTrace`).",
+              "preview_surface": "notification"
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "129dfbf03ab05a0383b41d0847f60c92eeed6492",
+              "short_sha": "129dfbf",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.22.3",
+              "raw_subject": "chore(release): bump version to 0.22.3",
+              "breaking": false,
+              "date": "2026-12-03T21:21:13-07:00",
+              "description": "",
+              "preview_surface": null
+            },
+            {
+              "sha": "6751a8755e17a4f1f0904e111fd4609a1ee3894e",
+              "short_sha": "6751a87",
+              "category": "maintenance",
+              "commit_type": "docs",
+              "scope": "agents",
+              "subject": "add plan-first anti-duplication and diff-hygiene gate",
+              "raw_subject": "docs(agents): add plan-first anti-duplication and diff-hygiene gate",
+              "breaking": false,
+              "date": "2026-12-03T21:20:55-07:00",
+              "description": "",
+              "preview_surface": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "129dfbf03ab05a0383b41d0847f60c92eeed6492",
+          "short_sha": "129dfbf",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.22.3",
+          "raw_subject": "chore(release): bump version to 0.22.3",
+          "breaking": false,
+          "date": "2026-12-03T21:21:13-07:00",
+          "description": "",
+          "preview_surface": null
+        },
+        {
+          "sha": "91ebae7f1ce76083b8fb546cb920c518aa7f001f",
+          "short_sha": "91ebae7",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "surfaces,system-events",
+          "subject": "standardize vertical roll animations and partial-expansion card layout (#263)",
+          "raw_subject": "fix(surfaces,system-events): standardize vertical roll animations and partial-expansion card layout (#263)",
+          "breaking": false,
+          "date": "2026-12-03T21:21:03-07:00",
+          "description": "System events, mirrored notifications, and numeric counters now follow a consistent vertical motion grammar across Notch, Dynamic Island, Pill, and Windows 11: incoming content rolls smoothly downward from the top while fading in alongside shell expansion, and outgoing or replaced content rolls upward while fading out ahead of collapse with zero sideways sliding or text squashing.\nPartial-expansion event cards now use a strict 4px/8px spatial grid with leading-aligned semantic icons, clear separation between headlines and subtext, deduplicated copy across battery, Wi-Fi, VPN, Focus, media, and drive events, and end-to-end pixel and frame-by-frame motion telemetry verification (`surface.contentMotionTrace`).",
+          "preview_surface": "notification"
+        },
+        {
+          "sha": "6751a8755e17a4f1f0904e111fd4609a1ee3894e",
+          "short_sha": "6751a87",
+          "category": "maintenance",
+          "commit_type": "docs",
+          "scope": "agents",
+          "subject": "add plan-first anti-duplication and diff-hygiene gate",
+          "raw_subject": "docs(agents): add plan-first anti-duplication and diff-hygiene gate",
+          "breaking": false,
+          "date": "2026-12-03T21:20:55-07:00",
+          "description": "",
+          "preview_surface": null
+        }
+      ]
+    },
     {
       "version": "0.22.2",
       "build": "549",
