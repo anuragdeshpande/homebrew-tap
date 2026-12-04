@@ -636,14 +636,14 @@
       ]
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.3.0/relay-0.3.0-macos-universal.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.3.1/relay-0.3.1-macos-universal.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.relay",
-        "artifactSHA256": "ab7afcc65bd241ee263d17a421b27f7f225f7fbdee88775c2d31b36641db0444",
+        "artifactSHA256": "de602b401f5072a542c905638068371c251cf1b6b60f3a686907301099fef655",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.relay",
-          "artifactSHA256": "ab7afcc65bd241ee263d17a421b27f7f225f7fbdee88775c2d31b36641db0444",
+          "artifactSHA256": "de602b401f5072a542c905638068371c251cf1b6b60f3a686907301099fef655",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -664,19 +664,19 @@
       "name": "Relay",
       "platformArtifacts": {
         "linux-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.3.0/relay-0.3.0-linux-x64.tar.gz",
-          "sizeBytes": 12529547,
-          "sha256": "738abe1ab10a0d746cb21c587fe5741fb897deec9c05b1169b07df6b536db0d0"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.3.1/relay-0.3.1-linux-x64.tar.gz",
+          "sizeBytes": 12519662,
+          "sha256": "7e2cf62e7d898d6c7c4d755bae3a2a29d37c23fe07f7c8b92baf5afe1cc6beb2"
         },
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.3.0/relay-0.3.0-macos-universal.tar.gz",
-          "sizeBytes": 11321558,
-          "sha256": "ab7afcc65bd241ee263d17a421b27f7f225f7fbdee88775c2d31b36641db0444"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.3.1/relay-0.3.1-macos-universal.tar.gz",
+          "sizeBytes": 11323543,
+          "sha256": "de602b401f5072a542c905638068371c251cf1b6b60f3a686907301099fef655"
         },
         "windows-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.3.0/relay-0.3.0-windows-x64.tar.gz",
-          "sizeBytes": 12014293,
-          "sha256": "37958f26fce614814481f3711941ebca9bf2e631886fda07b0eb046c408a8ed6"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.3.1/relay-0.3.1-windows-x64.tar.gz",
+          "sizeBytes": 12020899,
+          "sha256": "1edafb2ad03cd99e1c2cfeefd351808a47360885f068a9a3dec8e86e81d3c822"
         }
       },
       "platforms": [
@@ -759,7 +759,7 @@
           }
         ]
       },
-      "sizeBytes": 11321558,
+      "sizeBytes": 11323543,
       "subtitle": "Multi-device phone bridge for files, notifications, calls, clipboard & mirroring",
       "supportedSurfaces": [
         "Notch",
@@ -775,8 +775,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.3.0",
+          "version": "0.3.1",
           "dateLabel": "Latest",
+          "changes": [
+            "Hide the experimental QR animation style picker while the transforming QR animation is disabled."
+          ]
+        },
+        {
+          "version": "0.3.0",
+          "dateLabel": "Previous",
           "changes": [
             "Ad-hoc encrypted LAN mesh networking with reverse-QR commissioning, Living QR themes (Cherry Blossom & Coconut Beach), per-machine notification filters, broadcast/targeted clipboard, and unified Mesh Dock hub."
           ]
@@ -799,7 +806,7 @@
       ]
     }
   ],
-  "revision": 10,
+  "revision": 11,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
