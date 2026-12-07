@@ -935,9 +935,121 @@
           "isVideo": false
         }
       ]
+    },
+    {
+      "id": "com.archipelago.macropad",
+      "name": "MacroPad",
+      "subtitle": "Open-source controller for Bluetooth LE & USB HID macropads and dials",
+      "description": "Replace opaque vendor drivers with an open-source, cross-platform controller for XP-Pen ACK05, Elgato Stream Deck, and any learnable USB HID or Bluetooth LE macropad. Features interactive Learn Mode packet diffing with zero-gap auditing, multi-layer banks (G1-G4), switchable dial modes, tap/hold thresholds, per-app profiles, visual pad editor, 3-state Dock Widget, and native Live Activities.",
+      "developer": "Archipelago",
+      "category": "Productivity",
+      "licenseSPDX": "AGPL-3.0-or-later",
+      "pricingTier": "free",
+      "platforms": [
+        "macOS 26+",
+        "Windows 11"
+      ],
+      "supportedSurfaces": [
+        "Notch",
+        "Island",
+        "Pill",
+        "Dock Widget"
+      ],
+      "sizeBytes": 2044035,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.1.0/macropad-0.1.0.tar.gz",
+      "platformArtifacts": {
+        "macos-universal": {
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.1.0/macropad-0.1.0.tar.gz",
+          "sizeBytes": 2044035,
+          "sha256": "b4829e2b1d172ea82b92ca98b0ce33c719ef539a20dbb4dfdd42de8e9bf61203"
+        }
+      },
+      "dependencies": [],
+      "catalogEntry": {
+        "artifactID": "com.archipelago.macropad",
+        "version": {
+          "major": 0,
+          "minor": 1
+        },
+        "channel": "stable",
+        "artifactSHA256": "b4829e2b1d172ea82b92ca98b0ce33c719ef539a20dbb4dfdd42de8e9bf61203",
+        "trust": {
+          "artifactID": "com.archipelago.macropad",
+          "artifactSHA256": "b4829e2b1d172ea82b92ca98b0ce33c719ef539a20dbb4dfdd42de8e9bf61203",
+          "publisherID": "pub.archipelago",
+          "operatorKeyID": "op-key-1",
+          "trustAnchorID": "archipelago-operator-root",
+          "tier": "approved",
+          "revoked": false
+        }
+      },
+      "usageFacts": {
+        "cpu": "Insignificant",
+        "ram": "Low",
+        "gpu": "Insignificant",
+        "externalDownloads": []
+      },
+      "privacyAndAttributions": {
+        "hostCapabilities": [
+          {
+            "id": "mp1",
+            "iconName": "keyboard",
+            "title": "Accessibility",
+            "detail": "Dispatches mapped keyboard shortcuts, mouse actions, and system triggers to the active app"
+          },
+          {
+            "id": "mp2",
+            "iconName": "cable.connector",
+            "title": "Input Monitoring",
+            "detail": "Reads raw USB HID packets from dongles and wired macropads via the Archipelago host"
+          },
+          {
+            "id": "mp3",
+            "iconName": "dot.radiowaves.left.and.right",
+            "title": "Bluetooth LE",
+            "detail": "Connects directly to BLE macropads without proprietary dongles or background daemons"
+          }
+        ],
+        "attributions": [
+          {
+            "id": "mp-attr-1",
+            "iconName": "shippingbox",
+            "title": "archipelago-sdk",
+            "detail": "Archipelago Contributors \u00b7 MIT"
+          },
+          {
+            "id": "mp-attr-2",
+            "iconName": "bolt",
+            "title": "Tokio & Serde",
+            "detail": "MIT / Apache-2.0"
+          }
+        ]
+      },
+      "versionHistory": [
+        {
+          "version": "0.1.0",
+          "dateLabel": "Latest",
+          "changes": [
+            "Initial AGPL-3.0-or-later release with generic HID/BLE Learn Mode harness, clean-room XP-Pen ACK05 & Elgato Stream Deck drivers, tap/hold/layer/dial action engine, SDUI v2 interactive key map, Live Activities, and 3-state Dock Widget."
+          ]
+        }
+      ],
+      "previewScenes": [
+        {
+          "id": "mpp1",
+          "title": "MacroPad & Learn Mode",
+          "subtitle": "ACK05, Stream Deck & any HID/BLE keypad",
+          "leadingIcon": "dial.medium.fill",
+          "leadingText": "MacroPad",
+          "trailingIcon": "",
+          "trailingText": "G1 \u00b7 Zoom",
+          "hoverDetailValue": "XP-Pen ACK05 \u2022 Stream Deck \u2022 Learn Mode",
+          "isVideo": false
+        }
+      ]
     }
   ],
-  "revision": 15,
+  "revision": 16,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
