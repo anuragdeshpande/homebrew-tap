@@ -811,9 +811,119 @@
           "version": "0.1.0"
         }
       ]
+    },
+    {
+      "id": "com.archipelago.raycast",
+      "name": "Raycast Bridge",
+      "subtitle": "Run MIT community & imported Raycast-compatible extensions via Asyar",
+      "description": "Native Rust bridge hosting MIT community catalog search/source-builds, local Raycast extension import, JS runtime detection with 1-click Bun setup, persistent preferences/LocalStorage, and an authenticated loopback bridge for Asyar.",
+      "developer": "Archipelago",
+      "category": "Productivity",
+      "licenseSPDX": "Proprietary",
+      "pricingTier": "free",
+      "platforms": [
+        "macOS 26+ (Windows 11 planned)"
+      ],
+      "supportedSurfaces": [
+        "Settings",
+        "Notch",
+        "Island"
+      ],
+      "sizeBytes": 6058778,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-raycast-v0.1.0/raycast-0.1.0.tar.gz",
+      "platformArtifacts": {
+        "macos-universal": {
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-raycast-v0.1.0/raycast-0.1.0.tar.gz",
+          "sizeBytes": 6058778,
+          "sha256": "dc2a25818530a879e48314321aa08d8325f9a9e61974798e05b0541ce9409182"
+        }
+      },
+      "dependencies": [],
+      "catalogEntry": {
+        "artifactID": "com.archipelago.raycast",
+        "version": {
+          "major": 0,
+          "minor": 1
+        },
+        "channel": "stable",
+        "artifactSHA256": "dc2a25818530a879e48314321aa08d8325f9a9e61974798e05b0541ce9409182",
+        "trust": {
+          "artifactID": "com.archipelago.raycast",
+          "artifactSHA256": "dc2a25818530a879e48314321aa08d8325f9a9e61974798e05b0541ce9409182",
+          "publisherID": "pub.archipelago",
+          "operatorKeyID": "op-key-1",
+          "trustAnchorID": "archipelago-operator-root",
+          "tier": "approved",
+          "revoked": false
+        }
+      },
+      "usageFacts": {
+        "cpu": "Low",
+        "ram": "Medium",
+        "gpu": "Insignificant",
+        "externalDownloads": [
+          {
+            "id": "rced1",
+            "iconName": "arrow.down.circle",
+            "title": "Bun JS Runtime (optional, on-demand)",
+            "detail": "https://github.com/oven-sh/bun/releases \u2014 Executes community Raycast-compatible extensions"
+          },
+          {
+            "id": "rced2",
+            "iconName": "square.stack.3d.down.right",
+            "title": "MIT Community Extensions Catalog",
+            "detail": "https://github.com/raycast/extensions \u2014 Downloads and builds user-selected MIT extensions"
+          }
+        ]
+      },
+      "privacyAndAttributions": {
+        "hostCapabilities": [
+          {
+            "id": "rc1",
+            "iconName": "terminal.fill",
+            "title": "JS Runtime & Extensions",
+            "detail": "Detects Node/Bun or installs managed Bun to execute user-selected MIT extensions"
+          },
+          {
+            "id": "rc2",
+            "iconName": "network",
+            "title": "GitHub Catalog & Loopback Bridge",
+            "detail": "Fetches MIT community extensions from GitHub and serves an authenticated 127.0.0.1 bridge for Asyar"
+          },
+          {
+            "id": "rc3",
+            "iconName": "rectangle.topthird.inset.filled",
+            "title": "HUD & Live Activity",
+            "detail": "Forwards extension HUD feedback into Archipelago surfaces"
+          }
+        ],
+        "attributions": []
+      },
+      "versionHistory": [
+        {
+          "version": "0.1.0",
+          "dateLabel": "Latest",
+          "changes": [
+            "Initial release of Archipelago Raycast Bridge with local extension importer, MIT GitHub catalog search & source builds, cross-platform JS runtime detection + 1-click Bun installer, native SDUI v2 settings, and authenticated loopback/--stdio-bridge server for Asyar."
+          ]
+        }
+      ],
+      "previewScenes": [
+        {
+          "id": "rcp1",
+          "title": "Raycast Bridge",
+          "subtitle": "MIT community extensions & local importer",
+          "leadingIcon": "square.stack.3d.up.fill",
+          "leadingText": "Raycast Bridge",
+          "trailingIcon": "",
+          "trailingText": "Ready",
+          "hoverDetailValue": "Asyar Bridge \u2022 Bun \u2022 MIT Catalog",
+          "isVideo": false
+        }
+      ]
     }
   ],
-  "revision": 13,
+  "revision": 14,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
