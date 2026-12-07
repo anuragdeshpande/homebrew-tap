@@ -955,13 +955,13 @@
         "Pill",
         "Dock Widget"
       ],
-      "sizeBytes": 2044035,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.1.0/macropad-0.1.0.tar.gz",
+      "sizeBytes": 2057771,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.1.1/macropad-0.1.1.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.1.0/macropad-0.1.0.tar.gz",
-          "sizeBytes": 2044035,
-          "sha256": "b4829e2b1d172ea82b92ca98b0ce33c719ef539a20dbb4dfdd42de8e9bf61203"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.1.1/macropad-0.1.1.tar.gz",
+          "sizeBytes": 2057771,
+          "sha256": "f42308f03389efe644fc066c85455b595ed8b78076e9918af520d060d3b8641a"
         }
       },
       "dependencies": [],
@@ -972,10 +972,10 @@
           "minor": 1
         },
         "channel": "stable",
-        "artifactSHA256": "b4829e2b1d172ea82b92ca98b0ce33c719ef539a20dbb4dfdd42de8e9bf61203",
+        "artifactSHA256": "f42308f03389efe644fc066c85455b595ed8b78076e9918af520d060d3b8641a",
         "trust": {
           "artifactID": "com.archipelago.macropad",
-          "artifactSHA256": "b4829e2b1d172ea82b92ca98b0ce33c719ef539a20dbb4dfdd42de8e9bf61203",
+          "artifactSHA256": "f42308f03389efe644fc066c85455b595ed8b78076e9918af520d060d3b8641a",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1049,7 +1049,7 @@
       ]
     }
   ],
-  "revision": 16,
+  "revision": 17,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
