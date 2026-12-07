@@ -940,7 +940,7 @@
       "id": "com.archipelago.macropad",
       "name": "MacroPad",
       "subtitle": "Open-source controller for Bluetooth LE & USB HID macropads and dials",
-      "description": "Replace opaque vendor drivers with an open-source, cross-platform controller for XP-Pen ACK05, Elgato Stream Deck, and any learnable USB HID or Bluetooth LE macropad. Features interactive Learn Mode packet diffing with zero-gap auditing, multi-layer banks (G1-G4), switchable dial modes, tap/hold thresholds, per-app profiles, visual pad editor, 3-state Dock Widget, and native Live Activities.",
+      "description": "Replace opaque vendor drivers with an open-source, cross-platform controller for XP-Pen ACK05, Elgato Stream Deck, and any learnable USB HID or Bluetooth LE macropad. Features simultaneous multi-device support with collapsed per-device sub-panels, interactive Learn Mode packet diffing with zero-gap auditing, multi-layer banks (G1-G4), switchable dial modes, tap/hold thresholds, per-app profiles, visual pad editor, and native Live Activities.",
       "developer": "Archipelago",
       "category": "Productivity",
       "licenseSPDX": "AGPL-3.0-or-later",
@@ -952,16 +952,15 @@
       "supportedSurfaces": [
         "Notch",
         "Island",
-        "Pill",
-        "Dock Widget"
+        "Pill"
       ],
-      "sizeBytes": 2074198,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.1.2/macropad-0.1.2.tar.gz",
+      "sizeBytes": 2188312,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.2.0/macropad-0.2.0.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.1.2/macropad-0.1.2.tar.gz",
-          "sizeBytes": 2074198,
-          "sha256": "996ed4e06e5f3df5c8cdbc4435649804ac231d0184040bd1c8395aff77b7d6bc"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.2.0/macropad-0.2.0.tar.gz",
+          "sizeBytes": 2188312,
+          "sha256": "e95f700741853c20211ee4f8e74e2d942baad94575671f8b37b71ed63343aba4"
         }
       },
       "dependencies": [],
@@ -969,13 +968,13 @@
         "artifactID": "com.archipelago.macropad",
         "version": {
           "major": 0,
-          "minor": 1
+          "minor": 2
         },
         "channel": "stable",
-        "artifactSHA256": "996ed4e06e5f3df5c8cdbc4435649804ac231d0184040bd1c8395aff77b7d6bc",
+        "artifactSHA256": "e95f700741853c20211ee4f8e74e2d942baad94575671f8b37b71ed63343aba4",
         "trust": {
           "artifactID": "com.archipelago.macropad",
-          "artifactSHA256": "996ed4e06e5f3df5c8cdbc4435649804ac231d0184040bd1c8395aff77b7d6bc",
+          "artifactSHA256": "e95f700741853c20211ee4f8e74e2d942baad94575671f8b37b71ed63343aba4",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1020,17 +1019,24 @@
           {
             "id": "mp-attr-2",
             "iconName": "bolt",
-            "title": "Tokio & Serde",
+            "title": "Tokio, Serde & jpeg-encoder",
             "detail": "MIT / Apache-2.0"
           }
         ]
       },
       "versionHistory": [
         {
-          "version": "0.1.0",
+          "version": "0.2.0",
           "dateLabel": "Latest",
           "changes": [
-            "Initial AGPL-3.0-or-later release with generic HID/BLE Learn Mode harness, clean-room XP-Pen ACK05 & Elgato Stream Deck drivers, tap/hold/layer/dial action engine, SDUI v2 interactive key map, Live Activities, and 3-state Dock Widget."
+            "Concurrent multi-device support with collapsed per-device configuration sub-panels, clean unassigned defaults, standalone Elgato Stream Deck MK.2 Baseline JPEG + Reset/Wake driver (no vendor app required), and Dock Widget removal."
+          ]
+        },
+        {
+          "version": "0.1.2",
+          "dateLabel": "2026-12-07",
+          "changes": [
+            "Dedicated cancel-safe stdin reader runtime for burst hardware rescan stability."
           ]
         }
       ],
@@ -1049,7 +1055,7 @@
       ]
     }
   ],
-  "revision": 18,
+  "revision": 19,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
