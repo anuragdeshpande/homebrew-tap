@@ -1072,13 +1072,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 2531640,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.3.1/immurok-0.3.1.tar.gz",
+      "sizeBytes": 2532935,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.3.2/immurok-0.3.2.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.3.1/immurok-0.3.1.tar.gz",
-          "sizeBytes": 2531640,
-          "sha256": "4a008c93cdaed07edf075ac0f8217cae4b23642ca826f1c687cbcbdc2f6cb45c"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.3.2/immurok-0.3.2.tar.gz",
+          "sizeBytes": 2532935,
+          "sha256": "3144e4c02cdfb819b62642c26ff021468f17bd256c69339584e1907a4d186240"
         }
       },
       "dependencies": [],
@@ -1089,10 +1089,10 @@
           "minor": 3
         },
         "channel": "stable",
-        "artifactSHA256": "4a008c93cdaed07edf075ac0f8217cae4b23642ca826f1c687cbcbdc2f6cb45c",
+        "artifactSHA256": "3144e4c02cdfb819b62642c26ff021468f17bd256c69339584e1907a4d186240",
         "trust": {
           "artifactID": "com.archipelago.immurok",
-          "artifactSHA256": "4a008c93cdaed07edf075ac0f8217cae4b23642ca826f1c687cbcbdc2f6cb45c",
+          "artifactSHA256": "3144e4c02cdfb819b62642c26ff021468f17bd256c69339584e1907a4d186240",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1138,8 +1138,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.3.1",
+          "version": "0.3.2",
           "dateLabel": "Latest",
+          "changes": [
+            "Added Apple Keychain Access (com.apple.SecurityAgent) autofill rule under the Apple group with inherited password support.",
+            "Custom app and browser-extension subgroups now display their real macOS app icon instead of a puzzle placeholder, and Delete Rule moved to a dedicated Danger Zone section outside the setup timeline.",
+            "Shortened unsupported-browser Live Activity status text so it never truncates."
+          ]
+        },
+        {
+          "version": "0.3.1",
+          "dateLabel": "Previous",
           "changes": [
             "Saving a newly captured rule or subgroup now navigates directly to the saved rule view with confirmation instead of reopening a blank form.",
             "Supports browser extension detection across Chromium browsers such as Crest, defaults 1Password browser extensions to the unlock-arrow strategy, and surfaces a clear Live Activity status when stock Immurok cannot inject into an unsupported browser."
@@ -1226,7 +1235,7 @@
       ]
     }
   ],
-  "revision": 28,
+  "revision": 29,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
