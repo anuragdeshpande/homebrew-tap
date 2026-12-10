@@ -1072,13 +1072,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 2454472,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.2.0/immurok-0.2.0.tar.gz",
+      "sizeBytes": 2528507,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.3.0/immurok-0.3.0.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.2.0/immurok-0.2.0.tar.gz",
-          "sizeBytes": 2454472,
-          "sha256": "0b8047e62e8e76c62f1000dbbaba4849ff3d37f313603799b18d8d309734822a"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.3.0/immurok-0.3.0.tar.gz",
+          "sizeBytes": 2528507,
+          "sha256": "a3cf178458d0d12fb99ce581ffa197be9a16196f96a5cae0b01c8a2d5a1263e6"
         }
       },
       "dependencies": [],
@@ -1086,13 +1086,13 @@
         "artifactID": "com.archipelago.immurok",
         "version": {
           "major": 0,
-          "minor": 2
+          "minor": 3
         },
         "channel": "stable",
-        "artifactSHA256": "0b8047e62e8e76c62f1000dbbaba4849ff3d37f313603799b18d8d309734822a",
+        "artifactSHA256": "a3cf178458d0d12fb99ce581ffa197be9a16196f96a5cae0b01c8a2d5a1263e6",
         "trust": {
           "artifactID": "com.archipelago.immurok",
-          "artifactSHA256": "0b8047e62e8e76c62f1000dbbaba4849ff3d37f313603799b18d8d309734822a",
+          "artifactSHA256": "a3cf178458d0d12fb99ce581ffa197be9a16196f96a5cae0b01c8a2d5a1263e6",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1138,8 +1138,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.2.0",
+          "version": "0.3.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Extensible parent groups (Apple, 1Password, custom apps) supporting multiple subgroups and Add Subgroup capture",
+            "Singular inline setup timeline card replacing separate step sections",
+            "Cascading Password Source dropdown (Inherited vs Custom Override sources or Manual Entry) with dedicated ExtensionHeader Enable cards and dirty-tracked Save status"
+          ]
+        },
+        {
+          "version": "0.2.0",
+          "dateLabel": "Previous",
           "changes": [
             "Grouped Apple autofill rules with shared password inheritance and per-subgroup custom overrides",
             "Searchable multi-source credential dropdown with real app icon tabs and on-hover password preview",
@@ -1209,7 +1218,7 @@
       ]
     }
   ],
-  "revision": 26,
+  "revision": 27,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
