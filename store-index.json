@@ -1072,13 +1072,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 2528507,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.3.0/immurok-0.3.0.tar.gz",
+      "sizeBytes": 2531640,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.3.1/immurok-0.3.1.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.3.0/immurok-0.3.0.tar.gz",
-          "sizeBytes": 2528507,
-          "sha256": "a3cf178458d0d12fb99ce581ffa197be9a16196f96a5cae0b01c8a2d5a1263e6"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.3.1/immurok-0.3.1.tar.gz",
+          "sizeBytes": 2531640,
+          "sha256": "4a008c93cdaed07edf075ac0f8217cae4b23642ca826f1c687cbcbdc2f6cb45c"
         }
       },
       "dependencies": [],
@@ -1089,10 +1089,10 @@
           "minor": 3
         },
         "channel": "stable",
-        "artifactSHA256": "a3cf178458d0d12fb99ce581ffa197be9a16196f96a5cae0b01c8a2d5a1263e6",
+        "artifactSHA256": "4a008c93cdaed07edf075ac0f8217cae4b23642ca826f1c687cbcbdc2f6cb45c",
         "trust": {
           "artifactID": "com.archipelago.immurok",
-          "artifactSHA256": "a3cf178458d0d12fb99ce581ffa197be9a16196f96a5cae0b01c8a2d5a1263e6",
+          "artifactSHA256": "4a008c93cdaed07edf075ac0f8217cae4b23642ca826f1c687cbcbdc2f6cb45c",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1138,8 +1138,16 @@
       },
       "versionHistory": [
         {
-          "version": "0.3.0",
+          "version": "0.3.1",
           "dateLabel": "Latest",
+          "changes": [
+            "Saving a newly captured rule or subgroup now navigates directly to the saved rule view with confirmation instead of reopening a blank form.",
+            "Supports browser extension detection across Chromium browsers such as Crest, defaults 1Password browser extensions to the unlock-arrow strategy, and surfaces a clear Live Activity status when stock Immurok cannot inject into an unsupported browser."
+          ]
+        },
+        {
+          "version": "0.3.0",
+          "dateLabel": "Previous",
           "changes": [
             "Extensible parent groups (Apple, 1Password, custom apps) supporting multiple subgroups and Add Subgroup capture",
             "Singular inline setup timeline card replacing separate step sections",
@@ -1218,7 +1226,7 @@
       ]
     }
   ],
-  "revision": 27,
+  "revision": 28,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
