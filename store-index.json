@@ -1072,13 +1072,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 2049307,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.1.1/immurok-0.1.1.tar.gz",
+      "sizeBytes": 2051782,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.1.2/immurok-0.1.2.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.1.1/immurok-0.1.1.tar.gz",
-          "sizeBytes": 2049307,
-          "sha256": "93c9bb42c0d6a8bddad49cbf95d30f8e4565ff150be7c96f61ab232b1e95dbbb"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.1.2/immurok-0.1.2.tar.gz",
+          "sizeBytes": 2051782,
+          "sha256": "56194fd9c616ba94ec2d3ced333295f859d01198c3e1ce61d1bd1ac7b6996101"
         }
       },
       "dependencies": [],
@@ -1089,10 +1089,10 @@
           "minor": 1
         },
         "channel": "stable",
-        "artifactSHA256": "93c9bb42c0d6a8bddad49cbf95d30f8e4565ff150be7c96f61ab232b1e95dbbb",
+        "artifactSHA256": "56194fd9c616ba94ec2d3ced333295f859d01198c3e1ce61d1bd1ac7b6996101",
         "trust": {
           "artifactID": "com.archipelago.immurok",
-          "artifactSHA256": "93c9bb42c0d6a8bddad49cbf95d30f8e4565ff150be7c96f61ab232b1e95dbbb",
+          "artifactSHA256": "56194fd9c616ba94ec2d3ced333295f859d01198c3e1ce61d1bd1ac7b6996101",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1138,8 +1138,16 @@
       },
       "versionHistory": [
         {
-          "version": "0.1.1",
+          "version": "0.1.2",
           "dateLabel": "Latest",
+          "changes": [
+            "Detects Electron desktop password fields such as 1Password 8 reliably without blocking local file:// AXWebArea containers.",
+            "Removes subprocess probing from the secure-field focus hot path so Live Activity prompts appear immediately."
+          ]
+        },
+        {
+          "version": "0.1.1",
+          "dateLabel": "2026-12-09",
           "changes": [
             "Hydrates existing com.immurok.app.plist defaults and Keychain secret metadata automatically on startup.",
             "Places Capture Password Window into a dedicated descriptive card and organizes rules, prompt settings, and diagnostics into nested SDUI v2 sub-panels."
@@ -1168,7 +1176,7 @@
       ]
     }
   ],
-  "revision": 21,
+  "revision": 22,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
