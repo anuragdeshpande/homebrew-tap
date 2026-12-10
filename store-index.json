@@ -1072,13 +1072,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 2280871,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.1.5/immurok-0.1.5.tar.gz",
+      "sizeBytes": 2454472,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.2.0/immurok-0.2.0.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.1.5/immurok-0.1.5.tar.gz",
-          "sizeBytes": 2280871,
-          "sha256": "e2ef149ea96184c8e8ea8d400be1fa235cfb2fd8547dd86ca6e20ba3ce45f2af"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.2.0/immurok-0.2.0.tar.gz",
+          "sizeBytes": 2454472,
+          "sha256": "0b8047e62e8e76c62f1000dbbaba4849ff3d37f313603799b18d8d309734822a"
         }
       },
       "dependencies": [],
@@ -1086,13 +1086,13 @@
         "artifactID": "com.archipelago.immurok",
         "version": {
           "major": 0,
-          "minor": 1
+          "minor": 2
         },
         "channel": "stable",
-        "artifactSHA256": "e2ef149ea96184c8e8ea8d400be1fa235cfb2fd8547dd86ca6e20ba3ce45f2af",
+        "artifactSHA256": "0b8047e62e8e76c62f1000dbbaba4849ff3d37f313603799b18d8d309734822a",
         "trust": {
           "artifactID": "com.archipelago.immurok",
-          "artifactSHA256": "e2ef149ea96184c8e8ea8d400be1fa235cfb2fd8547dd86ca6e20ba3ce45f2af",
+          "artifactSHA256": "0b8047e62e8e76c62f1000dbbaba4849ff3d37f313603799b18d8d309734822a",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1138,8 +1138,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.1.5",
+          "version": "0.2.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Grouped Apple autofill rules with shared password inheritance and per-subgroup custom overrides",
+            "Searchable multi-source credential dropdown with real app icon tabs and on-hover password preview",
+            "Per-app custom rule timeline with visual field-highlight capture overlay, Bitwarden availability gating, and Immurok menu bar submenu"
+          ]
+        },
+        {
+          "version": "0.1.5",
+          "dateLabel": "Previous",
           "changes": [
             "Persists rule enablement, new captures, custom rule deletion, and Keychain passwords directly when running alongside stock Immurok and reloads Immurok automatically.",
             "Deduplicates captured targets such as 1Password against existing built-in presets so configuring from a prompt updates the existing rule."
@@ -1200,7 +1209,7 @@
       ]
     }
   ],
-  "revision": 25,
+  "revision": 26,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
