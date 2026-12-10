@@ -1053,9 +1053,114 @@
           "isVideo": false
         }
       ]
+    },
+    {
+      "id": "com.archipelago.immurok",
+      "name": "Immurok",
+      "subtitle": "Fingerprint password autofill HUD, shortcut window capture & 1Password sync",
+      "description": "Companion bridge for Immurok BLE fingerprint authentication on macOS and Windows. Shows Live Activity prompts when a configured or eligible password field is focused, provides a shortcut-triggered (\u2318\u21e7I) Accessibility window capture overlay for one-click rule setup, and syncs 1Password (op://) credentials into Immurok Keychain without persisting raw secrets.",
+      "developer": "Archipelago",
+      "category": "Utilities",
+      "licenseSPDX": "Proprietary",
+      "pricingTier": "free",
+      "platforms": [
+        "macOS 26+",
+        "Windows 11"
+      ],
+      "supportedSurfaces": [
+        "Notch",
+        "Island",
+        "Pill"
+      ],
+      "sizeBytes": 1995573,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.1.0/immurok-0.1.0.tar.gz",
+      "platformArtifacts": {
+        "macos-universal": {
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.1.0/immurok-0.1.0.tar.gz",
+          "sizeBytes": 1995573,
+          "sha256": "b4fe67f54a657dd6c94b7f41471d34eb446d450221601922e986db4341993cd1"
+        }
+      },
+      "dependencies": [],
+      "catalogEntry": {
+        "artifactID": "com.archipelago.immurok",
+        "version": {
+          "major": 0,
+          "minor": 1
+        },
+        "channel": "stable",
+        "artifactSHA256": "b4fe67f54a657dd6c94b7f41471d34eb446d450221601922e986db4341993cd1",
+        "trust": {
+          "artifactID": "com.archipelago.immurok",
+          "artifactSHA256": "b4fe67f54a657dd6c94b7f41471d34eb446d450221601922e986db4341993cd1",
+          "publisherID": "pub.archipelago",
+          "operatorKeyID": "op-key-1",
+          "trustAnchorID": "archipelago-operator-root",
+          "tier": "approved",
+          "revoked": false
+        }
+      },
+      "usageFacts": {
+        "cpu": "Insignificant",
+        "ram": "Low",
+        "gpu": "Insignificant",
+        "externalDownloads": []
+      },
+      "privacyAndAttributions": {
+        "hostCapabilities": [
+          {
+            "id": "imk1",
+            "iconName": "hand.raised",
+            "title": "Accessibility",
+            "detail": "Detects focused secure fields and powers the shortcut window capture overlay without reading password contents"
+          }
+        ],
+        "attributions": [
+          {
+            "id": "imk-attr-1",
+            "iconName": "laptopcomputer",
+            "title": "immurok/app-macos",
+            "detail": "immurok \u00b7 Apache-2.0"
+          },
+          {
+            "id": "imk-attr-2",
+            "iconName": "pc",
+            "title": "immurok/app-win",
+            "detail": "immurok \u00b7 Apache-2.0"
+          },
+          {
+            "id": "imk-attr-3",
+            "iconName": "shippingbox",
+            "title": "archipelago-sdk",
+            "detail": "Archipelago Contributors \u00b7 MIT"
+          }
+        ]
+      },
+      "versionHistory": [
+        {
+          "version": "0.1.0",
+          "dateLabel": "Latest",
+          "changes": [
+            "Initial Store release with secure-field Live Activity prompts, \u2318\u21e7I Accessibility window capture overlay, 1Password (op://) sync, and Immurok local IPC bridge."
+          ]
+        }
+      ],
+      "previewScenes": [
+        {
+          "id": "imk1",
+          "title": "Fingerprint Prompt & Capture",
+          "subtitle": "Live secure-field HUD, \u2318\u21e7I overlay & 1Password sync",
+          "leadingIcon": "touchid",
+          "leadingText": "Immurok",
+          "trailingIcon": "",
+          "trailingText": "Ready",
+          "hoverDetailValue": "Fingerprint Prompt \u2022 \u2318\u21e7I Capture \u2022 1Password Sync",
+          "isVideo": false
+        }
+      ]
     }
   ],
-  "revision": 19,
+  "revision": 20,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
