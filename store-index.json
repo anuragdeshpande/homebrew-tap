@@ -940,7 +940,7 @@
       "id": "com.archipelago.macropad",
       "name": "MacroPad",
       "subtitle": "Open-source controller for Bluetooth LE & USB HID macropads and dials",
-      "description": "Replace opaque vendor drivers with an open-source, cross-platform controller for XP-Pen ACK05, Elgato Stream Deck, and any learnable USB HID or Bluetooth LE macropad. Features simultaneous multi-device support with collapsed per-device sub-panels, interactive Learn Mode packet diffing with zero-gap auditing, multi-layer banks (G1-G4), switchable dial modes, tap/hold thresholds, per-app profiles, visual pad editor, and native Live Activities.",
+      "description": "Replace opaque vendor drivers with an open-source, cross-platform controller for XP-Pen ACK05, Elgato Stream Deck, unlimited software-only Virtual Pads, and any learnable USB HID or Bluetooth LE macropad. Features interactive Learn Mode packet diffing with zero-gap auditing, paginated & nested macro-folders with enforced Back navigation, configurable 4-edge overlay names, switchable dial modes, tap/hold thresholds, per-app profiles with Dock Widget key previews, custom icon library (SF Symbols, Nucleo, Bootstrap, Material, Font Awesome, SVG/PNG), and native Live Activities.",
       "developer": "Archipelago",
       "category": "Productivity",
       "licenseSPDX": "AGPL-3.0-or-later",
@@ -954,13 +954,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 2188312,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.2.0/macropad-0.2.0.tar.gz",
+      "sizeBytes": 2702063,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.4.0/macropad-0.4.0.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.2.0/macropad-0.2.0.tar.gz",
-          "sizeBytes": 2188312,
-          "sha256": "e95f700741853c20211ee4f8e74e2d942baad94575671f8b37b71ed63343aba4"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.4.0/macropad-0.4.0.tar.gz",
+          "sizeBytes": 2702063,
+          "sha256": "677145111979c2a5174e52f6ae3945ffb044dcd3847858995a659c279c7f56b7"
         }
       },
       "dependencies": [],
@@ -968,13 +968,13 @@
         "artifactID": "com.archipelago.macropad",
         "version": {
           "major": 0,
-          "minor": 2
+          "minor": 4
         },
         "channel": "stable",
-        "artifactSHA256": "e95f700741853c20211ee4f8e74e2d942baad94575671f8b37b71ed63343aba4",
+        "artifactSHA256": "677145111979c2a5174e52f6ae3945ffb044dcd3847858995a659c279c7f56b7",
         "trust": {
           "artifactID": "com.archipelago.macropad",
-          "artifactSHA256": "e95f700741853c20211ee4f8e74e2d942baad94575671f8b37b71ed63343aba4",
+          "artifactSHA256": "677145111979c2a5174e52f6ae3945ffb044dcd3847858995a659c279c7f56b7",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1026,8 +1026,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.2.0",
+          "version": "0.4.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Paginated & nested macro-folders with horizontal Prev/Next scrolling, parent-page stack memory, and mandatory Back key enforcement.",
+            "Unlimited software-only Virtual Pads (3x3, 4x3, 5x3, 5x4) with Radial Ring triggers, optional global hotkeys, and 4-edge always-visible overlay names.",
+            "Per-key custom icons powered by Archipelago's icon library (SF Symbols, Nucleo Free & Keychain-licensed packs, Bootstrap, Material, Font Awesome, custom SVG/PNG)."
+          ]
+        },
+        {
+          "version": "0.2.0",
+          "dateLabel": "Previous",
           "changes": [
             "Concurrent multi-device support with collapsed per-device configuration sub-panels, clean unassigned defaults, standalone Elgato Stream Deck MK.2 Baseline JPEG + Reset/Wake driver (no vendor app required), and Dock Widget removal."
           ]
@@ -1243,7 +1252,7 @@
       ]
     }
   ],
-  "revision": 30,
+  "revision": 31,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
