@@ -1072,13 +1072,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 2532935,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.3.2/immurok-0.3.2.tar.gz",
+      "sizeBytes": 2534310,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.3.3/immurok-0.3.3.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.3.2/immurok-0.3.2.tar.gz",
-          "sizeBytes": 2532935,
-          "sha256": "3144e4c02cdfb819b62642c26ff021468f17bd256c69339584e1907a4d186240"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.3.3/immurok-0.3.3.tar.gz",
+          "sizeBytes": 2534310,
+          "sha256": "afc0d6af503b39258188caf2e8afed3a81ffd607ebbe330f3f76f130e8dd5cce"
         }
       },
       "dependencies": [],
@@ -1089,10 +1089,10 @@
           "minor": 3
         },
         "channel": "stable",
-        "artifactSHA256": "3144e4c02cdfb819b62642c26ff021468f17bd256c69339584e1907a4d186240",
+        "artifactSHA256": "afc0d6af503b39258188caf2e8afed3a81ffd607ebbe330f3f76f130e8dd5cce",
         "trust": {
           "artifactID": "com.archipelago.immurok",
-          "artifactSHA256": "3144e4c02cdfb819b62642c26ff021468f17bd256c69339584e1907a4d186240",
+          "artifactSHA256": "afc0d6af503b39258188caf2e8afed3a81ffd607ebbe330f3f76f130e8dd5cce",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1138,8 +1138,16 @@
       },
       "versionHistory": [
         {
-          "version": "0.3.2",
+          "version": "0.3.3",
           "dateLabel": "Latest",
+          "changes": [
+            "Moved rule save status into the top Enable header pill and renamed Step 3 to After Filling Password.",
+            "Shortened biometric Live Activity prompts and status messages for multi-line display with animated Touch ID progress (archipelago-sdk v0.2.5)."
+          ]
+        },
+        {
+          "version": "0.3.2",
+          "dateLabel": "Previous",
           "changes": [
             "Added Apple Keychain Access (com.apple.SecurityAgent) autofill rule under the Apple group with inherited password support.",
             "Custom app and browser-extension subgroups now display their real macOS app icon instead of a puzzle placeholder, and Delete Rule moved to a dedicated Danger Zone section outside the setup timeline.",
@@ -1235,7 +1243,7 @@
       ]
     }
   ],
-  "revision": 29,
+  "revision": 30,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
