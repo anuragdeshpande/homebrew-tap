@@ -17,6 +17,7 @@ public struct ExtensionKeyMapOverlaySpec: Codable, Equatable, Sendable {
     public let physicalWidthMM: Double?
     public let physicalHeightMM: Double?
     public let popoverEdge: String?
+    public let titlePlacement: String?
 
     enum CodingKeys: String, CodingKey {
         case id, title, subtitle, breadcrumb, placement, pinned
@@ -36,6 +37,8 @@ public struct ExtensionKeyMapOverlaySpec: Codable, Equatable, Sendable {
         case camelPhysicalHeightMM = "physicalHeightMM"
         case popoverEdge = "popover_edge"
         case camelPopoverEdge = "popoverEdge"
+        case titlePlacement = "title_placement"
+        case camelTitlePlacement = "titlePlacement"
     }
 
     public init(
@@ -52,7 +55,8 @@ public struct ExtensionKeyMapOverlaySpec: Codable, Equatable, Sendable {
         pinned: Bool = false,
         physicalWidthMM: Double? = nil,
         physicalHeightMM: Double? = nil,
-        popoverEdge: String? = nil
+        popoverEdge: String? = nil,
+        titlePlacement: String? = nil
     ) {
         self.id = id
         self.title = title
@@ -68,6 +72,7 @@ public struct ExtensionKeyMapOverlaySpec: Codable, Equatable, Sendable {
         self.physicalWidthMM = physicalWidthMM
         self.physicalHeightMM = physicalHeightMM
         self.popoverEdge = popoverEdge
+        self.titlePlacement = titlePlacement
     }
 
     public init(from decoder: Decoder) throws {
@@ -98,6 +103,8 @@ public struct ExtensionKeyMapOverlaySpec: Codable, Equatable, Sendable {
             ?? c.decodeIfPresent(Double.self, forKey: .camelPhysicalHeightMM)
         popoverEdge = try c.decodeIfPresent(String.self, forKey: .popoverEdge)
             ?? c.decodeIfPresent(String.self, forKey: .camelPopoverEdge)
+        titlePlacement = try c.decodeIfPresent(String.self, forKey: .titlePlacement)
+            ?? c.decodeIfPresent(String.self, forKey: .camelTitlePlacement)
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -116,6 +123,7 @@ public struct ExtensionKeyMapOverlaySpec: Codable, Equatable, Sendable {
         try c.encodeIfPresent(physicalWidthMM, forKey: .physicalWidthMM)
         try c.encodeIfPresent(physicalHeightMM, forKey: .physicalHeightMM)
         try c.encodeIfPresent(popoverEdge, forKey: .popoverEdge)
+        try c.encodeIfPresent(titlePlacement, forKey: .titlePlacement)
     }
 }
 

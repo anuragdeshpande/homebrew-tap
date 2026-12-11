@@ -630,6 +630,15 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
     case interactiveKeyMap(id: String, payload: ExtensionSDUIKeyMapPayload)
     case surfaceAppearance(id: String, surfaceKey: String, surfaceTitle: String, headerTitle: String?)
     case credentialPicker(id: String, payload: ExtensionSDUICredentialPickerPayload)
+    case iconPicker(
+        id: String,
+        label: String,
+        subtitle: String?,
+        selectedIcon: String?,
+        placeholder: String?,
+        actionId: String,
+        isDisabled: Bool = false
+    )
 
     public var id: String {
         switch self {
@@ -687,6 +696,7 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         case .interactiveKeyMap(let id, _): return id
         case .surfaceAppearance(let id, _, _, _): return id
         case .credentialPicker(let id, _): return id
+        case .iconPicker(let id, _, _, _, _, _, _): return id
         }
     }
 }

@@ -265,6 +265,14 @@ private extension ExtensionSDUINode {
             try c.encode(actionId, forKey: .actionId)
             try c.encode(allowedExtensions, forKey: .allowedExtensions)
             try c.encode(selectDirectories, forKey: .selectDirectories)
+        case .iconPicker(_, let label, let subtitle, let selectedIcon, let placeholder, let actionId, let isDisabled):
+            try c.encode("icon_picker", forKey: .type)
+            try c.encode(label, forKey: .label)
+            try c.encodeIfPresent(subtitle, forKey: .subtitle)
+            try c.encodeIfPresent(selectedIcon, forKey: .selectedIcon)
+            try c.encodeIfPresent(placeholder, forKey: .placeholder)
+            try c.encode(actionId, forKey: .actionId)
+            if isDisabled { try c.encode(isDisabled, forKey: .isDisabled) }
         case .buttonGroup(_, let buttons, let spacing, let alignment):
             try c.encode("button_group", forKey: .type)
             try c.encode(buttons, forKey: .buttons)

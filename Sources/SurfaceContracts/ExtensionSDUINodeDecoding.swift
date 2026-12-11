@@ -63,6 +63,7 @@ internal enum ExtensionSDUINodeCodingKey: String, CodingKey {
     case surfaceKey = "surface_key", camelSurfaceKey = "surfaceKey"
     case surfaceTitle = "surface_title", camelSurfaceTitle = "surfaceTitle"
     case headerTitle = "header_title", camelHeaderTitle = "headerTitle"
+    case selectedIcon = "selected_icon", camelSelectedIcon = "selectedIcon"
 }
 
 extension ExtensionSDUINode: Decodable {
@@ -429,6 +430,15 @@ private extension ExtensionSDUINode {
             let allowedExtensions = try c.decodeIfPresent([String].self, forKey: .allowedExtensions) ?? []
             let selectDirectories = try c.decodeIfPresent(Bool.self, forKey: .selectDirectories) ?? false
             return .filePicker(id: id, label: label, subtitle: subtitle, path: path, placeholder: placeholder, actionId: actionId, allowedExtensions: allowedExtensions, selectDirectories: selectDirectories)
+
+        case "icon_picker", "iconPicker":
+            let label = try c.decodeIfPresent(String.self, forKey: .label) ?? ""
+            let subtitle = try decodeOptionalString(c, .subtitle, .subtitle)
+            let selectedIcon = try decodeOptionalString(c, .selectedIcon, .camelSelectedIcon)
+            let placeholder = try c.decodeIfPresent(String.self, forKey: .placeholder)
+            let actionId = try decodeOptionalString(c, .actionId, .camelActionId) ?? id
+            let isDisabled = try decodeBool(c, .isDisabled, .camelIsDisabled, default: false)
+            return .iconPicker(id: id, label: label, subtitle: subtitle, selectedIcon: selectedIcon, placeholder: placeholder, actionId: actionId, isDisabled: isDisabled)
 
         case "button_group", "buttonGroup":
             let buttons = try c.decodeIfPresent([ExtensionSDUIButtonItem].self, forKey: .buttons) ?? []

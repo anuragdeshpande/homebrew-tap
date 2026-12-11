@@ -57,6 +57,7 @@ public extension ExtensionSDUINode {
         case .interactiveKeyMap: return "interactive_key_map"
         case .surfaceAppearance: return "surface_appearance"
         case .credentialPicker: return "credential_picker"
+        case .iconPicker: return "icon_picker"
         }
     }
 
@@ -129,6 +130,7 @@ public extension ExtensionSDUINode {
              .chipSelector(_, _, _, _, _, let actionId),
              .colorPicker(_, _, _, let actionId, _),
              .filePicker(_, _, _, _, _, let actionId, _, _),
+             .iconPicker(_, _, _, _, _, let actionId, _),
              .aiProviderPicker(_, _, _, _, _, _, _, let actionId):
             return actionId
         case .slider(_, _, _, _, _, let actionId),
