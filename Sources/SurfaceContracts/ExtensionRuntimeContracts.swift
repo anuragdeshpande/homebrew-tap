@@ -5,6 +5,8 @@ public enum ExtensionHostEventKind: String, Codable, Hashable, CaseIterable, Sen
     case modifierFlags = "modifier_flags"
     case focusedTextInput = "focused_text_input"
     case keyShortcut = "key_shortcut"
+    case frontmostApp = "frontmost_app"
+    case secureFieldFocus = "secure_field_focus"
 
     public init(from decoder: Decoder) throws {
         let raw = try decoder.singleValueContainer().decode(String.self)
@@ -15,6 +17,10 @@ public enum ExtensionHostEventKind: String, Codable, Hashable, CaseIterable, Sen
             self = .focusedTextInput
         case "key_shortcut", "keyShortcut":
             self = .keyShortcut
+        case "frontmost_app", "frontmostApp":
+            self = .frontmostApp
+        case "secure_field_focus", "secureFieldFocus":
+            self = .secureFieldFocus
         default:
             throw DecodingError.dataCorrupted(
                 DecodingError.Context(codingPath: decoder.codingPath, debugDescription: "Unknown host event kind: \(raw)")

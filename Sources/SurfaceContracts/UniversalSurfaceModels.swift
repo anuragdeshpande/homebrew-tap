@@ -49,6 +49,7 @@ public enum ArchipelagoSurfaceThemeTarget: String, Codable, CaseIterable, Sendab
     case voiceTranscribe = "voiceTranscribe"
     case dockWidget = "dockWidget"
     case dockPreview = "dockPreview"
+    case extensionSurface = "extensionSurface"
 
     public var title: String {
         switch self {
@@ -58,6 +59,7 @@ public enum ArchipelagoSurfaceThemeTarget: String, Codable, CaseIterable, Sendab
         case .voiceTranscribe: return "Voice Transcription Bubble"
         case .dockWidget: return "Dock Widget"
         case .dockPreview: return "Dock Preview"
+        case .extensionSurface: return "Extension Surface"
         }
     }
 }
@@ -1253,7 +1255,8 @@ public struct UniversalSurfaceSnapshot: Codable, Equatable, Sendable {
         hasPhysicalNotch: Bool = false
     ) -> SurfaceGlassProfile {
         let resolvedStyle = surfaceStyle ?? self.surfaceStyle
-        if target == .dockWidget, let widgetId, !widgetId.isEmpty,
+        if (target == .dockWidget || target == .extensionSurface),
+           let widgetId, !widgetId.isEmpty,
            let widgetProfile = dockWidgetGlassOverrides[widgetId] {
             return widgetProfile
         }

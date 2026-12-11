@@ -77,7 +77,7 @@ private extension ExtensionSDUINode {
             try c.encodeIfPresent(subtitle, forKey: .subtitle)
             try c.encodeIfPresent(footer, forKey: .footer)
             try c.encode(children, forKey: .children)
-        case .extensionHeader(_, let title, let subtitle, let iconName, let tintColor, let isEnabled, let actionId, let perms):
+        case .extensionHeader(_, let title, let subtitle, let iconName, let tintColor, let isEnabled, let actionId, let perms, let statusText, let statusTone):
             try c.encode("extension_header", forKey: .type)
             try c.encode(title, forKey: .title)
             try c.encode(subtitle, forKey: .subtitle)
@@ -86,6 +86,8 @@ private extension ExtensionSDUINode {
             try c.encode(isEnabled, forKey: .isEnabled)
             try c.encode(actionId, forKey: .actionId)
             try c.encode(perms, forKey: .requiredPermissions)
+            try c.encodeIfPresent(statusText, forKey: .statusText)
+            try c.encodeIfPresent(statusTone, forKey: .statusTone)
         case .disclosureGroup(_, let title, let subtitle, let icon, let tintColor, let badgeText, let isExpanded, let toggleValue, let toggleActionId, let actionId, let children):
             try c.encode("disclosure_group", forKey: .type)
             try c.encode(title, forKey: .title)
@@ -377,6 +379,17 @@ private extension ExtensionSDUINode {
             try c.encode(payload, forKey: .payload)
         case .phoneControlCenter(_, let payload):
             try c.encode("phone_control_center", forKey: .type)
+            try c.encode(payload, forKey: .payload)
+        case .interactiveKeyMap(_, let payload):
+            try c.encode("interactive_key_map", forKey: .type)
+            try c.encode(payload, forKey: .payload)
+        case .surfaceAppearance(_, let surfaceKey, let surfaceTitle, let headerTitle):
+            try c.encode("surface_appearance", forKey: .type)
+            try c.encode(surfaceKey, forKey: .surfaceKey)
+            try c.encode(surfaceTitle, forKey: .surfaceTitle)
+            try c.encodeIfPresent(headerTitle, forKey: .headerTitle)
+        case .credentialPicker(_, let payload):
+            try c.encode("credential_picker", forKey: .type)
             try c.encode(payload, forKey: .payload)
         default:
             break

@@ -149,9 +149,34 @@ public enum ArchipelagoWhatsNewPreviewKind: String, Codable, Equatable, Sendable
     case notification
     case radialRing
     case dockPreview
+    case dockWidget
     case selectionHUD
+    case caretTonePill
+    case voiceWaveform
+    case menuBarVisualizer
     case permissions
     case localAI
+}
+
+/// Visual rendering recipe for a hybrid Bento tile (clean-room synthesis of BentoKit + PreviewKit).
+public enum ArchipelagoBentoTileRecipe: String, Codable, Equatable, Sendable, CaseIterable {
+    case livePeek
+    case liveFloat
+    case tilt3D
+    case keycaps
+    case glyphRow
+    case glassHero
+    case proceduralBackdrop
+    case minimalCard
+}
+
+/// Lightweight procedural canvas accent behind focal Bento tiles (capped to preserve visual restraint).
+public enum ArchipelagoBentoBackdropKind: String, Codable, Equatable, Sendable, CaseIterable {
+    case none
+    case radialTicks
+    case sonicArcs
+    case dotMatrix
+    case studioSpotlight
 }
 
 /// Distinguishes required core system authorizations from optional feature authorizations.
@@ -170,6 +195,10 @@ public struct ArchipelagoWhatsNewHighlight: Codable, Equatable, Sendable, Identi
     public let detailDescription: String
     public let bulletPoints: [String]
     public let previewKind: ArchipelagoWhatsNewPreviewKind?
+    public let sourceVersion: String?
+    public let bentoRecipe: ArchipelagoBentoTileRecipe?
+    public let keycaps: [String]?
+    public let glyphIcons: [String]?
 
     public init(
         id: String,
@@ -179,7 +208,11 @@ public struct ArchipelagoWhatsNewHighlight: Codable, Equatable, Sendable, Identi
         badge: String? = nil,
         detailDescription: String = "",
         bulletPoints: [String] = [],
-        previewKind: ArchipelagoWhatsNewPreviewKind? = nil
+        previewKind: ArchipelagoWhatsNewPreviewKind? = nil,
+        sourceVersion: String? = nil,
+        bentoRecipe: ArchipelagoBentoTileRecipe? = nil,
+        keycaps: [String]? = nil,
+        glyphIcons: [String]? = nil
     ) {
         self.id = id
         self.iconName = iconName
@@ -189,6 +222,26 @@ public struct ArchipelagoWhatsNewHighlight: Codable, Equatable, Sendable, Identi
         self.detailDescription = detailDescription
         self.bulletPoints = bulletPoints
         self.previewKind = previewKind
+        self.sourceVersion = sourceVersion
+        self.bentoRecipe = bentoRecipe
+        self.keycaps = keycaps
+        self.glyphIcons = glyphIcons
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        iconName = try container.decode(String.self, forKey: .iconName)
+        title = try container.decode(String.self, forKey: .title)
+        subtitle = try container.decode(String.self, forKey: .subtitle)
+        badge = try container.decodeIfPresent(String.self, forKey: .badge)
+        detailDescription = try container.decodeIfPresent(String.self, forKey: .detailDescription) ?? ""
+        bulletPoints = try container.decodeIfPresent([String].self, forKey: .bulletPoints) ?? []
+        previewKind = try container.decodeIfPresent(ArchipelagoWhatsNewPreviewKind.self, forKey: .previewKind)
+        sourceVersion = try container.decodeIfPresent(String.self, forKey: .sourceVersion)
+        bentoRecipe = try container.decodeIfPresent(ArchipelagoBentoTileRecipe.self, forKey: .bentoRecipe)
+        keycaps = try container.decodeIfPresent([String].self, forKey: .keycaps)
+        glyphIcons = try container.decodeIfPresent([String].self, forKey: .glyphIcons)
     }
 }
 
@@ -225,6 +278,8 @@ public struct ArchipelagoWhatsNewRelease: Codable, Equatable, Sendable, Identifi
     public let summary: String
     public let highlights: [ArchipelagoWhatsNewHighlight]
     public let sections: [ArchipelagoWhatsNewCategorySection]
+    public let fromVersion: String?
+    public let includedVersions: [String]
 
     public init(
         version: String,
@@ -233,7 +288,9 @@ public struct ArchipelagoWhatsNewRelease: Codable, Equatable, Sendable, Identifi
         publishedAt: String? = nil,
         summary: String,
         highlights: [ArchipelagoWhatsNewHighlight],
-        sections: [ArchipelagoWhatsNewCategorySection]
+        sections: [ArchipelagoWhatsNewCategorySection],
+        fromVersion: String? = nil,
+        includedVersions: [String] = []
     ) {
         self.version = version
         self.build = build
@@ -242,6 +299,21 @@ public struct ArchipelagoWhatsNewRelease: Codable, Equatable, Sendable, Identifi
         self.summary = summary
         self.highlights = highlights
         self.sections = sections
+        self.fromVersion = fromVersion
+        self.includedVersions = includedVersions
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        version = try container.decode(String.self, forKey: .version)
+        build = try container.decode(String.self, forKey: .build)
+        title = try container.decode(String.self, forKey: .title)
+        publishedAt = try container.decodeIfPresent(String.self, forKey: .publishedAt)
+        summary = try container.decode(String.self, forKey: .summary)
+        highlights = try container.decode([ArchipelagoWhatsNewHighlight].self, forKey: .highlights)
+        sections = try container.decode([ArchipelagoWhatsNewCategorySection].self, forKey: .sections)
+        fromVersion = try container.decodeIfPresent(String.self, forKey: .fromVersion)
+        includedVersions = try container.decodeIfPresent([String].self, forKey: .includedVersions) ?? []
     }
 }
 

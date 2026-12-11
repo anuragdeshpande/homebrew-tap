@@ -99,6 +99,27 @@ public struct StoreCuratedPreviewScene: Codable, Equatable, Identifiable, Sendab
     public let sliderProgress: Double?
     public let customMediaURL: String?
     public let isVideo: Bool
+    public let surfaceKind: PreviewSurfaceKind
+    public let widgetKey: String?
+    public let surfaceStyleOverride: String?
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case title
+        case subtitle
+        case leadingIcon
+        case leadingText
+        case trailingText
+        case trailingIcon
+        case hoverDetailValue
+        case hoverDetail
+        case sliderProgress
+        case customMediaURL
+        case isVideo
+        case surfaceKind
+        case widgetKey
+        case surfaceStyleOverride
+    }
 
     public init(
         id: String,
@@ -111,7 +132,10 @@ public struct StoreCuratedPreviewScene: Codable, Equatable, Identifiable, Sendab
         hoverDetailValue: String = "",
         sliderProgress: Double? = nil,
         customMediaURL: String? = nil,
-        isVideo: Bool = false
+        isVideo: Bool = false,
+        surfaceKind: PreviewSurfaceKind = .notification,
+        widgetKey: String? = nil,
+        surfaceStyleOverride: String? = nil
     ) {
         self.id = id
         self.title = title
@@ -124,6 +148,47 @@ public struct StoreCuratedPreviewScene: Codable, Equatable, Identifiable, Sendab
         self.sliderProgress = sliderProgress
         self.customMediaURL = customMediaURL
         self.isVideo = isVideo
+        self.surfaceKind = surfaceKind
+        self.widgetKey = widgetKey
+        self.surfaceStyleOverride = surfaceStyleOverride
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        title = try container.decode(String.self, forKey: .title)
+        subtitle = try container.decode(String.self, forKey: .subtitle)
+        leadingIcon = try container.decodeIfPresent(String.self, forKey: .leadingIcon) ?? "sparkles"
+        leadingText = try container.decodeIfPresent(String.self, forKey: .leadingText) ?? ""
+        trailingText = try container.decodeIfPresent(String.self, forKey: .trailingText) ?? ""
+        trailingIcon = try container.decodeIfPresent(String.self, forKey: .trailingIcon) ?? ""
+        let explicitHover = try container.decodeIfPresent(String.self, forKey: .hoverDetailValue)
+        let rustHover = try container.decodeIfPresent(String.self, forKey: .hoverDetail)
+        hoverDetailValue = explicitHover ?? rustHover ?? ""
+        sliderProgress = try container.decodeIfPresent(Double.self, forKey: .sliderProgress)
+        customMediaURL = try container.decodeIfPresent(String.self, forKey: .customMediaURL)
+        isVideo = try container.decodeIfPresent(Bool.self, forKey: .isVideo) ?? false
+        surfaceKind = try container.decodeIfPresent(PreviewSurfaceKind.self, forKey: .surfaceKind) ?? .notification
+        widgetKey = try container.decodeIfPresent(String.self, forKey: .widgetKey)
+        surfaceStyleOverride = try container.decodeIfPresent(String.self, forKey: .surfaceStyleOverride)
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(id, forKey: .id)
+        try container.encode(title, forKey: .title)
+        try container.encode(subtitle, forKey: .subtitle)
+        try container.encode(leadingIcon, forKey: .leadingIcon)
+        try container.encode(leadingText, forKey: .leadingText)
+        try container.encode(trailingText, forKey: .trailingText)
+        try container.encode(trailingIcon, forKey: .trailingIcon)
+        try container.encode(hoverDetailValue, forKey: .hoverDetailValue)
+        try container.encodeIfPresent(sliderProgress, forKey: .sliderProgress)
+        try container.encodeIfPresent(customMediaURL, forKey: .customMediaURL)
+        try container.encode(isVideo, forKey: .isVideo)
+        try container.encode(surfaceKind, forKey: .surfaceKind)
+        try container.encodeIfPresent(widgetKey, forKey: .widgetKey)
+        try container.encodeIfPresent(surfaceStyleOverride, forKey: .surfaceStyleOverride)
     }
 }
 
@@ -257,6 +322,66 @@ public struct StoreCuratedExtensionEntry: Codable, Equatable, Sendable {
         privacyAndAttributions = try container.decode(StoreCuratedPrivacyAndAttributions.self, forKey: .privacyAndAttributions)
         versionHistory = try container.decodeIfPresent([StoreCuratedVersionEntry].self, forKey: .versionHistory) ?? []
         previewScenes = try container.decodeIfPresent([StoreCuratedPreviewScene].self, forKey: .previewScenes) ?? []
+    }
+
+    /// Backfills newer PreviewKit v2 `surfaceKind`, `widgetKey`, and companion `dockWidget` scenes
+    /// when loading an older remote `store-index.json` that predates those schema fields.
+    public func enrichedWithPreviewMetadata(from seed: StoreCuratedExtensionEntry?) -> StoreCuratedExtensionEntry {
+        guard let seed else { return self }
+        let seedById = Dictionary(uniqueKeysWithValues: seed.previewScenes.map { ($0.id, $0) })
+        var mergedScenes: [StoreCuratedPreviewScene] = previewScenes.map { scene in
+            guard let seedScene = seedById[scene.id] else { return scene }
+            let resolvedKind = (scene.surfaceKind == .notification && seedScene.surfaceKind != .notification)
+                ? seedScene.surfaceKind
+                : scene.surfaceKind
+            let resolvedWidget = scene.widgetKey ?? seedScene.widgetKey
+            let resolvedStyle = scene.surfaceStyleOverride ?? seedScene.surfaceStyleOverride
+            guard resolvedKind != scene.surfaceKind || resolvedWidget != scene.widgetKey || resolvedStyle != scene.surfaceStyleOverride else {
+                return scene
+            }
+            return StoreCuratedPreviewScene(
+                id: scene.id,
+                title: scene.title,
+                subtitle: scene.subtitle,
+                leadingIcon: scene.leadingIcon,
+                leadingText: scene.leadingText,
+                trailingText: scene.trailingText,
+                trailingIcon: scene.trailingIcon,
+                hoverDetailValue: scene.hoverDetailValue,
+                sliderProgress: scene.sliderProgress,
+                customMediaURL: scene.customMediaURL,
+                isVideo: scene.isVideo,
+                surfaceKind: resolvedKind,
+                widgetKey: resolvedWidget,
+                surfaceStyleOverride: resolvedStyle
+            )
+        }
+        let existingIds = Set(mergedScenes.map(\.id))
+        for seedScene in seed.previewScenes where !existingIds.contains(seedScene.id) {
+            mergedScenes.append(seedScene)
+        }
+        guard mergedScenes != previewScenes else { return self }
+        return StoreCuratedExtensionEntry(
+            id: id,
+            name: name,
+            subtitle: subtitle,
+            description: description,
+            developer: developer,
+            category: category,
+            licenseSPDX: licenseSPDX,
+            pricingTier: pricingTier,
+            platforms: platforms,
+            supportedSurfaces: supportedSurfaces,
+            sizeBytes: sizeBytes,
+            artifactURL: artifactURL,
+            platformArtifacts: platformArtifacts,
+            dependencies: dependencies,
+            catalogEntry: catalogEntry,
+            usageFacts: usageFacts,
+            privacyAndAttributions: privacyAndAttributions,
+            versionHistory: versionHistory,
+            previewScenes: mergedScenes
+        )
     }
 }
 

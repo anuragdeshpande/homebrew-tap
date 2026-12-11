@@ -77,6 +77,7 @@ public struct ExtensionSDUIPickerOption: Codable, Equatable, Identifiable, Senda
     public let icon: String?
     public let badge: String?
     public let isDisabled: Bool
+    public let children: [ExtensionSDUIPickerOption]
 
     enum CodingKeys: String, CodingKey {
         case id
@@ -86,6 +87,7 @@ public struct ExtensionSDUIPickerOption: Codable, Equatable, Identifiable, Senda
         case icon
         case badge
         case isDisabled = "is_disabled"
+        case children
     }
 
     public init(
@@ -94,7 +96,8 @@ public struct ExtensionSDUIPickerOption: Codable, Equatable, Identifiable, Senda
         subtitle: String? = nil,
         icon: String? = nil,
         badge: String? = nil,
-        isDisabled: Bool = false
+        isDisabled: Bool = false,
+        children: [ExtensionSDUIPickerOption] = []
     ) {
         self.id = id
         self.title = title
@@ -102,6 +105,7 @@ public struct ExtensionSDUIPickerOption: Codable, Equatable, Identifiable, Senda
         self.icon = icon
         self.badge = badge
         self.isDisabled = isDisabled
+        self.children = children
     }
 
     public init(from decoder: Decoder) throws {
@@ -116,6 +120,7 @@ public struct ExtensionSDUIPickerOption: Codable, Equatable, Identifiable, Senda
         self.icon = try container.decodeIfPresent(String.self, forKey: .icon)
         self.badge = try container.decodeIfPresent(String.self, forKey: .badge)
         self.isDisabled = try container.decodeIfPresent(Bool.self, forKey: .isDisabled) ?? false
+        self.children = try container.decodeIfPresent([ExtensionSDUIPickerOption].self, forKey: .children) ?? []
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -127,6 +132,9 @@ public struct ExtensionSDUIPickerOption: Codable, Equatable, Identifiable, Senda
         try container.encodeIfPresent(badge, forKey: .badge)
         if isDisabled {
             try container.encode(isDisabled, forKey: .isDisabled)
+        }
+        if !children.isEmpty {
+            try container.encode(children, forKey: .children)
         }
     }
 }
@@ -373,7 +381,9 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         tintColor: String,
         isEnabled: Bool,
         actionId: String,
-        requiredPermissions: [ExtensionSDUIPermissionItem]
+        requiredPermissions: [ExtensionSDUIPermissionItem],
+        statusText: String? = nil,
+        statusTone: ExtensionSDUITone? = nil
     )
     case disclosureGroup(
         id: String,
@@ -617,6 +627,9 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
     case mediaPlayer(id: String, payload: ExtensionSDUIMediaPlayerPayload)
     case fileBrowser(id: String, payload: ExtensionSDUIFileBrowserPayload)
     case phoneControlCenter(id: String, payload: ExtensionSDUIPhoneControlCenterPayload)
+    case interactiveKeyMap(id: String, payload: ExtensionSDUIKeyMapPayload)
+    case surfaceAppearance(id: String, surfaceKey: String, surfaceTitle: String, headerTitle: String?)
+    case credentialPicker(id: String, payload: ExtensionSDUICredentialPickerPayload)
 
     public var id: String {
         switch self {
@@ -628,7 +641,7 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         case .form(let id, _, _, _, _): return id
         case .waveform(let id, _, _, _, _, _, _): return id
         case .section(let id, _, _, _, _): return id
-        case .extensionHeader(let id, _, _, _, _, _, _, _): return id
+        case .extensionHeader(let id, _, _, _, _, _, _, _, _, _): return id
         case .disclosureGroup(let id, _, _, _, _, _, _, _, _, _, _): return id
         case .callout(let id, _, _, _, _, _, _): return id
         case .divider(let id, _): return id
@@ -671,6 +684,9 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         case .mediaPlayer(let id, _): return id
         case .fileBrowser(let id, _): return id
         case .phoneControlCenter(let id, _): return id
+        case .interactiveKeyMap(let id, _): return id
+        case .surfaceAppearance(let id, _, _, _): return id
+        case .credentialPicker(let id, _): return id
         }
     }
 }

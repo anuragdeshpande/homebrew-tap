@@ -40,9 +40,10 @@ public struct ExtensionSDUITimelineItem: Codable, Equatable, Identifiable, Senda
     public let badgeText: String?
     public let badgeTone: ExtensionSDUITone?
     public let actionId: String?
+    public let children: [ExtensionSDUINode]
 
     enum CodingKeys: String, CodingKey {
-        case id, title, subtitle, status
+        case id, title, subtitle, status, children
         case durationText = "duration_text", camelDurationText = "durationText"
         case badgeText = "badge_text", camelBadgeText = "badgeText"
         case badgeTone = "badge_tone", camelBadgeTone = "badgeTone"
@@ -57,7 +58,8 @@ public struct ExtensionSDUITimelineItem: Codable, Equatable, Identifiable, Senda
         durationText: String? = nil,
         badgeText: String? = nil,
         badgeTone: ExtensionSDUITone? = nil,
-        actionId: String? = nil
+        actionId: String? = nil,
+        children: [ExtensionSDUINode] = []
     ) {
         self.id = id
         self.title = title
@@ -67,6 +69,7 @@ public struct ExtensionSDUITimelineItem: Codable, Equatable, Identifiable, Senda
         self.badgeText = badgeText
         self.badgeTone = badgeTone
         self.actionId = actionId
+        self.children = children
     }
 
     public init(from decoder: Decoder) throws {
@@ -83,6 +86,7 @@ public struct ExtensionSDUITimelineItem: Codable, Equatable, Identifiable, Senda
             ?? c.decodeIfPresent(ExtensionSDUITone.self, forKey: .camelBadgeTone)
         self.actionId = try c.decodeIfPresent(String.self, forKey: .actionId)
             ?? c.decodeIfPresent(String.self, forKey: .camelActionId)
+        self.children = try c.decodeIfPresent([ExtensionSDUINode].self, forKey: .children) ?? []
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -95,6 +99,9 @@ public struct ExtensionSDUITimelineItem: Codable, Equatable, Identifiable, Senda
         try c.encodeIfPresent(badgeText, forKey: .badgeText)
         try c.encodeIfPresent(badgeTone, forKey: .badgeTone)
         try c.encodeIfPresent(actionId, forKey: .actionId)
+        if !children.isEmpty {
+            try c.encode(children, forKey: .children)
+        }
     }
 }
 

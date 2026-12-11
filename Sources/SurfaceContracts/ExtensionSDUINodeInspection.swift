@@ -54,6 +54,9 @@ public extension ExtensionSDUINode {
         case .mediaPlayer: return "media_player"
         case .fileBrowser: return "file_browser"
         case .phoneControlCenter: return "phone_control_center"
+        case .interactiveKeyMap: return "interactive_key_map"
+        case .surfaceAppearance: return "surface_appearance"
+        case .credentialPicker: return "credential_picker"
         }
     }
 
@@ -76,6 +79,10 @@ public extension ExtensionSDUINode {
             return destinationNodes
         case .segmentedControl(_, _, _, _, let options, _, _, _, _):
             return options.flatMap { $0.popoverNodes ?? [] }
+        case .timelineList(_, let items):
+            return items.flatMap(\.children)
+        case .interactiveKeyMap(_, let payload):
+            return payload.controls.flatMap { ($0.popoverTabs ?? []).flatMap(\.nodes) }
         default:
             return []
         }
@@ -111,7 +118,7 @@ public extension ExtensionSDUINode {
     var actionIdentifier: String? {
         switch self {
         case .button(_, _, _, let actionId, _, _, _),
-             .extensionHeader(_, _, _, _, _, _, let actionId, _),
+             .extensionHeader(_, _, _, _, _, _, let actionId, _, _, _),
              .toggle(_, _, _, _, _, let actionId, _, _),
              .segmentedControl(_, _, _, _, _, let actionId, _, _, _),
              .picker(_, _, _, _, _, _, _, let actionId, _, _),
@@ -133,6 +140,8 @@ public extension ExtensionSDUINode {
             return submitActionId
         case .dockSurfaceLayout(_, _, _, _, _, _, let loadMoreActionId, _):
             return loadMoreActionId
+        case .credentialPicker(_, let payload):
+            return payload.selectActionId
         default:
             return nil
         }

@@ -18,6 +18,8 @@ internal enum ExtensionSDUINodeCodingKey: String, CodingKey {
     case isEnabled = "is_enabled", camelIsEnabled = "isEnabled"
     case requiredPermissions = "required_permissions", camelRequiredPermissions = "requiredPermissions"
     case badgeText = "badge_text", camelBadgeText = "badgeText"
+    case statusText = "status_text", camelStatusText = "statusText"
+    case statusTone = "status_tone", camelStatusTone = "statusTone"
     case isExpanded = "is_expanded", camelIsExpanded = "isExpanded"
     case tone
     case filledSymbol = "filled_symbol", emptySymbol = "empty_symbol"
@@ -58,6 +60,9 @@ internal enum ExtensionSDUINodeCodingKey: String, CodingKey {
     case theme, caption
     case fallbackCode = "fallback_code", camelFallbackCode = "fallbackCode"
     case defaultExpanded = "default_expanded", camelDefaultExpanded = "defaultExpanded"
+    case surfaceKey = "surface_key", camelSurfaceKey = "surfaceKey"
+    case surfaceTitle = "surface_title", camelSurfaceTitle = "surfaceTitle"
+    case headerTitle = "header_title", camelHeaderTitle = "headerTitle"
 }
 
 extension ExtensionSDUINode: Decodable {
@@ -191,6 +196,9 @@ private extension ExtensionSDUINode {
             let tintColor = try decodeOptionalString(c, .tintColor, .camelTintColor) ?? "#0A84FF"
             let isEnabled = try decodeBool(c, .isEnabled, .camelIsEnabled, default: true)
             let actionId = try decodeOptionalString(c, .actionId, .camelActionId) ?? "\(id)_enabled"
+            let statusText = try decodeOptionalString(c, .statusText, .camelStatusText)
+            let statusTone = try c.decodeIfPresent(ExtensionSDUITone.self, forKey: .statusTone)
+                ?? c.decodeIfPresent(ExtensionSDUITone.self, forKey: .camelStatusTone)
             return .extensionHeader(
                 id: id,
                 title: title,
@@ -199,7 +207,9 @@ private extension ExtensionSDUINode {
                 tintColor: tintColor,
                 isEnabled: isEnabled,
                 actionId: actionId,
-                requiredPermissions: perms
+                requiredPermissions: perms,
+                statusText: statusText,
+                statusTone: statusTone
             )
 
         case "disclosure_group", "disclosureGroup":
@@ -596,6 +606,20 @@ private extension ExtensionSDUINode {
         case "phone_control_center", "phoneControlCenter":
             let payload = try c.decode(ExtensionSDUIPhoneControlCenterPayload.self, forKey: .payload)
             return .phoneControlCenter(id: id, payload: payload)
+
+        case "interactive_key_map", "interactiveKeyMap":
+            let payload = try c.decode(ExtensionSDUIKeyMapPayload.self, forKey: .payload)
+            return .interactiveKeyMap(id: id, payload: payload)
+
+        case "surface_appearance", "surfaceAppearance":
+            let surfaceKey = try decodeOptionalString(c, .surfaceKey, .camelSurfaceKey) ?? id
+            let surfaceTitle = try decodeOptionalString(c, .surfaceTitle, .camelSurfaceTitle) ?? "Surface"
+            let headerTitle = try decodeOptionalString(c, .headerTitle, .camelHeaderTitle)
+            return .surfaceAppearance(id: id, surfaceKey: surfaceKey, surfaceTitle: surfaceTitle, headerTitle: headerTitle)
+
+        case "credential_picker", "credentialPicker":
+            let payload = try c.decode(ExtensionSDUICredentialPickerPayload.self, forKey: .payload)
+            return .credentialPicker(id: id, payload: payload)
 
         default:
             return nil
