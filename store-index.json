@@ -1113,13 +1113,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 2827314,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.4.2/immurok-0.4.2.tar.gz",
+      "sizeBytes": 2792486,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.4.3/immurok-0.4.3.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.4.2/immurok-0.4.2.tar.gz",
-          "sizeBytes": 2827314,
-          "sha256": "0c6d040c37d8c8070334f2ae8fce6732e0c385e52a84f669f1dfcc22b3f22b4a"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.4.3/immurok-0.4.3.tar.gz",
+          "sizeBytes": 2792486,
+          "sha256": "4ef5164e072cb1dc5c12c4406c989ae36dc4c7a48e2106779e8d418288ac5b11"
         }
       },
       "dependencies": [],
@@ -1130,10 +1130,10 @@
           "minor": 4
         },
         "channel": "stable",
-        "artifactSHA256": "0c6d040c37d8c8070334f2ae8fce6732e0c385e52a84f669f1dfcc22b3f22b4a",
+        "artifactSHA256": "4ef5164e072cb1dc5c12c4406c989ae36dc4c7a48e2106779e8d418288ac5b11",
         "trust": {
           "artifactID": "com.archipelago.immurok",
-          "artifactSHA256": "0c6d040c37d8c8070334f2ae8fce6732e0c385e52a84f669f1dfcc22b3f22b4a",
+          "artifactSHA256": "4ef5164e072cb1dc5c12c4406c989ae36dc4c7a48e2106779e8d418288ac5b11",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1179,8 +1179,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.4.2",
+          "version": "0.4.3",
           "dateLabel": "Latest",
+          "changes": [
+            "Fixed live rule password hydration for 1Password links and inherited Shared Apple Passwords so enabled rules show Ready instead of falsely claiming to be disabled.",
+            "Distinguished enabled rules missing a password (Setup / Add password) from genuinely disabled rules in Live Activities.",
+            "Removed simulated Live Activities and plain app-launch buttons so rule cards only offer genuine macOS password-request triggers (System Auth, Keychain Access, Passwords lock prompt when closed, and Terminal POSIX -echo prompts)."
+          ]
+        },
+        {
+          "version": "0.4.2",
+          "dateLabel": "Previous",
           "changes": [
             "Added per-rule and Terminal Integration Test & Diagnostics cards with 5-second non-persistent Simulate Live Activity previews and real OS/Terminal test triggers.",
             "Added MacBook and Magic Keyboard Touch ID precedence guidance, Use Password… fallback clarity, and explanations for password-only prompts (Keychain Access and Software Update).",
@@ -1319,7 +1328,7 @@
       ]
     }
   ],
-  "revision": 39,
+  "revision": 40,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
