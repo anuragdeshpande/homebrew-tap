@@ -3,14 +3,14 @@
   "channel": "stable",
   "entries": [
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.10.0/quill-1.10.0.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.11.0/quill-1.11.0.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.quill",
-        "artifactSHA256": "d03e4ef275f95f1a70467c9bdea3ccad9df4d26d97bbaaa4e876fffcc586938a",
+        "artifactSHA256": "4be23e86633d34f16e78d7d71cbdcd5d3fca6cac9246c247c4bec81be144d93f",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.quill",
-          "artifactSHA256": "d03e4ef275f95f1a70467c9bdea3ccad9df4d26d97bbaaa4e876fffcc586938a",
+          "artifactSHA256": "4be23e86633d34f16e78d7d71cbdcd5d3fca6cac9246c247c4bec81be144d93f",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -19,7 +19,7 @@
         },
         "version": {
           "major": 1,
-          "minor": 10
+          "minor": 11
         }
       },
       "category": "AI & Writing",
@@ -38,9 +38,9 @@
       "name": "Quill",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.10.0/quill-1.10.0.tar.gz",
-          "sizeBytes": 2203970,
-          "sha256": "d03e4ef275f95f1a70467c9bdea3ccad9df4d26d97bbaaa4e876fffcc586938a"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.11.0/quill-1.11.0.tar.gz",
+          "sizeBytes": 2254884,
+          "sha256": "4be23e86633d34f16e78d7d71cbdcd5d3fca6cac9246c247c4bec81be144d93f"
         }
       },
       "platforms": [
@@ -119,7 +119,7 @@
           }
         ]
       },
-      "sizeBytes": 2203970,
+      "sizeBytes": 2254884,
       "subtitle": "Writing assistant & voice transcription",
       "supportedSurfaces": [
         "Notch",
@@ -161,8 +161,15 @@
       },
       "versionHistory": [
         {
-          "version": "1.10.0",
+          "version": "1.11.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Restore Selection Bar action organizer, drag-and-drop ordering, custom grouped targets, and decluttered default More group"
+          ]
+        },
+        {
+          "version": "1.10.0",
+          "dateLabel": "Previous",
           "changes": [
             "Adds Base64 Decode and Base64 Encode auto-detect rules with dual Encoded/Decoded comparison cards, visual Copy feedback, and Replace Inline actions.",
             "Adds a Test button to every built-in and custom rule in Detection Rules to load sample inputs directly into the Live Rule Tester."
@@ -1285,7 +1292,7 @@
       ]
     }
   ],
-  "revision": 36,
+  "revision": 37,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
