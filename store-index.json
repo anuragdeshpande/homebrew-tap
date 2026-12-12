@@ -38,9 +38,9 @@
       "name": "Quill",
       "platformArtifacts": {
         "macos-universal": {
-          "sha256": "136d035e75b165adb011d6ba0a428da36aa2a990a7945b430d8ca764aec8d797",
-          "sizeBytes": 1673584,
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.8.0/quill-1.8.0.tar.gz"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.9.0/quill-1.9.0.tar.gz",
+          "sizeBytes": 2197306,
+          "sha256": "95f4ca3aa0be50b97cbd4a3410013edf03038d169ab061be69e563fb937ac0e7"
         }
       },
       "platforms": [
@@ -1260,7 +1260,7 @@
       ]
     }
   ],
-  "revision": 32,
+  "revision": 33,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
