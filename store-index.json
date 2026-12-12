@@ -48,7 +48,7 @@
       ],
       "previewScenes": [
         {
-          "hoverDetailValue": "Friendly \u2022 4.2/5",
+          "hoverDetailValue": "Friendly • 4.2/5",
           "id": "q1",
           "isVideo": false,
           "leadingIcon": "pencil.and.outline",
@@ -180,7 +180,7 @@
           "dateLabel": "Previous",
           "changes": [
             "Moves Text Selection settings, smart detectors, and editable Detection Rules under Quill -> Features -> Text Selection.",
-            "Adds direct OS-default-browser URL opening, local file/folder Open & Reveal actions, compact structured result cards, and tighter 2010\u20132035 Unix timestamp bounds with Possible Timestamp notices."
+            "Adds direct OS-default-browser URL opening, local file/folder Open & Reveal actions, compact structured result cards, and tighter 2010–2035 Unix timestamp bounds with Possible Timestamp notices."
           ]
         },
         {
@@ -271,7 +271,7 @@
       ],
       "previewScenes": [
         {
-          "hoverDetailValue": "10:00 AM \u2022 Work",
+          "hoverDetailValue": "10:00 AM • Work",
           "id": "c1",
           "isVideo": false,
           "leadingIcon": "calendar",
@@ -380,7 +380,7 @@
       ],
       "previewScenes": [
         {
-          "hoverDetailValue": "Mute \u2022 Camera \u2022 Share \u2022 End Call",
+          "hoverDetailValue": "Mute • Camera • Share • End Call",
           "id": "m1",
           "isVideo": false,
           "leadingIcon": "video.fill",
@@ -491,7 +491,7 @@
       ],
       "previewScenes": [
         {
-          "hoverDetailValue": "Play \u2022 Queue \u2022 Playlists \u2022 Audio Output",
+          "hoverDetailValue": "Play • Queue • Playlists • Audio Output",
           "id": "mu1",
           "isVideo": false,
           "leadingIcon": "music.note",
@@ -591,7 +591,7 @@
       ],
       "previewScenes": [
         {
-          "hoverDetailValue": "GitHub \u2022 GitLab \u2022 Local \u2022 Docker",
+          "hoverDetailValue": "GitHub • GitLab • Local • Docker",
           "id": "bt1",
           "isVideo": false,
           "leadingIcon": "hammer.fill",
@@ -709,7 +709,7 @@
       ],
       "previewScenes": [
         {
-          "hoverDetailValue": "Multi-Device \u2022 Files \u2022 Notifications \u2022 Mirror",
+          "hoverDetailValue": "Multi-Device • Files • Notifications • Mirror",
           "id": "relp1",
           "isVideo": false,
           "leadingIcon": "iphone.and.arrow.left.and.arrow.right",
@@ -724,31 +724,31 @@
       "privacyAndAttributions": {
         "attributions": [
           {
-            "detail": "Venu005 \u00b7 MIT \u00b7 https://github.com/Venu005/unison",
+            "detail": "Venu005 · MIT · https://github.com/Venu005/unison",
             "iconName": "iphone.and.arrow.left.and.arrow.right",
             "id": "rel-attr-1",
             "title": "Unison (MacDroid)"
           },
           {
-            "detail": "Hummingbird Project \u00b7 Apache-2.0 \u00b7 https://github.com/hummingbird-project/hummingbird",
+            "detail": "Hummingbird Project · Apache-2.0 · https://github.com/hummingbird-project/hummingbird",
             "iconName": "server.rack",
             "id": "rel-attr-2",
             "title": "Hummingbird 2"
           },
           {
-            "detail": "Apple Inc. \u00b7 Apache-2.0 \u00b7 https://github.com/apple/swift-nio",
+            "detail": "Apple Inc. · Apache-2.0 · https://github.com/apple/swift-nio",
             "iconName": "lock.shield",
             "id": "rel-attr-3",
             "title": "SwiftNIO & SwiftNIO SSL"
           },
           {
-            "detail": "Apple Inc. \u00b7 Apache-2.0 \u00b7 https://github.com/apple/swift-crypto",
+            "detail": "Apple Inc. · Apache-2.0 · https://github.com/apple/swift-crypto",
             "iconName": "key.fill",
             "id": "rel-attr-4",
             "title": "Swift Crypto & Certificates"
           },
           {
-            "detail": "jamesjingyi \u00b7 Open Source \u00b7 https://github.com/jamesjingyi/mockup-device-frames",
+            "detail": "jamesjingyi · Open Source · https://github.com/jamesjingyi/mockup-device-frames",
             "iconName": "iphone",
             "id": "rel-attr-5",
             "title": "jamesjingyi/mockup-device-frames"
@@ -889,13 +889,13 @@
             "id": "leed1",
             "iconName": "arrow.down.circle",
             "title": "Bun JS Runtime (optional, on-demand)",
-            "detail": "https://github.com/oven-sh/bun/releases \u2014 Executes user-selected open-source MIT launcher extensions"
+            "detail": "https://github.com/oven-sh/bun/releases — Executes user-selected open-source MIT launcher extensions"
           },
           {
             "id": "leed2",
             "iconName": "square.stack.3d.down.right",
             "title": "MIT Community Extensions Catalog",
-            "detail": "https://github.com/raycast/extensions \u2014 Downloads and builds user-selected open-source MIT extensions"
+            "detail": "https://github.com/raycast/extensions — Downloads and builds user-selected open-source MIT extensions"
           }
         ]
       },
@@ -954,7 +954,7 @@
           "leadingText": "Launcher Extensions",
           "trailingIcon": "",
           "trailingText": "Ready",
-          "hoverDetailValue": "Asyar Bridge \u2022 Bun \u2022 MIT Catalog",
+          "hoverDetailValue": "Asyar Bridge • Bun • MIT Catalog",
           "isVideo": false
         }
       ]
@@ -1037,7 +1037,7 @@
             "id": "mp-attr-1",
             "iconName": "shippingbox",
             "title": "archipelago-sdk",
-            "detail": "Archipelago Contributors \u00b7 MIT"
+            "detail": "Archipelago Contributors · MIT"
           },
           {
             "id": "mp-attr-2",
@@ -1089,8 +1089,8 @@
           "leadingIcon": "dial.medium.fill",
           "leadingText": "MacroPad",
           "trailingIcon": "",
-          "trailingText": "G1 \u00b7 Zoom",
-          "hoverDetailValue": "XP-Pen ACK05 \u2022 Stream Deck \u2022 Learn Mode",
+          "trailingText": "G1 · Zoom",
+          "hoverDetailValue": "XP-Pen ACK05 • Stream Deck • Learn Mode",
           "isVideo": false
         }
       ]
@@ -1099,7 +1099,7 @@
       "id": "com.archipelago.immurok",
       "name": "Immurok",
       "subtitle": "Fingerprint password autofill HUD, shortcut window capture & 1Password sync",
-      "description": "Companion bridge for Immurok BLE fingerprint authentication on macOS and Windows. Shows Live Activity prompts when a configured or eligible password field is focused, provides a shortcut-triggered (\u2318\u21e7I) Accessibility window capture overlay for one-click rule setup, and syncs 1Password (op://) credentials into Immurok Keychain without persisting raw secrets.",
+      "description": "Companion bridge for Immurok BLE fingerprint authentication on macOS and Windows. Shows Live Activity prompts when a configured or eligible password field is focused, provides a shortcut-triggered (⌘⇧I) Accessibility window capture overlay for one-click rule setup, and syncs 1Password (op://) credentials into Immurok Keychain without persisting raw secrets.",
       "developer": "Archipelago",
       "category": "Utilities",
       "licenseSPDX": "Proprietary",
@@ -1113,13 +1113,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 2783834,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.4.1/immurok-0.4.1.tar.gz",
+      "sizeBytes": 2827314,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.4.2/immurok-0.4.2.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.4.1/immurok-0.4.1.tar.gz",
-          "sizeBytes": 2783834,
-          "sha256": "840cf55204126002effd05bb26cdf7c80a1ea5e45bf639add5d3b59a61307b54"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.4.2/immurok-0.4.2.tar.gz",
+          "sizeBytes": 2827314,
+          "sha256": "0c6d040c37d8c8070334f2ae8fce6732e0c385e52a84f669f1dfcc22b3f22b4a"
         }
       },
       "dependencies": [],
@@ -1130,10 +1130,10 @@
           "minor": 4
         },
         "channel": "stable",
-        "artifactSHA256": "840cf55204126002effd05bb26cdf7c80a1ea5e45bf639add5d3b59a61307b54",
+        "artifactSHA256": "0c6d040c37d8c8070334f2ae8fce6732e0c385e52a84f669f1dfcc22b3f22b4a",
         "trust": {
           "artifactID": "com.archipelago.immurok",
-          "artifactSHA256": "840cf55204126002effd05bb26cdf7c80a1ea5e45bf639add5d3b59a61307b54",
+          "artifactSHA256": "0c6d040c37d8c8070334f2ae8fce6732e0c385e52a84f669f1dfcc22b3f22b4a",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1161,26 +1161,35 @@
             "id": "imk-attr-1",
             "iconName": "laptopcomputer",
             "title": "immurok/app-macos",
-            "detail": "immurok \u00b7 Apache-2.0"
+            "detail": "immurok · Apache-2.0"
           },
           {
             "id": "imk-attr-2",
             "iconName": "pc",
             "title": "immurok/app-win",
-            "detail": "immurok \u00b7 Apache-2.0"
+            "detail": "immurok · Apache-2.0"
           },
           {
             "id": "imk-attr-3",
             "iconName": "shippingbox",
             "title": "archipelago-sdk",
-            "detail": "Archipelago Contributors \u00b7 MIT"
+            "detail": "Archipelago Contributors · MIT"
           }
         ]
       },
       "versionHistory": [
         {
-          "version": "0.4.1",
+          "version": "0.4.2",
           "dateLabel": "Latest",
+          "changes": [
+            "Added per-rule and Terminal Integration Test & Diagnostics cards with 5-second non-persistent Simulate Live Activity previews and real OS/Terminal test triggers.",
+            "Added MacBook and Magic Keyboard Touch ID precedence guidance, Use Password… fallback clarity, and explanations for password-only prompts (Keychain Access and Software Update).",
+            "Added Terminal readiness diagnostics (Immurok.app status, stock vs. extended IPC, imk CLI) and one-click recovery buttons (Open Immurok.app, Clear App Snooze)."
+          ]
+        },
+        {
+          "version": "0.4.1",
+          "dateLabel": "Previous",
           "changes": [
             "Manual password entry now uses native secure password input without echoing or corrupting characters.",
             "Apple Passwords / Keychain entries decode UTF-8 hex blobs, include all internet passwords, filter internal OS/crypto noise, and display readable usernames and hosts.",
@@ -1291,7 +1300,7 @@
           "version": "0.1.0",
           "dateLabel": "2026-12-09",
           "changes": [
-            "Initial Store release with secure-field Live Activity prompts, \u2318\u21e7I Accessibility window capture overlay, 1Password (op://) sync, and Immurok local IPC bridge."
+            "Initial Store release with secure-field Live Activity prompts, ⌘⇧I Accessibility window capture overlay, 1Password (op://) sync, and Immurok local IPC bridge."
           ]
         }
       ],
@@ -1299,18 +1308,18 @@
         {
           "id": "imk1",
           "title": "Fingerprint Prompt & Capture",
-          "subtitle": "Live secure-field HUD, \u2318\u21e7I overlay & 1Password sync",
+          "subtitle": "Live secure-field HUD, ⌘⇧I overlay & 1Password sync",
           "leadingIcon": "touchid",
           "leadingText": "Immurok",
           "trailingIcon": "",
           "trailingText": "Ready",
-          "hoverDetailValue": "Fingerprint Prompt \u2022 \u2318\u21e7I Capture \u2022 1Password Sync",
+          "hoverDetailValue": "Fingerprint Prompt • ⌘⇧I Capture • 1Password Sync",
           "isVideo": false
         }
       ]
     }
   ],
-  "revision": 38,
+  "revision": 39,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
