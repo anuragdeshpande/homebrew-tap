@@ -213,6 +213,7 @@ public struct PrimaryTooltipMatch: Codable, Equatable, Sendable {
     public let priority: Int
     public let mode: PrimaryTooltipMode
     public let descriptor: SurfaceActionDescriptor
+    public var secondaryActions: [SurfaceActionDescriptor]
 
     public init(
         id: String,
@@ -221,7 +222,8 @@ public struct PrimaryTooltipMatch: Codable, Equatable, Sendable {
         tint: SurfaceActionTint = .accent,
         priority: Int = 100,
         mode: PrimaryTooltipMode,
-        descriptor: SurfaceActionDescriptor
+        descriptor: SurfaceActionDescriptor,
+        secondaryActions: [SurfaceActionDescriptor] = []
     ) {
         self.id = id
         self.title = title
@@ -230,6 +232,30 @@ public struct PrimaryTooltipMatch: Codable, Equatable, Sendable {
         self.priority = priority
         self.mode = mode
         self.descriptor = descriptor
+        self.secondaryActions = secondaryActions
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id
+        case title
+        case icon
+        case tint
+        case priority
+        case mode
+        case descriptor
+        case secondaryActions
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.decode(String.self, forKey: .id)
+        self.title = try container.decode(String.self, forKey: .title)
+        self.icon = try container.decode(String.self, forKey: .icon)
+        self.tint = try container.decode(SurfaceActionTint.self, forKey: .tint)
+        self.priority = try container.decode(Int.self, forKey: .priority)
+        self.mode = try container.decode(PrimaryTooltipMode.self, forKey: .mode)
+        self.descriptor = try container.decode(SurfaceActionDescriptor.self, forKey: .descriptor)
+        self.secondaryActions = try container.decodeIfPresent([SurfaceActionDescriptor].self, forKey: .secondaryActions) ?? []
     }
 }
 

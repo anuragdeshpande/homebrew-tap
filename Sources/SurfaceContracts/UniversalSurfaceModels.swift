@@ -451,6 +451,7 @@ public struct SelectionHUDContent: Codable, Equatable, Sendable {
     public var isProcessingAI: Bool
     public var autoDetectEnabled: Bool
     public var disabledDetectorIds: [String]
+    public var detectorPatternOverrides: [String: String]
     public var customTriggers: [SelectionMatchTrigger]
     public var primaryTooltip: PrimaryTooltipMatch?
     public var activeLifecyclePolicy: TooltipLifecyclePolicy
@@ -484,6 +485,7 @@ public struct SelectionHUDContent: Codable, Equatable, Sendable {
         isProcessingAI: Bool = false,
         autoDetectEnabled: Bool = true,
         disabledDetectorIds: [String] = [],
+        detectorPatternOverrides: [String: String] = [:],
         customTriggers: [SelectionMatchTrigger] = [],
         primaryTooltip: PrimaryTooltipMatch? = nil,
         activeLifecyclePolicy: TooltipLifecyclePolicy = .defaultSelection
@@ -504,6 +506,7 @@ public struct SelectionHUDContent: Codable, Equatable, Sendable {
         self.isProcessingAI = isProcessingAI
         self.autoDetectEnabled = autoDetectEnabled
         self.disabledDetectorIds = disabledDetectorIds
+        self.detectorPatternOverrides = detectorPatternOverrides
         self.customTriggers = customTriggers
         self.primaryTooltip = primaryTooltip
         self.activeLifecyclePolicy = activeLifecyclePolicy
@@ -526,6 +529,7 @@ public struct SelectionHUDContent: Codable, Equatable, Sendable {
         case isProcessingAI
         case autoDetectEnabled
         case disabledDetectorIds
+        case detectorPatternOverrides
         case customTriggers
         case primaryTooltip
         case activeLifecyclePolicy
@@ -550,6 +554,7 @@ public struct SelectionHUDContent: Codable, Equatable, Sendable {
         self.isProcessingAI = try container.decodeIfPresent(Bool.self, forKey: .isProcessingAI) ?? false
         self.autoDetectEnabled = try container.decodeIfPresent(Bool.self, forKey: .autoDetectEnabled) ?? true
         self.disabledDetectorIds = try container.decodeIfPresent([String].self, forKey: .disabledDetectorIds) ?? []
+        self.detectorPatternOverrides = try container.decodeIfPresent([String: String].self, forKey: .detectorPatternOverrides) ?? [:]
         self.customTriggers = try container.decodeIfPresent([SelectionMatchTrigger].self, forKey: .customTriggers) ?? []
         self.primaryTooltip = try container.decodeIfPresent(PrimaryTooltipMatch.self, forKey: .primaryTooltip)
         self.activeLifecyclePolicy = try container.decodeIfPresent(TooltipLifecyclePolicy.self, forKey: .activeLifecyclePolicy) ?? .defaultSelection

@@ -73,6 +73,9 @@ public struct ExtensionSDUIKeyMapControl: Codable, Equatable, Identifiable, Send
     public let actionId: String?
     public let iconName: String?
     public let isFolder: Bool
+    public let popoverClearActionId: String?
+    public let popoverClearTooltip: String?
+    public let doubleClickActionId: String?
     public let activeDirection: String?
     public let rotationDegrees: Double?
     public let popoverTitle: String?
@@ -92,6 +95,12 @@ public struct ExtensionSDUIKeyMapControl: Codable, Equatable, Identifiable, Send
         case camelIconName = "iconName"
         case isFolder = "is_folder"
         case camelIsFolder = "isFolder"
+        case popoverClearActionId = "popover_clear_action_id"
+        case camelPopoverClearActionId = "popoverClearActionId"
+        case popoverClearTooltip = "popover_clear_tooltip"
+        case camelPopoverClearTooltip = "popoverClearTooltip"
+        case doubleClickActionId = "double_click_action_id"
+        case camelDoubleClickActionId = "doubleClickActionId"
         case activeDirection = "active_direction"
         case camelActiveDirection = "activeDirection"
         case rotationDegrees = "rotation_degrees"
@@ -122,6 +131,9 @@ public struct ExtensionSDUIKeyMapControl: Codable, Equatable, Identifiable, Send
         actionId: String? = nil,
         iconName: String? = nil,
         isFolder: Bool = false,
+        popoverClearActionId: String? = nil,
+        popoverClearTooltip: String? = nil,
+        doubleClickActionId: String? = nil,
         activeDirection: String? = nil,
         rotationDegrees: Double? = nil,
         popoverTitle: String? = nil,
@@ -144,6 +156,9 @@ public struct ExtensionSDUIKeyMapControl: Codable, Equatable, Identifiable, Send
         self.actionId = actionId
         self.iconName = iconName
         self.isFolder = isFolder
+        self.popoverClearActionId = popoverClearActionId
+        self.popoverClearTooltip = popoverClearTooltip
+        self.doubleClickActionId = doubleClickActionId
         self.activeDirection = activeDirection
         self.rotationDegrees = rotationDegrees
         self.popoverTitle = popoverTitle
@@ -177,6 +192,12 @@ public struct ExtensionSDUIKeyMapControl: Codable, Equatable, Identifiable, Send
         isFolder = try c.decodeIfPresent(Bool.self, forKey: .isFolder)
             ?? c.decodeIfPresent(Bool.self, forKey: .camelIsFolder)
             ?? false
+        popoverClearActionId = try c.decodeIfPresent(String.self, forKey: .popoverClearActionId)
+            ?? c.decodeIfPresent(String.self, forKey: .camelPopoverClearActionId)
+        popoverClearTooltip = try c.decodeIfPresent(String.self, forKey: .popoverClearTooltip)
+            ?? c.decodeIfPresent(String.self, forKey: .camelPopoverClearTooltip)
+        doubleClickActionId = try c.decodeIfPresent(String.self, forKey: .doubleClickActionId)
+            ?? c.decodeIfPresent(String.self, forKey: .camelDoubleClickActionId)
         activeDirection = try c.decodeIfPresent(String.self, forKey: .activeDirection)
             ?? c.decodeIfPresent(String.self, forKey: .camelActiveDirection)
         rotationDegrees = try c.decodeIfPresent(Double.self, forKey: .rotationDegrees)
@@ -208,12 +229,93 @@ public struct ExtensionSDUIKeyMapControl: Codable, Equatable, Identifiable, Send
         try c.encodeIfPresent(actionId, forKey: .actionId)
         try c.encodeIfPresent(iconName, forKey: .iconName)
         if isFolder { try c.encode(isFolder, forKey: .isFolder) }
+        try c.encodeIfPresent(popoverClearActionId, forKey: .popoverClearActionId)
+        try c.encodeIfPresent(popoverClearTooltip, forKey: .popoverClearTooltip)
+        try c.encodeIfPresent(doubleClickActionId, forKey: .doubleClickActionId)
         try c.encodeIfPresent(activeDirection, forKey: .activeDirection)
         try c.encodeIfPresent(rotationDegrees, forKey: .rotationDegrees)
         try c.encodeIfPresent(popoverTitle, forKey: .popoverTitle)
         try c.encodeIfPresent(popoverTabs, forKey: .popoverTabs)
         try c.encodeIfPresent(previewRgbB64, forKey: .previewRgbB64)
         try c.encodeIfPresent(previewSizePx, forKey: .previewSizePx)
+    }
+}
+
+/// Multi-page strip metadata rendered alongside an editor `interactive_key_map`.
+public struct ExtensionSDUIKeyMapPager: Codable, Equatable, Sendable {
+    public let currentPage: Int
+    public let pageCount: Int
+    public let pageTitles: [String]
+    public let selectPageActionPrefix: String?
+    public let prevPageActionId: String?
+    public let nextPageActionId: String?
+    public let reorderPageActionPrefix: String?
+
+    enum CodingKeys: String, CodingKey {
+        case currentPage = "current_page"
+        case camelCurrentPage = "currentPage"
+        case pageCount = "page_count"
+        case camelPageCount = "pageCount"
+        case pageTitles = "page_titles"
+        case camelPageTitles = "pageTitles"
+        case selectPageActionPrefix = "select_page_action_prefix"
+        case camelSelectPageActionPrefix = "selectPageActionPrefix"
+        case prevPageActionId = "prev_page_action_id"
+        case camelPrevPageActionId = "prevPageActionId"
+        case nextPageActionId = "next_page_action_id"
+        case camelNextPageActionId = "nextPageActionId"
+        case reorderPageActionPrefix = "reorder_page_action_prefix"
+        case camelReorderPageActionPrefix = "reorderPageActionPrefix"
+    }
+
+    public init(
+        currentPage: Int,
+        pageCount: Int,
+        pageTitles: [String] = [],
+        selectPageActionPrefix: String? = nil,
+        prevPageActionId: String? = nil,
+        nextPageActionId: String? = nil,
+        reorderPageActionPrefix: String? = nil
+    ) {
+        self.currentPage = currentPage
+        self.pageCount = pageCount
+        self.pageTitles = pageTitles
+        self.selectPageActionPrefix = selectPageActionPrefix
+        self.prevPageActionId = prevPageActionId
+        self.nextPageActionId = nextPageActionId
+        self.reorderPageActionPrefix = reorderPageActionPrefix
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        currentPage = try c.decodeIfPresent(Int.self, forKey: .currentPage)
+            ?? c.decodeIfPresent(Int.self, forKey: .camelCurrentPage)
+            ?? 0
+        pageCount = try c.decodeIfPresent(Int.self, forKey: .pageCount)
+            ?? c.decodeIfPresent(Int.self, forKey: .camelPageCount)
+            ?? 1
+        pageTitles = try c.decodeIfPresent([String].self, forKey: .pageTitles)
+            ?? c.decodeIfPresent([String].self, forKey: .camelPageTitles)
+            ?? []
+        selectPageActionPrefix = try c.decodeIfPresent(String.self, forKey: .selectPageActionPrefix)
+            ?? c.decodeIfPresent(String.self, forKey: .camelSelectPageActionPrefix)
+        prevPageActionId = try c.decodeIfPresent(String.self, forKey: .prevPageActionId)
+            ?? c.decodeIfPresent(String.self, forKey: .camelPrevPageActionId)
+        nextPageActionId = try c.decodeIfPresent(String.self, forKey: .nextPageActionId)
+            ?? c.decodeIfPresent(String.self, forKey: .camelNextPageActionId)
+        reorderPageActionPrefix = try c.decodeIfPresent(String.self, forKey: .reorderPageActionPrefix)
+            ?? c.decodeIfPresent(String.self, forKey: .camelReorderPageActionPrefix)
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(currentPage, forKey: .currentPage)
+        try c.encode(pageCount, forKey: .pageCount)
+        try c.encode(pageTitles, forKey: .pageTitles)
+        try c.encodeIfPresent(selectPageActionPrefix, forKey: .selectPageActionPrefix)
+        try c.encodeIfPresent(prevPageActionId, forKey: .prevPageActionId)
+        try c.encodeIfPresent(nextPageActionId, forKey: .nextPageActionId)
+        try c.encodeIfPresent(reorderPageActionPrefix, forKey: .reorderPageActionPrefix)
     }
 }
 
@@ -226,10 +328,12 @@ public struct ExtensionSDUIKeyMapPayload: Codable, Equatable, Sendable {
     public let orientationDegrees: Int
     public let showAllLabels: Bool
     public let appearanceKey: String?
+    public let navigationContextKey: String?
+    public let pager: ExtensionSDUIKeyMapPager?
     public let controls: [ExtensionSDUIKeyMapControl]
 
     enum CodingKeys: String, CodingKey {
-        case title, subtitle, controls
+        case title, subtitle, pager, controls
         case chassisStyle = "chassis_style"
         case camelChassisStyle = "chassisStyle"
         case aspectRatio = "aspect_ratio"
@@ -240,6 +344,8 @@ public struct ExtensionSDUIKeyMapPayload: Codable, Equatable, Sendable {
         case camelShowAllLabels = "showAllLabels"
         case appearanceKey = "appearance_key"
         case camelAppearanceKey = "appearanceKey"
+        case navigationContextKey = "navigation_context_key"
+        case camelNavigationContextKey = "navigationContextKey"
     }
 
     public init(
@@ -250,6 +356,8 @@ public struct ExtensionSDUIKeyMapPayload: Codable, Equatable, Sendable {
         orientationDegrees: Int = 0,
         showAllLabels: Bool = true,
         appearanceKey: String? = nil,
+        navigationContextKey: String? = nil,
+        pager: ExtensionSDUIKeyMapPager? = nil,
         controls: [ExtensionSDUIKeyMapControl]
     ) {
         self.title = title
@@ -259,6 +367,8 @@ public struct ExtensionSDUIKeyMapPayload: Codable, Equatable, Sendable {
         self.orientationDegrees = orientationDegrees
         self.showAllLabels = showAllLabels
         self.appearanceKey = appearanceKey
+        self.navigationContextKey = navigationContextKey
+        self.pager = pager
         self.controls = controls
     }
 
@@ -279,6 +389,9 @@ public struct ExtensionSDUIKeyMapPayload: Codable, Equatable, Sendable {
             ?? true
         appearanceKey = try c.decodeIfPresent(String.self, forKey: .appearanceKey)
             ?? c.decodeIfPresent(String.self, forKey: .camelAppearanceKey)
+        navigationContextKey = try c.decodeIfPresent(String.self, forKey: .navigationContextKey)
+            ?? c.decodeIfPresent(String.self, forKey: .camelNavigationContextKey)
+        pager = try c.decodeIfPresent(ExtensionSDUIKeyMapPager.self, forKey: .pager)
         controls = try c.decodeIfPresent([ExtensionSDUIKeyMapControl].self, forKey: .controls) ?? []
     }
 
@@ -291,6 +404,8 @@ public struct ExtensionSDUIKeyMapPayload: Codable, Equatable, Sendable {
         try c.encode(orientationDegrees, forKey: .orientationDegrees)
         try c.encode(showAllLabels, forKey: .showAllLabels)
         try c.encodeIfPresent(appearanceKey, forKey: .appearanceKey)
+        try c.encodeIfPresent(navigationContextKey, forKey: .navigationContextKey)
+        try c.encodeIfPresent(pager, forKey: .pager)
         try c.encode(controls, forKey: .controls)
     }
 }
