@@ -1089,13 +1089,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 2534310,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.3.3/immurok-0.3.3.tar.gz",
+      "sizeBytes": 2534775,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.3.4/immurok-0.3.4.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.3.3/immurok-0.3.3.tar.gz",
-          "sizeBytes": 2534310,
-          "sha256": "afc0d6af503b39258188caf2e8afed3a81ffd607ebbe330f3f76f130e8dd5cce"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.3.4/immurok-0.3.4.tar.gz",
+          "sizeBytes": 2534775,
+          "sha256": "96d506fcf9e4205791e9356a1f48422db672b09024cb498bfa9d024af035129a"
         }
       },
       "dependencies": [],
@@ -1106,10 +1106,10 @@
           "minor": 3
         },
         "channel": "stable",
-        "artifactSHA256": "afc0d6af503b39258188caf2e8afed3a81ffd607ebbe330f3f76f130e8dd5cce",
+        "artifactSHA256": "96d506fcf9e4205791e9356a1f48422db672b09024cb498bfa9d024af035129a",
         "trust": {
           "artifactID": "com.archipelago.immurok",
-          "artifactSHA256": "afc0d6af503b39258188caf2e8afed3a81ffd607ebbe330f3f76f130e8dd5cce",
+          "artifactSHA256": "96d506fcf9e4205791e9356a1f48422db672b09024cb498bfa9d024af035129a",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1155,8 +1155,16 @@
       },
       "versionHistory": [
         {
-          "version": "0.3.3",
+          "version": "0.3.4",
           "dateLabel": "Latest",
+          "changes": [
+            "Added 'No Action' password-only option under After Filling Password and defaulted Keychain Access to it so you can choose Allow or Always Allow manually.",
+            "Updated the Apple parent autofill group and Inherited (Apple) icon to the Apple logo while keeping subgroup app icons distinct."
+          ]
+        },
+        {
+          "version": "0.3.3",
+          "dateLabel": "Previous",
           "changes": [
             "Moved rule save status into the top Enable header pill and renamed Step 3 to After Filling Password.",
             "Shortened biometric Live Activity prompts and status messages for multi-line display with animated Touch ID progress (archipelago-sdk v0.2.5)."
@@ -1260,7 +1268,7 @@
       ]
     }
   ],
-  "revision": 33,
+  "revision": 34,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
