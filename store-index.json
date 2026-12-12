@@ -3,14 +3,14 @@
   "channel": "stable",
   "entries": [
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.9.0/quill-1.9.0.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.10.0/quill-1.10.0.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.quill",
-        "artifactSHA256": "95f4ca3aa0be50b97cbd4a3410013edf03038d169ab061be69e563fb937ac0e7",
+        "artifactSHA256": "d03e4ef275f95f1a70467c9bdea3ccad9df4d26d97bbaaa4e876fffcc586938a",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.quill",
-          "artifactSHA256": "95f4ca3aa0be50b97cbd4a3410013edf03038d169ab061be69e563fb937ac0e7",
+          "artifactSHA256": "d03e4ef275f95f1a70467c9bdea3ccad9df4d26d97bbaaa4e876fffcc586938a",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -19,7 +19,7 @@
         },
         "version": {
           "major": 1,
-          "minor": 9
+          "minor": 10
         }
       },
       "category": "AI & Writing",
@@ -38,9 +38,9 @@
       "name": "Quill",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.9.0/quill-1.9.0.tar.gz",
-          "sizeBytes": 2197306,
-          "sha256": "95f4ca3aa0be50b97cbd4a3410013edf03038d169ab061be69e563fb937ac0e7"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.10.0/quill-1.10.0.tar.gz",
+          "sizeBytes": 2203970,
+          "sha256": "d03e4ef275f95f1a70467c9bdea3ccad9df4d26d97bbaaa4e876fffcc586938a"
         }
       },
       "platforms": [
@@ -119,7 +119,7 @@
           }
         ]
       },
-      "sizeBytes": 2197306,
+      "sizeBytes": 2203970,
       "subtitle": "Writing assistant & voice transcription",
       "supportedSurfaces": [
         "Notch",
@@ -161,8 +161,16 @@
       },
       "versionHistory": [
         {
-          "version": "1.9.0",
+          "version": "1.10.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Adds Base64 Decode and Base64 Encode auto-detect rules with dual Encoded/Decoded comparison cards, visual Copy feedback, and Replace Inline actions.",
+            "Adds a Test button to every built-in and custom rule in Detection Rules to load sample inputs directly into the Live Rule Tester."
+          ]
+        },
+        {
+          "version": "1.9.0",
+          "dateLabel": "Previous",
           "changes": [
             "Moves Text Selection settings, smart detectors, and editable Detection Rules under Quill -> Features -> Text Selection.",
             "Adds direct OS-default-browser URL opening, local file/folder Open & Reveal actions, compact structured result cards, and tighter 2010\u20132035 Unix timestamp bounds with Possible Timestamp notices."
@@ -1268,7 +1276,7 @@
       ]
     }
   ],
-  "revision": 34,
+  "revision": 35,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
