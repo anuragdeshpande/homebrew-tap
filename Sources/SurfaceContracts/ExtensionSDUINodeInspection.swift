@@ -76,7 +76,7 @@ public extension ExtensionSDUINode {
             return trailingNodes
         case .listRow(_, _, _, _, _, let leading, let trailing, _, _):
             return leading + trailing
-        case .navigationLink(_, _, _, _, _, _, _, let destinationNodes, _, _):
+        case .navigationLink(_, _, _, _, _, _, _, let destinationNodes, _, _, _, _):
             return destinationNodes
         case .segmentedControl(_, _, _, _, let options, _, _, _, _):
             return options.flatMap { $0.popoverNodes ?? [] }

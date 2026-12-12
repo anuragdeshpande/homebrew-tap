@@ -18,6 +18,8 @@ internal enum ExtensionSDUINodeCodingKey: String, CodingKey {
     case isEnabled = "is_enabled", camelIsEnabled = "isEnabled"
     case requiredPermissions = "required_permissions", camelRequiredPermissions = "requiredPermissions"
     case badgeText = "badge_text", camelBadgeText = "badgeText"
+    case badgeIcon = "badge_icon", camelBadgeIcon = "badgeIcon"
+    case badgeTone = "badge_tone", camelBadgeTone = "badgeTone"
     case statusText = "status_text", camelStatusText = "statusText"
     case statusTone = "status_tone", camelStatusTone = "statusTone"
     case isExpanded = "is_expanded", camelIsExpanded = "isExpanded"
@@ -520,6 +522,9 @@ private extension ExtensionSDUINode {
             let icon = try c.decodeIfPresent(String.self, forKey: .icon)
             let tintColor = try decodeOptionalString(c, .tintColor, .camelTintColor)
             let badgeText = try decodeOptionalString(c, .badgeText, .camelBadgeText)
+            let badgeIcon = try decodeOptionalString(c, .badgeIcon, .camelBadgeIcon)
+            let badgeTone = try c.decodeIfPresent(ExtensionSDUITone.self, forKey: .badgeTone)
+                ?? c.decodeIfPresent(ExtensionSDUITone.self, forKey: .camelBadgeTone)
             let destinationTitle = try c.decodeIfPresent(String.self, forKey: .destinationTitle) ?? title
             let destinationNodes = try c.decodeIfPresent([ExtensionSDUINode].self, forKey: .destinationNodes) ?? []
             let toggleValue = try c.decodeIfPresent(Bool.self, forKey: .toggleValue)
@@ -534,7 +539,9 @@ private extension ExtensionSDUINode {
                 destinationTitle: destinationTitle,
                 destinationNodes: destinationNodes,
                 toggleValue: toggleValue,
-                toggleActionId: toggleActionId
+                toggleActionId: toggleActionId,
+                badgeIcon: badgeIcon,
+                badgeTone: badgeTone
             )
 
         case "living_qr", "livingQr":

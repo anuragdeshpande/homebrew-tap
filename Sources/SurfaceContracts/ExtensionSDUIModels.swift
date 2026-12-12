@@ -594,7 +594,9 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         destinationTitle: String,
         destinationNodes: [ExtensionSDUINode],
         toggleValue: Bool? = nil,
-        toggleActionId: String? = nil
+        toggleActionId: String? = nil,
+        badgeIcon: String? = nil,
+        badgeTone: ExtensionSDUITone? = nil
     )
     case livingQr(
         id: String,
@@ -679,7 +681,7 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         case .scrollContainer(let id, _, _): return id
         case .dockSurfaceLayout(let id, _, _, _, _, _, _, _): return id
         case .summaryStrip(let id, _): return id
-        case .navigationLink(let id, _, _, _, _, _, _, _, _, _): return id
+        case .navigationLink(let id, _, _, _, _, _, _, _, _, _, _, _): return id
         case .livingQr(let id, _, _, _, _, _): return id
         case .aiModelCard(let id, _, _, _, _, _): return id
         case .aiProviderPicker(let id, _, _, _, _, _, _, _): return id

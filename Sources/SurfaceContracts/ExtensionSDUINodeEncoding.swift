@@ -316,13 +316,15 @@ private extension ExtensionSDUINode {
         case .summaryStrip(_, let items):
             try c.encode("summary_strip", forKey: .type)
             try c.encode(items, forKey: .items)
-        case .navigationLink(_, let title, let subtitle, let icon, let tintColor, let badgeText, let destinationTitle, let destinationNodes, let toggleValue, let toggleActionId):
+        case .navigationLink(_, let title, let subtitle, let icon, let tintColor, let badgeText, let destinationTitle, let destinationNodes, let toggleValue, let toggleActionId, let badgeIcon, let badgeTone):
             try c.encode("navigation_link", forKey: .type)
             try c.encode(title, forKey: .title)
             try c.encodeIfPresent(subtitle, forKey: .subtitle)
             try c.encodeIfPresent(icon, forKey: .icon)
             try c.encodeIfPresent(tintColor, forKey: .tintColor)
             try c.encodeIfPresent(badgeText, forKey: .badgeText)
+            try c.encodeIfPresent(badgeIcon, forKey: .badgeIcon)
+            try c.encodeIfPresent(badgeTone, forKey: .badgeTone)
             try c.encode(destinationTitle, forKey: .destinationTitle)
             try c.encode(destinationNodes, forKey: .destinationNodes)
             try c.encodeIfPresent(toggleValue, forKey: .toggleValue)

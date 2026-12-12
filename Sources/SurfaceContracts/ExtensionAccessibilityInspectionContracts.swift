@@ -21,6 +21,8 @@ public struct HostSecureFieldContext: Codable, Equatable, Sendable {
     public let soleSecureFieldInContainer: Bool
     public let windowTitle: String?
     public let elementRect: SurfaceRect?
+    public let osBiometricsAvailable: Bool
+    public let osBiometricsSource: String?
 
     public init(
         isActive: Bool,
@@ -40,7 +42,9 @@ public struct HostSecureFieldContext: Codable, Equatable, Sendable {
         fieldIdentifier: String? = nil,
         soleSecureFieldInContainer: Bool = false,
         windowTitle: String? = nil,
-        elementRect: SurfaceRect? = nil
+        elementRect: SurfaceRect? = nil,
+        osBiometricsAvailable: Bool = false,
+        osBiometricsSource: String? = nil
     ) {
         self.isActive = isActive
         self.promptKind = promptKind
@@ -60,6 +64,33 @@ public struct HostSecureFieldContext: Codable, Equatable, Sendable {
         self.soleSecureFieldInContainer = soleSecureFieldInContainer
         self.windowTitle = windowTitle
         self.elementRect = elementRect
+        self.osBiometricsAvailable = osBiometricsAvailable
+        self.osBiometricsSource = osBiometricsSource
+    }
+
+    public func withBiometrics(available: Bool, source: String?) -> HostSecureFieldContext {
+        HostSecureFieldContext(
+            isActive: isActive,
+            promptKind: promptKind,
+            ownerBundleId: ownerBundleId,
+            ownerAppName: ownerAppName,
+            ownerPid: ownerPid,
+            frontmostBundleId: frontmostBundleId,
+            frontmostAppName: frontmostAppName,
+            signingKind: signingKind,
+            signingIdentifier: signingIdentifier,
+            containerRole: containerRole,
+            crossedWebArea: crossedWebArea,
+            webContext: webContext,
+            extensionOrigin: extensionOrigin,
+            urlFragment: urlFragment,
+            fieldIdentifier: fieldIdentifier,
+            soleSecureFieldInContainer: soleSecureFieldInContainer,
+            windowTitle: windowTitle,
+            elementRect: elementRect,
+            osBiometricsAvailable: available,
+            osBiometricsSource: source
+        )
     }
 
     enum CodingKeys: String, CodingKey {
@@ -99,6 +130,10 @@ public struct HostSecureFieldContext: Codable, Equatable, Sendable {
         case camelWindowTitle = "windowTitle"
         case elementRect = "element_rect"
         case camelElementRect = "elementRect"
+        case osBiometricsAvailable = "os_biometrics_available"
+        case camelOsBiometricsAvailable = "osBiometricsAvailable"
+        case osBiometricsSource = "os_biometrics_source"
+        case camelOsBiometricsSource = "osBiometricsSource"
     }
 
     public init(from decoder: Decoder) throws {
@@ -139,6 +174,10 @@ public struct HostSecureFieldContext: Codable, Equatable, Sendable {
             ?? c.decodeIfPresent(String.self, forKey: .camelWindowTitle)
         self.elementRect = try c.decodeIfPresent(SurfaceRect.self, forKey: .elementRect)
             ?? c.decodeIfPresent(SurfaceRect.self, forKey: .camelElementRect)
+        self.osBiometricsAvailable = try c.decodeIfPresent(Bool.self, forKey: .osBiometricsAvailable)
+            ?? c.decodeIfPresent(Bool.self, forKey: .camelOsBiometricsAvailable) ?? false
+        self.osBiometricsSource = try c.decodeIfPresent(String.self, forKey: .osBiometricsSource)
+            ?? c.decodeIfPresent(String.self, forKey: .camelOsBiometricsSource)
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -161,6 +200,8 @@ public struct HostSecureFieldContext: Codable, Equatable, Sendable {
         try c.encode(soleSecureFieldInContainer, forKey: .soleSecureFieldInContainer)
         try c.encodeIfPresent(windowTitle, forKey: .windowTitle)
         try c.encodeIfPresent(elementRect, forKey: .elementRect)
+        try c.encode(osBiometricsAvailable, forKey: .osBiometricsAvailable)
+        try c.encodeIfPresent(osBiometricsSource, forKey: .osBiometricsSource)
     }
 }
 
