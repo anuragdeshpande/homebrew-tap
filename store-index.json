@@ -970,13 +970,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 2702063,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.4.0/macropad-0.4.0.tar.gz",
+      "sizeBytes": 2728043,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.5.0/macropad-0.5.0.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.4.0/macropad-0.4.0.tar.gz",
-          "sizeBytes": 2702063,
-          "sha256": "677145111979c2a5174e52f6ae3945ffb044dcd3847858995a659c279c7f56b7"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.5.0/macropad-0.5.0.tar.gz",
+          "sizeBytes": 2728043,
+          "sha256": "27c15bfd0e5fc554af5829f85c844bf81642b4c2947b8282c859ee0d98783968"
         }
       },
       "dependencies": [],
@@ -984,13 +984,13 @@
         "artifactID": "com.archipelago.macropad",
         "version": {
           "major": 0,
-          "minor": 4
+          "minor": 5
         },
         "channel": "stable",
-        "artifactSHA256": "677145111979c2a5174e52f6ae3945ffb044dcd3847858995a659c279c7f56b7",
+        "artifactSHA256": "27c15bfd0e5fc554af5829f85c844bf81642b4c2947b8282c859ee0d98783968",
         "trust": {
           "artifactID": "com.archipelago.macropad",
-          "artifactSHA256": "677145111979c2a5174e52f6ae3945ffb044dcd3847858995a659c279c7f56b7",
+          "artifactSHA256": "27c15bfd0e5fc554af5829f85c844bf81642b4c2947b8282c859ee0d98783968",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1042,8 +1042,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.4.0",
+          "version": "0.5.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Filter unconfigured paired Bluetooth devices behind an opt-in toggle with neutral styling.",
+            "Deduplicate folder popover inputs, auto-save on level navigation, number keys sequentially across pages, and support drag-and-drop page reordering.",
+            "Render custom folder icons, show folder/custom names alone on named keycaps, and derive Stream Deck canvas aspect ratio from physical dimensions."
+          ]
+        },
+        {
+          "version": "0.4.0",
+          "dateLabel": "Previous",
           "changes": [
             "Paginated & nested macro-folders with horizontal Prev/Next scrolling, parent-page stack memory, and mandatory Back key enforcement.",
             "Unlimited software-only Virtual Pads (3x3, 4x3, 5x3, 5x4) with Radial Ring triggers, optional global hotkeys, and 4-edge always-visible overlay names.",
@@ -1276,7 +1285,7 @@
       ]
     }
   ],
-  "revision": 35,
+  "revision": 36,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
