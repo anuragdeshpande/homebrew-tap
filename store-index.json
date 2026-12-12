@@ -1113,13 +1113,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 2754645,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.4.0/immurok-0.4.0.tar.gz",
+      "sizeBytes": 2783834,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.4.1/immurok-0.4.1.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.4.0/immurok-0.4.0.tar.gz",
-          "sizeBytes": 2754645,
-          "sha256": "3188c69f01cf8da144a54b0d090e020edfb2e01bca867c53e377e4fdf538225c"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.4.1/immurok-0.4.1.tar.gz",
+          "sizeBytes": 2783834,
+          "sha256": "840cf55204126002effd05bb26cdf7c80a1ea5e45bf639add5d3b59a61307b54"
         }
       },
       "dependencies": [],
@@ -1130,10 +1130,10 @@
           "minor": 4
         },
         "channel": "stable",
-        "artifactSHA256": "3188c69f01cf8da144a54b0d090e020edfb2e01bca867c53e377e4fdf538225c",
+        "artifactSHA256": "840cf55204126002effd05bb26cdf7c80a1ea5e45bf639add5d3b59a61307b54",
         "trust": {
           "artifactID": "com.archipelago.immurok",
-          "artifactSHA256": "3188c69f01cf8da144a54b0d090e020edfb2e01bca867c53e377e4fdf538225c",
+          "artifactSHA256": "840cf55204126002effd05bb26cdf7c80a1ea5e45bf639add5d3b59a61307b54",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1179,8 +1179,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.4.0",
+          "version": "0.4.1",
           "dateLabel": "Latest",
+          "changes": [
+            "Manual password entry now uses native secure password input without echoing or corrupting characters.",
+            "Apple Passwords / Keychain entries decode UTF-8 hex blobs, include all internet passwords, filter internal OS/crypto noise, and display readable usernames and hosts.",
+            "1Password integration loads all Login and Password items without a 300-item cap, deduplicates same-title entries, streams the catalog once per source, and shows live refresh progress."
+          ]
+        },
+        {
+          "version": "0.4.0",
+          "dateLabel": "Previous",
           "changes": [
             "Added universal Terminal Integration under Password Autofill Rules (showing installed terminals such as Ghostty, Warp, and Terminal automatically, with Live Activity prompts when a new terminal is installed).",
             "Added MacBook Pro and Magic Keyboard Touch ID detection and Live Activity prompts with a dedicated toggle under Live Activity Prompts.",
@@ -1301,7 +1310,7 @@
       ]
     }
   ],
-  "revision": 37,
+  "revision": 38,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
