@@ -1113,13 +1113,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 2840168,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.5.0/immurok-0.5.0.tar.gz",
+      "sizeBytes": 2842991,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.5.1/immurok-0.5.1.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.5.0/immurok-0.5.0.tar.gz",
-          "sizeBytes": 2840168,
-          "sha256": "2665b043bafb9dbeeda517c7f51e6b394cb84b1d3daf36ee5e25a5889d4e412e"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.5.1/immurok-0.5.1.tar.gz",
+          "sizeBytes": 2842991,
+          "sha256": "09ac9a49df0a036f6629ec4bd0fb97c120aadebbc3620679e40554881922bb2b"
         }
       },
       "dependencies": [],
@@ -1130,10 +1130,10 @@
           "minor": 5
         },
         "channel": "stable",
-        "artifactSHA256": "2665b043bafb9dbeeda517c7f51e6b394cb84b1d3daf36ee5e25a5889d4e412e",
+        "artifactSHA256": "09ac9a49df0a036f6629ec4bd0fb97c120aadebbc3620679e40554881922bb2b",
         "trust": {
           "artifactID": "com.archipelago.immurok",
-          "artifactSHA256": "2665b043bafb9dbeeda517c7f51e6b394cb84b1d3daf36ee5e25a5889d4e412e",
+          "artifactSHA256": "09ac9a49df0a036f6629ec4bd0fb97c120aadebbc3620679e40554881922bb2b",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1179,8 +1179,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.5.0",
+          "version": "0.5.1",
           "dateLabel": "Latest",
+          "changes": [
+            "Preserved built-in Touch ID availability over live IPC (archipelago-sdk v0.2.7) so Auto mode automatically activates Touch ID fallback when Immurok.app is offline.",
+            "Re-hydrated linked 1Password and Shared Apple Password rule states across focus reloads and refreshed Settings on biometrics changes so enabled rules show Unlock & Fill / Unlock & Copy immediately.",
+            "Ignored macOS Lock Screen (loginwindow / ScreenSaver.Engine) so unlock transitions never trigger rule-setup prompts."
+          ]
+        },
+        {
+          "version": "0.5.0",
+          "dateLabel": "Previous",
           "changes": [
             "Added hybrid Autofill Engine mode (Auto, Immurok Hardware Only, Built-in Touch ID) so Macs automatically fall back to built-in Touch ID when Immurok.app is offline.",
             "Added Unlock & Copy (15-second transient concealed clipboard copy for privileged dialogs like Software Update & Keychain Access) and Unlock & Fill (auto-paste and restore for standard apps), plus accurate offline status messages.",
@@ -1337,7 +1346,7 @@
       ]
     }
   ],
-  "revision": 41,
+  "revision": 42,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
