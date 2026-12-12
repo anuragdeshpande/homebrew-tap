@@ -1113,13 +1113,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 2534775,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.3.4/immurok-0.3.4.tar.gz",
+      "sizeBytes": 2754645,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.4.0/immurok-0.4.0.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.3.4/immurok-0.3.4.tar.gz",
-          "sizeBytes": 2534775,
-          "sha256": "96d506fcf9e4205791e9356a1f48422db672b09024cb498bfa9d024af035129a"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.4.0/immurok-0.4.0.tar.gz",
+          "sizeBytes": 2754645,
+          "sha256": "3188c69f01cf8da144a54b0d090e020edfb2e01bca867c53e377e4fdf538225c"
         }
       },
       "dependencies": [],
@@ -1127,13 +1127,13 @@
         "artifactID": "com.archipelago.immurok",
         "version": {
           "major": 0,
-          "minor": 3
+          "minor": 4
         },
         "channel": "stable",
-        "artifactSHA256": "96d506fcf9e4205791e9356a1f48422db672b09024cb498bfa9d024af035129a",
+        "artifactSHA256": "3188c69f01cf8da144a54b0d090e020edfb2e01bca867c53e377e4fdf538225c",
         "trust": {
           "artifactID": "com.archipelago.immurok",
-          "artifactSHA256": "96d506fcf9e4205791e9356a1f48422db672b09024cb498bfa9d024af035129a",
+          "artifactSHA256": "3188c69f01cf8da144a54b0d090e020edfb2e01bca867c53e377e4fdf538225c",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1179,8 +1179,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.3.4",
+          "version": "0.4.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Added universal Terminal Integration under Password Autofill Rules (showing installed terminals such as Ghostty, Warp, and Terminal automatically, with Live Activity prompts when a new terminal is installed).",
+            "Added MacBook Pro and Magic Keyboard Touch ID detection and Live Activity prompts with a dedicated toggle under Live Activity Prompts.",
+            "Displays the active inherited credential in Shared Apple Password, keeps Keychain Access No Action settings across restarts, uses the solid Apple logo, and adopts flat icons with green checkmark status indicators."
+          ]
+        },
+        {
+          "version": "0.3.4",
+          "dateLabel": "Previous",
           "changes": [
             "Added 'No Action' password-only option under After Filling Password and defaulted Keychain Access to it so you can choose Allow or Always Allow manually.",
             "Updated the Apple parent autofill group and Inherited (Apple) icon to the Apple logo while keeping subgroup app icons distinct."
