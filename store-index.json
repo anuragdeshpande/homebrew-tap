@@ -1113,13 +1113,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 2792486,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.4.3/immurok-0.4.3.tar.gz",
+      "sizeBytes": 2840168,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.5.0/immurok-0.5.0.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.4.3/immurok-0.4.3.tar.gz",
-          "sizeBytes": 2792486,
-          "sha256": "4ef5164e072cb1dc5c12c4406c989ae36dc4c7a48e2106779e8d418288ac5b11"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.5.0/immurok-0.5.0.tar.gz",
+          "sizeBytes": 2840168,
+          "sha256": "2665b043bafb9dbeeda517c7f51e6b394cb84b1d3daf36ee5e25a5889d4e412e"
         }
       },
       "dependencies": [],
@@ -1127,13 +1127,13 @@
         "artifactID": "com.archipelago.immurok",
         "version": {
           "major": 0,
-          "minor": 4
+          "minor": 5
         },
         "channel": "stable",
-        "artifactSHA256": "4ef5164e072cb1dc5c12c4406c989ae36dc4c7a48e2106779e8d418288ac5b11",
+        "artifactSHA256": "2665b043bafb9dbeeda517c7f51e6b394cb84b1d3daf36ee5e25a5889d4e412e",
         "trust": {
           "artifactID": "com.archipelago.immurok",
-          "artifactSHA256": "4ef5164e072cb1dc5c12c4406c989ae36dc4c7a48e2106779e8d418288ac5b11",
+          "artifactSHA256": "2665b043bafb9dbeeda517c7f51e6b394cb84b1d3daf36ee5e25a5889d4e412e",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1179,8 +1179,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.4.3",
+          "version": "0.5.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Added hybrid Autofill Engine mode (Auto, Immurok Hardware Only, Built-in Touch ID) so Macs automatically fall back to built-in Touch ID when Immurok.app is offline.",
+            "Added Unlock & Copy (15-second transient concealed clipboard copy for privileged dialogs like Software Update & Keychain Access) and Unlock & Fill (auto-paste and restore for standard apps), plus accurate offline status messages.",
+            "Upgraded the Touch ID Live Activity animation to match native macOS crimson ridge-sweeps, animated ring+checkmark acceptance, horizontal rejection shake, and PassKit / App Store sheet detection."
+          ]
+        },
+        {
+          "version": "0.4.3",
+          "dateLabel": "Previous",
           "changes": [
             "Fixed live rule password hydration for 1Password links and inherited Shared Apple Passwords so enabled rules show Ready instead of falsely claiming to be disabled.",
             "Distinguished enabled rules missing a password (Setup / Add password) from genuinely disabled rules in Live Activities.",
@@ -1328,7 +1337,7 @@
       ]
     }
   ],
-  "revision": 40,
+  "revision": 41,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
