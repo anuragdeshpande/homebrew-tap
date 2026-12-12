@@ -455,6 +455,7 @@ public struct SelectionHUDContent: Codable, Equatable, Sendable {
     public var customTriggers: [SelectionMatchTrigger]
     public var primaryTooltip: PrimaryTooltipMatch?
     public var activeLifecyclePolicy: TooltipLifecyclePolicy
+    public var usesCustomActions: Bool
 
     public var currentLevel: SelectionHUDNavigationLevel {
         navigationStack.last ?? .rootPill
@@ -488,7 +489,8 @@ public struct SelectionHUDContent: Codable, Equatable, Sendable {
         detectorPatternOverrides: [String: String] = [:],
         customTriggers: [SelectionMatchTrigger] = [],
         primaryTooltip: PrimaryTooltipMatch? = nil,
-        activeLifecyclePolicy: TooltipLifecyclePolicy = .defaultSelection
+        activeLifecyclePolicy: TooltipLifecyclePolicy = .defaultSelection,
+        usesCustomActions: Bool = false
     ) {
         self.isEnabled = isEnabled
         self.aiRewriteEnabled = aiRewriteEnabled
@@ -510,6 +512,7 @@ public struct SelectionHUDContent: Codable, Equatable, Sendable {
         self.customTriggers = customTriggers
         self.primaryTooltip = primaryTooltip
         self.activeLifecyclePolicy = activeLifecyclePolicy
+        self.usesCustomActions = usesCustomActions
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -533,6 +536,7 @@ public struct SelectionHUDContent: Codable, Equatable, Sendable {
         case customTriggers
         case primaryTooltip
         case activeLifecyclePolicy
+        case usesCustomActions
     }
 
     public init(from decoder: Decoder) throws {
@@ -558,6 +562,7 @@ public struct SelectionHUDContent: Codable, Equatable, Sendable {
         self.customTriggers = try container.decodeIfPresent([SelectionMatchTrigger].self, forKey: .customTriggers) ?? []
         self.primaryTooltip = try container.decodeIfPresent(PrimaryTooltipMatch.self, forKey: .primaryTooltip)
         self.activeLifecyclePolicy = try container.decodeIfPresent(TooltipLifecyclePolicy.self, forKey: .activeLifecyclePolicy) ?? .defaultSelection
+        self.usesCustomActions = try container.decodeIfPresent(Bool.self, forKey: .usesCustomActions) ?? false
     }
 }
 
