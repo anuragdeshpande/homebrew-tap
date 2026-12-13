@@ -867,20 +867,21 @@
       "licenseSPDX": "Proprietary",
       "pricingTier": "free",
       "platforms": [
-        "macOS 26+ (Windows 11 planned)"
+        "macOS 26+",
+        "Windows 11+"
       ],
       "supportedSurfaces": [
         "Settings",
         "Notch",
         "Island"
       ],
-      "sizeBytes": 6059388,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-launcher-extensions-v0.1.1/launcher-extensions-0.1.1.tar.gz",
+      "sizeBytes": 6077102,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-launcher-extensions-v0.2.2/launcher-extensions-0.2.2.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-launcher-extensions-v0.1.1/launcher-extensions-0.1.1.tar.gz",
-          "sizeBytes": 6059388,
-          "sha256": "ff531d7b6d33331b00ef958630a76792e679729ff6bfa166a0b77e295ae45a5e"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-launcher-extensions-v0.2.2/launcher-extensions-0.2.2.tar.gz",
+          "sizeBytes": 6077102,
+          "sha256": "63c2eb5e071205fa6cfc237e06f4e1bf0376abd4d9eea60400c33ec59862cc06"
         }
       },
       "dependencies": [],
@@ -888,13 +889,13 @@
         "artifactID": "com.archipelago.launcher-extensions",
         "version": {
           "major": 0,
-          "minor": 1
+          "minor": 2
         },
         "channel": "stable",
-        "artifactSHA256": "ff531d7b6d33331b00ef958630a76792e679729ff6bfa166a0b77e295ae45a5e",
+        "artifactSHA256": "63c2eb5e071205fa6cfc237e06f4e1bf0376abd4d9eea60400c33ec59862cc06",
         "trust": {
           "artifactID": "com.archipelago.launcher-extensions",
-          "artifactSHA256": "ff531d7b6d33331b00ef958630a76792e679729ff6bfa166a0b77e295ae45a5e",
+          "artifactSHA256": "63c2eb5e071205fa6cfc237e06f4e1bf0376abd4d9eea60400c33ec59862cc06",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -953,8 +954,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.1.1",
+          "version": "0.2.2",
           "dateLabel": "Latest",
+          "changes": [
+            "Renamed extension repository to archipelago-ext-launcher-extensions and updated published archipelago-sdk v0.2.8."
+          ]
+        },
+        {
+          "version": "0.1.1",
+          "dateLabel": "Previous",
           "changes": [
             "Renamed extension neutrally to Launcher Extensions (com.archipelago.launcher-extensions) and added non-affiliation trademark and third-party MIT license disclosures."
           ]
@@ -1368,7 +1376,7 @@
       ]
     }
   ],
-  "revision": 45,
+  "revision": 46,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
