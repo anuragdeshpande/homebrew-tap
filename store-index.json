@@ -346,14 +346,14 @@
       ]
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-meetings-v1.0.0/meetings-1.0.0.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-meetings-v1.0.2/meetings-1.0.2.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.meetings",
-        "artifactSHA256": "0632e5ccb8573edb0d864d66353319b69830622d50981b3732433f59686b23b0",
+        "artifactSHA256": "386830ec428091caed9ce541ad4e68abaa1546f4ebd0de6096b1a4792e65bac0",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.meetings",
-          "artifactSHA256": "0632e5ccb8573edb0d864d66353319b69830622d50981b3732433f59686b23b0",
+          "artifactSHA256": "386830ec428091caed9ce541ad4e68abaa1546f4ebd0de6096b1a4792e65bac0",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -374,19 +374,19 @@
       "name": "Calls & Meetings",
       "platformArtifacts": {
         "macos-universal": {
-          "sha256": "0632e5ccb8573edb0d864d66353319b69830622d50981b3732433f59686b23b0",
-          "sizeBytes": 1503906,
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-meetings-v1.0.0/meetings-1.0.0.tar.gz"
-        },
-        "windows-arm64": {
-          "sha256": "",
-          "sizeBytes": 0,
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-meetings-v1.0.0/meetings-1.0.0-windows-arm64.zip"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-meetings-v1.0.2/meetings-1.0.2.tar.gz",
+          "sizeBytes": 1537019,
+          "sha256": "386830ec428091caed9ce541ad4e68abaa1546f4ebd0de6096b1a4792e65bac0"
         },
         "windows-x64": {
-          "sha256": "",
-          "sizeBytes": 0,
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-meetings-v1.0.0/meetings-1.0.0-windows-x64.zip"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-meetings-v1.0.2/meetings-1.0.2-windows-x64.zip",
+          "sizeBytes": 599072,
+          "sha256": "684f70e57528012dc4bab69294629cd18ddd7281afeee6555e685010ab2988f9"
+        },
+        "windows-arm64": {
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-meetings-v1.0.2/meetings-1.0.2-windows-arm64.zip",
+          "sizeBytes": 574570,
+          "sha256": "8834281b3696ce43f5a44f60a9282b5354385c45f2d195081826c9d42cf19b8c"
         }
       },
       "platforms": [
@@ -430,7 +430,7 @@
           }
         ]
       },
-      "sizeBytes": 1503906,
+      "sizeBytes": 1537019,
       "subtitle": "Live call HUD controls, speaker waveforms & Dock widget",
       "supportedSurfaces": [
         "Notch",
@@ -446,12 +446,19 @@
       },
       "versionHistory": [
         {
+          "version": "1.0.2",
+          "dateLabel": "Latest",
+          "changes": [
+            "Calls & Meetings v1.0.2 release."
+          ]
+        },
+        {
           "changes": [
             "Initial Store release with Microsoft Teams, Zoom, Google Meet, WhatsApp, and Telegram support.",
             "Real-time active-speaker waveforms, participant color cataloging, and left/right call edge lighting.",
             "3-state Dock Widget with multi-app binding, embedded elapsed timer, Meeting Notes, and drag-and-drop button customization."
           ],
-          "dateLabel": "Latest",
+          "dateLabel": "Previous",
           "version": "1.0.0"
         }
       ]
@@ -1397,7 +1404,7 @@
       ]
     }
   ],
-  "revision": 49,
+  "revision": 50,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
