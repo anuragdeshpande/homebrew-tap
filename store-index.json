@@ -1150,13 +1150,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 2842991,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.5.1/immurok-0.5.1.tar.gz",
+      "sizeBytes": 2882534,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.5.2/immurok-0.5.2.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.5.1/immurok-0.5.1.tar.gz",
-          "sizeBytes": 2842991,
-          "sha256": "09ac9a49df0a036f6629ec4bd0fb97c120aadebbc3620679e40554881922bb2b"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.5.2/immurok-0.5.2.tar.gz",
+          "sizeBytes": 2882534,
+          "sha256": "bf3e726006a7534838f4a8233e06f3a53cc868ad5c78e4106e42ca7f9c5ed940"
         }
       },
       "dependencies": [],
@@ -1167,10 +1167,10 @@
           "minor": 5
         },
         "channel": "stable",
-        "artifactSHA256": "09ac9a49df0a036f6629ec4bd0fb97c120aadebbc3620679e40554881922bb2b",
+        "artifactSHA256": "bf3e726006a7534838f4a8233e06f3a53cc868ad5c78e4106e42ca7f9c5ed940",
         "trust": {
           "artifactID": "com.archipelago.immurok",
-          "artifactSHA256": "09ac9a49df0a036f6629ec4bd0fb97c120aadebbc3620679e40554881922bb2b",
+          "artifactSHA256": "bf3e726006a7534838f4a8233e06f3a53cc868ad5c78e4106e42ca7f9c5ed940",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1216,8 +1216,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.5.1",
+          "version": "0.5.2",
           "dateLabel": "Latest",
+          "changes": [
+            "Immurok v0.5.2 release."
+          ]
+        },
+        {
+          "version": "0.5.1",
+          "dateLabel": "Previous",
           "changes": [
             "Preserved built-in Touch ID availability over live IPC (archipelago-sdk v0.2.7) so Auto mode automatically activates Touch ID fallback when Immurok.app is offline.",
             "Re-hydrated linked 1Password and Shared Apple Password rule states across focus reloads and refreshed Settings on biometrics changes so enabled rules show Unlock & Fill / Unlock & Copy immediately.",
@@ -1383,7 +1390,7 @@
       ]
     }
   ],
-  "revision": 47,
+  "revision": 48,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
