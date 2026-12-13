@@ -1409,9 +1409,125 @@
           "isVideo": false
         }
       ]
+    },
+    {
+      "id": "com.archipelago.meridian",
+      "name": "Meridian",
+      "subtitle": "Archipelago-themed keyboard launcher with built-in Quit & Force Quit",
+      "description": "Standalone macOS command launcher themed around Archipelago's obsidian monochrome aesthetic. Adds built-in Quit and Force Quit application actions directly in the Command+K menu, supports native Extensions alongside legacy .asyar packages, and runs independently in /Applications.",
+      "developer": "Archipelago",
+      "category": "Productivity",
+      "licenseSPDX": "GPL-3.0-only",
+      "pricingTier": "free",
+      "platforms": [
+        "macOS 13+"
+      ],
+      "supportedSurfaces": [],
+      "version": "0.1.2-5",
+      "artifactFilename": "Meridian_0.1.2-5_aarch64.dmg",
+      "platformKey": "macos-universal",
+      "dependencies": [],
+      "catalogEntry": {
+        "artifactID": "com.archipelago.meridian",
+        "version": {
+          "major": 0,
+          "minor": 1
+        },
+        "channel": "stable",
+        "artifactSHA256": "c589b8debcb3a0e27003e80bd093033356b0ed4a7af64266b5ccc8f2e0d3ded4",
+        "trust": {
+          "artifactID": "com.archipelago.meridian",
+          "artifactSHA256": "c589b8debcb3a0e27003e80bd093033356b0ed4a7af64266b5ccc8f2e0d3ded4",
+          "publisherID": "pub.archipelago",
+          "operatorKeyID": "op-key-1",
+          "trustAnchorID": "archipelago-operator-root",
+          "tier": "approved",
+          "revoked": false
+        }
+      },
+      "usageFacts": {
+        "cpu": "Low",
+        "ram": "Medium",
+        "gpu": "Insignificant",
+        "externalDownloads": []
+      },
+      "privacyAndAttributions": {
+        "hostCapabilities": [],
+        "attributions": [
+          {
+            "id": "ma1",
+            "iconName": "doc.text",
+            "title": "Asyar",
+            "detail": "GPL-3.0-only upstream"
+          }
+        ],
+        "basedOn": {
+          "name": "Asyar",
+          "repository_url": "https://github.com/Xoshbin/asyar",
+          "author": "Khoshbin Ali",
+          "license": "GPL-3.0-only",
+          "notes": "Meridian is a standalone Archipelago-themed distribution based on Asyar, modified with built-in application quit actions and monochrome styling."
+        }
+      },
+      "versionHistory": [
+        {
+          "version": "0.1.2-5",
+          "dateLabel": "Latest",
+          "changes": [
+            "Initial Meridian standalone release with Archipelago obsidian monochrome icon & theme tokens.",
+            "Adds native built-in Quit Application and Force Quit Application actions to Command+K.",
+            "Preserves backward compatibility for legacy .asyar extensions and asyar:// deep links."
+          ]
+        }
+      ],
+      "previewScenes": [
+        {
+          "id": "m1",
+          "title": "Command+K App Controls",
+          "subtitle": "Quit or Force Quit running apps straight from search",
+          "leadingIcon": "command.square.fill",
+          "leadingText": "Meridian",
+          "trailingText": "Cmd+Shift+Q",
+          "hoverDetailValue": "Standalone App \u2022 GPL-3.0-only",
+          "surfaceKind": "selectionHud"
+        },
+        {
+          "id": "m2",
+          "title": "Archipelago Monochrome",
+          "subtitle": "High-contrast obsidian launcher surfaces",
+          "leadingIcon": "macwindow",
+          "leadingText": "Launcher",
+          "trailingText": "macOS 13+",
+          "hoverDetailValue": "Runs directly from /Applications",
+          "surfaceKind": "overlay"
+        }
+      ],
+      "packageKind": "standaloneApp",
+      "standaloneApp": {
+        "bundleId": "com.archipelago.meridian",
+        "appBundleName": "Meridian.app",
+        "artifactFormat": "dmg",
+        "installScope": "applications",
+        "launchUriScheme": "meridian",
+        "sourceCodeUrl": "https://github.com/anuragdeshpande/meridian",
+        "archipelagoEnhancements": [
+          "Archipelago Monochrome Theme",
+          "Built-in Quit & Force Quit Actions",
+          "Archipelago Store Direct Install"
+        ]
+      },
+      "sizeBytes": 38181069,
+      "artifactURL": "https://github.com/anuragdeshpande/meridian/releases/download/v0.1.2-5/Meridian_0.1.2-5_aarch64.dmg",
+      "platformArtifacts": {
+        "macos-universal": {
+          "url": "https://github.com/anuragdeshpande/meridian/releases/download/v0.1.2-5/Meridian_0.1.2-5_aarch64.dmg",
+          "sizeBytes": 38181069,
+          "sha256": "c589b8debcb3a0e27003e80bd093033356b0ed4a7af64266b5ccc8f2e0d3ded4"
+        }
+      }
     }
   ],
-  "revision": 51,
+  "revision": 52,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
