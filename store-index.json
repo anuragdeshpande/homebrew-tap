@@ -3,14 +3,14 @@
   "channel": "stable",
   "entries": [
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.11.0/quill-1.11.0.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.13.1/quill-1.13.1.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.quill",
-        "artifactSHA256": "4be23e86633d34f16e78d7d71cbdcd5d3fca6cac9246c247c4bec81be144d93f",
+        "artifactSHA256": "dea4fc7447fb329f4f355a69afdf17cbfae4496ca379ff2318a1c56b9351dbd3",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.quill",
-          "artifactSHA256": "4be23e86633d34f16e78d7d71cbdcd5d3fca6cac9246c247c4bec81be144d93f",
+          "artifactSHA256": "dea4fc7447fb329f4f355a69afdf17cbfae4496ca379ff2318a1c56b9351dbd3",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -19,7 +19,7 @@
         },
         "version": {
           "major": 1,
-          "minor": 11
+          "minor": 13
         }
       },
       "category": "AI & Writing",
@@ -38,13 +38,14 @@
       "name": "Quill",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.11.0/quill-1.11.0.tar.gz",
-          "sizeBytes": 2254884,
-          "sha256": "4be23e86633d34f16e78d7d71cbdcd5d3fca6cac9246c247c4bec81be144d93f"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.13.1/quill-1.13.1.tar.gz",
+          "sizeBytes": 2355950,
+          "sha256": "dea4fc7447fb329f4f355a69afdf17cbfae4496ca379ff2318a1c56b9351dbd3"
         }
       },
       "platforms": [
-        "macOS 26+ (Win/Linux planned)"
+        "macOS 26+",
+        "Windows 11"
       ],
       "previewScenes": [
         {
@@ -119,7 +120,7 @@
           }
         ]
       },
-      "sizeBytes": 2254884,
+      "sizeBytes": 2355950,
       "subtitle": "Writing assistant & voice transcription",
       "supportedSurfaces": [
         "Notch",
@@ -161,8 +162,15 @@
       },
       "versionHistory": [
         {
-          "version": "1.11.0",
+          "version": "1.13.1",
           "dateLabel": "Latest",
+          "changes": [
+            "Quill v1.13.1 release."
+          ]
+        },
+        {
+          "version": "1.11.0",
+          "dateLabel": "Previous",
           "changes": [
             "Restore Selection Bar action organizer, drag-and-drop ordering, custom grouped targets, and decluttered default More group"
           ]
@@ -1353,7 +1361,7 @@
       ]
     }
   ],
-  "revision": 43,
+  "revision": 44,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
