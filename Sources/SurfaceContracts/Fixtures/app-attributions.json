@@ -1,0 +1,58 @@
+[
+  {
+    "id": "app.droppy",
+    "title": "Droppy & DroppyKit",
+    "author": "Droppy Contributors",
+    "license": null,
+    "url": "https://getdroppy.app/",
+    "summary": "Visual reference and product design inspiration from the getdroppy.app showcase for macOS Dynamic Island and notch surface interaction models.\n\nArchitectural reference to DroppyKit for display geometry patterns: floating Dynamic Island placement clearance (default 4 pt top offset from monitor edge), physical camera notch bezel alignment on MacBook displays, and dynamic surface style resolution across built-in and external monitors. All Archipelago code, naming, models, and architecture are clean-room implementations."
+  },
+  {
+    "id": "app.dockdoor",
+    "title": "DockDoor",
+    "author": "Ethan Bills (ejbills) and contributors",
+    "license": "GPL-3.0",
+    "url": "https://github.com/ejbills/DockDoor",
+    "summary": "Conceptual UX inspiration and behavioral reference for Dock hover window previews, live window peek cards, and traffic-light window controls, plus engineering insights into Dock native tooltip (ECTooltipLayer) coexistence and suppression when presenting custom Dock preview popovers. All Archipelago Dock preview models and window capture pipelines are clean-room implementations."
+  },
+  {
+    "id": "app.dockey",
+    "title": "Dockey",
+    "author": "Igor Štumberger",
+    "license": "Closed-source reference",
+    "url": null,
+    "summary": "Conceptual design and UX reference for granular macOS Dock auto-hide preferences (discrete animation delay settings: None, Little, Default, A Lot; and animation speed settings: Instant, Fast, Default, Slow). Archipelago does not use, decompile, or bundle any closed-source assets from Dockey; all preference bindings and CLI commands are clean-room implementations."
+  },
+  {
+    "id": "app.permissionpilot",
+    "title": "PermissionPilot",
+    "author": "Arpit Agarwal (arpitagarwal1301)",
+    "license": "MIT",
+    "url": "https://github.com/arpitagarwal1301/PermissionPilot",
+    "summary": "Conceptual UX reference and macOS TCC behavioral insights for guided permission onboarding, system prompt window detection (universalAccessAuthWarn / UserNotificationCenter coexistence), and AppKit file-URL drag-to-authorize helpers for System Settings Privacy panes. All Archipelago permission managers and onboarding views are clean-room implementations."
+  },
+  {
+    "id": "app.tourkit",
+    "title": "TourKit",
+    "author": "Ram Patra (rampatra)",
+    "license": "MIT",
+    "url": "https://github.com/rampatra/TourKit",
+    "summary": "Conceptual design and layout inspiration for borderless card-sized onboarding tours, 16:10 hero stage gradient blending, locked multi-step window height sizing, and animated capsule page indicators. All Archipelago onboarding and What's New controllers are clean-room implementations."
+  },
+  {
+    "id": "app.dynamicmenubar",
+    "title": "Dynamic Menu Bar",
+    "author": "com.ahyasinsab.Dynamic-Menu-Bar",
+    "license": "Closed-source reference",
+    "url": null,
+    "summary": "Conceptual visual and UX inspiration for the full-width top-edge audio-reactive music visualizer (vertical spectrum bars hanging from the top edge with soft bottom fade, falling peak trails, layered waves, and rainbow/album-art/solid color modes). All audio capture, shaders, overlays, and settings UI are clean-room implementations."
+  },
+  {
+    "id": "app.harper",
+    "title": "Harper (harper-core)",
+    "author": "Automattic and Harper Contributors",
+    "license": "Apache-2.0",
+    "url": "https://github.com/Automattic/harper",
+    "summary": "Archipelago Writing Engine integrates harper-core (an offline, privacy-first Rust grammar and spell-checking library) as an out-of-process helper (archipelago-harper-helper) alongside Apple NSSpellChecker/NLTagger on macOS and as the default local writing engine on Windows 11. All dictionary and lint checks run locally without transmitting user text off-device, preserving Harper's Apache-2.0 license."
+  }
+]

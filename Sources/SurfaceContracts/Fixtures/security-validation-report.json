@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-12T23:53:28Z",
+  "gitCommit": "01b1f00",
+  "gitBranch": "main",
+  "suiteMode": "manual-on-demand",
+  "suiteCommand": "python3 scripts/security/run_security_validation_suite.py",
+  "runLabel": "Post-Epic #288 + Security Validations Suite (#307)",
+  "overallScore": 8.8,
+  "baselineOverallScore": 4.4,
+  "passedChecks": 8,
+  "totalChecks": 8,
+  "pillars": [
+    {
+      "id": "openssf",
+      "name": "OpenSSF Scorecard",
+      "officialBadge": "OpenSSF Scorecard",
+      "authority": "Open Source Security Foundation",
+      "officialUrl": "https://scorecard.dev",
+      "iconName": "checkmark.shield",
+      "score": 8.1,
+      "maxScore": 10.0,
+      "baselineScore": 2.8,
+      "targetScore": 8.0,
+      "status": "passed",
+      "whatItMeans": "Evaluates supply-chain risk controls across dependencies, SHA-pinned CI Actions, self-hosted runner isolation, branch protection, SECURITY.md, SBOM/provenance, and fuzzing.",
+      "highlights": [
+        "100% 40-char SHA-pinned CI Actions with self-hosted-only runners and scoped GITHUB_TOKEN permissions.",
+        "SECURITY.md, Dependabot, deny.toml, 6 parser fuzz targets, CycloneDX SBOM, and SLSA provenance."
+      ],
+      "checkIds": [
+        "rust_security_conformance",
+        "cli_build_check",
+        "threat_model_globs",
+        "ci_self_hosted_and_pinning",
+        "security_policy_and_compiler_flags"
+      ]
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare Security Audit",
+      "officialBadge": "Cloudflare Audit",
+      "authority": "cloudflare/security-audit-skill",
+      "officialUrl": "https://github.com/cloudflare/security-audit-skill",
+      "iconName": "lock.shield",
+      "score": 8.9,
+      "maxScore": 10.0,
+      "baselineScore": 3.6,
+      "targetScore": 8.8,
+      "status": "passed",
+      "whatItMeans": "Audits loopback control servers, fail-closed extension capability gates, FFI memory safety, Ed25519 signature verification, symlink-safe archive extraction, and secret/credential lifecycle.",
+      "highlights": [
+        "Bearer + Host/Origin/Content-Type guards on :4848/:4949/:8000/:8001 with zero wildcard CORS.",
+        "Fail-closed CapabilityMachine grants, C-ABI unwind guards, and Ed25519 + SHA-256 catalog trust."
+      ],
+      "checkIds": [
+        "rust_security_conformance",
+        "swift_test_suite",
+        "threat_model_globs",
+        "macho_binary_hardening",
+        "ci_self_hosted_and_pinning"
+      ]
+    },
+    {
+      "id": "apple_hig",
+      "name": "Apple Design HIG",
+      "officialBadge": "Apple Design Skill",
+      "authority": "dickwu/apple-design-skill",
+      "officialUrl": "https://github.com/dickwu/apple-design-skill",
+      "iconName": "accessibility",
+      "score": 9.0,
+      "maxScore": 10.0,
+      "baselineScore": 6.0,
+      "targetScore": 9.0,
+      "status": "passed",
+      "whatItMeans": "Measures macOS typography (>=10pt floor), Dynamic Type & VoiceOver support, >=24pt hit targets, dark-glass contrast, Reduce Motion/Transparency fallbacks, Liquid Glass hierarchy, and Rule 12/15 UX.",
+      "highlights": [
+        "Raised UI type floor >=10pt, dark-glass contrast 0.68-0.72, VoiceOver labels, and >=24-28pt targets.",
+        "Rule 12 non-blocking hover tooltips, Rule 15 progressive disclosure, and unified Cmd+, Settings commands."
+      ],
+      "checkIds": [
+        "swift_test_suite",
+        "architecture_hygiene"
+      ]
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture & Coding",
+      "officialBadge": "SOLID & Modularity",
+      "authority": "bestpractices.md & AGENTS.md",
+      "officialUrl": "https://github.com/anuragdeshpande/archipelago-universal/blob/main/bestpractices.md",
+      "iconName": "square.stack.3d.up",
+      "score": 8.9,
+      "maxScore": 10.0,
+      "baselineScore": 5.8,
+      "targetScore": 8.8,
+      "status": "passed",
+      "whatItMeans": "Tracks single-responsibility modularity, shared Rust/Swift contracts, async @MainActor I/O, platform boundary separation (SurfaceCore vs. SurfaceMacPlatform), and file/method size discipline.",
+      "highlights": [
+        "Shared archipelago-contracts & SurfaceSDK; 0 AppKit/SwiftUI imports in SurfaceCore.",
+        "All production & test Swift files refactored <=500 lines across 6 modular XCTest targets."
+      ],
+      "checkIds": [
+        "cli_build_check",
+        "swift_test_suite",
+        "architecture_hygiene"
+      ]
+    },
+    {
+      "id": "compiler_hardening",
+      "name": "Compiler & Binary Hardening",
+      "officialBadge": "OpenSSF Compiler Guide",
+      "authority": "OpenSSF Hardening Working Group",
+      "officialUrl": "https://best.openssf.org/Compiler-Hardening-Guides/",
+      "iconName": "cpu",
+      "score": 9.0,
+      "maxScore": 10.0,
+      "baselineScore": 4.0,
+      "targetScore": 9.0,
+      "status": "passed",
+      "whatItMeans": "Verifies exploit mitigations compiled into desktop binaries: Mach-O PIE (ASLR), clean entitlements, Rust release overflow checks, safe unwind boundaries, and Windows MSVC ASLR/DEP/CET configuration.",
+      "highlights": [
+        "Cargo [profile.release] overflow-checks = true + panic = 'unwind' across Rust workspaces.",
+        "Mach-O PIE + clean entitlements verified locally; MSVC /CETCOMPAT + /sdl configured for Windows CI."
+      ],
+      "checkIds": [
+        "rust_security_conformance",
+        "macho_binary_hardening",
+        "security_policy_and_compiler_flags"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "rust_security_conformance",
+      "title": "Rust Security, Capability, FFI & Fuzz Tests",
+      "category": "Security & Conformance",
+      "pillarIds": [
+        "cloudflare",
+        "openssf",
+        "compiler_hardening"
+      ],
+      "command": "cargo test --workspace --locked",
+      "status": "passed",
+      "passedCount": 94,
+      "failedCount": 0,
+      "durationSeconds": 30.48,
+      "summary": "94 passed, 0 failed across Rust workspace suites.",
+      "whatItMeans": "Verifies authenticated loopback HTTP/SSE (:4848), fail-closed CapabilityMachine grants and token unpredictability, C-ABI FFI catch_unwind/null guards, parser fuzz regression corpora, Windows lock-screen/OTP notification redaction, and protocol conformance."
+    },
+    {
+      "id": "cli_build_check",
+      "title": "Archipelago CLI Parity & Locked Build",
+      "category": "Architecture & CLI",
+      "pillarIds": [
+        "architecture",
+        "openssf"
+      ],
+      "command": "cargo check --manifest-path crates/archipelago-cli/Cargo.toml --locked",
+      "status": "passed",
+      "passedCount": 1,
+      "failedCount": 0,
+      "durationSeconds": 0.33,
+      "summary": "CLI crate builds cleanly with locked Cargo dependencies.",
+      "whatItMeans": "Ensures the local CLI control plane (`archipelago`) compiles deterministically against shared contracts and keeps command discovery/execution working without drift."
+    },
+    {
+      "id": "swift_test_suite",
+      "title": "macOS Swift Unit, Platform, AI & UI Tests",
+      "category": "Architecture & Apple HIG",
+      "pillarIds": [
+        "architecture",
+        "apple_hig",
+        "cloudflare"
+      ],
+      "command": "swift test",
+      "status": "passed",
+      "passedCount": 482,
+      "failedCount": 0,
+      "durationSeconds": 97.51,
+      "summary": "482 passed, 0 failed across 6 Swift XCTest targets.",
+      "whatItMeans": "Exercises modular Swift targets (SurfaceContracts, SurfaceCore, SurfaceMacPlatform, SurfaceUI, ProcessMonitorKit, AIModelKit) covering loopback HTTP auth, Ed25519 store verification, SafeArchiveExtractor, Live Activities, and UI/accessibility contracts."
+    },
+    {
+      "id": "threat_model_globs",
+      "title": "Threat-Model Boundary Mapping (Universal + Connected Repos)",
+      "category": "Threat Modeling",
+      "pillarIds": [
+        "cloudflare",
+        "openssf"
+      ],
+      "command": "python3 scripts/security/verify_threat_model_globs.py --all-connected",
+      "status": "passed",
+      "passedCount": 90,
+      "failedCount": 0,
+      "durationSeconds": 0.11,
+      "summary": "90 trust-boundary entry points verified across 5 repositories.",
+      "whatItMeans": "Confirms THREAT-MODEL.md in archipelago-universal and connected extensions stays in sync with real source files so security reviews never miss moved or refactored trust boundaries."
+    },
+    {
+      "id": "macho_binary_hardening",
+      "title": "macOS Mach-O PIE & Entitlements Verification",
+      "category": "Compiler & Binary Hardening",
+      "pillarIds": [
+        "compiler_hardening",
+        "cloudflare"
+      ],
+      "command": "bash scripts/security/verify_macho_hardening.sh .build/debug/ArchipelagoSurface",
+      "status": "passed",
+      "passedCount": 1,
+      "failedCount": 0,
+      "durationSeconds": 0.13,
+      "summary": "OK: /Users/anuragdeshpande/IdeaProjects/archipelago-universal/.build/debug/ArchipelagoSurface has PIE and clean entitlements (Hardened Runtime not required in unsigned/ad-hoc mode).",
+      "whatItMeans": "Checks that the macOS executable compiles with Position Independent Executable (ASLR/PIE) and zero forbidden JIT/dyld-injection/library-validation bypass entitlements."
+    },
+    {
+      "id": "ci_self_hosted_and_pinning",
+      "title": "CI Runner Containment & 40-Char SHA Action Pinning",
+      "category": "Supply Chain",
+      "pillarIds": [
+        "openssf",
+        "cloudflare"
+      ],
+      "command": "grep -rn 'runs-on:\\|uses:' .github/workflows/",
+      "status": "passed",
+      "passedCount": 11,
+      "failedCount": 0,
+      "durationSeconds": 0.01,
+      "summary": "3 workflows use self-hosted runners and 11/11 Actions are SHA-pinned.",
+      "whatItMeans": "Prevents supply-chain tag hijacking by pinning every GitHub Action to an immutable 40-character commit SHA and keeping builds exclusively on local self-hosted runners."
+    },
+    {
+      "id": "security_policy_and_compiler_flags",
+      "title": "OpenSSF Policies, Fuzz Targets & Release Overflow Checks",
+      "category": "OpenSSF & Hardening",
+      "pillarIds": [
+        "openssf",
+        "compiler_hardening"
+      ],
+      "command": "verify SECURITY.md, dependabot, deny.toml, fuzz targets & Cargo.toml overflow-checks",
+      "status": "passed",
+      "passedCount": 8,
+      "failedCount": 0,
+      "durationSeconds": 0.0,
+      "summary": "All policy files present, 4 Rust fuzz targets configured, overflow-checks = true.",
+      "whatItMeans": "Verifies vulnerability disclosure docs, automated dependency alerts, advisory policy (deny.toml), SBOM generator, libFuzzer harnesses, and checked integer arithmetic in release Rust builds."
+    },
+    {
+      "id": "architecture_hygiene",
+      "title": "Swift Modularity, SurfaceCore Purity & Safe Cast Hygiene",
+      "category": "Architecture & HIG",
+      "pillarIds": [
+        "architecture",
+        "apple_hig"
+      ],
+      "command": "check <=500L Swift files, zero AppKit/SwiftUI in SurfaceCore, zero as! in Sources",
+      "status": "passed",
+      "passedCount": 821,
+      "failedCount": 0,
+      "durationSeconds": 0.65,
+      "summary": "821 Swift files <=500 lines, 0 UI imports in SurfaceCore, 0 `as!` force casts.",
+      "whatItMeans": "Enforces clean layer boundaries (keeping SurfaceCore platform-agnostic for cross-platform parity), prevents oversized monoliths, and eliminates crash-prone Swift `as!` force casts."
+    }
+  ],
+  "history": [
+    {
+      "id": "baseline-pre-remediation",
+      "timestamp": "2026-12-12T10:00:00Z",
+      "gitCommit": "baseline",
+      "label": "Morning Baseline (Pre-Remediation)",
+      "overallScore": 4.4,
+      "passedChecks": 0,
+      "totalChecks": 8,
+      "pillarScores": {
+        "openssf": 2.8,
+        "cloudflare": 3.6,
+        "apple_hig": 6.0,
+        "architecture": 5.8,
+        "compiler_hardening": 4.0
+      }
+    },
+    {
+      "id": "run-1797119608-01b1f00",
+      "timestamp": "2026-12-12T23:53:28Z",
+      "gitCommit": "01b1f00",
+      "label": "Post-Epic #288 + Security Validations Suite (#307)",
+      "overallScore": 8.8,
+      "passedChecks": 8,
+      "totalChecks": 8,
+      "pillarScores": {
+        "openssf": 8.1,
+        "cloudflare": 8.9,
+        "apple_hig": 9.0,
+        "architecture": 8.9,
+        "compiler_hardening": 9.0
+      }
+    }
+  ]
+}

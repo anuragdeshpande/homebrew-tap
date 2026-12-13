@@ -125,7 +125,7 @@ public extension ExtensionSDUINode {
              .picker(_, _, _, _, _, _, _, let actionId, _, _),
              .stepper(_, _, _, _, _, _, _, _, _, let actionId, _),
              .labeledSlider(_, _, _, _, _, _, _, _, _, _, let actionId, _, _),
-             .textInput(_, _, _, _, _, _, _, let actionId, _, _),
+             .textInput(_, _, _, _, _, _, _, let actionId, _, _, _),
              .shortcutRecorder(_, _, _, _, let actionId, _, _, _),
              .chipSelector(_, _, _, _, _, let actionId),
              .colorPicker(_, _, _, let actionId, _),

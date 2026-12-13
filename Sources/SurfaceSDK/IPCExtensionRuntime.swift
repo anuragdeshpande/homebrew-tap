@@ -50,6 +50,8 @@ public struct ExtensionPermissionDeclaration: Codable, Equatable, Sendable {
 /// Errors thrown while decoding 4-byte big-endian length-prefixed JSON IPC frames.
 public enum ExtensionIPCError: Error, Equatable, Sendable, LocalizedError {
     case truncatedLengthHeader
+    case emptyPayload
+    case payloadTooLarge(length: Int, maximum: Int)
     case truncatedPayload(expected: Int, actual: Int)
     case invalidJSONObject
 
@@ -57,6 +59,10 @@ public enum ExtensionIPCError: Error, Equatable, Sendable, LocalizedError {
         switch self {
         case .truncatedLengthHeader:
             return "Truncated 4-byte IPC frame length header."
+        case .emptyPayload:
+            return "IPC frame length must be greater than zero."
+        case .payloadTooLarge(let length, let maximum):
+            return "IPC frame length \(length) exceeds maximum allowed payload of \(maximum) bytes."
         case .truncatedPayload(let expected, let actual):
             return "Truncated IPC frame payload (expected \(expected) bytes, got \(actual))."
         case .invalidJSONObject:
@@ -126,8 +132,8 @@ public enum ExtensionIPCFraming {
         let rawPayload = json["payload"]
 
         let payloadData: Data?
-        if let base64OrString = rawPayload as? String {
-            payloadData = Data(base64Encoded: base64OrString) ?? base64OrString.data(using: .utf8)
+        if let text = rawPayload as? String {
+            payloadData = text.data(using: .utf8)
         } else if let obj = rawPayload as? [String: Any] {
             payloadData = try? JSONSerialization.data(withJSONObject: obj)
         } else if let arr = rawPayload as? [Any] {
@@ -145,17 +151,43 @@ public enum ExtensionIPCFraming {
         )
     }
 
+    /// Loops `read(upToCount:)` until `count` bytes accumulate or EOF so frames >64 KB pipe buffers never short-read.
+    private static func readExact(from handle: FileHandle, count: Int) throws -> Data {
+        var buffer = Data()
+        buffer.reserveCapacity(count)
+        while buffer.count < count {
+            let chunk = try handle.read(upToCount: count - buffer.count) ?? Data()
+            if chunk.isEmpty {
+                break
+            }
+            buffer.append(chunk)
+        }
+        return buffer
+    }
+
     /// Reads the next length-prefixed JSON frame from `handle`, returning `nil` on clean EOF.
     public static func readFrame(from handle: FileHandle = .standardInput) throws -> ExtensionIPCFrame? {
-        let lengthData = try handle.read(upToCount: 4) ?? Data()
+        let lengthData = try readExact(from: handle, count: 4)
         if lengthData.isEmpty {
             return nil
         }
         guard lengthData.count == 4 else {
             throw ExtensionIPCError.truncatedLengthHeader
         }
-        let length = Int(lengthData.withUnsafeBytes { $0.load(as: UInt32.self).bigEndian })
-        let bodyData = try handle.read(upToCount: length) ?? Data()
+        let length = (Int(lengthData[0]) << 24)
+            | (Int(lengthData[1]) << 16)
+            | (Int(lengthData[2]) << 8)
+            | Int(lengthData[3])
+        guard length > 0 else {
+            throw ExtensionIPCError.emptyPayload
+        }
+        guard length <= IPCFrame.maximumPayloadLength else {
+            throw ExtensionIPCError.payloadTooLarge(
+                length: length,
+                maximum: IPCFrame.maximumPayloadLength
+            )
+        }
+        let bodyData = try readExact(from: handle, count: length)
         guard bodyData.count == length else {
             throw ExtensionIPCError.truncatedPayload(expected: length, actual: bodyData.count)
         }
@@ -219,7 +251,7 @@ public final class ExtensionIPCWriter: @unchecked Sendable {
     }
 
     public func sendHeartbeatAck(nonce: String?) throws {
-        var envelope: [String: Any] = ["kind": "heartbeatAck"]
+        var envelope: [String: Any] = ["kind": "heartbeat-ack"]
         if let nonce {
             envelope["nonce"] = nonce
         }

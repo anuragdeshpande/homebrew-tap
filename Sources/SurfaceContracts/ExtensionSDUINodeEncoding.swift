@@ -223,7 +223,7 @@ private extension ExtensionSDUINode {
             try c.encode(actionId, forKey: .actionId)
             try c.encodeIfPresent(infoText, forKey: .infoText)
             if isDisabled { try c.encode(isDisabled, forKey: .isDisabled) }
-        case .textInput(_, let label, let subtitle, let text, let placeholder, let multiline, let minLines, let actionId, let triggerOnChange, let isDisabled):
+        case .textInput(_, let label, let subtitle, let text, let placeholder, let multiline, let minLines, let actionId, let triggerOnChange, let isDisabled, let isSecure):
             try c.encode("text_input", forKey: .type)
             try c.encodeIfPresent(label, forKey: .label)
             try c.encodeIfPresent(subtitle, forKey: .subtitle)
@@ -234,6 +234,7 @@ private extension ExtensionSDUINode {
             try c.encode(actionId, forKey: .actionId)
             try c.encode(triggerOnChange, forKey: .triggerOnChange)
             if isDisabled { try c.encode(isDisabled, forKey: .isDisabled) }
+            if isSecure { try c.encode(isSecure, forKey: .isSecure) }
         case .shortcutRecorder(_, let label, let subtitle, let shortcut, let actionId, let allowDoubleTap, let allowClear, let infoText):
             try c.encode("shortcut_recorder", forKey: .type)
             try c.encode(label, forKey: .label)

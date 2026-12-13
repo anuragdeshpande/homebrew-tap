@@ -1,0 +1,124 @@
+import Foundation
+import SurfaceContracts
+
+/// Declarative registration metadata emitted once at extension launch.
+public struct ExtensionRegistrationSpec: Sendable {
+    public let name: String
+    public let icon: String?
+    public let surfaces: [String]
+    public let permissions: [ExtensionPermissionDeclaration]
+    public let credits: ExtensionCreditsMetadata?
+
+    public init(
+        name: String,
+        icon: String? = nil,
+        surfaces: [String] = [],
+        permissions: [ExtensionPermissionDeclaration] = [],
+        credits: ExtensionCreditsMetadata? = nil
+    ) {
+        self.name = name
+        self.icon = icon
+        self.surfaces = surfaces
+        self.permissions = permissions
+        self.credits = credits
+    }
+}
+
+/// Thread-safe context passed to Swift extensions during startup and inbound event handling.
+public struct ArchipelagoExtensionContext: Sendable {
+    public let writer: ExtensionIPCWriter
+
+    public init(writer: ExtensionIPCWriter) {
+        self.writer = writer
+    }
+
+    public func sendEvent(method: String, payload: Any) throws {
+        try writer.sendEvent(method: method, payload: payload)
+    }
+
+    public func setSettingsPane(_ page: SDUISettingsPage, encoder: JSONEncoder = JSONEncoder()) throws {
+        let object = try encodeJSONObject(page, encoder: encoder)
+        try writer.sendEvent(method: "set_settings_pane", payload: object)
+    }
+
+    public func setDockWidget(_ spec: SDUIDockWidgetSpec, encoder: JSONEncoder = JSONEncoder()) throws {
+        let object = try encodeJSONObject(spec, encoder: encoder)
+        try writer.sendEvent(method: "set_dock_widget", payload: object)
+    }
+
+    public func setSelectionActions(_ actions: [SDUISelectionActionSpec], encoder: JSONEncoder = JSONEncoder()) throws {
+        let data = try encoder.encode(actions)
+        let array = try JSONSerialization.jsonObject(with: data)
+        try writer.sendEvent(method: "set_selection_actions", payload: array)
+    }
+
+    public func clearLiveActivity(id: String? = nil) throws {
+        var payload: [String: Any] = [:]
+        if let id, !id.isEmpty {
+            payload["id"] = id
+        }
+        try writer.sendEvent(method: "clear_live_activity", payload: payload)
+    }
+
+    private func encodeJSONObject<T: Encodable>(_ value: T, encoder: JSONEncoder) throws -> Any {
+        let data = try encoder.encode(value)
+        return try JSONSerialization.jsonObject(with: data)
+    }
+}
+
+/// High-level protocol for Swift Archipelago extensions backed by ``ArchipelagoRuntime``.
+public protocol ArchipelagoExtension {
+    var registration: ExtensionRegistrationSpec { get }
+    func initialSettingsPage() -> SDUISettingsPage?
+    func initialDockWidget() -> SDUIDockWidgetSpec?
+    func onStart(context: ArchipelagoExtensionContext) throws
+    func handleEvent(_ frame: ExtensionIPCFrame, context: ArchipelagoExtensionContext) throws
+}
+
+public extension ArchipelagoExtension {
+    func initialSettingsPage() -> SDUISettingsPage? { nil }
+    func initialDockWidget() -> SDUIDockWidgetSpec? { nil }
+    func onStart(context: ArchipelagoExtensionContext) throws {}
+}
+
+/// Synchronous length-prefixed IPC loop handling handshake, initial surfaces, heartbeat-acks, and events.
+public enum ArchipelagoRuntime {
+    public static func run(
+        _ extensionInstance: inout any ArchipelagoExtension,
+        input: FileHandle = .standardInput,
+        output: FileHandle = .standardOutput
+    ) throws {
+        let writer = ExtensionIPCWriter(handle: output)
+        let context = ArchipelagoExtensionContext(writer: writer)
+
+        let reg = extensionInstance.registration
+        try writer.sendHandshake(
+            name: reg.name,
+            icon: reg.icon,
+            surfaces: reg.surfaces,
+            permissions: reg.permissions,
+            credits: reg.credits
+        )
+
+        if let settingsPage = extensionInstance.initialSettingsPage() {
+            try context.setSettingsPane(settingsPage)
+        }
+        if let dockWidget = extensionInstance.initialDockWidget() {
+            try context.setDockWidget(dockWidget)
+        }
+        try extensionInstance.onStart(context: context)
+
+        while let frame = try ExtensionIPCFraming.readFrame(from: input) {
+            switch frame.kind {
+            case "heartbeat":
+                try writer.sendHeartbeatAck(nonce: frame.nonce)
+            case "terminate":
+                return
+            case "event", "request":
+                try extensionInstance.handleEvent(frame, context: context)
+            default:
+                break
+            }
+        }
+    }
+}

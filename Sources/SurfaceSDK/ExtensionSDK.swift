@@ -188,8 +188,9 @@ public enum ExtensionPackageBuilder {
         artifactBytes: Data,
         dependencies: [ArtifactDependency] = []
     ) throws -> ArtifactPackage {
-        let hashes = files.keys.sorted().map { path in
-            ArtifactFileHash(path: path, sha256: sha256(files[path]!))
+        let hashes = files.keys.sorted().compactMap { path -> ArtifactFileHash? in
+            guard let data = files[path] else { return nil }
+            return ArtifactFileHash(path: path, sha256: sha256(data))
         }
         let manifest = CanonicalArtifactManifest(
             artifactID: artifactID,
@@ -212,121 +213,6 @@ public enum ExtensionPackageBuilder {
 
 public enum SDKPackageError: Error, Equatable, Sendable {
     case invalidManifest
-}
-
-public enum SpeedTestPhase: Codable, Equatable, Sendable {
-    case ready
-    case measuring(progress: Double)
-    case completed
-    case failed(message: String)
-    case cancelled
-}
-
-public struct SpeedTestUpdate: Codable, Equatable, Sendable {
-    public let phase: SpeedTestPhase
-    public let tree: SDUITree
-
-    public init(phase: SpeedTestPhase, tree: SDUITree) {
-        self.phase = phase
-        self.tree = tree
-    }
-}
-
-public struct SpeedTestExtension: Sendable {
-    public static let identifier = "com.archipelago.librespeed"
-    public static let activityID = "network-speed-test"
-
-    public let manifest: SDKManifest
-    private(set) public var phase: SpeedTestPhase
-
-    public init(
-        dependency: ArtifactDependency,
-        publisherID: String = "archipelago"
-    ) {
-        let manifest = ExtensionManifest(
-            identifier: Self.identifier,
-            displayName: "Network Speed Test",
-            contracts: .v1,
-            dependencies: [dependency]
-        )
-        let activity = ExtensionActivity(
-            lifecycle: LifecycleSchema(
-                activityID: Self.activityID,
-                sourceID: Self.identifier,
-                role: .primary,
-                priority: 10,
-                supportsPromotion: true
-            ),
-            initialTree: SDUITree.speedTest(
-                title: "Network speed test",
-                state: .measuring(progress: 0)
-            )
-        )
-        self.manifest = SDKManifest(
-            manifest: manifest,
-            publisherID: publisherID,
-            activities: [activity]
-        )
-        self.phase = .ready
-    }
-
-    public mutating func start() -> SpeedTestUpdate {
-        phase = .measuring(progress: 0)
-        return update()
-    }
-
-    public mutating func progress(_ value: Double) -> SpeedTestUpdate {
-        guard case .measuring = phase else { return update() }
-        phase = .measuring(progress: min(max(value, 0), 1))
-        return update()
-    }
-
-    public mutating func complete() -> SpeedTestUpdate {
-        phase = .completed
-        return update()
-    }
-
-    public mutating func fail(message: String) -> SpeedTestUpdate {
-        phase = .failed(message: message)
-        return update()
-    }
-
-    public mutating func cancel() -> SpeedTestUpdate {
-        phase = .cancelled
-        return update()
-    }
-
-    public mutating func recover() -> SpeedTestUpdate {
-        phase = .ready
-        return update()
-    }
-
-    private func update() -> SpeedTestUpdate {
-        SpeedTestUpdate(
-            phase: phase,
-            tree: SDUITree.speedTest(
-                title: "Network speed test",
-                state: phase.sduiState
-            )
-        )
-    }
-}
-
-private extension SpeedTestPhase {
-    var sduiState: SDUISpeedTestState {
-        switch self {
-        case .ready:
-            return .ready
-        case .measuring(let progress):
-            return .measuring(progress: progress)
-        case .completed:
-            return .completed
-        case .failed(let message):
-            return .failed(message: message)
-        case .cancelled:
-            return .cancelled
-        }
-    }
 }
 
 public struct DependencyUpdateRequest: Codable, Equatable, Sendable {

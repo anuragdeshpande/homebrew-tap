@@ -255,7 +255,9 @@ public struct CatalogEntrySchema: Codable, Equatable, Sendable {
     }
 
     public var isValid: Bool {
-        !artifactID.isEmpty && artifactSHA256.count == 64 &&
+        let idPattern = "^[a-z0-9]+([.-][a-z0-9]+)*$"
+        return artifactID.range(of: idPattern, options: .regularExpression) != nil &&
+            artifactSHA256.count == 64 &&
             trust.artifactID == artifactID && trust.artifactSHA256 == artifactSHA256 &&
             trust.isValid && !trust.revoked &&
             (channel != .stable || trust.tier == .approved)

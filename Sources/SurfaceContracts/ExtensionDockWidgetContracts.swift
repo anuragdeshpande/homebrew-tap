@@ -1,0 +1,112 @@
+import Foundation
+
+/// Generic 3-state Dock Widget specification emitted by out-of-process extensions via `set_dock_widget`.
+public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendable {
+    public let id: String
+    public let title: String
+    public let previewWidth: Double
+    public let expandedWidth: Double
+    public let expandedHeight: Double
+    public let defaultSquare: ExtensionSDUINode
+    public let hoverExpanded: ExtensionSDUINode?
+    public let verticalExpanded: ExtensionSDUINode?
+    public let allowsVerticalExpansion: Bool
+    public let dockIconBinding: DockIconBindingSpec?
+    public let isLoading: Bool
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case title
+        case previewWidth = "preview_width"
+        case camelPreviewWidth = "previewWidth"
+        case expandedWidth = "expanded_width"
+        case camelExpandedWidth = "expandedWidth"
+        case expandedHeight = "expanded_height"
+        case camelExpandedHeight = "expandedHeight"
+        case defaultSquare = "default_square"
+        case camelDefaultSquare = "defaultSquare"
+        case hoverExpanded = "hover_expanded"
+        case camelHoverExpanded = "hoverExpanded"
+        case verticalExpanded = "vertical_expanded"
+        case camelVerticalExpanded = "verticalExpanded"
+        case allowsVerticalExpansion = "allows_vertical_expansion"
+        case camelAllowsVerticalExpansion = "allowsVerticalExpansion"
+        case dockIconBinding = "dock_icon_binding"
+        case camelDockIconBinding = "dockIconBinding"
+        case isLoading = "is_loading"
+        case camelIsLoading = "isLoading"
+    }
+
+    public init(
+        id: String,
+        title: String = "Extension Widget",
+        previewWidth: Double = 320,
+        expandedWidth: Double = 336,
+        expandedHeight: Double = 460,
+        defaultSquare: ExtensionSDUINode,
+        hoverExpanded: ExtensionSDUINode? = nil,
+        verticalExpanded: ExtensionSDUINode? = nil,
+        allowsVerticalExpansion: Bool? = nil,
+        dockIconBinding: DockIconBindingSpec? = nil,
+        isLoading: Bool = false
+    ) {
+        self.id = id
+        self.title = title
+        self.previewWidth = previewWidth
+        self.expandedWidth = expandedWidth
+        self.expandedHeight = expandedHeight
+        self.defaultSquare = defaultSquare
+        self.hoverExpanded = hoverExpanded
+        self.verticalExpanded = verticalExpanded
+        self.allowsVerticalExpansion = allowsVerticalExpansion ?? (verticalExpanded != nil)
+        self.dockIconBinding = dockIconBinding
+        self.isLoading = isLoading
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try c.decode(String.self, forKey: .id)
+        self.title = try c.decodeIfPresent(String.self, forKey: .title) ?? id
+        self.previewWidth = try c.decodeIfPresent(Double.self, forKey: .previewWidth)
+            ?? c.decodeIfPresent(Double.self, forKey: .camelPreviewWidth)
+            ?? 320
+        self.expandedWidth = try c.decodeIfPresent(Double.self, forKey: .expandedWidth)
+            ?? c.decodeIfPresent(Double.self, forKey: .camelExpandedWidth)
+            ?? 336
+        self.expandedHeight = try c.decodeIfPresent(Double.self, forKey: .expandedHeight)
+            ?? c.decodeIfPresent(Double.self, forKey: .camelExpandedHeight)
+            ?? 460
+        self.defaultSquare = try c.decodeIfPresent(ExtensionSDUINode.self, forKey: .defaultSquare)
+            ?? c.decode(ExtensionSDUINode.self, forKey: .camelDefaultSquare)
+        self.hoverExpanded = try c.decodeIfPresent(ExtensionSDUINode.self, forKey: .hoverExpanded)
+            ?? c.decodeIfPresent(ExtensionSDUINode.self, forKey: .camelHoverExpanded)
+        let decodedVertical = try c.decodeIfPresent(ExtensionSDUINode.self, forKey: .verticalExpanded)
+            ?? c.decodeIfPresent(ExtensionSDUINode.self, forKey: .camelVerticalExpanded)
+        self.verticalExpanded = decodedVertical
+        self.allowsVerticalExpansion = try c.decodeIfPresent(Bool.self, forKey: .allowsVerticalExpansion)
+            ?? c.decodeIfPresent(Bool.self, forKey: .camelAllowsVerticalExpansion)
+            ?? (decodedVertical != nil)
+        self.dockIconBinding = try c.decodeIfPresent(DockIconBindingSpec.self, forKey: .dockIconBinding)
+            ?? c.decodeIfPresent(DockIconBindingSpec.self, forKey: .camelDockIconBinding)
+        self.isLoading = try c.decodeIfPresent(Bool.self, forKey: .isLoading)
+            ?? c.decodeIfPresent(Bool.self, forKey: .camelIsLoading)
+            ?? false
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(id, forKey: .id)
+        try c.encode(title, forKey: .title)
+        try c.encode(previewWidth, forKey: .previewWidth)
+        try c.encode(expandedWidth, forKey: .expandedWidth)
+        try c.encode(expandedHeight, forKey: .expandedHeight)
+        try c.encode(defaultSquare, forKey: .defaultSquare)
+        try c.encodeIfPresent(hoverExpanded, forKey: .hoverExpanded)
+        try c.encodeIfPresent(verticalExpanded, forKey: .verticalExpanded)
+        try c.encode(allowsVerticalExpansion, forKey: .allowsVerticalExpansion)
+        try c.encodeIfPresent(dockIconBinding, forKey: .dockIconBinding)
+        if isLoading {
+            try c.encode(isLoading, forKey: .isLoading)
+        }
+    }
+}
