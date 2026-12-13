@@ -84,10 +84,7 @@ public enum ContractConformance {
     }
 
     public static func loadCanonicalFixtures() throws -> [SharedConformanceFixture] {
-        guard let url = Bundle.module.url(
-            forResource: "conformance-v1",
-            withExtension: "json"
-        ) else {
+        guard let url = CanonicalCatalogFixtures.fixtureURL(name: "conformance-v1") else {
             throw CocoaError(.fileNoSuchFile)
         }
         return try JSONDecoder().decode(

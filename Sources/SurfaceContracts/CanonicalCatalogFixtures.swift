@@ -2,9 +2,49 @@ import Foundation
 
 /// Loads canonical JSON catalog fixtures bundled in `SurfaceContracts` (`Contracts/Fixtures`).
 public enum CanonicalCatalogFixtures {
-    private static func fixtureURL(name: String, fileExtension: String = "json") -> URL? {
-        Bundle.module.url(forResource: name, withExtension: fileExtension)
-            ?? Bundle.module.url(forResource: name, withExtension: fileExtension, subdirectory: "Fixtures")
+    /// Expected filename of the SwiftPM-generated `SurfaceContracts` resource bundle.
+    public static let resourceBundleName = "ArchipelagoSurfacePrototype_SurfaceContracts.bundle"
+
+    /// Resolves the `SurfaceContracts` resource bundle without triggering SwiftPM's
+    /// `fatalError`-prone `Bundle.module` accessor inside packaged `.app` bundles.
+    public static func resourceBundle(
+        mainBundle: Bundle = .main,
+        allowModuleFallback: Bool? = nil
+    ) -> Bundle? {
+        let candidateURLs = [
+            mainBundle.resourceURL?.appendingPathComponent(resourceBundleName),
+            mainBundle.bundleURL.appendingPathComponent(resourceBundleName),
+        ]
+        for case let candidateURL? in candidateURLs {
+            if let bundle = Bundle(url: candidateURL) {
+                return bundle
+            }
+        }
+        let mainBundlePath = mainBundle.bundleURL.standardizedFileURL.path
+        if let loadedBundle = Bundle.allBundles.first(where: {
+            $0.bundleURL.lastPathComponent == resourceBundleName
+                && $0.bundleURL.standardizedFileURL.path.hasPrefix(mainBundlePath)
+        }) {
+            return loadedBundle
+        }
+
+        let shouldFallback = allowModuleFallback ?? !mainBundle.bundlePath.hasSuffix(".app")
+        guard shouldFallback else {
+            return nil
+        }
+        return Bundle.module
+    }
+
+    public static func fixtureURL(
+        name: String,
+        fileExtension: String = "json",
+        bundle: Bundle? = nil
+    ) -> URL? {
+        guard let targetBundle = bundle ?? resourceBundle() else {
+            return nil
+        }
+        return targetBundle.url(forResource: name, withExtension: fileExtension)
+            ?? targetBundle.url(forResource: name, withExtension: fileExtension, subdirectory: "Fixtures")
     }
 
     /// Loads base Archipelago app attributions from `app-attributions.json`.
