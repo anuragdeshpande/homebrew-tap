@@ -1489,7 +1489,7 @@
           "leadingText": "Meridian",
           "trailingText": "Cmd+Shift+Q",
           "hoverDetailValue": "Standalone App \u2022 GPL-3.0-only",
-          "surfaceKind": "selectionHud"
+          "surfaceKind": "selectionHUD"
         },
         {
           "id": "m2",
@@ -1499,7 +1499,7 @@
           "leadingText": "Launcher",
           "trailingText": "macOS 13+",
           "hoverDetailValue": "Runs directly from /Applications",
-          "surfaceKind": "overlay"
+          "surfaceKind": "notification"
         }
       ],
       "packageKind": "standaloneApp",
