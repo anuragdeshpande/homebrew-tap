@@ -410,6 +410,19 @@ public struct StoreCuratedIndexDocument: Codable, Equatable, Sendable {
         self.signature = signature
     }
 
+    public static func canonicalJSONBytes(fromRawData data: Data) throws -> Data {
+        guard var object = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            throw DecodingError.dataCorrupted(
+                .init(codingPath: [], debugDescription: "Store index root must be a JSON object")
+            )
+        }
+        object.removeValue(forKey: "signature")
+        return try JSONSerialization.data(
+            withJSONObject: object,
+            options: [.sortedKeys, .withoutEscapingSlashes]
+        )
+    }
+
     public func canonicalBytes() throws -> Data {
         try ArtifactTrustCanonical.encode(
             StoreCuratedIndexDocument(
@@ -426,12 +439,21 @@ public struct StoreCuratedIndexDocument: Codable, Equatable, Sendable {
     }
 
     public func verifySignature(
+        rawJSONData: Data? = nil,
         using trustAnchors: [OperatorTrustAnchor],
         verifyCMS: ArtifactVerifier.CMSVerifier
     ) -> Bool {
         guard let anchor = trustAnchors.first(where: {
             $0.identifier == anchorID && $0.enabled && $0.isValid
-        }), let payload = try? canonicalBytes() else {
+        }) else {
+            return false
+        }
+        if let rawJSONData,
+           let rawCanonical = try? Self.canonicalJSONBytes(fromRawData: rawJSONData),
+           verifyCMS(signature, rawCanonical, anchor, signerKeyID) {
+            return true
+        }
+        guard let payload = try? canonicalBytes() else {
             return false
         }
         return verifyCMS(signature, payload, anchor, signerKeyID)
