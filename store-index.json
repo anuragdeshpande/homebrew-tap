@@ -881,8 +881,8 @@
     {
       "id": "com.archipelago.launcher-extensions",
       "name": "Launcher Extensions",
-      "subtitle": "Run open-source MIT launcher extensions compatible with @raycast/api via Asyar",
-      "description": "Native Rust host for MIT community catalog search/source-builds, local launcher extension imports, JS runtime detection with 1-click Bun setup, persistent preferences/LocalStorage, and an authenticated loopback bridge for Asyar. Independent project by Archipelago, not affiliated with or endorsed by Raycast Technologies Ltd. Raycast is a trademark of its respective owner.",
+      "subtitle": "Run open-source MIT launcher extensions compatible with @raycast/api via Meridian & Asyar",
+      "description": "Native Rust host for MIT community catalog search/source-builds, local launcher extension imports, JS runtime detection with 1-click Bun setup, persistent preferences/LocalStorage, and an authenticated loopback bridge for Meridian & Asyar. Bundled automatically with Meridian. Independent project by Archipelago, not affiliated with or endorsed by Raycast Technologies Ltd. Raycast is a trademark of its respective owner.",
       "developer": "Archipelago",
       "category": "Productivity",
       "licenseSPDX": "Proprietary",
@@ -955,7 +955,7 @@
             "id": "le2",
             "iconName": "network",
             "title": "GitHub Catalog & Loopback Bridge",
-            "detail": "Fetches MIT community extensions from GitHub and serves an authenticated 127.0.0.1 bridge for Asyar"
+            "detail": "Fetches MIT community extensions from GitHub and serves an authenticated 127.0.0.1 bridge for Meridian & Asyar"
           },
           {
             "id": "le3",
@@ -1005,7 +1005,7 @@
           "leadingText": "Launcher Extensions",
           "trailingIcon": "",
           "trailingText": "Ready",
-          "hoverDetailValue": "Asyar Bridge \u2022 Bun \u2022 MIT Catalog",
+          "hoverDetailValue": "Meridian & Asyar Bridge \u2022 Bun \u2022 MIT Catalog",
           "isVideo": false
         }
       ]
@@ -1414,7 +1414,7 @@
       "id": "com.archipelago.meridian",
       "name": "Meridian",
       "subtitle": "Archipelago-themed keyboard launcher with built-in Quit & Force Quit",
-      "description": "Standalone macOS command launcher themed around Archipelago's obsidian monochrome aesthetic. Adds built-in Quit and Force Quit application actions directly in the Command+K menu, Archipelago Liquid Glass onboarding with Raycast and Asyar migration, and runs independently in /Applications.",
+      "description": "Standalone macOS command launcher themed around Archipelago's obsidian monochrome aesthetic. Includes Root Search Widgets (Clock, System, Media, Timers, Calendar, Notes, Clipboard, Scripts + @raycast/api Widget extensions), inline terminal Script Commands, built-in Quit and Force Quit Command+K actions, Archipelago Liquid Glass onboarding, and auto-bundles Archipelago Launcher Extensions in /Applications.",
       "developer": "Archipelago",
       "category": "Productivity",
       "licenseSPDX": "GPL-3.0-only",
@@ -1423,8 +1423,8 @@
         "macOS 13+"
       ],
       "supportedSurfaces": [],
-      "version": "0.1.3",
-      "artifactFilename": "Meridian_0.1.3_aarch64.dmg",
+      "version": "0.1.4",
+      "artifactFilename": "Meridian_0.1.4_aarch64.dmg",
       "platformKey": "macos-universal",
       "dependencies": [],
       "catalogEntry": {
@@ -1434,10 +1434,10 @@
           "minor": 1
         },
         "channel": "stable",
-        "artifactSHA256": "c6e4d080b3262e8b4dbe16246547d34fcc0a30ac8da3dec26b8656040aafd73b",
+        "artifactSHA256": "e5b99c351c4ed307d2657a3abf421efd14e7f4a067df6deef285e0932f98db53",
         "trust": {
           "artifactID": "com.archipelago.meridian",
-          "artifactSHA256": "c6e4d080b3262e8b4dbe16246547d34fcc0a30ac8da3dec26b8656040aafd73b",
+          "artifactSHA256": "e5b99c351c4ed307d2657a3abf421efd14e7f4a067df6deef285e0932f98db53",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1471,8 +1471,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.1.3",
+          "version": "0.1.4",
           "dateLabel": "Latest",
+          "changes": [
+            "Root Search Widgets with 8 built-in live cards (Clock, System, Media, Timers, Calendar, Notes, Clipboard, Scripts), Toggle Widgets, and @raycast/api Widget runtime support.",
+            "Inline Script Commands execution inside your preferred terminal.",
+            "Auto-bundles Archipelago Launcher Extensions when installed from the Archipelago Store."
+          ]
+        },
+        {
+          "version": "0.1.3",
+          "dateLabel": "Previous",
           "changes": [
             "Archipelago Liquid Glass onboarding with explicit opt-in permissions, interactive preview, scoped search toggle, and continue-where-you-left-off across restarts.",
             "Seamless Raycast and Asyar migration keeping imported quicklinks distinct from live search portals.",
@@ -1521,23 +1530,29 @@
         "sourceCodeUrl": "https://github.com/anuragdeshpande/meridian",
         "archipelagoEnhancements": [
           "Archipelago Monochrome Theme",
+          "Root Search Widgets & Raycast Widget API",
+          "Inline Terminal Script Runner",
           "Built-in Quit & Force Quit Actions",
           "Archipelago Liquid Glass Onboarding",
+          "Bundled Launcher Extensions Companion",
           "Archipelago Store Direct Install"
         ]
       },
-      "sizeBytes": 38274055,
-      "artifactURL": "https://github.com/anuragdeshpande/meridian/releases/download/v0.1.3/Meridian_0.1.3_aarch64.dmg",
+      "sizeBytes": 39152327,
+      "artifactURL": "https://github.com/anuragdeshpande/meridian/releases/download/v0.1.4/Meridian_0.1.4_aarch64.dmg",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/meridian/releases/download/v0.1.3/Meridian_0.1.3_aarch64.dmg",
-          "sizeBytes": 38274055,
-          "sha256": "c6e4d080b3262e8b4dbe16246547d34fcc0a30ac8da3dec26b8656040aafd73b"
+          "url": "https://github.com/anuragdeshpande/meridian/releases/download/v0.1.4/Meridian_0.1.4_aarch64.dmg",
+          "sizeBytes": 39152327,
+          "sha256": "e5b99c351c4ed307d2657a3abf421efd14e7f4a067df6deef285e0932f98db53"
         }
-      }
+      },
+      "bundledExtensions": [
+        "com.archipelago.launcher-extensions"
+      ]
     }
   ],
-  "revision": 53,
+  "revision": 54,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
