@@ -18,6 +18,8 @@ public struct ExtensionKeyMapOverlaySpec: Codable, Equatable, Sendable {
     public let physicalHeightMM: Double?
     public let popoverEdge: String?
     public let titlePlacement: String?
+    public let batteryPercent: Int?
+    public let isCharging: Bool?
 
     enum CodingKeys: String, CodingKey {
         case id, title, subtitle, breadcrumb, placement, pinned
@@ -39,6 +41,10 @@ public struct ExtensionKeyMapOverlaySpec: Codable, Equatable, Sendable {
         case camelPopoverEdge = "popoverEdge"
         case titlePlacement = "title_placement"
         case camelTitlePlacement = "titlePlacement"
+        case batteryPercent = "battery_percent"
+        case camelBatteryPercent = "batteryPercent"
+        case isCharging = "is_charging"
+        case camelIsCharging = "isCharging"
     }
 
     public init(
@@ -56,7 +62,9 @@ public struct ExtensionKeyMapOverlaySpec: Codable, Equatable, Sendable {
         physicalWidthMM: Double? = nil,
         physicalHeightMM: Double? = nil,
         popoverEdge: String? = nil,
-        titlePlacement: String? = nil
+        titlePlacement: String? = nil,
+        batteryPercent: Int? = nil,
+        isCharging: Bool? = nil
     ) {
         self.id = id
         self.title = title
@@ -73,6 +81,8 @@ public struct ExtensionKeyMapOverlaySpec: Codable, Equatable, Sendable {
         self.physicalHeightMM = physicalHeightMM
         self.popoverEdge = popoverEdge
         self.titlePlacement = titlePlacement
+        self.batteryPercent = batteryPercent
+        self.isCharging = isCharging
     }
 
     public init(from decoder: Decoder) throws {
@@ -105,6 +115,10 @@ public struct ExtensionKeyMapOverlaySpec: Codable, Equatable, Sendable {
             ?? c.decodeIfPresent(String.self, forKey: .camelPopoverEdge)
         titlePlacement = try c.decodeIfPresent(String.self, forKey: .titlePlacement)
             ?? c.decodeIfPresent(String.self, forKey: .camelTitlePlacement)
+        batteryPercent = try c.decodeIfPresent(Int.self, forKey: .batteryPercent)
+            ?? c.decodeIfPresent(Int.self, forKey: .camelBatteryPercent)
+        isCharging = try c.decodeIfPresent(Bool.self, forKey: .isCharging)
+            ?? c.decodeIfPresent(Bool.self, forKey: .camelIsCharging)
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -124,6 +138,8 @@ public struct ExtensionKeyMapOverlaySpec: Codable, Equatable, Sendable {
         try c.encodeIfPresent(physicalHeightMM, forKey: .physicalHeightMM)
         try c.encodeIfPresent(popoverEdge, forKey: .popoverEdge)
         try c.encodeIfPresent(titlePlacement, forKey: .titlePlacement)
+        try c.encodeIfPresent(batteryPercent, forKey: .batteryPercent)
+        try c.encodeIfPresent(isCharging, forKey: .isCharging)
     }
 }
 

@@ -1,5 +1,123 @@
 import Foundation
 
+/// Distinguishes out-of-process Archipelago extensions from approved standalone OS applications.
+public enum StorePackageKind: String, Codable, Equatable, Sendable, CaseIterable {
+    case `extension`
+    case standaloneApp
+}
+
+/// Native installer / archive format for standalone approved applications.
+public enum StandaloneArtifactFormat: String, Codable, Equatable, Sendable, CaseIterable {
+    case dmg
+    case appZip
+    case appTarGz
+    case pkg
+    case msi
+    case nsisExe
+    case msix
+    case portableZip
+}
+
+/// Destination scope for standalone application installation.
+public enum StandaloneInstallScope: String, Codable, Equatable, Sendable, CaseIterable {
+    case applications
+    case userApplications
+}
+
+/// Installation and verification descriptor for `.standaloneApp` Store listings.
+public struct StandaloneAppDescriptor: Codable, Equatable, Sendable {
+    public let bundleId: String
+    public let appBundleName: String
+    public let windowsExecutableName: String?
+    public let windowsInstallId: String?
+    public let artifactFormat: StandaloneArtifactFormat
+    public let installScope: StandaloneInstallScope
+    public let launchURIScheme: String?
+    public let codeSignTeamId: String?
+    public let sourceCodeURL: String?
+    public let archipelagoEnhancements: [String]
+
+    public init(
+        bundleId: String,
+        appBundleName: String,
+        windowsExecutableName: String? = nil,
+        windowsInstallId: String? = nil,
+        artifactFormat: StandaloneArtifactFormat = .dmg,
+        installScope: StandaloneInstallScope = .applications,
+        launchURIScheme: String? = nil,
+        codeSignTeamId: String? = nil,
+        sourceCodeURL: String? = nil,
+        archipelagoEnhancements: [String] = []
+    ) {
+        self.bundleId = bundleId
+        self.appBundleName = appBundleName
+        self.windowsExecutableName = windowsExecutableName
+        self.windowsInstallId = windowsInstallId
+        self.artifactFormat = artifactFormat
+        self.installScope = installScope
+        self.launchURIScheme = launchURIScheme
+        self.codeSignTeamId = codeSignTeamId
+        self.sourceCodeURL = sourceCodeURL
+        self.archipelagoEnhancements = archipelagoEnhancements
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case bundleId
+        case appBundleName
+        case windowsExecutableName
+        case windowsInstallId
+        case artifactFormat
+        case installScope
+        case launchURIScheme = "launchUriScheme"
+        case codeSignTeamId
+        case sourceCodeURL = "sourceCodeUrl"
+        case archipelagoEnhancements
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        bundleId = try c.decode(String.self, forKey: .bundleId)
+        appBundleName = try c.decode(String.self, forKey: .appBundleName)
+        windowsExecutableName = try c.decodeIfPresent(String.self, forKey: .windowsExecutableName)
+        windowsInstallId = try c.decodeIfPresent(String.self, forKey: .windowsInstallId)
+        artifactFormat = try c.decodeIfPresent(StandaloneArtifactFormat.self, forKey: .artifactFormat) ?? .dmg
+        installScope = try c.decodeIfPresent(StandaloneInstallScope.self, forKey: .installScope) ?? .applications
+        launchURIScheme = try c.decodeIfPresent(String.self, forKey: .launchURIScheme)
+        codeSignTeamId = try c.decodeIfPresent(String.self, forKey: .codeSignTeamId)
+        sourceCodeURL = try c.decodeIfPresent(String.self, forKey: .sourceCodeURL)
+        archipelagoEnhancements = try c.decodeIfPresent([String].self, forKey: .archipelagoEnhancements) ?? []
+    }
+
+    public var hasValidAppBundleName: Bool {
+        let trimmed = appBundleName.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !trimmed.isEmpty
+            && trimmed.hasSuffix(".app")
+            && !trimmed.contains("/")
+            && !trimmed.contains("\\")
+            && !trimmed.contains("..")
+    }
+
+    public static func isCopyleftSPDX(_ spdx: String) -> Bool {
+        let upper = spdx.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        return upper.hasPrefix("GPL") || upper.hasPrefix("AGPL") || upper.hasPrefix("LGPL")
+    }
+
+    public func isValid(forLicenseSPDX licenseSPDX: String) -> Bool {
+        guard !bundleId.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              hasValidAppBundleName else {
+            return false
+        }
+        if Self.isCopyleftSPDX(licenseSPDX) {
+            guard let raw = sourceCodeURL?.trimmingCharacters(in: .whitespacesAndNewlines),
+                  let url = URL(string: raw),
+                  url.scheme?.lowercased() == "https" else {
+                return false
+            }
+        }
+        return true
+    }
+}
+
 /// Full curated Storefront listing paired with its signed `CatalogEntrySchema` trust record.
 public struct StoreCuratedExtensionEntry: Codable, Equatable, Sendable {
     #if os(macOS)
@@ -29,6 +147,34 @@ public struct StoreCuratedExtensionEntry: Codable, Equatable, Sendable {
     public let privacyAndAttributions: StoreCuratedPrivacyAndAttributions
     public let versionHistory: [StoreCuratedVersionEntry]
     public let previewScenes: [StoreCuratedPreviewScene]
+    public let packageKind: StorePackageKind
+    public let standaloneApp: StandaloneAppDescriptor?
+    public let bundledExtensions: [String]
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case name
+        case subtitle
+        case description
+        case developer
+        case category
+        case licenseSPDX
+        case pricingTier
+        case platforms
+        case supportedSurfaces
+        case sizeBytes
+        case artifactURL
+        case platformArtifacts
+        case dependencies
+        case catalogEntry
+        case usageFacts
+        case privacyAndAttributions
+        case versionHistory
+        case previewScenes
+        case packageKind
+        case standaloneApp
+        case bundledExtensions
+    }
 
     public init(
         id: String,
@@ -49,7 +195,10 @@ public struct StoreCuratedExtensionEntry: Codable, Equatable, Sendable {
         usageFacts: StoreCuratedUsageFacts,
         privacyAndAttributions: StoreCuratedPrivacyAndAttributions,
         versionHistory: [StoreCuratedVersionEntry] = [],
-        previewScenes: [StoreCuratedPreviewScene] = []
+        previewScenes: [StoreCuratedPreviewScene] = [],
+        packageKind: StorePackageKind = .extension,
+        standaloneApp: StandaloneAppDescriptor? = nil,
+        bundledExtensions: [String] = []
     ) {
         self.id = id
         self.name = name
@@ -70,6 +219,9 @@ public struct StoreCuratedExtensionEntry: Codable, Equatable, Sendable {
         self.privacyAndAttributions = privacyAndAttributions
         self.versionHistory = versionHistory
         self.previewScenes = previewScenes
+        self.packageKind = packageKind
+        self.standaloneApp = standaloneApp
+        self.bundledExtensions = bundledExtensions
     }
 
     public static func isValidExtensionID(_ id: String) -> Bool {
@@ -78,7 +230,13 @@ public struct StoreCuratedExtensionEntry: Codable, Equatable, Sendable {
     }
 
     public var isValid: Bool {
-        Self.isValidExtensionID(id) && !name.isEmpty && !licenseSPDX.isEmpty && !artifactURL.isEmpty && catalogEntry.isValid
+        guard Self.isValidExtensionID(id), !name.isEmpty, !licenseSPDX.isEmpty, !artifactURL.isEmpty, catalogEntry.isValid else {
+            return false
+        }
+        if packageKind == .standaloneApp {
+            return standaloneApp?.isValid(forLicenseSPDX: licenseSPDX) ?? false
+        }
+        return true
     }
 
     /// Resolves the artifact descriptor for `platformKey`, falling back to legacy single-platform fields.
@@ -122,6 +280,37 @@ public struct StoreCuratedExtensionEntry: Codable, Equatable, Sendable {
         privacyAndAttributions = try container.decode(StoreCuratedPrivacyAndAttributions.self, forKey: .privacyAndAttributions)
         versionHistory = try container.decodeIfPresent([StoreCuratedVersionEntry].self, forKey: .versionHistory) ?? []
         previewScenes = try container.decodeIfPresent([StoreCuratedPreviewScene].self, forKey: .previewScenes) ?? []
+        packageKind = try container.decodeIfPresent(StorePackageKind.self, forKey: .packageKind) ?? .extension
+        standaloneApp = try container.decodeIfPresent(StandaloneAppDescriptor.self, forKey: .standaloneApp)
+        bundledExtensions = try container.decodeIfPresent([String].self, forKey: .bundledExtensions) ?? []
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(id, forKey: .id)
+        try c.encode(name, forKey: .name)
+        try c.encode(subtitle, forKey: .subtitle)
+        try c.encode(description, forKey: .description)
+        try c.encode(developer, forKey: .developer)
+        try c.encode(category, forKey: .category)
+        try c.encode(licenseSPDX, forKey: .licenseSPDX)
+        try c.encode(pricingTier, forKey: .pricingTier)
+        try c.encode(platforms, forKey: .platforms)
+        try c.encode(supportedSurfaces, forKey: .supportedSurfaces)
+        try c.encode(sizeBytes, forKey: .sizeBytes)
+        try c.encode(artifactURL, forKey: .artifactURL)
+        try c.encode(platformArtifacts, forKey: .platformArtifacts)
+        try c.encode(dependencies, forKey: .dependencies)
+        try c.encode(catalogEntry, forKey: .catalogEntry)
+        try c.encode(usageFacts, forKey: .usageFacts)
+        try c.encode(privacyAndAttributions, forKey: .privacyAndAttributions)
+        try c.encode(versionHistory, forKey: .versionHistory)
+        try c.encode(previewScenes, forKey: .previewScenes)
+        try c.encode(packageKind, forKey: .packageKind)
+        try c.encodeIfPresent(standaloneApp, forKey: .standaloneApp)
+        if !bundledExtensions.isEmpty {
+            try c.encode(bundledExtensions, forKey: .bundledExtensions)
+        }
     }
 
     /// Backfills newer PreviewKit v2 `surfaceKind`, `widgetKey`, and companion `dockWidget` scenes
@@ -180,7 +369,10 @@ public struct StoreCuratedExtensionEntry: Codable, Equatable, Sendable {
             usageFacts: usageFacts,
             privacyAndAttributions: privacyAndAttributions,
             versionHistory: versionHistory,
-            previewScenes: mergedScenes
+            previewScenes: mergedScenes,
+            packageKind: packageKind,
+            standaloneApp: standaloneApp,
+            bundledExtensions: bundledExtensions
         )
     }
 }
@@ -246,7 +438,7 @@ public struct StoreCuratedIndexDocument: Codable, Equatable, Sendable {
     }
 }
 
-/// Persistent record of an extension installed via the Storefront pipeline.
+/// Persistent record of an extension or standalone app installed via the Storefront pipeline.
 public struct StoreInstalledExtensionRecord: Codable, Equatable, Sendable {
     public let id: String
     public let version: String
@@ -254,6 +446,9 @@ public struct StoreInstalledExtensionRecord: Codable, Equatable, Sendable {
     public let installPath: String
     public let installedAt: Date
     public let verifiedDependencies: [ArtifactDependency]
+    public let packageKind: StorePackageKind
+    public let installedAppPath: String?
+    public let bundleId: String?
 
     public init(
         id: String,
@@ -261,7 +456,10 @@ public struct StoreInstalledExtensionRecord: Codable, Equatable, Sendable {
         artifactSHA256: String,
         installPath: String,
         installedAt: Date = Date(),
-        verifiedDependencies: [ArtifactDependency] = []
+        verifiedDependencies: [ArtifactDependency] = [],
+        packageKind: StorePackageKind = .extension,
+        installedAppPath: String? = nil,
+        bundleId: String? = nil
     ) {
         self.id = id
         self.version = version
@@ -269,6 +467,22 @@ public struct StoreInstalledExtensionRecord: Codable, Equatable, Sendable {
         self.installPath = installPath
         self.installedAt = installedAt
         self.verifiedDependencies = verifiedDependencies
+        self.packageKind = packageKind
+        self.installedAppPath = installedAppPath
+        self.bundleId = bundleId
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        version = try c.decode(String.self, forKey: .version)
+        artifactSHA256 = try c.decode(String.self, forKey: .artifactSHA256)
+        installPath = try c.decode(String.self, forKey: .installPath)
+        installedAt = try c.decode(Date.self, forKey: .installedAt)
+        verifiedDependencies = try c.decodeIfPresent([ArtifactDependency].self, forKey: .verifiedDependencies) ?? []
+        packageKind = try c.decodeIfPresent(StorePackageKind.self, forKey: .packageKind) ?? .extension
+        installedAppPath = try c.decodeIfPresent(String.self, forKey: .installedAppPath)
+        bundleId = try c.decodeIfPresent(String.self, forKey: .bundleId)
     }
 }
 

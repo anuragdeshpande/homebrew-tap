@@ -73,6 +73,7 @@ public struct ExtensionSDUIKeyMapControl: Codable, Equatable, Identifiable, Send
     public let actionId: String?
     public let iconName: String?
     public let isFolder: Bool
+    public let hasTactileDot: Bool
     public let popoverClearActionId: String?
     public let popoverClearTooltip: String?
     public let doubleClickActionId: String?
@@ -95,6 +96,8 @@ public struct ExtensionSDUIKeyMapControl: Codable, Equatable, Identifiable, Send
         case camelIconName = "iconName"
         case isFolder = "is_folder"
         case camelIsFolder = "isFolder"
+        case hasTactileDot = "has_tactile_dot"
+        case camelHasTactileDot = "hasTactileDot"
         case popoverClearActionId = "popover_clear_action_id"
         case camelPopoverClearActionId = "popoverClearActionId"
         case popoverClearTooltip = "popover_clear_tooltip"
@@ -131,6 +134,7 @@ public struct ExtensionSDUIKeyMapControl: Codable, Equatable, Identifiable, Send
         actionId: String? = nil,
         iconName: String? = nil,
         isFolder: Bool = false,
+        hasTactileDot: Bool = false,
         popoverClearActionId: String? = nil,
         popoverClearTooltip: String? = nil,
         doubleClickActionId: String? = nil,
@@ -156,6 +160,7 @@ public struct ExtensionSDUIKeyMapControl: Codable, Equatable, Identifiable, Send
         self.actionId = actionId
         self.iconName = iconName
         self.isFolder = isFolder
+        self.hasTactileDot = hasTactileDot
         self.popoverClearActionId = popoverClearActionId
         self.popoverClearTooltip = popoverClearTooltip
         self.doubleClickActionId = doubleClickActionId
@@ -191,6 +196,9 @@ public struct ExtensionSDUIKeyMapControl: Codable, Equatable, Identifiable, Send
             ?? c.decodeIfPresent(String.self, forKey: .camelIconName)
         isFolder = try c.decodeIfPresent(Bool.self, forKey: .isFolder)
             ?? c.decodeIfPresent(Bool.self, forKey: .camelIsFolder)
+            ?? false
+        hasTactileDot = try c.decodeIfPresent(Bool.self, forKey: .hasTactileDot)
+            ?? c.decodeIfPresent(Bool.self, forKey: .camelHasTactileDot)
             ?? false
         popoverClearActionId = try c.decodeIfPresent(String.self, forKey: .popoverClearActionId)
             ?? c.decodeIfPresent(String.self, forKey: .camelPopoverClearActionId)
@@ -229,6 +237,7 @@ public struct ExtensionSDUIKeyMapControl: Codable, Equatable, Identifiable, Send
         try c.encodeIfPresent(actionId, forKey: .actionId)
         try c.encodeIfPresent(iconName, forKey: .iconName)
         if isFolder { try c.encode(isFolder, forKey: .isFolder) }
+        if hasTactileDot { try c.encode(hasTactileDot, forKey: .hasTactileDot) }
         try c.encodeIfPresent(popoverClearActionId, forKey: .popoverClearActionId)
         try c.encodeIfPresent(popoverClearTooltip, forKey: .popoverClearTooltip)
         try c.encodeIfPresent(doubleClickActionId, forKey: .doubleClickActionId)
@@ -330,6 +339,8 @@ public struct ExtensionSDUIKeyMapPayload: Codable, Equatable, Sendable {
     public let appearanceKey: String?
     public let navigationContextKey: String?
     public let pager: ExtensionSDUIKeyMapPager?
+    public let batteryPercent: Int?
+    public let isCharging: Bool?
     public let controls: [ExtensionSDUIKeyMapControl]
 
     enum CodingKeys: String, CodingKey {
@@ -346,6 +357,10 @@ public struct ExtensionSDUIKeyMapPayload: Codable, Equatable, Sendable {
         case camelAppearanceKey = "appearanceKey"
         case navigationContextKey = "navigation_context_key"
         case camelNavigationContextKey = "navigationContextKey"
+        case batteryPercent = "battery_percent"
+        case camelBatteryPercent = "batteryPercent"
+        case isCharging = "is_charging"
+        case camelIsCharging = "isCharging"
     }
 
     public init(
@@ -358,6 +373,8 @@ public struct ExtensionSDUIKeyMapPayload: Codable, Equatable, Sendable {
         appearanceKey: String? = nil,
         navigationContextKey: String? = nil,
         pager: ExtensionSDUIKeyMapPager? = nil,
+        batteryPercent: Int? = nil,
+        isCharging: Bool? = nil,
         controls: [ExtensionSDUIKeyMapControl]
     ) {
         self.title = title
@@ -369,6 +386,8 @@ public struct ExtensionSDUIKeyMapPayload: Codable, Equatable, Sendable {
         self.appearanceKey = appearanceKey
         self.navigationContextKey = navigationContextKey
         self.pager = pager
+        self.batteryPercent = batteryPercent
+        self.isCharging = isCharging
         self.controls = controls
     }
 
@@ -392,6 +411,10 @@ public struct ExtensionSDUIKeyMapPayload: Codable, Equatable, Sendable {
         navigationContextKey = try c.decodeIfPresent(String.self, forKey: .navigationContextKey)
             ?? c.decodeIfPresent(String.self, forKey: .camelNavigationContextKey)
         pager = try c.decodeIfPresent(ExtensionSDUIKeyMapPager.self, forKey: .pager)
+        batteryPercent = try c.decodeIfPresent(Int.self, forKey: .batteryPercent)
+            ?? c.decodeIfPresent(Int.self, forKey: .camelBatteryPercent)
+        isCharging = try c.decodeIfPresent(Bool.self, forKey: .isCharging)
+            ?? c.decodeIfPresent(Bool.self, forKey: .camelIsCharging)
         controls = try c.decodeIfPresent([ExtensionSDUIKeyMapControl].self, forKey: .controls) ?? []
     }
 
@@ -406,6 +429,8 @@ public struct ExtensionSDUIKeyMapPayload: Codable, Equatable, Sendable {
         try c.encodeIfPresent(appearanceKey, forKey: .appearanceKey)
         try c.encodeIfPresent(navigationContextKey, forKey: .navigationContextKey)
         try c.encodeIfPresent(pager, forKey: .pager)
+        try c.encodeIfPresent(batteryPercent, forKey: .batteryPercent)
+        try c.encodeIfPresent(isCharging, forKey: .isCharging)
         try c.encode(controls, forKey: .controls)
     }
 }

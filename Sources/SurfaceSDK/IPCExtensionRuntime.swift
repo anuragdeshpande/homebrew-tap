@@ -227,6 +227,8 @@ public final class ExtensionIPCWriter: @unchecked Sendable {
         surfaces: [String] = [],
         permissions: [ExtensionPermissionDeclaration] = [],
         credits: ExtensionCreditsMetadata? = nil,
+        providesServices: [String] = [],
+        consumesServices: [String] = [],
         encoder: JSONEncoder = JSONEncoder()
     ) throws {
         var payload: [String: Any] = [
@@ -238,6 +240,12 @@ public final class ExtensionIPCWriter: @unchecked Sendable {
         }
         if !surfaces.isEmpty {
             payload["surfaces"] = surfaces
+        }
+        if !providesServices.isEmpty {
+            payload["provides_services"] = providesServices
+        }
+        if !consumesServices.isEmpty {
+            payload["consumes_services"] = consumesServices
         }
         if let credits, credits.hasContent {
             let creditsData = try encoder.encode(credits)

@@ -272,17 +272,62 @@ public struct ExtensionManifest: Equatable, Codable, Sendable {
     public let displayName: String
     public let contracts: ContractSet
     public let dependencies: [ArtifactDependency]
+    public let providesServices: [String]
+    public let consumesServices: [String]
+
+    enum CodingKeys: String, CodingKey {
+        case identifier
+        case displayName
+        case contracts
+        case dependencies
+        case providesServices
+        case snakeProvidesServices = "provides_services"
+        case consumesServices
+        case snakeConsumesServices = "consumes_services"
+    }
 
     public init(
         identifier: String,
         displayName: String,
         contracts: ContractSet,
-        dependencies: [ArtifactDependency] = []
+        dependencies: [ArtifactDependency] = [],
+        providesServices: [String] = [],
+        consumesServices: [String] = []
     ) {
         self.identifier = identifier
         self.displayName = displayName
         self.contracts = contracts
         self.dependencies = dependencies
+        self.providesServices = providesServices
+        self.consumesServices = consumesServices
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        identifier = try c.decode(String.self, forKey: .identifier)
+        displayName = try c.decode(String.self, forKey: .displayName)
+        contracts = try c.decode(ContractSet.self, forKey: .contracts)
+        dependencies = try c.decodeIfPresent([ArtifactDependency].self, forKey: .dependencies) ?? []
+        providesServices = try c.decodeIfPresent([String].self, forKey: .providesServices)
+            ?? c.decodeIfPresent([String].self, forKey: .snakeProvidesServices)
+            ?? []
+        consumesServices = try c.decodeIfPresent([String].self, forKey: .consumesServices)
+            ?? c.decodeIfPresent([String].self, forKey: .snakeConsumesServices)
+            ?? []
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(identifier, forKey: .identifier)
+        try c.encode(displayName, forKey: .displayName)
+        try c.encode(contracts, forKey: .contracts)
+        try c.encode(dependencies, forKey: .dependencies)
+        if !providesServices.isEmpty {
+            try c.encode(providesServices, forKey: .providesServices)
+        }
+        if !consumesServices.isEmpty {
+            try c.encode(consumesServices, forKey: .consumesServices)
+        }
     }
 
     public func validationIssues() -> [ManifestValidationIssue] {
