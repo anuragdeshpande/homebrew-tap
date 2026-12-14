@@ -1423,8 +1423,8 @@
         "macOS 13+"
       ],
       "supportedSurfaces": [],
-      "version": "0.1.4",
-      "artifactFilename": "Meridian_0.1.4_aarch64.dmg",
+      "version": "0.1.5",
+      "artifactFilename": "Meridian_0.1.5_aarch64.dmg",
       "platformKey": "macos-universal",
       "dependencies": [],
       "catalogEntry": {
@@ -1434,10 +1434,10 @@
           "minor": 1
         },
         "channel": "stable",
-        "artifactSHA256": "e5b99c351c4ed307d2657a3abf421efd14e7f4a067df6deef285e0932f98db53",
+        "artifactSHA256": "4fe9b5e7f4f1c5eabb6b037e3d231f87867b357b079289271c6f4c67b8bf827b",
         "trust": {
           "artifactID": "com.archipelago.meridian",
-          "artifactSHA256": "e5b99c351c4ed307d2657a3abf421efd14e7f4a067df6deef285e0932f98db53",
+          "artifactSHA256": "4fe9b5e7f4f1c5eabb6b037e3d231f87867b357b079289271c6f4c67b8bf827b",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1471,8 +1471,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.1.4",
+          "version": "0.1.5",
           "dateLabel": "Latest",
+          "changes": [
+            "Meridian Archipelago monogram in the search bar with an Icons & Branding toggle in Appearance Settings.",
+            "Full Raycast-parity Root Search widget keyboard support (2D grid arrows, Tab/Option sub-item cycling, Space media control, Opt+1..9 & Cmd+1..9 hotkeys, and unified Cmd+K actions).",
+            "Fixes Quick Timers widget persistence & millisecond countdown notifications, and adds live Nucleo Pro / Free status diagnostics with Refresh in Appearance."
+          ]
+        },
+        {
+          "version": "0.1.4",
+          "dateLabel": "Previous",
           "changes": [
             "Root Search Widgets with 8 built-in live cards (Clock, System, Media, Timers, Calendar, Notes, Clipboard, Scripts), Toggle Widgets, and @raycast/api Widget runtime support.",
             "Inline Script Commands execution inside your preferred terminal.",
@@ -1538,13 +1547,13 @@
           "Archipelago Store Direct Install"
         ]
       },
-      "sizeBytes": 39152327,
-      "artifactURL": "https://github.com/anuragdeshpande/meridian/releases/download/v0.1.4/Meridian_0.1.4_aarch64.dmg",
+      "sizeBytes": 38396253,
+      "artifactURL": "https://github.com/anuragdeshpande/meridian/releases/download/v0.1.5/Meridian_0.1.5_aarch64.dmg",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/meridian/releases/download/v0.1.4/Meridian_0.1.4_aarch64.dmg",
-          "sizeBytes": 39152327,
-          "sha256": "e5b99c351c4ed307d2657a3abf421efd14e7f4a067df6deef285e0932f98db53"
+          "url": "https://github.com/anuragdeshpande/meridian/releases/download/v0.1.5/Meridian_0.1.5_aarch64.dmg",
+          "sizeBytes": 38396253,
+          "sha256": "4fe9b5e7f4f1c5eabb6b037e3d231f87867b357b079289271c6f4c67b8bf827b"
         }
       },
       "bundledExtensions": [
@@ -1552,7 +1561,7 @@
       ]
     }
   ],
-  "revision": 54,
+  "revision": 55,
   "schemaVersion": 1,
   "signature": "AQID",
   "signerKeyID": "op-key-1"
