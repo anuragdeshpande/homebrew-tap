@@ -1028,13 +1028,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 2794259,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.7.0/macropad-0.7.0.tar.gz",
+      "sizeBytes": 2790271,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.7.1/macropad-0.7.1.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.7.0/macropad-0.7.0.tar.gz",
-          "sizeBytes": 2794259,
-          "sha256": "a5a5886538167f458fb98f1d24dad02a09e90caf0813eaf0f1217a64d75fad5f"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.7.1/macropad-0.7.1.tar.gz",
+          "sizeBytes": 2790271,
+          "sha256": "52476e57bc616bde5a54901e2309317865b9081539034fb8d8d1d2e791baa0fd"
         }
       },
       "dependencies": [],
@@ -1045,10 +1045,10 @@
           "minor": 7
         },
         "channel": "stable",
-        "artifactSHA256": "a5a5886538167f458fb98f1d24dad02a09e90caf0813eaf0f1217a64d75fad5f",
+        "artifactSHA256": "52476e57bc616bde5a54901e2309317865b9081539034fb8d8d1d2e791baa0fd",
         "trust": {
           "artifactID": "com.archipelago.macropad",
-          "artifactSHA256": "a5a5886538167f458fb98f1d24dad02a09e90caf0813eaf0f1217a64d75fad5f",
+          "artifactSHA256": "52476e57bc616bde5a54901e2309317865b9081539034fb8d8d1d2e791baa0fd",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1100,8 +1100,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.7.0",
+          "version": "0.7.1",
           "dateLabel": "Latest",
+          "changes": [
+            "Fix KeyMap overlay dial/input runaway by isolating overlay IPC updates and throttling continuous Settings syncs (#327)"
+          ]
+        },
+        {
+          "version": "0.7.0",
+          "dateLabel": "Previous",
           "changes": [
             "Display live XP-Pen ACK05 battery percentage and charging status in Connected Devices and on the floating pad overlay",
             "Match physical XP-Pen ACK05 1.81:1 10-key layout with tactile K5 homing dot",
@@ -1161,8 +1168,8 @@
           "isVideo": false
         }
       ],
-      "version": "0.7.0",
-      "artifactFilename": "macropad-0.7.0.tar.gz"
+      "version": "0.7.1",
+      "artifactFilename": "macropad-0.7.1.tar.gz"
     },
     {
       "id": "com.archipelago.immurok",
@@ -1579,8 +1586,8 @@
       ]
     }
   ],
-  "revision": 58,
+  "revision": 59,
   "schemaVersion": 1,
-  "signature": "bfQ64Var6mOuvO3iE3SFRqnGDOqIOpJ2NhfcvZvLiQZKnBaIEoacyzKO3wT3oOytwUvTnxCHgzdriFszM10oAw==",
+  "signature": "UVsb01z78LeOO3MqrhXl4wPKFhrZAvd2ZuMTq9dXVLrCiwRIWMozSt42gxdo8zXPyYnNuqm08eVdGe2+mEitCQ==",
   "signerKeyID": "op-key-1"
 }
