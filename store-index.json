@@ -1028,13 +1028,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 2790271,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.7.1/macropad-0.7.1.tar.gz",
+      "sizeBytes": 2792929,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.7.2/macropad-0.7.2.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.7.1/macropad-0.7.1.tar.gz",
-          "sizeBytes": 2790271,
-          "sha256": "52476e57bc616bde5a54901e2309317865b9081539034fb8d8d1d2e791baa0fd"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.7.2/macropad-0.7.2.tar.gz",
+          "sizeBytes": 2792929,
+          "sha256": "d3ad22599df7b684e937bea7320b1f40a1e3e2f6ef9817822598c475d8407e37"
         }
       },
       "dependencies": [],
@@ -1045,10 +1045,10 @@
           "minor": 7
         },
         "channel": "stable",
-        "artifactSHA256": "52476e57bc616bde5a54901e2309317865b9081539034fb8d8d1d2e791baa0fd",
+        "artifactSHA256": "d3ad22599df7b684e937bea7320b1f40a1e3e2f6ef9817822598c475d8407e37",
         "trust": {
           "artifactID": "com.archipelago.macropad",
-          "artifactSHA256": "52476e57bc616bde5a54901e2309317865b9081539034fb8d8d1d2e791baa0fd",
+          "artifactSHA256": "d3ad22599df7b684e937bea7320b1f40a1e3e2f6ef9817822598c475d8407e37",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1100,8 +1100,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.7.1",
+          "version": "0.7.2",
           "dateLabel": "Latest",
+          "changes": [
+            "Eliminate continuous dial Settings sync bursts, prioritize outbound scroll IPC writes, and add battery-poll backoff (#327)"
+          ]
+        },
+        {
+          "version": "0.7.1",
+          "dateLabel": "Previous",
           "changes": [
             "Fix KeyMap overlay dial/input runaway by isolating overlay IPC updates and throttling continuous Settings syncs (#327)"
           ]
@@ -1168,8 +1175,8 @@
           "isVideo": false
         }
       ],
-      "version": "0.7.1",
-      "artifactFilename": "macropad-0.7.1.tar.gz"
+      "version": "0.7.2",
+      "artifactFilename": "macropad-0.7.2.tar.gz"
     },
     {
       "id": "com.archipelago.immurok",
@@ -1586,8 +1593,8 @@
       ]
     }
   ],
-  "revision": 59,
+  "revision": 60,
   "schemaVersion": 1,
-  "signature": "UVsb01z78LeOO3MqrhXl4wPKFhrZAvd2ZuMTq9dXVLrCiwRIWMozSt42gxdo8zXPyYnNuqm08eVdGe2+mEitCQ==",
+  "signature": "G0Rh8xqY91RVyuheDEOeeaD4n8i/pDtIbhA9VMXDr2fG9U+weYAB97v8+KiqxQs/bhXwM4Lqww6lSW/D6nKTBg==",
   "signerKeyID": "op-key-1"
 }
