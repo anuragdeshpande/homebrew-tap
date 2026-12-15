@@ -1,115 +1,34 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-15T05:21:07Z",
+  "generatedAt": "2026-12-15T16:29:20Z",
   "latest": {
-    "version": "0.33.3",
-    "build": "719",
-    "tag": "v0.33.3-build.719",
+    "version": "0.33.4",
+    "build": "721",
+    "tag": "v0.33.4-build.721",
     "channel": "stable",
-    "commit": "a929eb1cd6b49ab5bebf9339d3d85d631aef20e4",
-    "shortCommit": "a929eb1",
-    "publishedAt": "2026-12-15T05:21:07Z",
+    "commit": "e7871510a98766cb1c4ece743fb1dcae838bc509",
+    "shortCommit": "e787151",
+    "publishedAt": "2026-12-15T16:29:20Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 24149233,
-    "sha256": "e82f29932d3fb2132b66af19f5f92902146725e07eeceb6d699d9ac8279dfaf0",
+    "contentLength": 24148413,
+    "sha256": "1e9fd48bff870f0f3db89869f0be7892ba7fcc64156625b4bdfe5b33daadac96",
     "categories": [
       {
         "key": "fix",
         "title": "Bug Fixes",
         "entries": [
           {
-            "sha": "4219265a749b408d93aa92ab3b0ed01be6b9ed3a",
-            "short_sha": "4219265",
+            "sha": "909d5564bcda0673bfe073f31b900f1a6cdcbdde",
+            "short_sha": "909d556",
             "category": "fix",
             "commit_type": "fix",
-            "scope": "settings",
-            "subject": "render segmented picker label above Liquid Glass pill (#329)",
-            "raw_subject": "fix(settings): render segmented picker label above Liquid Glass pill (#329)",
+            "scope": "ipc,input,live-activity",
+            "subject": "eliminate isSystemExtension MainActor disk storm and serialize scroll dispatch (#327)",
+            "raw_subject": "fix(ipc,input,live-activity): eliminate isSystemExtension MainActor disk storm and serialize scroll dispatch (#327)",
             "breaking": false,
-            "date": "2026-12-14T21:19:06-07:00",
-            "description": "",
-            "preview_surface": null,
-            "bento_recipe": null,
-            "bento_title": null
-          },
-          {
-            "sha": "77ca6e476f2801c9c6cb9b1472afd47ed9a793df",
-            "short_sha": "77ca6e4",
-            "category": "fix",
-            "commit_type": "fix",
-            "scope": "surface,telemetry",
-            "subject": "restore island animation coordinates, auto-hide alignment, and SSE telemetry (#329)",
-            "raw_subject": "fix(surface,telemetry): restore island animation coordinates, auto-hide alignment, and SSE telemetry (#329)",
-            "breaking": false,
-            "date": "2026-12-14T16:52:51-07:00",
-            "description": "Fixes surface centering, auto-hide indicator bar clipping, resize cadence, and telemetry regressions introduced while hardening #329 panel pass-through and compact framing: - Anchor NativeSurfacePanelView in a top-aligned GeometryReader so compact 22pt auto-hide panels never vertically center and clip out of frame. - Remove hardcoded max(540, ...) canvasWidth and horizontal offsets in SurfaceShell+StandardIsland so shells center identically in 240pt and 540pt panels. - Keep panelTopInset stable while pendingResize is active, use CATransaction atomic resize/layout flushing, and delay collapse shrink until surfaceAnimationDuration + 0.08s. - Require pointer/lock-screen rest conditions in SurfaceStore.isPrimarySurfaceCompletelyResting and route sibling panel moves in MultiDisplaySurfaceCoordinator through applyHostFrame. - Deduplicate UniversalSurfaceTelemetryProvider measured shapes, guard against window-resize trace mismatch without suppressing autohide.indicatorBar, intersect clipped sublayers against ancestor masksToBounds/mask bounds, and restore SurfaceTelemetryBroadcaster.shared.provider wiring in registerUICommands. - Clear stale SmartDMGInstaller.shared.completedDMG on hud.trigger --type=install_complete. - Add live AppKit view/layer coordinate assertions in SurfaceWindowPassThroughTests+Part2 and close E2E containment/auto-hide/duplicate-ID test gaps.",
-            "preview_surface": "notification",
-            "bento_recipe": null,
-            "bento_title": null
-          },
-          {
-            "sha": "df095940c5cd39a22cc464822de75bace9da0db7",
-            "short_sha": "df09594",
-            "category": "fix",
-            "commit_type": "fix",
-            "scope": "surface,updates",
-            "subject": "guard panel constraint cycles, eliminate installer stalls, and decouple button animations (#329)",
-            "raw_subject": "fix(surface,updates): guard panel constraint cycles, eliminate installer stalls, and decouple button animations (#329)",
-            "breaking": false,
-            "date": "2026-12-14T15:08:19-07:00",
-            "description": "",
-            "preview_surface": "notification",
-            "bento_recipe": null,
-            "bento_title": null
-          },
-          {
-            "sha": "df10b036cae5c7bf05b4b09f21f7406ef1e31028",
-            "short_sha": "df10b03",
-            "category": "fix",
-            "commit_type": "fix",
-            "scope": "surface",
-            "subject": "shrink idle overlay frame and make primary panel click-through fail-safe (#329)",
-            "raw_subject": "fix(surface): shrink idle overlay frame and make primary panel click-through fail-safe (#329)",
-            "breaking": false,
-            "date": "2026-12-14T14:14:03-07:00",
-            "description": "",
-            "preview_surface": "notification",
-            "bento_recipe": null,
-            "bento_title": null
-          },
-          {
-            "sha": "f2d9740032867be78cbecbca41d5b225fc794baa",
-            "short_sha": "f2d9740",
-            "category": "fix",
-            "commit_type": "fix",
-            "scope": "ci,store",
-            "subject": "support GH_TOKEN headless auth in publish_first_party_extension",
-            "raw_subject": "fix(ci,store): support GH_TOKEN headless auth in publish_first_party_extension",
-            "breaking": false,
-            "date": "2026-12-14T14:09:50-07:00",
-            "description": "Uses targeted repo API auth check instead of global gh auth status when GH_TOKEN is set and clears osxkeychain credential helper on headless runners.",
-            "preview_surface": null,
-            "bento_recipe": null,
-            "bento_title": null
-          }
-        ]
-      },
-      {
-        "key": "perf",
-        "title": "Performance",
-        "entries": [
-          {
-            "sha": "a929eb1cd6b49ab5bebf9339d3d85d631aef20e4",
-            "short_sha": "a929eb1",
-            "category": "perf",
-            "commit_type": "perf",
-            "scope": "keymap",
-            "subject": "cache dial groove texture, deduplicate overlay updates, and enforce render budgets (#327)",
-            "raw_subject": "perf(keymap): cache dial groove texture, deduplicate overlay updates, and enforce render budgets (#327)",
-            "breaking": false,
-            "date": "2026-12-14T21:27:15-07:00",
+            "date": "2026-12-15T09:19:52-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -122,46 +41,16 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "960c54501378cd2ad82c702f52e522213ba7283e",
-            "short_sha": "960c545",
-            "category": "maintenance",
-            "commit_type": "docs",
-            "scope": "map",
-            "subject": "mark issue #329 resolved for v0.33.3 (#329)",
-            "raw_subject": "docs(map): mark issue #329 resolved for v0.33.3 (#329)",
-            "breaking": false,
-            "date": "2026-12-14T21:19:49-07:00",
-            "description": "",
-            "preview_surface": null,
-            "bento_recipe": null,
-            "bento_title": null
-          },
-          {
-            "sha": "33ec02b07a224e7d05189a274857c8b758f216d3",
-            "short_sha": "33ec02b",
+            "sha": "e7871510a98766cb1c4ece743fb1dcae838bc509",
+            "short_sha": "e787151",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.33.3",
-            "raw_subject": "chore(release): bump version to 0.33.3",
+            "subject": "bump version to 0.33.4",
+            "raw_subject": "chore(release): bump version to 0.33.4",
             "breaking": false,
-            "date": "2026-12-14T21:19:06-07:00",
+            "date": "2026-12-15T09:19:52-07:00",
             "description": "",
-            "preview_surface": null,
-            "bento_recipe": null,
-            "bento_title": null
-          },
-          {
-            "sha": "7683a0ac0c280cc3cb793617328939572d1d924f",
-            "short_sha": "7683a0a",
-            "category": "maintenance",
-            "commit_type": "ci",
-            "scope": "store",
-            "subject": "add self-hosted workflow for secret-backed Store extension publishing",
-            "raw_subject": "ci(store): add self-hosted workflow for secret-backed Store extension publishing",
-            "breaking": false,
-            "date": "2026-12-14T14:08:39-07:00",
-            "description": "Adds a self-hosted workflow_dispatch pipeline (publish-store-extension.yml) that reads ARCHIPELAGO_STORE_SIGNING_KEY and HOMEBREW_TAP_TOKEN from GitHub Actions Secrets so Store extensions can be published and Ed25519-signed from any machine without syncing local Keychain keys. Also ensures headless git author config fallback in publish_first_party_extension.py and updates multi-machine docs in AGENTS.md and docs/agents/store-signing.md.\nRef anuragdeshpande/archipelago-universal#292",
             "preview_surface": null,
             "bento_recipe": null,
             "bento_title": null
@@ -171,136 +60,31 @@
     ],
     "commits": [
       {
-        "sha": "a929eb1cd6b49ab5bebf9339d3d85d631aef20e4",
-        "short_sha": "a929eb1",
-        "category": "perf",
-        "commit_type": "perf",
-        "scope": "keymap",
-        "subject": "cache dial groove texture, deduplicate overlay updates, and enforce render budgets (#327)",
-        "raw_subject": "perf(keymap): cache dial groove texture, deduplicate overlay updates, and enforce render budgets (#327)",
-        "breaking": false,
-        "date": "2026-12-14T21:27:15-07:00",
-        "description": "",
-        "preview_surface": null,
-        "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "960c54501378cd2ad82c702f52e522213ba7283e",
-        "short_sha": "960c545",
-        "category": "maintenance",
-        "commit_type": "docs",
-        "scope": "map",
-        "subject": "mark issue #329 resolved for v0.33.3 (#329)",
-        "raw_subject": "docs(map): mark issue #329 resolved for v0.33.3 (#329)",
-        "breaking": false,
-        "date": "2026-12-14T21:19:49-07:00",
-        "description": "",
-        "preview_surface": null,
-        "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "33ec02b07a224e7d05189a274857c8b758f216d3",
-        "short_sha": "33ec02b",
+        "sha": "e7871510a98766cb1c4ece743fb1dcae838bc509",
+        "short_sha": "e787151",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.33.3",
-        "raw_subject": "chore(release): bump version to 0.33.3",
+        "subject": "bump version to 0.33.4",
+        "raw_subject": "chore(release): bump version to 0.33.4",
         "breaking": false,
-        "date": "2026-12-14T21:19:06-07:00",
+        "date": "2026-12-15T09:19:52-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "4219265a749b408d93aa92ab3b0ed01be6b9ed3a",
-        "short_sha": "4219265",
+        "sha": "909d5564bcda0673bfe073f31b900f1a6cdcbdde",
+        "short_sha": "909d556",
         "category": "fix",
         "commit_type": "fix",
-        "scope": "settings",
-        "subject": "render segmented picker label above Liquid Glass pill (#329)",
-        "raw_subject": "fix(settings): render segmented picker label above Liquid Glass pill (#329)",
+        "scope": "ipc,input,live-activity",
+        "subject": "eliminate isSystemExtension MainActor disk storm and serialize scroll dispatch (#327)",
+        "raw_subject": "fix(ipc,input,live-activity): eliminate isSystemExtension MainActor disk storm and serialize scroll dispatch (#327)",
         "breaking": false,
-        "date": "2026-12-14T21:19:06-07:00",
+        "date": "2026-12-15T09:19:52-07:00",
         "description": "",
-        "preview_surface": null,
-        "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "77ca6e476f2801c9c6cb9b1472afd47ed9a793df",
-        "short_sha": "77ca6e4",
-        "category": "fix",
-        "commit_type": "fix",
-        "scope": "surface,telemetry",
-        "subject": "restore island animation coordinates, auto-hide alignment, and SSE telemetry (#329)",
-        "raw_subject": "fix(surface,telemetry): restore island animation coordinates, auto-hide alignment, and SSE telemetry (#329)",
-        "breaking": false,
-        "date": "2026-12-14T16:52:51-07:00",
-        "description": "Fixes surface centering, auto-hide indicator bar clipping, resize cadence, and telemetry regressions introduced while hardening #329 panel pass-through and compact framing: - Anchor NativeSurfacePanelView in a top-aligned GeometryReader so compact 22pt auto-hide panels never vertically center and clip out of frame. - Remove hardcoded max(540, ...) canvasWidth and horizontal offsets in SurfaceShell+StandardIsland so shells center identically in 240pt and 540pt panels. - Keep panelTopInset stable while pendingResize is active, use CATransaction atomic resize/layout flushing, and delay collapse shrink until surfaceAnimationDuration + 0.08s. - Require pointer/lock-screen rest conditions in SurfaceStore.isPrimarySurfaceCompletelyResting and route sibling panel moves in MultiDisplaySurfaceCoordinator through applyHostFrame. - Deduplicate UniversalSurfaceTelemetryProvider measured shapes, guard against window-resize trace mismatch without suppressing autohide.indicatorBar, intersect clipped sublayers against ancestor masksToBounds/mask bounds, and restore SurfaceTelemetryBroadcaster.shared.provider wiring in registerUICommands. - Clear stale SmartDMGInstaller.shared.completedDMG on hud.trigger --type=install_complete. - Add live AppKit view/layer coordinate assertions in SurfaceWindowPassThroughTests+Part2 and close E2E containment/auto-hide/duplicate-ID test gaps.",
-        "preview_surface": "notification",
-        "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "df095940c5cd39a22cc464822de75bace9da0db7",
-        "short_sha": "df09594",
-        "category": "fix",
-        "commit_type": "fix",
-        "scope": "surface,updates",
-        "subject": "guard panel constraint cycles, eliminate installer stalls, and decouple button animations (#329)",
-        "raw_subject": "fix(surface,updates): guard panel constraint cycles, eliminate installer stalls, and decouple button animations (#329)",
-        "breaking": false,
-        "date": "2026-12-14T15:08:19-07:00",
-        "description": "",
-        "preview_surface": "notification",
-        "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "df10b036cae5c7bf05b4b09f21f7406ef1e31028",
-        "short_sha": "df10b03",
-        "category": "fix",
-        "commit_type": "fix",
-        "scope": "surface",
-        "subject": "shrink idle overlay frame and make primary panel click-through fail-safe (#329)",
-        "raw_subject": "fix(surface): shrink idle overlay frame and make primary panel click-through fail-safe (#329)",
-        "breaking": false,
-        "date": "2026-12-14T14:14:03-07:00",
-        "description": "",
-        "preview_surface": "notification",
-        "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "f2d9740032867be78cbecbca41d5b225fc794baa",
-        "short_sha": "f2d9740",
-        "category": "fix",
-        "commit_type": "fix",
-        "scope": "ci,store",
-        "subject": "support GH_TOKEN headless auth in publish_first_party_extension",
-        "raw_subject": "fix(ci,store): support GH_TOKEN headless auth in publish_first_party_extension",
-        "breaking": false,
-        "date": "2026-12-14T14:09:50-07:00",
-        "description": "Uses targeted repo API auth check instead of global gh auth status when GH_TOKEN is set and clears osxkeychain credential helper on headless runners.",
-        "preview_surface": null,
-        "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "7683a0ac0c280cc3cb793617328939572d1d924f",
-        "short_sha": "7683a0a",
-        "category": "maintenance",
-        "commit_type": "ci",
-        "scope": "store",
-        "subject": "add self-hosted workflow for secret-backed Store extension publishing",
-        "raw_subject": "ci(store): add self-hosted workflow for secret-backed Store extension publishing",
-        "breaking": false,
-        "date": "2026-12-14T14:08:39-07:00",
-        "description": "Adds a self-hosted workflow_dispatch pipeline (publish-store-extension.yml) that reads ARCHIPELAGO_STORE_SIGNING_KEY and HOMEBREW_TAP_TOKEN from GitHub Actions Secrets so Store extensions can be published and Ed25519-signed from any machine without syncing local Keychain keys. Also ensures headless git author config fallback in publish_first_party_extension.py and updates multi-machine docs in AGENTS.md and docs/agents/store-signing.md.\nRef anuragdeshpande/archipelago-universal#292",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
@@ -308,6 +92,95 @@
     ]
   },
   "releases": [
+    {
+      "version": "0.33.4",
+      "build": "721",
+      "tag": "v0.33.4-build.721",
+      "channel": "stable",
+      "commit": "e7871510a98766cb1c4ece743fb1dcae838bc509",
+      "shortCommit": "e787151",
+      "publishedAt": "2026-12-15T16:29:20Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 24148413,
+      "sha256": "1e9fd48bff870f0f3db89869f0be7892ba7fcc64156625b4bdfe5b33daadac96",
+      "categories": [
+        {
+          "key": "fix",
+          "title": "Bug Fixes",
+          "entries": [
+            {
+              "sha": "909d5564bcda0673bfe073f31b900f1a6cdcbdde",
+              "short_sha": "909d556",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "ipc,input,live-activity",
+              "subject": "eliminate isSystemExtension MainActor disk storm and serialize scroll dispatch (#327)",
+              "raw_subject": "fix(ipc,input,live-activity): eliminate isSystemExtension MainActor disk storm and serialize scroll dispatch (#327)",
+              "breaking": false,
+              "date": "2026-12-15T09:19:52-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "e7871510a98766cb1c4ece743fb1dcae838bc509",
+              "short_sha": "e787151",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.33.4",
+              "raw_subject": "chore(release): bump version to 0.33.4",
+              "breaking": false,
+              "date": "2026-12-15T09:19:52-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "e7871510a98766cb1c4ece743fb1dcae838bc509",
+          "short_sha": "e787151",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.33.4",
+          "raw_subject": "chore(release): bump version to 0.33.4",
+          "breaking": false,
+          "date": "2026-12-15T09:19:52-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "909d5564bcda0673bfe073f31b900f1a6cdcbdde",
+          "short_sha": "909d556",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "ipc,input,live-activity",
+          "subject": "eliminate isSystemExtension MainActor disk storm and serialize scroll dispatch (#327)",
+          "raw_subject": "fix(ipc,input,live-activity): eliminate isSystemExtension MainActor disk storm and serialize scroll dispatch (#327)",
+          "breaking": false,
+          "date": "2026-12-15T09:19:52-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.33.3",
       "build": "719",
@@ -11236,203 +11109,6 @@
           "date": "2026-11-20T15:09:08-07:00",
           "description": "Fixes an issue where the Lock Screen live activity immediately displayed 'Password Incorrect' after closing and reopening the laptop lid without any password entry.\nPreviously, the unified log stream watcher matched the startup predicate banner printed by /usr/bin/log stream, and Return-key polling could also trigger when no authentication failure occurred. The monitor now buffers complete log lines, ignores log stream startup headers, requires a matching authentication process prefix, and relies solely on real authentication failure events.",
           "preview_surface": "notification"
-        }
-      ]
-    },
-    {
-      "version": "0.12.3",
-      "build": "356",
-      "tag": "v0.12.3-build.356",
-      "channel": "stable",
-      "commit": "a842e6eb9cb2977cf8b42471f6ec47ad094d2351",
-      "shortCommit": "a842e6e",
-      "publishedAt": "2026-11-20T22:05:20Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 13639842,
-      "sha256": "8b6ecf3cb964d5bfa4227c2b034f185f3e7b634925d8f6adcd3b5bc563b443cc",
-      "categories": [
-        {
-          "key": "feat",
-          "title": "Features",
-          "entries": [
-            {
-              "sha": "723fd50bc3122ca43173fd30f99bb8b87a5c2d66",
-              "short_sha": "723fd50",
-              "category": "feat",
-              "commit_type": "feat",
-              "scope": "dock",
-              "subject": "scale visible window capacity proportionally when preview size steps down",
-              "raw_subject": "feat(dock): scale visible window capacity proportionally when preview size steps down",
-              "breaking": false,
-              "date": "2026-11-20T14:39:59-07:00",
-              "description": "Adds effectiveMaxVisibleWindows and effectiveGridLimits on DockPreviewSize so stepping down from Large to Medium to Small keeps the popover footprint utilized and fits proportionally more windows into the preview without extra scrolling.",
-              "preview_surface": "dockPreview"
-            }
-          ]
-        },
-        {
-          "key": "fix",
-          "title": "Bug Fixes",
-          "entries": [
-            {
-              "sha": "85ec5bdd28f8cc14437106aaa95b6481ad364248",
-              "short_sha": "85ec5bd",
-              "category": "fix",
-              "commit_type": "fix",
-              "scope": "quill,windows,dock",
-              "subject": "host-level app exclusions, standard Cmd+Tab window policy, and smooth Dock Preview close morph",
-              "raw_subject": "fix(quill,windows,dock): host-level app exclusions, standard Cmd+Tab window policy, and smooth Dock Preview close morph",
-              "breaking": false,
-              "date": "2026-11-20T14:25:10-07:00",
-              "description": "Skips host-level keyboard and AX focus evaluation for apps excluded in Quill Writing Assistant settings and preserves post-replacement caret position for Auto-Correct.\nKeeps macOS activation policy regular while standard windows (such as Settings) are open so Cmd+Tab works and Appearance changes never push Settings to the background. Keeps auto-hidden Docks revealed while inside Dock Previews, centers previews on the app icon from initial presentation, and smoothly morphs multi-window previews without premature dismissal when closing windows.\nCloses #167 Closes #168",
-              "preview_surface": "dockPreview"
-            }
-          ]
-        },
-        {
-          "key": "perf",
-          "title": "Performance",
-          "entries": [
-            {
-              "sha": "08c13b35b72ca9ab3a4624522d86f92802f55e84",
-              "short_sha": "08c13b3",
-              "category": "perf",
-              "commit_type": "perf",
-              "scope": "runtime",
-              "subject": "cap local AI MLX memory usage and reduce dictation/idle CPU overhead (#169)",
-              "raw_subject": "perf(runtime): cap local AI MLX memory usage and reduce dictation/idle CPU overhead (#169)",
-              "breaking": false,
-              "date": "2026-11-20T15:00:30-07:00",
-              "description": "Local voice transcription and local language model servers now keep memory usage strictly bounded instead of accumulating multi-gigabyte Metal buffers across requests. Local AI models start lazily on first use, load weights in small batches, chunk longer audio, reclaim GPU cache buffers after each request, unload automatically after 180 seconds of inactivity, and shut down cleanly when Archipelago quits.\nVoice dictation pills, window focus transitions, and background Dock tracking now consume significantly less CPU and battery. Audio waveform rendering uses a single lightweight canvas and constant glow blur with 20 Hz level coalescing, adaptive menu bar sampling debounces rapid window bursts, auto-hide Dock polling backs off to 2.5 seconds while hidden, and memory spike alerts accurately point to the specific AI runtime or child process responsible.\nRefs #169",
-              "preview_surface": null
-            },
-            {
-              "sha": "6cc07d5e119d6b3e48c018ceb3b134e54042f86e",
-              "short_sha": "6cc07d5",
-              "category": "perf",
-              "commit_type": "perf",
-              "scope": "dock",
-              "subject": "adaptive Dock Preview size step-down and 50-window performance optimization",
-              "raw_subject": "perf(dock): adaptive Dock Preview size step-down and 50-window performance optimization",
-              "breaking": false,
-              "date": "2026-11-20T14:35:23-07:00",
-              "description": "Adds effectiveSize(forWindowCount:) on DockPreviewSize so previews automatically step down one size level every 6 windows above 6 (Large -> Medium -> Small, stopping at Small) without altering the user's saved default.\nUses LazyHStack for scrollable horizontal preview strips, caps initial synchronous thumbnail captures and background live refreshes for large window counts, and adds unit and 50-window E2E performance/scaling tests.",
-              "preview_surface": "dockPreview"
-            },
-            {
-              "sha": "29de5061169f4cbae34aaa3dd6eae4c36ff7139b",
-              "short_sha": "29de506",
-              "category": "perf",
-              "commit_type": "perf",
-              "scope": "dock",
-              "subject": "offload multi-window thumbnail capture, downsample previews, and fade hover traffic lights",
-              "raw_subject": "perf(dock): offload multi-window thumbnail capture, downsample previews, and fade hover traffic lights",
-              "breaking": false,
-              "date": "2026-11-20T14:27:20-07:00",
-              "description": "Moves live Dock Preview thumbnail refreshes off the main thread onto a background queue, skips refreshes during active unfold/morph animations, and downsamples captured window images to 640px max width to keep 9+ window previews responsive.\nReplaces the slow left-sliding spring transition on hovered window title traffic lights with an instant 100ms in-place opacity fade, and adds an E2E 9-window animation and performance test.",
-              "preview_surface": "dockPreview"
-            }
-          ]
-        },
-        {
-          "key": "maintenance",
-          "title": "Maintenance & Tooling",
-          "entries": [
-            {
-              "sha": "a842e6eb9cb2977cf8b42471f6ec47ad094d2351",
-              "short_sha": "a842e6e",
-              "category": "maintenance",
-              "commit_type": "chore",
-              "scope": "release",
-              "subject": "bump version to 0.12.3",
-              "raw_subject": "chore(release): bump version to 0.12.3",
-              "breaking": false,
-              "date": "2026-11-20T15:02:24-07:00",
-              "description": "",
-              "preview_surface": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "a842e6eb9cb2977cf8b42471f6ec47ad094d2351",
-          "short_sha": "a842e6e",
-          "category": "maintenance",
-          "commit_type": "chore",
-          "scope": "release",
-          "subject": "bump version to 0.12.3",
-          "raw_subject": "chore(release): bump version to 0.12.3",
-          "breaking": false,
-          "date": "2026-11-20T15:02:24-07:00",
-          "description": "",
-          "preview_surface": null
-        },
-        {
-          "sha": "08c13b35b72ca9ab3a4624522d86f92802f55e84",
-          "short_sha": "08c13b3",
-          "category": "perf",
-          "commit_type": "perf",
-          "scope": "runtime",
-          "subject": "cap local AI MLX memory usage and reduce dictation/idle CPU overhead (#169)",
-          "raw_subject": "perf(runtime): cap local AI MLX memory usage and reduce dictation/idle CPU overhead (#169)",
-          "breaking": false,
-          "date": "2026-11-20T15:00:30-07:00",
-          "description": "Local voice transcription and local language model servers now keep memory usage strictly bounded instead of accumulating multi-gigabyte Metal buffers across requests. Local AI models start lazily on first use, load weights in small batches, chunk longer audio, reclaim GPU cache buffers after each request, unload automatically after 180 seconds of inactivity, and shut down cleanly when Archipelago quits.\nVoice dictation pills, window focus transitions, and background Dock tracking now consume significantly less CPU and battery. Audio waveform rendering uses a single lightweight canvas and constant glow blur with 20 Hz level coalescing, adaptive menu bar sampling debounces rapid window bursts, auto-hide Dock polling backs off to 2.5 seconds while hidden, and memory spike alerts accurately point to the specific AI runtime or child process responsible.\nRefs #169",
-          "preview_surface": null
-        },
-        {
-          "sha": "723fd50bc3122ca43173fd30f99bb8b87a5c2d66",
-          "short_sha": "723fd50",
-          "category": "feat",
-          "commit_type": "feat",
-          "scope": "dock",
-          "subject": "scale visible window capacity proportionally when preview size steps down",
-          "raw_subject": "feat(dock): scale visible window capacity proportionally when preview size steps down",
-          "breaking": false,
-          "date": "2026-11-20T14:39:59-07:00",
-          "description": "Adds effectiveMaxVisibleWindows and effectiveGridLimits on DockPreviewSize so stepping down from Large to Medium to Small keeps the popover footprint utilized and fits proportionally more windows into the preview without extra scrolling.",
-          "preview_surface": "dockPreview"
-        },
-        {
-          "sha": "6cc07d5e119d6b3e48c018ceb3b134e54042f86e",
-          "short_sha": "6cc07d5",
-          "category": "perf",
-          "commit_type": "perf",
-          "scope": "dock",
-          "subject": "adaptive Dock Preview size step-down and 50-window performance optimization",
-          "raw_subject": "perf(dock): adaptive Dock Preview size step-down and 50-window performance optimization",
-          "breaking": false,
-          "date": "2026-11-20T14:35:23-07:00",
-          "description": "Adds effectiveSize(forWindowCount:) on DockPreviewSize so previews automatically step down one size level every 6 windows above 6 (Large -> Medium -> Small, stopping at Small) without altering the user's saved default.\nUses LazyHStack for scrollable horizontal preview strips, caps initial synchronous thumbnail captures and background live refreshes for large window counts, and adds unit and 50-window E2E performance/scaling tests.",
-          "preview_surface": "dockPreview"
-        },
-        {
-          "sha": "29de5061169f4cbae34aaa3dd6eae4c36ff7139b",
-          "short_sha": "29de506",
-          "category": "perf",
-          "commit_type": "perf",
-          "scope": "dock",
-          "subject": "offload multi-window thumbnail capture, downsample previews, and fade hover traffic lights",
-          "raw_subject": "perf(dock): offload multi-window thumbnail capture, downsample previews, and fade hover traffic lights",
-          "breaking": false,
-          "date": "2026-11-20T14:27:20-07:00",
-          "description": "Moves live Dock Preview thumbnail refreshes off the main thread onto a background queue, skips refreshes during active unfold/morph animations, and downsamples captured window images to 640px max width to keep 9+ window previews responsive.\nReplaces the slow left-sliding spring transition on hovered window title traffic lights with an instant 100ms in-place opacity fade, and adds an E2E 9-window animation and performance test.",
-          "preview_surface": "dockPreview"
-        },
-        {
-          "sha": "85ec5bdd28f8cc14437106aaa95b6481ad364248",
-          "short_sha": "85ec5bd",
-          "category": "fix",
-          "commit_type": "fix",
-          "scope": "quill,windows,dock",
-          "subject": "host-level app exclusions, standard Cmd+Tab window policy, and smooth Dock Preview close morph",
-          "raw_subject": "fix(quill,windows,dock): host-level app exclusions, standard Cmd+Tab window policy, and smooth Dock Preview close morph",
-          "breaking": false,
-          "date": "2026-11-20T14:25:10-07:00",
-          "description": "Skips host-level keyboard and AX focus evaluation for apps excluded in Quill Writing Assistant settings and preserves post-replacement caret position for Auto-Correct.\nKeeps macOS activation policy regular while standard windows (such as Settings) are open so Cmd+Tab works and Appearance changes never push Settings to the background. Keeps auto-hidden Docks revealed while inside Dock Previews, centers previews on the app icon from initial presentation, and smoothly morphs multi-window previews without premature dismissal when closing windows.\nCloses #167 Closes #168",
-          "preview_surface": "dockPreview"
         }
       ]
     }
