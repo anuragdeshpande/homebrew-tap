@@ -1196,13 +1196,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 2882534,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.5.2/immurok-0.5.2.tar.gz",
+      "sizeBytes": 3204372,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.6.0/immurok-0.6.0.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.5.2/immurok-0.5.2.tar.gz",
-          "sizeBytes": 2882534,
-          "sha256": "bf3e726006a7534838f4a8233e06f3a53cc868ad5c78e4106e42ca7f9c5ed940"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.6.0/immurok-0.6.0.tar.gz",
+          "sizeBytes": 3204372,
+          "sha256": "f24956abb11bcba0f634731b4becc3c572df499428cc0d7d57f17f2b58bff215"
         }
       },
       "dependencies": [],
@@ -1210,13 +1210,13 @@
         "artifactID": "com.archipelago.immurok",
         "version": {
           "major": 0,
-          "minor": 5
+          "minor": 6
         },
         "channel": "stable",
-        "artifactSHA256": "bf3e726006a7534838f4a8233e06f3a53cc868ad5c78e4106e42ca7f9c5ed940",
+        "artifactSHA256": "f24956abb11bcba0f634731b4becc3c572df499428cc0d7d57f17f2b58bff215",
         "trust": {
           "artifactID": "com.archipelago.immurok",
-          "artifactSHA256": "bf3e726006a7534838f4a8233e06f3a53cc868ad5c78e4106e42ca7f9c5ed940",
+          "artifactSHA256": "f24956abb11bcba0f634731b4becc3c572df499428cc0d7d57f17f2b58bff215",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1262,8 +1262,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.5.2",
+          "version": "0.6.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Add preemptable Active Sensor Gate mode (cancels 1s long-press timer on match), live retry & 3-mode LED status Live Activities, monochrome LED Color Guide, and fork-safe app + official firmware update notifications"
+          ]
+        },
+        {
+          "version": "0.5.2",
+          "dateLabel": "Previous",
           "changes": [
             "Immurok v0.5.2 release."
           ]
@@ -1433,7 +1440,9 @@
           "hoverDetailValue": "Fingerprint Prompt \u2022 \u2318\u21e7I Capture \u2022 1Password Sync",
           "isVideo": false
         }
-      ]
+      ],
+      "version": "0.6.0",
+      "artifactFilename": "immurok-0.6.0.tar.gz"
     },
     {
       "id": "com.archipelago.meridian",
@@ -1593,8 +1602,8 @@
       ]
     }
   ],
-  "revision": 60,
+  "revision": 61,
   "schemaVersion": 1,
-  "signature": "G0Rh8xqY91RVyuheDEOeeaD4n8i/pDtIbhA9VMXDr2fG9U+weYAB97v8+KiqxQs/bhXwM4Lqww6lSW/D6nKTBg==",
+  "signature": "kZ8053pFGf8ozB891QVWqoGt6LF5qt54m1RUmL8ZGr+mklS0v4VxYtZTEmbJ7f8sT0rbbMgJCOHHyu92PmfWDw==",
   "signerKeyID": "op-key-1"
 }
