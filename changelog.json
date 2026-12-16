@@ -1,51 +1,36 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-16T20:11:30Z",
+  "generatedAt": "2026-12-16T21:21:43Z",
   "latest": {
-    "version": "0.33.7",
-    "build": "733",
-    "tag": "v0.33.7-build.733",
+    "version": "0.34.0",
+    "build": "735",
+    "tag": "v0.34.0-build.735",
     "channel": "stable",
-    "commit": "9e4c83800bc86c2f071e43e585b455882d6fd4b9",
-    "shortCommit": "9e4c838",
-    "publishedAt": "2026-12-16T20:11:30Z",
+    "commit": "f1339d155d7355719e34ab9e9de95674d6788633",
+    "shortCommit": "f1339d1",
+    "publishedAt": "2026-12-16T21:21:43Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 24226654,
-    "sha256": "6e9ecabade597b2d0578f6b5aad14b8cf9a77389a889b76c650cc23d0ca127d3",
+    "contentLength": 24226868,
+    "sha256": "c24ff63b8ac5f6542ebcee2d67559007e158c520af3acdbc87b074b810d7370b",
     "categories": [
       {
-        "key": "perf",
-        "title": "Performance",
+        "key": "feat",
+        "title": "Features",
         "entries": [
           {
-            "sha": "387b6b7eb84ea5ac4545f6b3126e48a61865cb4e",
-            "short_sha": "387b6b7",
-            "category": "perf",
-            "commit_type": "perf",
-            "scope": "meetings,ax",
-            "subject": "add 3-tier intent-aware AX refresh and reusable push-verified AXObserver (#330)",
-            "raw_subject": "perf(meetings,ax): add 3-tier intent-aware AX refresh and reusable push-verified AXObserver (#330)",
+            "sha": "349783f2ca3a81ac9f51351c08e8481b19342679",
+            "short_sha": "349783f",
+            "category": "feat",
+            "commit_type": "feat",
+            "scope": "sdui,windows",
+            "subject": "add WinUI 3 timeline_list/info_popover renderers and Relay connection-card contract test (#259)",
+            "raw_subject": "feat(sdui,windows): add WinUI 3 timeline_list/info_popover renderers and Relay connection-card contract test (#259)",
             "breaking": false,
-            "date": "2026-12-16T12:58:58-07:00",
-            "description": "",
+            "date": "2026-12-16T13:50:35-07:00",
+            "description": "- Add WinUI 3 renderers for timeline_list, info_popover, and metric_row badge/trailing_nodes matching macOS progressive disclosure. - Add testRelayConnectionDecisionCardDecodesCleanly verifying macOS SurfaceContracts decoding of Relay's Transparent Connection-Decision Card.",
             "preview_surface": null,
-            "bento_recipe": null,
-            "bento_title": null
-          },
-          {
-            "sha": "925abf1a95d92d4a7267ccf83175753fce86d199",
-            "short_sha": "925abf1",
-            "category": "perf",
-            "commit_type": "perf",
-            "scope": "meetings,visualizer,host",
-            "subject": "cut active-meeting MainActor CPU via IPC dedup, off-main 30Hz strip render, and trace gating (#326, #330, #331)",
-            "raw_subject": "perf(meetings,visualizer,host): cut active-meeting MainActor CPU via IPC dedup, off-main 30Hz strip render, and trace gating (#326, #330, #331)",
-            "breaking": false,
-            "date": "2026-12-16T12:44:01-07:00",
-            "description": "",
-            "preview_surface": "menuBarVisualizer",
             "bento_recipe": null,
             "bento_title": null
           }
@@ -56,15 +41,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "9e4c83800bc86c2f071e43e585b455882d6fd4b9",
-            "short_sha": "9e4c838",
+            "sha": "f1339d155d7355719e34ab9e9de95674d6788633",
+            "short_sha": "f1339d1",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.33.7",
-            "raw_subject": "chore(release): bump version to 0.33.7",
+            "subject": "bump version to 0.34.0",
+            "raw_subject": "chore(release): bump version to 0.34.0",
             "breaking": false,
-            "date": "2026-12-16T13:00:30-07:00",
+            "date": "2026-12-16T14:15:10-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -75,53 +60,127 @@
     ],
     "commits": [
       {
-        "sha": "9e4c83800bc86c2f071e43e585b455882d6fd4b9",
-        "short_sha": "9e4c838",
+        "sha": "f1339d155d7355719e34ab9e9de95674d6788633",
+        "short_sha": "f1339d1",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.33.7",
-        "raw_subject": "chore(release): bump version to 0.33.7",
+        "subject": "bump version to 0.34.0",
+        "raw_subject": "chore(release): bump version to 0.34.0",
         "breaking": false,
-        "date": "2026-12-16T13:00:30-07:00",
+        "date": "2026-12-16T14:15:10-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "387b6b7eb84ea5ac4545f6b3126e48a61865cb4e",
-        "short_sha": "387b6b7",
-        "category": "perf",
-        "commit_type": "perf",
-        "scope": "meetings,ax",
-        "subject": "add 3-tier intent-aware AX refresh and reusable push-verified AXObserver (#330)",
-        "raw_subject": "perf(meetings,ax): add 3-tier intent-aware AX refresh and reusable push-verified AXObserver (#330)",
+        "sha": "349783f2ca3a81ac9f51351c08e8481b19342679",
+        "short_sha": "349783f",
+        "category": "feat",
+        "commit_type": "feat",
+        "scope": "sdui,windows",
+        "subject": "add WinUI 3 timeline_list/info_popover renderers and Relay connection-card contract test (#259)",
+        "raw_subject": "feat(sdui,windows): add WinUI 3 timeline_list/info_popover renderers and Relay connection-card contract test (#259)",
         "breaking": false,
-        "date": "2026-12-16T12:58:58-07:00",
-        "description": "",
+        "date": "2026-12-16T13:50:35-07:00",
+        "description": "- Add WinUI 3 renderers for timeline_list, info_popover, and metric_row badge/trailing_nodes matching macOS progressive disclosure. - Add testRelayConnectionDecisionCardDecodesCleanly verifying macOS SurfaceContracts decoding of Relay's Transparent Connection-Decision Card.",
         "preview_surface": null,
-        "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "925abf1a95d92d4a7267ccf83175753fce86d199",
-        "short_sha": "925abf1",
-        "category": "perf",
-        "commit_type": "perf",
-        "scope": "meetings,visualizer,host",
-        "subject": "cut active-meeting MainActor CPU via IPC dedup, off-main 30Hz strip render, and trace gating (#326, #330, #331)",
-        "raw_subject": "perf(meetings,visualizer,host): cut active-meeting MainActor CPU via IPC dedup, off-main 30Hz strip render, and trace gating (#326, #330, #331)",
-        "breaking": false,
-        "date": "2026-12-16T12:44:01-07:00",
-        "description": "",
-        "preview_surface": "menuBarVisualizer",
         "bento_recipe": null,
         "bento_title": null
       }
     ]
   },
   "releases": [
+    {
+      "version": "0.34.0",
+      "build": "735",
+      "tag": "v0.34.0-build.735",
+      "channel": "stable",
+      "commit": "f1339d155d7355719e34ab9e9de95674d6788633",
+      "shortCommit": "f1339d1",
+      "publishedAt": "2026-12-16T21:21:43Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 24226868,
+      "sha256": "c24ff63b8ac5f6542ebcee2d67559007e158c520af3acdbc87b074b810d7370b",
+      "categories": [
+        {
+          "key": "feat",
+          "title": "Features",
+          "entries": [
+            {
+              "sha": "349783f2ca3a81ac9f51351c08e8481b19342679",
+              "short_sha": "349783f",
+              "category": "feat",
+              "commit_type": "feat",
+              "scope": "sdui,windows",
+              "subject": "add WinUI 3 timeline_list/info_popover renderers and Relay connection-card contract test (#259)",
+              "raw_subject": "feat(sdui,windows): add WinUI 3 timeline_list/info_popover renderers and Relay connection-card contract test (#259)",
+              "breaking": false,
+              "date": "2026-12-16T13:50:35-07:00",
+              "description": "- Add WinUI 3 renderers for timeline_list, info_popover, and metric_row badge/trailing_nodes matching macOS progressive disclosure. - Add testRelayConnectionDecisionCardDecodesCleanly verifying macOS SurfaceContracts decoding of Relay's Transparent Connection-Decision Card.",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "f1339d155d7355719e34ab9e9de95674d6788633",
+              "short_sha": "f1339d1",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.34.0",
+              "raw_subject": "chore(release): bump version to 0.34.0",
+              "breaking": false,
+              "date": "2026-12-16T14:15:10-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "f1339d155d7355719e34ab9e9de95674d6788633",
+          "short_sha": "f1339d1",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.34.0",
+          "raw_subject": "chore(release): bump version to 0.34.0",
+          "breaking": false,
+          "date": "2026-12-16T14:15:10-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "349783f2ca3a81ac9f51351c08e8481b19342679",
+          "short_sha": "349783f",
+          "category": "feat",
+          "commit_type": "feat",
+          "scope": "sdui,windows",
+          "subject": "add WinUI 3 timeline_list/info_popover renderers and Relay connection-card contract test (#259)",
+          "raw_subject": "feat(sdui,windows): add WinUI 3 timeline_list/info_popover renderers and Relay connection-card contract test (#259)",
+          "breaking": false,
+          "date": "2026-12-16T13:50:35-07:00",
+          "description": "- Add WinUI 3 renderers for timeline_list, info_popover, and metric_row badge/trailing_nodes matching macOS progressive disclosure. - Add testRelayConnectionDecisionCardDecodesCleanly verifying macOS SurfaceContracts decoding of Relay's Transparent Connection-Decision Card.",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.33.7",
       "build": "733",
@@ -9614,203 +9673,6 @@
           "date": "2026-11-30T11:29:56-07:00",
           "description": "Island alerts with trailing icons or compact progress indicators (such as High CPU spike alerts and AirPods notifications) now measure every leading and trailing element and spacing interval accurately so the Island expands to fit the full label without clipping into ellipses.\nAlso added direct 'highCPU' simulation support in 'hud.trigger' and fixed Accessibility subtree inspection for coordinate-level Island E2E tests.\nRefs #199",
           "preview_surface": "notification"
-        }
-      ]
-    },
-    {
-      "version": "0.17.2",
-      "build": "426",
-      "tag": "v0.17.2-build.426",
-      "channel": "stable",
-      "commit": "92a769def61635e2931a11240046842e59e3224e",
-      "shortCommit": "92a769d",
-      "publishedAt": "2026-11-30T18:14:58Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 17241251,
-      "sha256": "8976a64c1c3ce1f606b765b586d6e4673518548b83d9d567d1a3dd148cce5f0f",
-      "categories": [
-        {
-          "key": "feat",
-          "title": "Features",
-          "entries": [
-            {
-              "sha": "c5c2db1be72aa5b26480d9a14f093e58e0ffbb6c",
-              "short_sha": "c5c2db1",
-              "category": "feat",
-              "commit_type": "feat",
-              "scope": "glass,island",
-              "subject": "add Island-only toggle to disable black melt for full Liquid Glass",
-              "raw_subject": "feat(glass,island): add Island-only toggle to disable black melt for full Liquid Glass",
-              "breaking": false,
-              "date": "2026-11-30T11:09:53-07:00",
-              "description": "Added an Island-only 'Disable Black Melt on Island' setting for external monitors so you can render full translucent Liquid Glass across the Island surface instead of an opaque dark backdrop.\nAlso improved Island Liquid Glass reveal responsiveness, preserved the unclipped specular highlight rim, and locked dark appearance consistency across Island surfaces.\nRefs #198",
-              "preview_surface": "notification"
-            },
-            {
-              "sha": "922955d0698ec8218da526b33f26c021bbf008aa",
-              "short_sha": "922955d",
-              "category": "feat",
-              "commit_type": "feat",
-              "scope": "store",
-              "subject": "list Build Tracker v0.1.0 in curated Store catalog",
-              "raw_subject": "feat(store): list Build Tracker v0.1.0 in curated Store catalog",
-              "breaking": false,
-              "date": "2026-11-29T21:49:48-07:00",
-              "description": "Register Build Tracker (com.archipelago.build-tracker v0.1.0) in the built-in curated Extension Store catalog with its published macOS universal archive URL, byte size, SHA-256 checksum, capabilities, preview card, and hammer Store icon styling.",
-              "preview_surface": null
-            }
-          ]
-        },
-        {
-          "key": "fix",
-          "title": "Bug Fixes",
-          "entries": [
-            {
-              "sha": "f596b74c84af721b734c1ab5ec80c4551339cfba",
-              "short_sha": "f596b74",
-              "category": "fix",
-              "commit_type": "fix",
-              "scope": "island",
-              "subject": "eliminate notification clipping, jitter, overlapping transitions, and invisible DMG install progress",
-              "raw_subject": "fix(island): eliminate notification clipping, jitter, overlapping transitions, and invisible DMG install progress",
-              "breaking": false,
-              "date": "2026-11-30T11:09:58-07:00",
-              "description": "Island notifications now measure rounded label widths, button pills, and transfer labels accurately so long filenames and action buttons are never clipped or jittery, and hover-to-compact transitions crossfade smoothly in place without overlapping text.\nClicking Install on a downloaded DMG also immediately switches the Island to a live mounting and installation progress state followed by an Open App prompt, backed by coordinate-level E2E structural verification.\nRefs #199",
-              "preview_surface": "notification"
-            },
-            {
-              "sha": "59f5568fd7de764bd0ffe8148259bd37868e7a4a",
-              "short_sha": "59f5568",
-              "category": "fix",
-              "commit_type": "fix",
-              "scope": "store",
-              "subject": "host first-party extension artifacts publicly and surface install progress and errors",
-              "raw_subject": "fix(store): host first-party extension artifacts publicly and surface install progress and errors",
-              "breaking": false,
-              "date": "2026-11-30T11:09:48-07:00",
-              "description": "First-party extensions now download reliably from a shared public release repository while keeping source repositories private, and Build Tracker and Meetings catalog metadata are fixed so extensions appear in the right categories and install cleanly.\nThe Extension Store also surfaces live installation progress on action buttons and presents a dismissible, copyable error banner whenever a download or extraction fails.\nRefs #197",
-              "preview_surface": null
-            }
-          ]
-        },
-        {
-          "key": "perf",
-          "title": "Performance",
-          "entries": [
-            {
-              "sha": "e8daa8b82afaa1ad83583a07183844797ba8cfdf",
-              "short_sha": "e8daa8b",
-              "category": "perf",
-              "commit_type": "perf",
-              "scope": "menubar,dock",
-              "subject": "eliminate redundant menu bar captures and idle Dock accessibility polling",
-              "raw_subject": "perf(menubar,dock): eliminate redundant menu bar captures and idle Dock accessibility polling",
-              "breaking": false,
-              "date": "2026-11-30T11:10:02-07:00",
-              "description": "Resolved background CPU spikes by skipping redundant ScreenCaptureKit menu bar captures when top-edge windows have not changed, filtering and debouncing Dock preference and accessibility notifications, and gating Dock preview pointer inspections to when the cursor is near the Dock.\nAlso disabled compact Dock Widget marquee scrolling and paused indeterminate progress animations when hidden or Reduced Motion is enabled.\nRefs #200",
-              "preview_surface": "dockPreview"
-            }
-          ]
-        },
-        {
-          "key": "maintenance",
-          "title": "Maintenance & Tooling",
-          "entries": [
-            {
-              "sha": "92a769def61635e2931a11240046842e59e3224e",
-              "short_sha": "92a769d",
-              "category": "maintenance",
-              "commit_type": "chore",
-              "scope": "release",
-              "subject": "bump version to 0.17.2",
-              "raw_subject": "chore(release): bump version to 0.17.2",
-              "breaking": false,
-              "date": "2026-11-30T11:10:12-07:00",
-              "description": "",
-              "preview_surface": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "92a769def61635e2931a11240046842e59e3224e",
-          "short_sha": "92a769d",
-          "category": "maintenance",
-          "commit_type": "chore",
-          "scope": "release",
-          "subject": "bump version to 0.17.2",
-          "raw_subject": "chore(release): bump version to 0.17.2",
-          "breaking": false,
-          "date": "2026-11-30T11:10:12-07:00",
-          "description": "",
-          "preview_surface": null
-        },
-        {
-          "sha": "e8daa8b82afaa1ad83583a07183844797ba8cfdf",
-          "short_sha": "e8daa8b",
-          "category": "perf",
-          "commit_type": "perf",
-          "scope": "menubar,dock",
-          "subject": "eliminate redundant menu bar captures and idle Dock accessibility polling",
-          "raw_subject": "perf(menubar,dock): eliminate redundant menu bar captures and idle Dock accessibility polling",
-          "breaking": false,
-          "date": "2026-11-30T11:10:02-07:00",
-          "description": "Resolved background CPU spikes by skipping redundant ScreenCaptureKit menu bar captures when top-edge windows have not changed, filtering and debouncing Dock preference and accessibility notifications, and gating Dock preview pointer inspections to when the cursor is near the Dock.\nAlso disabled compact Dock Widget marquee scrolling and paused indeterminate progress animations when hidden or Reduced Motion is enabled.\nRefs #200",
-          "preview_surface": "dockPreview"
-        },
-        {
-          "sha": "f596b74c84af721b734c1ab5ec80c4551339cfba",
-          "short_sha": "f596b74",
-          "category": "fix",
-          "commit_type": "fix",
-          "scope": "island",
-          "subject": "eliminate notification clipping, jitter, overlapping transitions, and invisible DMG install progress",
-          "raw_subject": "fix(island): eliminate notification clipping, jitter, overlapping transitions, and invisible DMG install progress",
-          "breaking": false,
-          "date": "2026-11-30T11:09:58-07:00",
-          "description": "Island notifications now measure rounded label widths, button pills, and transfer labels accurately so long filenames and action buttons are never clipped or jittery, and hover-to-compact transitions crossfade smoothly in place without overlapping text.\nClicking Install on a downloaded DMG also immediately switches the Island to a live mounting and installation progress state followed by an Open App prompt, backed by coordinate-level E2E structural verification.\nRefs #199",
-          "preview_surface": "notification"
-        },
-        {
-          "sha": "c5c2db1be72aa5b26480d9a14f093e58e0ffbb6c",
-          "short_sha": "c5c2db1",
-          "category": "feat",
-          "commit_type": "feat",
-          "scope": "glass,island",
-          "subject": "add Island-only toggle to disable black melt for full Liquid Glass",
-          "raw_subject": "feat(glass,island): add Island-only toggle to disable black melt for full Liquid Glass",
-          "breaking": false,
-          "date": "2026-11-30T11:09:53-07:00",
-          "description": "Added an Island-only 'Disable Black Melt on Island' setting for external monitors so you can render full translucent Liquid Glass across the Island surface instead of an opaque dark backdrop.\nAlso improved Island Liquid Glass reveal responsiveness, preserved the unclipped specular highlight rim, and locked dark appearance consistency across Island surfaces.\nRefs #198",
-          "preview_surface": "notification"
-        },
-        {
-          "sha": "59f5568fd7de764bd0ffe8148259bd37868e7a4a",
-          "short_sha": "59f5568",
-          "category": "fix",
-          "commit_type": "fix",
-          "scope": "store",
-          "subject": "host first-party extension artifacts publicly and surface install progress and errors",
-          "raw_subject": "fix(store): host first-party extension artifacts publicly and surface install progress and errors",
-          "breaking": false,
-          "date": "2026-11-30T11:09:48-07:00",
-          "description": "First-party extensions now download reliably from a shared public release repository while keeping source repositories private, and Build Tracker and Meetings catalog metadata are fixed so extensions appear in the right categories and install cleanly.\nThe Extension Store also surfaces live installation progress on action buttons and presents a dismissible, copyable error banner whenever a download or extraction fails.\nRefs #197",
-          "preview_surface": null
-        },
-        {
-          "sha": "922955d0698ec8218da526b33f26c021bbf008aa",
-          "short_sha": "922955d",
-          "category": "feat",
-          "commit_type": "feat",
-          "scope": "store",
-          "subject": "list Build Tracker v0.1.0 in curated Store catalog",
-          "raw_subject": "feat(store): list Build Tracker v0.1.0 in curated Store catalog",
-          "breaking": false,
-          "date": "2026-11-29T21:49:48-07:00",
-          "description": "Register Build Tracker (com.archipelago.build-tracker v0.1.0) in the built-in curated Extension Store catalog with its published macOS universal archive URL, byte size, SHA-256 checksum, capabilities, preview card, and hammer Store icon styling.",
-          "preview_surface": null
         }
       ]
     }
