@@ -1621,10 +1621,10 @@
       ]
     },
     {
-      "id": "com.archipelago.skyshot",
-      "name": "Skyshot",
+      "id": "com.archipelago.cove",
+      "name": "Cove",
       "subtitle": "Screenshots, annotations, OCR & scrolling capture",
-      "description": "Standalone macOS screenshot, annotation, OCR, pinned preview, and scrolling capture app built natively on ScreenCaptureKit and Liquid Glass, extended with multi-display virtual-canvas capture, single-key annotation tool shortcuts, Screen-Recording-only manual scroll capture, and live side stitched previews.",
+      "description": "Cove is an Archipelago-approved standalone macOS screenshot, annotation, OCR, pinned preview, and scrolling capture app built natively on ScreenCaptureKit and Liquid Glass (GPL-3.0-or-later, derived from Skyshot), extended with multi-display virtual-canvas capture, customizable single-key annotation shortcuts in Settings > Shortcuts > Annotation, Screen-Recording-only manual scroll capture, and live side stitched previews.",
       "developer": "Archipelago",
       "category": "Utilities",
       "licenseSPDX": "GPL-3.0-or-later",
@@ -1633,21 +1633,21 @@
         "macOS 26+"
       ],
       "supportedSurfaces": [],
-      "version": "2.5.0-archipelago.1",
-      "artifactFilename": "Skyshot-2.5.0-archipelago.1-arm64.dmg",
+      "version": "1.0.0",
+      "artifactFilename": "Cove-1.0.0-arm64.dmg",
       "platformKey": "macos-universal",
       "dependencies": [],
       "catalogEntry": {
-        "artifactID": "com.archipelago.skyshot",
+        "artifactID": "com.archipelago.cove",
         "version": {
-          "major": 2,
-          "minor": 5
+          "major": 1,
+          "minor": 0
         },
         "channel": "stable",
-        "artifactSHA256": "1bdab66d745cd9c9e1dce368b06fad5eeaf40218c2ab22ea162b9db626f7ea43",
+        "artifactSHA256": "edd1ef74db0e228ce7abb025c4da1995ec4b8f0cc75fb127ff2fee8400768de2",
         "trust": {
-          "artifactID": "com.archipelago.skyshot",
-          "artifactSHA256": "1bdab66d745cd9c9e1dce368b06fad5eeaf40218c2ab22ea162b9db626f7ea43",
+          "artifactID": "com.archipelago.cove",
+          "artifactSHA256": "edd1ef74db0e228ce7abb025c4da1995ec4b8f0cc75fb127ff2fee8400768de2",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1681,7 +1681,7 @@
             "id": "sa1",
             "iconName": "doc.text",
             "title": "zoranmod/skyshot",
-            "detail": "GPL-3.0-or-later upstream"
+            "detail": "GPL-3.0-or-later upstream project"
           }
         ],
         "basedOn": {
@@ -1689,16 +1689,17 @@
           "repository_url": "https://github.com/zoranmod/skyshot",
           "author": "zoranmod",
           "license": "GPL-3.0-or-later",
-          "notes": "Standalone approved build of Skyshot extended with multi-screen capture, single-key annotation shortcuts, narrowed scroll permissions, and live stitched previews."
+          "notes": "Rebranded ground-up as Cove (GPL-3.0-or-later), extended with multi-screen capture, a dedicated Settings > Shortcuts > Annotation customization tab, narrowed scroll permissions, and live stitched previews."
         }
       },
       "versionHistory": [
         {
-          "version": "2.5.0-archipelago.1",
+          "version": "1.0.0",
           "dateLabel": "Latest",
           "changes": [
+            "Rebranded ground-up as Cove (com.archipelago.cove) with a custom coastal cove + aperture icon, obsidian squircle app icon, and in-app GPL-3.0 attribution to upstream Skyshot.",
+            "Added a dedicated Global | Annotation sub-tab under Settings > Shortcuts to view, customize, clear, and reset all 13 annotation tool shortcuts (A/L/R/O/P/M/T/N/B/H/I/V/Space).",
             "Multi-display capture across connected screens with mixed-DPI scaling and cross-monitor selections.",
-            "Unmodified single-key annotation shortcuts (A/L/R/O/P/M/T/N/B/H/I/V/Space) matching macshot defaults.",
             "Manual scrolling capture works with Screen Recording only (no System & App Protection Override prompts), fixes 1-LSB dithering stalls, and adds a persistent capture border, live side stitched preview, and preview-to-card fly transition."
           ]
         }
@@ -1707,10 +1708,10 @@
         {
           "id": "s1",
           "title": "Multi-Screen & Tool Shortcuts",
-          "subtitle": "Capture across displays; press R, A, T, B to annotate",
+          "subtitle": "Customize R, A, T, B shortcuts in Settings > Shortcuts > Annotation",
           "leadingIcon": "camera.viewfinder",
-          "leadingText": "Skyshot",
-          "trailingText": "2.5.0",
+          "leadingText": "Cove",
+          "trailingText": "1.0.0",
           "hoverDetailValue": "Standalone App \u2022 GPL-3.0-or-later",
           "surfaceKind": "selectionHUD"
         },
@@ -1727,33 +1728,32 @@
       ],
       "packageKind": "standaloneApp",
       "standaloneApp": {
-        "bundleId": "com.zoranmod.skyshot",
-        "appBundleName": "Skyshot.app",
+        "bundleId": "com.archipelago.cove",
+        "appBundleName": "Cove.app",
         "artifactFormat": "dmg",
         "installScope": "applications",
         "codeSignTeamId": "WDB87HJST7",
-        "sourceCodeUrl": "https://github.com/anuragdeshpande/skyshot",
+        "sourceCodeUrl": "https://github.com/anuragdeshpande/cove",
         "archipelagoEnhancements": [
           "Multi-Screen Virtual Canvas Capture",
-          "Single-Key Annotation Shortcuts",
+          "Customizable Annotation Shortcuts Sub-Tab",
           "Screen-Recording-Only Scroll Capture",
           "Live Side Stitched Scroll Preview"
         ]
       },
-      "sizeBytes": 2126336,
-      "artifactURL": "https://github.com/anuragdeshpande/skyshot/releases/download/v2.5.0-archipelago.1/Skyshot-2.5.0-archipelago.1-arm64.dmg",
+      "sizeBytes": 2351616,
+      "artifactURL": "https://github.com/anuragdeshpande/cove/releases/download/v1.0.0/Cove-1.0.0-arm64.dmg",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/skyshot/releases/download/v2.5.0-archipelago.1/Skyshot-2.5.0-archipelago.1-arm64.dmg",
-          "sizeBytes": 2126336,
-          "sha256": "1bdab66d745cd9c9e1dce368b06fad5eeaf40218c2ab22ea162b9db626f7ea43"
+          "url": "https://github.com/anuragdeshpande/cove/releases/download/v1.0.0/Cove-1.0.0-arm64.dmg",
+          "sizeBytes": 2351616,
+          "sha256": "edd1ef74db0e228ce7abb025c4da1995ec4b8f0cc75fb127ff2fee8400768de2"
         }
-      },
-      "bundledExtensions": []
+      }
     }
   ],
-  "revision": 64,
+  "revision": 65,
   "schemaVersion": 1,
-  "signature": "H1sNbps+tNS+q2azSEGYk1NB52+2ngdleA+dymOCmDxpxIOziR8QXc8BTUUKt+ziOq6qrSEveUFfNNpQIBxiBA==",
+  "signature": "lcwLCMA4AnunAwWPXFs4JBO1/HlebIGK2oMlhPsw2895V3naC0SkN/wYlK3yMk9tcEkqE3Ha8iZLquv4yUZiBg==",
   "signerKeyID": "op-key-1"
 }
