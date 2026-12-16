@@ -1,36 +1,51 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-16T01:04:57Z",
+  "generatedAt": "2026-12-16T20:11:30Z",
   "latest": {
-    "version": "0.33.6",
-    "build": "730",
-    "tag": "v0.33.6-build.730",
+    "version": "0.33.7",
+    "build": "733",
+    "tag": "v0.33.7-build.733",
     "channel": "stable",
-    "commit": "6a9e5a4c026799f821300ab3cf16c2236eff2e2f",
-    "shortCommit": "6a9e5a4",
-    "publishedAt": "2026-12-16T01:04:57Z",
+    "commit": "9e4c83800bc86c2f071e43e585b455882d6fd4b9",
+    "shortCommit": "9e4c838",
+    "publishedAt": "2026-12-16T20:11:30Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 24157177,
-    "sha256": "74d53372047419c1c8f0a3d8ea05378376a2b3c7f207841970d4cc3dfa7cac0a",
+    "contentLength": 24226654,
+    "sha256": "6e9ecabade597b2d0578f6b5aad14b8cf9a77389a889b76c650cc23d0ca127d3",
     "categories": [
       {
         "key": "perf",
         "title": "Performance",
         "entries": [
           {
-            "sha": "262365d2184cb0fc3266d7b0333176aeabca6415",
-            "short_sha": "262365d",
+            "sha": "387b6b7eb84ea5ac4545f6b3126e48a61865cb4e",
+            "short_sha": "387b6b7",
             "category": "perf",
             "commit_type": "perf",
-            "scope": "graphics,iosurface",
-            "subject": "eliminate unmapped graphics/IOSurface retention spikes and stale window backing bloat (#333)",
-            "raw_subject": "perf(graphics,iosurface): eliminate unmapped graphics/IOSurface retention spikes and stale window backing bloat (#333)",
+            "scope": "meetings,ax",
+            "subject": "add 3-tier intent-aware AX refresh and reusable push-verified AXObserver (#330)",
+            "raw_subject": "perf(meetings,ax): add 3-tier intent-aware AX refresh and reusable push-verified AXObserver (#330)",
             "breaking": false,
-            "date": "2026-12-15T17:51:24-07:00",
+            "date": "2026-12-16T12:58:58-07:00",
             "description": "",
             "preview_surface": null,
+            "bento_recipe": null,
+            "bento_title": null
+          },
+          {
+            "sha": "925abf1a95d92d4a7267ccf83175753fce86d199",
+            "short_sha": "925abf1",
+            "category": "perf",
+            "commit_type": "perf",
+            "scope": "meetings,visualizer,host",
+            "subject": "cut active-meeting MainActor CPU via IPC dedup, off-main 30Hz strip render, and trace gating (#326, #330, #331)",
+            "raw_subject": "perf(meetings,visualizer,host): cut active-meeting MainActor CPU via IPC dedup, off-main 30Hz strip render, and trace gating (#326, #330, #331)",
+            "breaking": false,
+            "date": "2026-12-16T12:44:01-07:00",
+            "description": "",
+            "preview_surface": "menuBarVisualizer",
             "bento_recipe": null,
             "bento_title": null
           }
@@ -41,30 +56,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "6a9e5a4c026799f821300ab3cf16c2236eff2e2f",
-            "short_sha": "6a9e5a4",
-            "category": "maintenance",
-            "commit_type": "ci",
-            "scope": "release",
-            "subject": "set 5-day artifact retention and prevent quota from blocking publish",
-            "raw_subject": "ci(release): set 5-day artifact retention and prevent quota from blocking publish",
-            "breaking": false,
-            "date": "2026-12-15T17:58:53-07:00",
-            "description": "",
-            "preview_surface": null,
-            "bento_recipe": null,
-            "bento_title": null
-          },
-          {
-            "sha": "f69123c16ea25308a1d171d1e5b00314e63d5f94",
-            "short_sha": "f69123c",
+            "sha": "9e4c83800bc86c2f071e43e585b455882d6fd4b9",
+            "short_sha": "9e4c838",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.33.6",
-            "raw_subject": "chore(release): bump version to 0.33.6",
+            "subject": "bump version to 0.33.7",
+            "raw_subject": "chore(release): bump version to 0.33.7",
             "breaking": false,
-            "date": "2026-12-15T17:51:55-07:00",
+            "date": "2026-12-16T13:00:30-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -75,53 +75,172 @@
     ],
     "commits": [
       {
-        "sha": "6a9e5a4c026799f821300ab3cf16c2236eff2e2f",
-        "short_sha": "6a9e5a4",
-        "category": "maintenance",
-        "commit_type": "ci",
-        "scope": "release",
-        "subject": "set 5-day artifact retention and prevent quota from blocking publish",
-        "raw_subject": "ci(release): set 5-day artifact retention and prevent quota from blocking publish",
-        "breaking": false,
-        "date": "2026-12-15T17:58:53-07:00",
-        "description": "",
-        "preview_surface": null,
-        "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "f69123c16ea25308a1d171d1e5b00314e63d5f94",
-        "short_sha": "f69123c",
+        "sha": "9e4c83800bc86c2f071e43e585b455882d6fd4b9",
+        "short_sha": "9e4c838",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.33.6",
-        "raw_subject": "chore(release): bump version to 0.33.6",
+        "subject": "bump version to 0.33.7",
+        "raw_subject": "chore(release): bump version to 0.33.7",
         "breaking": false,
-        "date": "2026-12-15T17:51:55-07:00",
+        "date": "2026-12-16T13:00:30-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "262365d2184cb0fc3266d7b0333176aeabca6415",
-        "short_sha": "262365d",
+        "sha": "387b6b7eb84ea5ac4545f6b3126e48a61865cb4e",
+        "short_sha": "387b6b7",
         "category": "perf",
         "commit_type": "perf",
-        "scope": "graphics,iosurface",
-        "subject": "eliminate unmapped graphics/IOSurface retention spikes and stale window backing bloat (#333)",
-        "raw_subject": "perf(graphics,iosurface): eliminate unmapped graphics/IOSurface retention spikes and stale window backing bloat (#333)",
+        "scope": "meetings,ax",
+        "subject": "add 3-tier intent-aware AX refresh and reusable push-verified AXObserver (#330)",
+        "raw_subject": "perf(meetings,ax): add 3-tier intent-aware AX refresh and reusable push-verified AXObserver (#330)",
         "breaking": false,
-        "date": "2026-12-15T17:51:24-07:00",
+        "date": "2026-12-16T12:58:58-07:00",
         "description": "",
         "preview_surface": null,
+        "bento_recipe": null,
+        "bento_title": null
+      },
+      {
+        "sha": "925abf1a95d92d4a7267ccf83175753fce86d199",
+        "short_sha": "925abf1",
+        "category": "perf",
+        "commit_type": "perf",
+        "scope": "meetings,visualizer,host",
+        "subject": "cut active-meeting MainActor CPU via IPC dedup, off-main 30Hz strip render, and trace gating (#326, #330, #331)",
+        "raw_subject": "perf(meetings,visualizer,host): cut active-meeting MainActor CPU via IPC dedup, off-main 30Hz strip render, and trace gating (#326, #330, #331)",
+        "breaking": false,
+        "date": "2026-12-16T12:44:01-07:00",
+        "description": "",
+        "preview_surface": "menuBarVisualizer",
         "bento_recipe": null,
         "bento_title": null
       }
     ]
   },
   "releases": [
+    {
+      "version": "0.33.7",
+      "build": "733",
+      "tag": "v0.33.7-build.733",
+      "channel": "stable",
+      "commit": "9e4c83800bc86c2f071e43e585b455882d6fd4b9",
+      "shortCommit": "9e4c838",
+      "publishedAt": "2026-12-16T20:11:30Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 24226654,
+      "sha256": "6e9ecabade597b2d0578f6b5aad14b8cf9a77389a889b76c650cc23d0ca127d3",
+      "categories": [
+        {
+          "key": "perf",
+          "title": "Performance",
+          "entries": [
+            {
+              "sha": "387b6b7eb84ea5ac4545f6b3126e48a61865cb4e",
+              "short_sha": "387b6b7",
+              "category": "perf",
+              "commit_type": "perf",
+              "scope": "meetings,ax",
+              "subject": "add 3-tier intent-aware AX refresh and reusable push-verified AXObserver (#330)",
+              "raw_subject": "perf(meetings,ax): add 3-tier intent-aware AX refresh and reusable push-verified AXObserver (#330)",
+              "breaking": false,
+              "date": "2026-12-16T12:58:58-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            },
+            {
+              "sha": "925abf1a95d92d4a7267ccf83175753fce86d199",
+              "short_sha": "925abf1",
+              "category": "perf",
+              "commit_type": "perf",
+              "scope": "meetings,visualizer,host",
+              "subject": "cut active-meeting MainActor CPU via IPC dedup, off-main 30Hz strip render, and trace gating (#326, #330, #331)",
+              "raw_subject": "perf(meetings,visualizer,host): cut active-meeting MainActor CPU via IPC dedup, off-main 30Hz strip render, and trace gating (#326, #330, #331)",
+              "breaking": false,
+              "date": "2026-12-16T12:44:01-07:00",
+              "description": "",
+              "preview_surface": "menuBarVisualizer",
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "9e4c83800bc86c2f071e43e585b455882d6fd4b9",
+              "short_sha": "9e4c838",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.33.7",
+              "raw_subject": "chore(release): bump version to 0.33.7",
+              "breaking": false,
+              "date": "2026-12-16T13:00:30-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "9e4c83800bc86c2f071e43e585b455882d6fd4b9",
+          "short_sha": "9e4c838",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.33.7",
+          "raw_subject": "chore(release): bump version to 0.33.7",
+          "breaking": false,
+          "date": "2026-12-16T13:00:30-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "387b6b7eb84ea5ac4545f6b3126e48a61865cb4e",
+          "short_sha": "387b6b7",
+          "category": "perf",
+          "commit_type": "perf",
+          "scope": "meetings,ax",
+          "subject": "add 3-tier intent-aware AX refresh and reusable push-verified AXObserver (#330)",
+          "raw_subject": "perf(meetings,ax): add 3-tier intent-aware AX refresh and reusable push-verified AXObserver (#330)",
+          "breaking": false,
+          "date": "2026-12-16T12:58:58-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "925abf1a95d92d4a7267ccf83175753fce86d199",
+          "short_sha": "925abf1",
+          "category": "perf",
+          "commit_type": "perf",
+          "scope": "meetings,visualizer,host",
+          "subject": "cut active-meeting MainActor CPU via IPC dedup, off-main 30Hz strip render, and trace gating (#326, #330, #331)",
+          "raw_subject": "perf(meetings,visualizer,host): cut active-meeting MainActor CPU via IPC dedup, off-main 30Hz strip render, and trace gating (#326, #330, #331)",
+          "breaking": false,
+          "date": "2026-12-16T12:44:01-07:00",
+          "description": "",
+          "preview_surface": "menuBarVisualizer",
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.33.6",
       "build": "730",
@@ -9692,119 +9811,6 @@
           "date": "2026-11-29T21:49:48-07:00",
           "description": "Register Build Tracker (com.archipelago.build-tracker v0.1.0) in the built-in curated Extension Store catalog with its published macOS universal archive URL, byte size, SHA-256 checksum, capabilities, preview card, and hammer Store icon styling.",
           "preview_surface": null
-        }
-      ]
-    },
-    {
-      "version": "0.17.1",
-      "build": "420",
-      "tag": "v0.17.1-build.420",
-      "channel": "stable",
-      "commit": "36f9e853a4cf8fdd0ccdaf1d72be182b3e3e3fab",
-      "shortCommit": "36f9e85",
-      "publishedAt": "2026-11-30T04:40:22Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 17191197,
-      "sha256": "54c97540edce695395395aede7346b5a1fbeee5fd677037eedeec364be48537f",
-      "categories": [
-        {
-          "key": "feat",
-          "title": "Features",
-          "entries": [
-            {
-              "sha": "2b9080506f456729638f5f41833e39d899280546",
-              "short_sha": "2b90805",
-              "category": "feat",
-              "commit_type": "feat",
-              "scope": "sdui",
-              "subject": "render searchable popover grid for icon and emoji pickers",
-              "raw_subject": "feat(sdui): render searchable popover grid for icon and emoji pickers",
-              "breaking": false,
-              "date": "2026-11-29T21:26:25-07:00",
-              "description": "Add SDUIIconPickerPopoverButton so any SDUI menu picker whose options carry icons or emojis opens a searchable 5-column popover grid instead of a plain text dropdown.",
-              "preview_surface": "dockPreview"
-            }
-          ]
-        },
-        {
-          "key": "fix",
-          "title": "Bug Fixes",
-          "entries": [
-            {
-              "sha": "17458ed6ddd1a186898985ad8b9da515cbe3ef0f",
-              "short_sha": "17458ed",
-              "category": "fix",
-              "commit_type": "fix",
-              "scope": "ui",
-              "subject": "anchor SDUI log viewer to bottom and keep SDK releases off latest",
-              "raw_subject": "fix(ui): anchor SDUI log viewer to bottom and keep SDK releases off latest",
-              "breaking": false,
-              "date": "2026-11-29T20:43:00-07:00",
-              "description": "Anchor the build and stage log viewer scroll container to the bottom by default so the newest output and failure lines are visible immediately without manual scrolling down.\nPass --latest=false when publishing SDK registry releases to homebrew-tap so Sparkle's /releases/latest/download/appcast.xml endpoint always points to the newest app release rather than SDK package tags.",
-              "preview_surface": "dockPreview"
-            }
-          ]
-        },
-        {
-          "key": "maintenance",
-          "title": "Maintenance & Tooling",
-          "entries": [
-            {
-              "sha": "36f9e853a4cf8fdd0ccdaf1d72be182b3e3e3fab",
-              "short_sha": "36f9e85",
-              "category": "maintenance",
-              "commit_type": "chore",
-              "scope": "release",
-              "subject": "bump version to 0.17.1 and upgrade GitHub Actions to Node 24-native versions",
-              "raw_subject": "chore(release): bump version to 0.17.1 and upgrade GitHub Actions to Node 24-native versions",
-              "breaking": false,
-              "date": "2026-11-29T21:34:43-07:00",
-              "description": "Bump host version to 0.17.1 and upgrade actions/checkout to v7, actions/cache to v6, and actions/upload-artifact to v7 in the release workflow.",
-              "preview_surface": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "36f9e853a4cf8fdd0ccdaf1d72be182b3e3e3fab",
-          "short_sha": "36f9e85",
-          "category": "maintenance",
-          "commit_type": "chore",
-          "scope": "release",
-          "subject": "bump version to 0.17.1 and upgrade GitHub Actions to Node 24-native versions",
-          "raw_subject": "chore(release): bump version to 0.17.1 and upgrade GitHub Actions to Node 24-native versions",
-          "breaking": false,
-          "date": "2026-11-29T21:34:43-07:00",
-          "description": "Bump host version to 0.17.1 and upgrade actions/checkout to v7, actions/cache to v6, and actions/upload-artifact to v7 in the release workflow.",
-          "preview_surface": null
-        },
-        {
-          "sha": "2b9080506f456729638f5f41833e39d899280546",
-          "short_sha": "2b90805",
-          "category": "feat",
-          "commit_type": "feat",
-          "scope": "sdui",
-          "subject": "render searchable popover grid for icon and emoji pickers",
-          "raw_subject": "feat(sdui): render searchable popover grid for icon and emoji pickers",
-          "breaking": false,
-          "date": "2026-11-29T21:26:25-07:00",
-          "description": "Add SDUIIconPickerPopoverButton so any SDUI menu picker whose options carry icons or emojis opens a searchable 5-column popover grid instead of a plain text dropdown.",
-          "preview_surface": "dockPreview"
-        },
-        {
-          "sha": "17458ed6ddd1a186898985ad8b9da515cbe3ef0f",
-          "short_sha": "17458ed",
-          "category": "fix",
-          "commit_type": "fix",
-          "scope": "ui",
-          "subject": "anchor SDUI log viewer to bottom and keep SDK releases off latest",
-          "raw_subject": "fix(ui): anchor SDUI log viewer to bottom and keep SDK releases off latest",
-          "breaking": false,
-          "date": "2026-11-29T20:43:00-07:00",
-          "description": "Anchor the build and stage log viewer scroll container to the bottom by default so the newest output and failure lines are visible immediately without manual scrolling down.\nPass --latest=false when publishing SDK registry releases to homebrew-tap so Sparkle's /releases/latest/download/appcast.xml endpoint always points to the newest app release rather than SDK package tags.",
-          "preview_surface": "dockPreview"
         }
       ]
     }
