@@ -1028,13 +1028,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 2792929,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.7.2/macropad-0.7.2.tar.gz",
+      "sizeBytes": 3969204,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.8.0/macropad-0.8.0.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.7.2/macropad-0.7.2.tar.gz",
-          "sizeBytes": 2792929,
-          "sha256": "d3ad22599df7b684e937bea7320b1f40a1e3e2f6ef9817822598c475d8407e37"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-macropad-v0.8.0/macropad-0.8.0.tar.gz",
+          "sizeBytes": 3969204,
+          "sha256": "f28fd6f72bab3f4e1cf072664efc12ae14e9d69f42b5cd95732c21cc3694e58e"
         }
       },
       "dependencies": [],
@@ -1042,13 +1042,13 @@
         "artifactID": "com.archipelago.macropad",
         "version": {
           "major": 0,
-          "minor": 7
+          "minor": 8
         },
         "channel": "stable",
-        "artifactSHA256": "d3ad22599df7b684e937bea7320b1f40a1e3e2f6ef9817822598c475d8407e37",
+        "artifactSHA256": "f28fd6f72bab3f4e1cf072664efc12ae14e9d69f42b5cd95732c21cc3694e58e",
         "trust": {
           "artifactID": "com.archipelago.macropad",
-          "artifactSHA256": "d3ad22599df7b684e937bea7320b1f40a1e3e2f6ef9817822598c475d8407e37",
+          "artifactSHA256": "f28fd6f72bab3f4e1cf072664efc12ae14e9d69f42b5cd95732c21cc3694e58e",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1100,8 +1100,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.7.2",
+          "version": "0.8.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Fold BunDeck (MIT) as an opt-in, lazily-started headless automation and plugin engine (60+ plugins) with zero idle RAM when disabled.",
+            "Add native Rust Automation Flows, Variables ({{var}} interpolation), optional Double-Tap gestures, and live tile feedback on Stream Deck LCDs and overlays.",
+            "Add BunDeck Credits card, scoped Attributions sub-panel, and adaptive low-wakeup runtime polling."
+          ]
+        },
+        {
+          "version": "0.7.2",
+          "dateLabel": "Previous",
           "changes": [
             "Eliminate continuous dial Settings sync bursts, prioritize outbound scroll IPC writes, and add battery-poll backoff (#327)"
           ]
@@ -1175,8 +1184,8 @@
           "isVideo": false
         }
       ],
-      "version": "0.7.2",
-      "artifactFilename": "macropad-0.7.2.tar.gz"
+      "version": "0.8.0",
+      "artifactFilename": "macropad-0.8.0.tar.gz"
     },
     {
       "id": "com.archipelago.immurok",
@@ -1743,8 +1752,8 @@
       "bundledExtensions": []
     }
   ],
-  "revision": 63,
+  "revision": 64,
   "schemaVersion": 1,
-  "signature": "DLS4cw/+ttFdRh0cayaXOueLSGpAUmzrA55BXgMEQpsW6TJr6jnmUxduNVYTqqP9X/Jc3k9fhfuWiBcaR3AgDQ==",
+  "signature": "H1sNbps+tNS+q2azSEGYk1NB52+2ngdleA+dymOCmDxpxIOziR8QXc8BTUUKt+ziOq6qrSEveUFfNNpQIBxiBA==",
   "signerKeyID": "op-key-1"
 }
