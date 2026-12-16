@@ -695,14 +695,14 @@
       ]
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.5.1/relay-0.5.1-macos-universal.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.6.0/relay-0.6.0-macos-universal.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.relay",
-        "artifactSHA256": "4d182d36f7be03edeb362e696da47cace8fd0a76f4a77538e3fa3432448e1727",
+        "artifactSHA256": "4855010c981f274ad8bc63b9d1e27f65fbc695165fe9647020a9aa97ec01ced3",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.relay",
-          "artifactSHA256": "4d182d36f7be03edeb362e696da47cace8fd0a76f4a77538e3fa3432448e1727",
+          "artifactSHA256": "4855010c981f274ad8bc63b9d1e27f65fbc695165fe9647020a9aa97ec01ced3",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -711,7 +711,7 @@
         },
         "version": {
           "major": 0,
-          "minor": 5
+          "minor": 6
         }
       },
       "category": "Utilities",
@@ -723,19 +723,19 @@
       "name": "Relay",
       "platformArtifacts": {
         "linux-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.5.1/relay-0.5.1-linux-x64.tar.gz",
-          "sizeBytes": 11946235,
-          "sha256": "ae9f6e529bb590f0478daa58a23db3ad72e43a499ab32e06e62719ddf6926c41"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.6.0/relay-0.6.0-linux-x64.tar.gz",
+          "sizeBytes": 13775388,
+          "sha256": "e8c3f754d7ad5f56a701a2687462ef28645562ec20657ab361e5ef2428ad9525"
         },
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.5.1/relay-0.5.1-macos-universal.tar.gz",
-          "sizeBytes": 22232342,
-          "sha256": "4d182d36f7be03edeb362e696da47cace8fd0a76f4a77538e3fa3432448e1727"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.6.0/relay-0.6.0-macos-universal.tar.gz",
+          "sizeBytes": 26548907,
+          "sha256": "4855010c981f274ad8bc63b9d1e27f65fbc695165fe9647020a9aa97ec01ced3"
         },
         "windows-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.5.1/relay-0.5.1-windows-x64.tar.gz",
-          "sizeBytes": 11582272,
-          "sha256": "910fcafaebf27dd38098c259c0ab71b41f71fa3dd192bcf39a16588867487417"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.6.0/relay-0.6.0-windows-x64.tar.gz",
+          "sizeBytes": 13278861,
+          "sha256": "3415f97560e1510acc32be65c9d1078be06528b175d1531194f13aedd9a6ffef"
         }
       },
       "platforms": [
@@ -818,7 +818,7 @@
           }
         ]
       },
-      "sizeBytes": 22232342,
+      "sizeBytes": 26548907,
       "subtitle": "Multi-device phone bridge for files, notifications, calls, clipboard & mirroring",
       "supportedSurfaces": [
         "Notch",
@@ -834,8 +834,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.5.1",
+          "version": "0.6.0",
           "dateLabel": "Latest",
+          "changes": [
+            "VPN-resilient layered transport with automatic split-LAN routing, native macOS Bonjour browsing, USB adb reverse, and blind TCP-443 relay hub",
+            "Transparent Connection-Decision Card beneath pairing QR codes and in Network & Security settings",
+            "Restored decoupled native macOS Mirror Studio viewer (RelayMirror) with hardware H.264/PCM, MP4 recording, front-camera PiP, and late-join keyframe replay"
+          ]
+        },
+        {
+          "version": "0.5.1",
+          "dateLabel": "Previous",
           "changes": [
             "Relay v0.5.1 release."
           ]
@@ -876,7 +885,9 @@
           "dateLabel": "Previous",
           "version": "0.1.0"
         }
-      ]
+      ],
+      "version": "0.6.0",
+      "artifactFilename": "relay-0.6.0-macos-universal.tar.gz"
     },
     {
       "id": "com.archipelago.launcher-extensions",
@@ -1752,8 +1763,8 @@
       }
     }
   ],
-  "revision": 65,
+  "revision": 66,
   "schemaVersion": 1,
-  "signature": "lcwLCMA4AnunAwWPXFs4JBO1/HlebIGK2oMlhPsw2895V3naC0SkN/wYlK3yMk9tcEkqE3Ha8iZLquv4yUZiBg==",
+  "signature": "lXvwG4DlV7VH9IqkeQ8pqhm4xi18bHDK57TyttqiKYDW4yt79Xh5r6/EH9sybwAUggOPei8gsOGtrnH9F0PVDw==",
   "signerKeyID": "op-key-1"
 }
