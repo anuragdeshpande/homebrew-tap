@@ -1457,21 +1457,21 @@
         "macOS 13+"
       ],
       "supportedSurfaces": [],
-      "version": "0.1.6",
-      "artifactFilename": "Meridian_0.1.6_aarch64.dmg",
+      "version": "0.2.0",
+      "artifactFilename": "Meridian_0.2.0_aarch64.dmg",
       "platformKey": "macos-universal",
       "dependencies": [],
       "catalogEntry": {
         "artifactID": "com.archipelago.meridian",
         "version": {
           "major": 0,
-          "minor": 1
+          "minor": 2
         },
         "channel": "stable",
-        "artifactSHA256": "f82088eeb6cc1a1cdb02ffae8ee4ec00249bbb465b18a8600f3bfeaf28fa4d14",
+        "artifactSHA256": "97aa51aac4dfb16b78c3f83c27c8b82bf0ae574ae4b5b6a79f9ab47bef5b9bd4",
         "trust": {
           "artifactID": "com.archipelago.meridian",
-          "artifactSHA256": "f82088eeb6cc1a1cdb02ffae8ee4ec00249bbb465b18a8600f3bfeaf28fa4d14",
+          "artifactSHA256": "97aa51aac4dfb16b78c3f83c27c8b82bf0ae574ae4b5b6a79f9ab47bef5b9bd4",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1505,8 +1505,18 @@
       },
       "versionHistory": [
         {
-          "version": "0.1.6",
+          "version": "0.2.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Synced 82 upstream Asyar commits (ab6cf5b) including Tier 2 migrations for Notes, Clipboard History, Scripts, Snippets, Portals, Window Layouts, Usage Stats, URL Opener, Raycast Import, and Create Extension (SDK v4.24.0).",
+            "Fixed macOS Clipboard History image pasting into Microsoft Teams via native main-thread PNG+TIFF NSPasteboard and NSURL file writers.",
+            "Fixed Clipboard History duplicating images on paste/Enter using deterministic NSPasteboard changeCount self-write suppression.",
+            "Preserved Archipelago Liquid Glass onboarding and added dual meridian:*/asyar:* extension protocol compatibility."
+          ]
+        },
+        {
+          "version": "0.1.6",
+          "dateLabel": "Previous",
           "changes": [
             "Fixes an app freeze when pressing ArrowUp to focus Root Search widgets by requiring confirmation on widget removal (Control+X), scoping widget actions, and isolating ActionService registration in untrack()."
           ]
@@ -1588,13 +1598,13 @@
           "Archipelago Store Direct Install"
         ]
       },
-      "sizeBytes": 38396063,
-      "artifactURL": "https://github.com/anuragdeshpande/meridian/releases/download/v0.1.6/Meridian_0.1.6_aarch64.dmg",
+      "sizeBytes": 27308968,
+      "artifactURL": "https://github.com/anuragdeshpande/meridian/releases/download/v0.2.0/Meridian_0.2.0_aarch64.dmg",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/meridian/releases/download/v0.1.6/Meridian_0.1.6_aarch64.dmg",
-          "sizeBytes": 38396063,
-          "sha256": "f82088eeb6cc1a1cdb02ffae8ee4ec00249bbb465b18a8600f3bfeaf28fa4d14"
+          "url": "https://github.com/anuragdeshpande/meridian/releases/download/v0.2.0/Meridian_0.2.0_aarch64.dmg",
+          "sizeBytes": 27308968,
+          "sha256": "97aa51aac4dfb16b78c3f83c27c8b82bf0ae574ae4b5b6a79f9ab47bef5b9bd4"
         }
       },
       "bundledExtensions": [
@@ -1602,8 +1612,8 @@
       ]
     }
   ],
-  "revision": 61,
+  "revision": 62,
   "schemaVersion": 1,
-  "signature": "kZ8053pFGf8ozB891QVWqoGt6LF5qt54m1RUmL8ZGr+mklS0v4VxYtZTEmbJ7f8sT0rbbMgJCOHHyu92PmfWDw==",
+  "signature": "e+0kR6yze/QZjJpu6k3aozNmFAe3AUWf4XbsMID8F0bSnzOuRhFx+j749una2OcYJjd1ZjhOmmk7EqHHYPEWDQ==",
   "signerKeyID": "op-key-1"
 }
