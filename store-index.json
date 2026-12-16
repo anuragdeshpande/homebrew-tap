@@ -1610,10 +1610,141 @@
       "bundledExtensions": [
         "com.archipelago.launcher-extensions"
       ]
+    },
+    {
+      "id": "com.archipelago.skyshot",
+      "name": "Skyshot",
+      "subtitle": "Screenshots, annotations, OCR & scrolling capture",
+      "description": "Standalone macOS screenshot, annotation, OCR, pinned preview, and scrolling capture app built natively on ScreenCaptureKit and Liquid Glass, extended with multi-display virtual-canvas capture, single-key annotation tool shortcuts, Screen-Recording-only manual scroll capture, and live side stitched previews.",
+      "developer": "Archipelago",
+      "category": "Utilities",
+      "licenseSPDX": "GPL-3.0-or-later",
+      "pricingTier": "free",
+      "platforms": [
+        "macOS 26+"
+      ],
+      "supportedSurfaces": [],
+      "version": "2.5.0-archipelago.1",
+      "artifactFilename": "Skyshot-2.5.0-archipelago.1-arm64.dmg",
+      "platformKey": "macos-universal",
+      "dependencies": [],
+      "catalogEntry": {
+        "artifactID": "com.archipelago.skyshot",
+        "version": {
+          "major": 2,
+          "minor": 5
+        },
+        "channel": "stable",
+        "artifactSHA256": "1bdab66d745cd9c9e1dce368b06fad5eeaf40218c2ab22ea162b9db626f7ea43",
+        "trust": {
+          "artifactID": "com.archipelago.skyshot",
+          "artifactSHA256": "1bdab66d745cd9c9e1dce368b06fad5eeaf40218c2ab22ea162b9db626f7ea43",
+          "publisherID": "pub.archipelago",
+          "operatorKeyID": "op-key-1",
+          "trustAnchorID": "archipelago-operator-root",
+          "tier": "approved",
+          "revoked": false
+        }
+      },
+      "usageFacts": {
+        "cpu": "Low",
+        "ram": "Low",
+        "gpu": "Low",
+        "externalDownloads": []
+      },
+      "privacyAndAttributions": {
+        "hostCapabilities": [
+          {
+            "id": "sp1",
+            "iconName": "rectangle.dashed.badge.record",
+            "title": "Screen Recording",
+            "detail": "Capture displays, windows, video/GIF recordings, OCR text, and scrolling pages"
+          },
+          {
+            "id": "sp2",
+            "iconName": "doc.on.clipboard",
+            "title": "Paste from Other Apps",
+            "detail": "Optional: used only when sharing captures across your Macs"
+          }
+        ],
+        "attributions": [
+          {
+            "id": "sa1",
+            "iconName": "doc.text",
+            "title": "zoranmod/skyshot",
+            "detail": "GPL-3.0-or-later upstream"
+          }
+        ],
+        "basedOn": {
+          "name": "Skyshot",
+          "repository_url": "https://github.com/zoranmod/skyshot",
+          "author": "zoranmod",
+          "license": "GPL-3.0-or-later",
+          "notes": "Standalone approved build of Skyshot extended with multi-screen capture, single-key annotation shortcuts, narrowed scroll permissions, and live stitched previews."
+        }
+      },
+      "versionHistory": [
+        {
+          "version": "2.5.0-archipelago.1",
+          "dateLabel": "Latest",
+          "changes": [
+            "Multi-display capture across connected screens with mixed-DPI scaling and cross-monitor selections.",
+            "Unmodified single-key annotation shortcuts (A/L/R/O/P/M/T/N/B/H/I/V/Space) matching macshot defaults.",
+            "Manual scrolling capture works with Screen Recording only (no System & App Protection Override prompts), fixes 1-LSB dithering stalls, and adds a persistent capture border, live side stitched preview, and preview-to-card fly transition."
+          ]
+        }
+      ],
+      "previewScenes": [
+        {
+          "id": "s1",
+          "title": "Multi-Screen & Tool Shortcuts",
+          "subtitle": "Capture across displays; press R, A, T, B to annotate",
+          "leadingIcon": "camera.viewfinder",
+          "leadingText": "Skyshot",
+          "trailingText": "2.5.0",
+          "hoverDetailValue": "Standalone App \u2022 GPL-3.0-or-later",
+          "surfaceKind": "selectionHUD"
+        },
+        {
+          "id": "s2",
+          "title": "Live Stitched Scroll Capture",
+          "subtitle": "Screen Recording only with live side preview",
+          "leadingIcon": "scroll.fill",
+          "leadingText": "By hand",
+          "trailingText": "macOS 26+",
+          "hoverDetailValue": "Installs to /Applications",
+          "surfaceKind": "notification"
+        }
+      ],
+      "packageKind": "standaloneApp",
+      "standaloneApp": {
+        "bundleId": "com.zoranmod.skyshot",
+        "appBundleName": "Skyshot.app",
+        "artifactFormat": "dmg",
+        "installScope": "applications",
+        "codeSignTeamId": "WDB87HJST7",
+        "sourceCodeUrl": "https://github.com/anuragdeshpande/skyshot",
+        "archipelagoEnhancements": [
+          "Multi-Screen Virtual Canvas Capture",
+          "Single-Key Annotation Shortcuts",
+          "Screen-Recording-Only Scroll Capture",
+          "Live Side Stitched Scroll Preview"
+        ]
+      },
+      "sizeBytes": 2126336,
+      "artifactURL": "https://github.com/anuragdeshpande/skyshot/releases/download/v2.5.0-archipelago.1/Skyshot-2.5.0-archipelago.1-arm64.dmg",
+      "platformArtifacts": {
+        "macos-universal": {
+          "url": "https://github.com/anuragdeshpande/skyshot/releases/download/v2.5.0-archipelago.1/Skyshot-2.5.0-archipelago.1-arm64.dmg",
+          "sizeBytes": 2126336,
+          "sha256": "1bdab66d745cd9c9e1dce368b06fad5eeaf40218c2ab22ea162b9db626f7ea43"
+        }
+      },
+      "bundledExtensions": []
     }
   ],
-  "revision": 62,
+  "revision": 63,
   "schemaVersion": 1,
-  "signature": "e+0kR6yze/QZjJpu6k3aozNmFAe3AUWf4XbsMID8F0bSnzOuRhFx+j749una2OcYJjd1ZjhOmmk7EqHHYPEWDQ==",
+  "signature": "DLS4cw/+ttFdRh0cayaXOueLSGpAUmzrA55BXgMEQpsW6TJr6jnmUxduNVYTqqP9X/Jc3k9fhfuWiBcaR3AgDQ==",
   "signerKeyID": "op-key-1"
 }
