@@ -1710,7 +1710,33 @@
           "author": "zoranmod",
           "license": "GPL-3.0-or-later",
           "notes": "Rebranded ground-up as Cove (GPL-3.0-or-later), extended with multi-screen capture, a dedicated Settings > Shortcuts > Annotation customization tab, narrowed scroll permissions, and live stitched previews."
-        }
+        },
+        "contributions": [
+          {
+            "id": "skyshot-pr-7",
+            "title": "Single-key keyboard shortcuts for annotation tools",
+            "pr_number": 7,
+            "url": "https://github.com/zoranmod/skyshot/pull/7",
+            "state": "merged",
+            "summary": "Added single-key annotation tool shortcuts and a dedicated Settings > Shortcuts > Annotation customization sub-tab."
+          },
+          {
+            "id": "skyshot-pr-8",
+            "title": "Multi-display screenshot capture on macOS",
+            "pr_number": 8,
+            "url": "https://github.com/zoranmod/skyshot/pull/8",
+            "state": "merged",
+            "summary": "Added full virtual-canvas multi-screen capture across mixed-DPI displays with cross-monitor drags."
+          },
+          {
+            "id": "skyshot-pr-9",
+            "title": "Narrow scroll permissions, dithering stitch fix & live side preview",
+            "pr_number": 9,
+            "url": "https://github.com/zoranmod/skyshot/pull/9",
+            "state": "merged",
+            "summary": "Narrowed manual scroll capture to Screen Recording only, fixed 1-LSB dithering stitch stalls, and added a capture border + live side stitched preview."
+          }
+        ]
       },
       "versionHistory": [
         {
@@ -1772,8 +1798,8 @@
       }
     }
   ],
-  "revision": 67,
+  "revision": 68,
   "schemaVersion": 1,
-  "signature": "ybszzVY6LitwnLNwhU/ZqmynxKtqY/LyKCnRQIHoYunP3wkqJottz2Qh6XT3h1BgSAnh+hr7G6ncc8z2IbxSCQ==",
+  "signature": "DD1Yc2amuyPpmCygpCOsmR27+0Uz/7bM5jCLMDzcMNTKaidE2Ql77QvpuHqQ4BpU8YLCAjMdDxYgHzYk6e4MBw==",
   "signerKeyID": "op-key-1"
 }
