@@ -1,35 +1,35 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-16T21:21:43Z",
+  "generatedAt": "2026-12-17T18:17:29Z",
   "latest": {
-    "version": "0.34.0",
-    "build": "735",
-    "tag": "v0.34.0-build.735",
+    "version": "0.34.1",
+    "build": "738",
+    "tag": "v0.34.1-build.738",
     "channel": "stable",
-    "commit": "f1339d155d7355719e34ab9e9de95674d6788633",
-    "shortCommit": "f1339d1",
-    "publishedAt": "2026-12-16T21:21:43Z",
+    "commit": "6a1204d847267f1cd60fa652c94b3ed4a1987ddf",
+    "shortCommit": "6a1204d",
+    "publishedAt": "2026-12-17T18:17:29Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 24226868,
-    "sha256": "c24ff63b8ac5f6542ebcee2d67559007e158c520af3acdbc87b074b810d7370b",
+    "contentLength": 24228111,
+    "sha256": "458769e9275d62e654fccf9a0d2cc9006a4889d978d7f17d25f027cf95ec45f8",
     "categories": [
       {
-        "key": "feat",
-        "title": "Features",
+        "key": "fix",
+        "title": "Bug Fixes",
         "entries": [
           {
-            "sha": "349783f2ca3a81ac9f51351c08e8481b19342679",
-            "short_sha": "349783f",
-            "category": "feat",
-            "commit_type": "feat",
-            "scope": "sdui,windows",
-            "subject": "add WinUI 3 timeline_list/info_popover renderers and Relay connection-card contract test (#259)",
-            "raw_subject": "feat(sdui,windows): add WinUI 3 timeline_list/info_popover renderers and Relay connection-card contract test (#259)",
+            "sha": "f7878c79f924fcabb3baf50d1b2f7147d3dd67af",
+            "short_sha": "f7878c7",
+            "category": "fix",
+            "commit_type": "fix",
+            "scope": "surface-ui,notifications",
+            "subject": "capture live NSTextView string synchronously on inline reply submit",
+            "raw_subject": "fix(surface-ui,notifications): capture live NSTextView string synchronously on inline reply submit",
             "breaking": false,
-            "date": "2026-12-16T13:50:35-07:00",
-            "description": "- Add WinUI 3 renderers for timeline_list, info_popover, and metric_row badge/trailing_nodes matching macOS progressive disclosure. - Add testRelayConnectionDecisionCardDecodesCleanly verifying macOS SurfaceContracts decoding of Relay's Transparent Connection-Decision Card.",
+            "date": "2026-12-17T10:39:55-07:00",
+            "description": "",
             "preview_surface": null,
             "bento_recipe": null,
             "bento_title": null
@@ -41,15 +41,30 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "f1339d155d7355719e34ab9e9de95674d6788633",
-            "short_sha": "f1339d1",
+            "sha": "6a1204d847267f1cd60fa652c94b3ed4a1987ddf",
+            "short_sha": "6a1204d",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.34.0",
-            "raw_subject": "chore(release): bump version to 0.34.0",
+            "subject": "bump version to 0.34.1",
+            "raw_subject": "chore(release): bump version to 0.34.1",
             "breaking": false,
-            "date": "2026-12-16T14:15:10-07:00",
+            "date": "2026-12-17T11:06:31-07:00",
+            "description": "",
+            "preview_surface": null,
+            "bento_recipe": null,
+            "bento_title": null
+          },
+          {
+            "sha": "23b0d2f853978902f3116237009a92268e223e74",
+            "short_sha": "23b0d2f",
+            "category": "maintenance",
+            "commit_type": "chore",
+            "scope": "store",
+            "subject": "update Meridian seed catalog entries to v0.2.0",
+            "raw_subject": "chore(store): update Meridian seed catalog entries to v0.2.0",
+            "breaking": false,
+            "date": "2026-12-16T14:28:16-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -60,31 +75,46 @@
     ],
     "commits": [
       {
-        "sha": "f1339d155d7355719e34ab9e9de95674d6788633",
-        "short_sha": "f1339d1",
+        "sha": "6a1204d847267f1cd60fa652c94b3ed4a1987ddf",
+        "short_sha": "6a1204d",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.34.0",
-        "raw_subject": "chore(release): bump version to 0.34.0",
+        "subject": "bump version to 0.34.1",
+        "raw_subject": "chore(release): bump version to 0.34.1",
         "breaking": false,
-        "date": "2026-12-16T14:15:10-07:00",
+        "date": "2026-12-17T11:06:31-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "349783f2ca3a81ac9f51351c08e8481b19342679",
-        "short_sha": "349783f",
-        "category": "feat",
-        "commit_type": "feat",
-        "scope": "sdui,windows",
-        "subject": "add WinUI 3 timeline_list/info_popover renderers and Relay connection-card contract test (#259)",
-        "raw_subject": "feat(sdui,windows): add WinUI 3 timeline_list/info_popover renderers and Relay connection-card contract test (#259)",
+        "sha": "f7878c79f924fcabb3baf50d1b2f7147d3dd67af",
+        "short_sha": "f7878c7",
+        "category": "fix",
+        "commit_type": "fix",
+        "scope": "surface-ui,notifications",
+        "subject": "capture live NSTextView string synchronously on inline reply submit",
+        "raw_subject": "fix(surface-ui,notifications): capture live NSTextView string synchronously on inline reply submit",
         "breaking": false,
-        "date": "2026-12-16T13:50:35-07:00",
-        "description": "- Add WinUI 3 renderers for timeline_list, info_popover, and metric_row badge/trailing_nodes matching macOS progressive disclosure. - Add testRelayConnectionDecisionCardDecodesCleanly verifying macOS SurfaceContracts decoding of Relay's Transparent Connection-Decision Card.",
+        "date": "2026-12-17T10:39:55-07:00",
+        "description": "",
+        "preview_surface": null,
+        "bento_recipe": null,
+        "bento_title": null
+      },
+      {
+        "sha": "23b0d2f853978902f3116237009a92268e223e74",
+        "short_sha": "23b0d2f",
+        "category": "maintenance",
+        "commit_type": "chore",
+        "scope": "store",
+        "subject": "update Meridian seed catalog entries to v0.2.0",
+        "raw_subject": "chore(store): update Meridian seed catalog entries to v0.2.0",
+        "breaking": false,
+        "date": "2026-12-16T14:28:16-07:00",
+        "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
@@ -92,6 +122,125 @@
     ]
   },
   "releases": [
+    {
+      "version": "0.34.1",
+      "build": "738",
+      "tag": "v0.34.1-build.738",
+      "channel": "stable",
+      "commit": "6a1204d847267f1cd60fa652c94b3ed4a1987ddf",
+      "shortCommit": "6a1204d",
+      "publishedAt": "2026-12-17T18:17:29Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 24228111,
+      "sha256": "458769e9275d62e654fccf9a0d2cc9006a4889d978d7f17d25f027cf95ec45f8",
+      "categories": [
+        {
+          "key": "fix",
+          "title": "Bug Fixes",
+          "entries": [
+            {
+              "sha": "f7878c79f924fcabb3baf50d1b2f7147d3dd67af",
+              "short_sha": "f7878c7",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "surface-ui,notifications",
+              "subject": "capture live NSTextView string synchronously on inline reply submit",
+              "raw_subject": "fix(surface-ui,notifications): capture live NSTextView string synchronously on inline reply submit",
+              "breaking": false,
+              "date": "2026-12-17T10:39:55-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "6a1204d847267f1cd60fa652c94b3ed4a1987ddf",
+              "short_sha": "6a1204d",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.34.1",
+              "raw_subject": "chore(release): bump version to 0.34.1",
+              "breaking": false,
+              "date": "2026-12-17T11:06:31-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            },
+            {
+              "sha": "23b0d2f853978902f3116237009a92268e223e74",
+              "short_sha": "23b0d2f",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "store",
+              "subject": "update Meridian seed catalog entries to v0.2.0",
+              "raw_subject": "chore(store): update Meridian seed catalog entries to v0.2.0",
+              "breaking": false,
+              "date": "2026-12-16T14:28:16-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "6a1204d847267f1cd60fa652c94b3ed4a1987ddf",
+          "short_sha": "6a1204d",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.34.1",
+          "raw_subject": "chore(release): bump version to 0.34.1",
+          "breaking": false,
+          "date": "2026-12-17T11:06:31-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "f7878c79f924fcabb3baf50d1b2f7147d3dd67af",
+          "short_sha": "f7878c7",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "surface-ui,notifications",
+          "subject": "capture live NSTextView string synchronously on inline reply submit",
+          "raw_subject": "fix(surface-ui,notifications): capture live NSTextView string synchronously on inline reply submit",
+          "breaking": false,
+          "date": "2026-12-17T10:39:55-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "23b0d2f853978902f3116237009a92268e223e74",
+          "short_sha": "23b0d2f",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "store",
+          "subject": "update Meridian seed catalog entries to v0.2.0",
+          "raw_subject": "chore(store): update Meridian seed catalog entries to v0.2.0",
+          "breaking": false,
+          "date": "2026-12-16T14:28:16-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.34.0",
       "build": "735",
@@ -9591,87 +9740,6 @@
           "breaking": false,
           "date": "2026-11-30T11:51:04-07:00",
           "description": "Adjusting Glass Appearance controls now keeps the primary surface expanded in real time without outside clicks in Settings collapsing it, so you can preview clarity, tint, and wallpaper bleed changes directly on the live glass.\nAlso removed the translucent white card backdrop inside the expanded greeting view so the Liquid Glass surface stays pristine.\nRefs #198",
-          "preview_surface": "notification"
-        }
-      ]
-    },
-    {
-      "version": "0.17.3",
-      "build": "428",
-      "tag": "v0.17.3-build.428",
-      "channel": "stable",
-      "commit": "2a0ec41d52142b5af04ef05e46fcfbef660f2583",
-      "shortCommit": "2a0ec41",
-      "publishedAt": "2026-11-30T18:34:40Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 17249033,
-      "sha256": "275bc289a2e2c389bd63c7f43d14556ef9692d99ea8a3f04d4e180b86fcb49d3",
-      "categories": [
-        {
-          "key": "fix",
-          "title": "Bug Fixes",
-          "entries": [
-            {
-              "sha": "6264df6b3735bcaba016b8a5d4125ed2254805aa",
-              "short_sha": "6264df6",
-              "category": "fix",
-              "commit_type": "fix",
-              "scope": "island",
-              "subject": "measure full compact leading and trailing nodes to prevent High CPU alert text clipping",
-              "raw_subject": "fix(island): measure full compact leading and trailing nodes to prevent High CPU alert text clipping",
-              "breaking": false,
-              "date": "2026-11-30T11:29:56-07:00",
-              "description": "Island alerts with trailing icons or compact progress indicators (such as High CPU spike alerts and AirPods notifications) now measure every leading and trailing element and spacing interval accurately so the Island expands to fit the full label without clipping into ellipses.\nAlso added direct 'highCPU' simulation support in 'hud.trigger' and fixed Accessibility subtree inspection for coordinate-level Island E2E tests.\nRefs #199",
-              "preview_surface": "notification"
-            }
-          ]
-        },
-        {
-          "key": "maintenance",
-          "title": "Maintenance & Tooling",
-          "entries": [
-            {
-              "sha": "2a0ec41d52142b5af04ef05e46fcfbef660f2583",
-              "short_sha": "2a0ec41",
-              "category": "maintenance",
-              "commit_type": "chore",
-              "scope": "release",
-              "subject": "bump version to 0.17.3",
-              "raw_subject": "chore(release): bump version to 0.17.3",
-              "breaking": false,
-              "date": "2026-11-30T11:30:14-07:00",
-              "description": "",
-              "preview_surface": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "2a0ec41d52142b5af04ef05e46fcfbef660f2583",
-          "short_sha": "2a0ec41",
-          "category": "maintenance",
-          "commit_type": "chore",
-          "scope": "release",
-          "subject": "bump version to 0.17.3",
-          "raw_subject": "chore(release): bump version to 0.17.3",
-          "breaking": false,
-          "date": "2026-11-30T11:30:14-07:00",
-          "description": "",
-          "preview_surface": null
-        },
-        {
-          "sha": "6264df6b3735bcaba016b8a5d4125ed2254805aa",
-          "short_sha": "6264df6",
-          "category": "fix",
-          "commit_type": "fix",
-          "scope": "island",
-          "subject": "measure full compact leading and trailing nodes to prevent High CPU alert text clipping",
-          "raw_subject": "fix(island): measure full compact leading and trailing nodes to prevent High CPU alert text clipping",
-          "breaking": false,
-          "date": "2026-11-30T11:29:56-07:00",
-          "description": "Island alerts with trailing icons or compact progress indicators (such as High CPU spike alerts and AirPods notifications) now measure every leading and trailing element and spacing interval accurately so the Island expands to fit the full label without clipping into ellipses.\nAlso added direct 'highCPU' simulation support in 'hud.trigger' and fixed Accessibility subtree inspection for coordinate-level Island E2E tests.\nRefs #199",
           "preview_surface": "notification"
         }
       ]
