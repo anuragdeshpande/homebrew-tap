@@ -6,7 +6,7 @@ public enum AIRuntimeLifecycle: Sendable {
     public static let parakeetRuntimeId = "parakeet-mlx"
     public static let omlxRuntimeId = "omlx"
     public static let idleUnloadMinutesDefaultsKey = "archipelago.ai.idleUnloadMinutes"
-    public static let defaultIdleUnloadMinutes = 20
+    public static let defaultIdleUnloadMinutes = 3
     public static let maxIdleUnloadMinutes = 240
 
     public static func clampedIdleUnloadMinutes(_ minutes: Int) -> Int {
