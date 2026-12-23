@@ -1,36 +1,93 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-17T18:17:29Z",
+  "generatedAt": "2026-12-23T05:48:29Z",
   "latest": {
-    "version": "0.34.1",
-    "build": "738",
-    "tag": "v0.34.1-build.738",
+    "version": "0.35.0",
+    "build": "743",
+    "tag": "v0.35.0-build.743",
     "channel": "stable",
-    "commit": "6a1204d847267f1cd60fa652c94b3ed4a1987ddf",
-    "shortCommit": "6a1204d",
-    "publishedAt": "2026-12-17T18:17:29Z",
+    "commit": "3fec9f4a32e6d6beec51b656349cd95d7514600e",
+    "shortCommit": "3fec9f4",
+    "publishedAt": "2026-12-23T05:48:29Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 24228111,
-    "sha256": "458769e9275d62e654fccf9a0d2cc9006a4889d978d7f17d25f027cf95ec45f8",
+    "contentLength": 24358989,
+    "sha256": "9317c7b0de0ec7023239392bf8a356ba7c64681da9a80c4900d2124c5a30ec21",
     "categories": [
+      {
+        "key": "feat",
+        "title": "Features",
+        "entries": [
+          {
+            "sha": "8582ce74a6e690c537e4b6becf95e2d8ad095b3c",
+            "short_sha": "8582ce7",
+            "category": "feat",
+            "commit_type": "feat",
+            "scope": "ci,infra",
+            "subject": "add on-demand wake/sleep orchestration for self-hosted runners (#339)",
+            "raw_subject": "feat(ci,infra): add on-demand wake/sleep orchestration for self-hosted runners (#339)",
+            "breaking": false,
+            "date": "2026-12-22T22:28:38-07:00",
+            "description": "Local self-hosted GitHub Actions runners now default to sleep mode (RunAtLoad = false) instead of staying resident in memory around the clock, reducing idle runner overhead from roughly 650 MB across 24 processes to a single lightweight wake daemon.\nRunners wake automatically before local pushes or when remote jobs are queued via scripts/ci/runnerctl.py, and return to sleep after job completion with zero cloud runners. Also records Epic #340 and tickets #336-#339 in wayfinder/map.md.",
+            "preview_surface": null,
+            "bento_recipe": null,
+            "bento_title": null
+          }
+        ]
+      },
       {
         "key": "fix",
         "title": "Bug Fixes",
         "entries": [
           {
-            "sha": "f7878c79f924fcabb3baf50d1b2f7147d3dd67af",
-            "short_sha": "f7878c7",
+            "sha": "3a787159259a108ff494fdc17852276e19bdfa17",
+            "short_sha": "3a78715",
             "category": "fix",
             "commit_type": "fix",
-            "scope": "surface-ui,notifications",
-            "subject": "capture live NSTextView string synchronously on inline reply submit",
-            "raw_subject": "fix(surface-ui,notifications): capture live NSTextView string synchronously on inline reply submit",
+            "scope": "capabilities",
+            "subject": "authorize declared systemPermission aliases only when granted",
+            "raw_subject": "fix(capabilities): authorize declared systemPermission aliases only when granted",
             "breaking": false,
-            "date": "2026-12-17T10:39:55-07:00",
-            "description": "",
+            "date": "2026-12-22T22:33:58-07:00",
+            "description": "Allow extensions to satisfy host-bridge capability checks through declared systemPermission aliases only when the underlying macOS permission is actually granted, with regression coverage in HostBridgeSecurityTests.",
             "preview_surface": null,
+            "bento_recipe": null,
+            "bento_title": null
+          },
+          {
+            "sha": "abf40dce5dcf223fd8b1c34b6a5c1b9ca48e41b5",
+            "short_sha": "abf40dc",
+            "category": "fix",
+            "commit_type": "fix",
+            "scope": "updates",
+            "subject": "eliminate 100% download stalls, AV re-scan friction, and updater failures (#336)",
+            "raw_subject": "fix(updates): eliminate 100% download stalls, AV re-scan friction, and updater failures (#336)",
+            "breaking": false,
+            "date": "2026-12-22T22:28:33-07:00",
+            "description": "In-app updates now move downloaded disk images in a single step with bounded timeouts and task cancellation, instead of performing redundant file moves that stall behind endpoint antivirus scanning.\nThe updater now displays explicit Verifying and Mounting progress states rather than sitting on 100% downloaded, skips unnecessary re-signing when the app bundle metadata is unchanged, hydrates missing checksum or signature metadata directly from the appcast feed, and writes rotated metadata-only diagnostic logs accessible via updates.diagnostics.",
+            "preview_surface": null,
+            "bento_recipe": null,
+            "bento_title": null
+          }
+        ]
+      },
+      {
+        "key": "perf",
+        "title": "Performance",
+        "entries": [
+          {
+            "sha": "ffae469d1aaf07d8f1ee55b4ceaeb694f4db1351",
+            "short_sha": "ffae469",
+            "category": "perf",
+            "commit_type": "perf",
+            "scope": "core,ai,store",
+            "subject": "enforce lightweight memory budgets, lazy AI runtimes, and non-blocking installs (#337)",
+            "raw_subject": "perf(core,ai,store): enforce lightweight memory budgets, lazy AI runtimes, and non-blocking installs (#337)",
+            "breaking": false,
+            "date": "2026-12-22T22:28:37-07:00",
+            "description": "Standalone app installations from the Store now run extraction, verification, and replacement off the main thread so the interface stays responsive during installs and updates.\nLocal speech AI runtimes now load weights lazily on demand instead of eagerly warming up on start, default to a 3-minute idle unload timeout, and automatically evict loaded weights under macOS memory pressure (also controllable on demand via ai.unloadAll). Process Monitor now compacts stored resource snapshots, migrates legacy databases to incremental auto-vacuum, and enforces a 16 MiB database size cap (perfMonitor.compactDatabase).",
+            "preview_surface": "localAI",
             "bento_recipe": null,
             "bento_title": null
           }
@@ -41,30 +98,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "6a1204d847267f1cd60fa652c94b3ed4a1987ddf",
-            "short_sha": "6a1204d",
+            "sha": "3fec9f4a32e6d6beec51b656349cd95d7514600e",
+            "short_sha": "3fec9f4",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.34.1",
-            "raw_subject": "chore(release): bump version to 0.34.1",
+            "subject": "bump version to 0.35.0",
+            "raw_subject": "chore(release): bump version to 0.35.0",
             "breaking": false,
-            "date": "2026-12-17T11:06:31-07:00",
-            "description": "",
-            "preview_surface": null,
-            "bento_recipe": null,
-            "bento_title": null
-          },
-          {
-            "sha": "23b0d2f853978902f3116237009a92268e223e74",
-            "short_sha": "23b0d2f",
-            "category": "maintenance",
-            "commit_type": "chore",
-            "scope": "store",
-            "subject": "update Meridian seed catalog entries to v0.2.0",
-            "raw_subject": "chore(store): update Meridian seed catalog entries to v0.2.0",
-            "breaking": false,
-            "date": "2026-12-16T14:28:16-07:00",
+            "date": "2026-12-22T22:41:33-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -75,46 +117,76 @@
     ],
     "commits": [
       {
-        "sha": "6a1204d847267f1cd60fa652c94b3ed4a1987ddf",
-        "short_sha": "6a1204d",
+        "sha": "3fec9f4a32e6d6beec51b656349cd95d7514600e",
+        "short_sha": "3fec9f4",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.34.1",
-        "raw_subject": "chore(release): bump version to 0.34.1",
+        "subject": "bump version to 0.35.0",
+        "raw_subject": "chore(release): bump version to 0.35.0",
         "breaking": false,
-        "date": "2026-12-17T11:06:31-07:00",
+        "date": "2026-12-22T22:41:33-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "f7878c79f924fcabb3baf50d1b2f7147d3dd67af",
-        "short_sha": "f7878c7",
+        "sha": "3a787159259a108ff494fdc17852276e19bdfa17",
+        "short_sha": "3a78715",
         "category": "fix",
         "commit_type": "fix",
-        "scope": "surface-ui,notifications",
-        "subject": "capture live NSTextView string synchronously on inline reply submit",
-        "raw_subject": "fix(surface-ui,notifications): capture live NSTextView string synchronously on inline reply submit",
+        "scope": "capabilities",
+        "subject": "authorize declared systemPermission aliases only when granted",
+        "raw_subject": "fix(capabilities): authorize declared systemPermission aliases only when granted",
         "breaking": false,
-        "date": "2026-12-17T10:39:55-07:00",
-        "description": "",
+        "date": "2026-12-22T22:33:58-07:00",
+        "description": "Allow extensions to satisfy host-bridge capability checks through declared systemPermission aliases only when the underlying macOS permission is actually granted, with regression coverage in HostBridgeSecurityTests.",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "23b0d2f853978902f3116237009a92268e223e74",
-        "short_sha": "23b0d2f",
-        "category": "maintenance",
-        "commit_type": "chore",
-        "scope": "store",
-        "subject": "update Meridian seed catalog entries to v0.2.0",
-        "raw_subject": "chore(store): update Meridian seed catalog entries to v0.2.0",
+        "sha": "8582ce74a6e690c537e4b6becf95e2d8ad095b3c",
+        "short_sha": "8582ce7",
+        "category": "feat",
+        "commit_type": "feat",
+        "scope": "ci,infra",
+        "subject": "add on-demand wake/sleep orchestration for self-hosted runners (#339)",
+        "raw_subject": "feat(ci,infra): add on-demand wake/sleep orchestration for self-hosted runners (#339)",
         "breaking": false,
-        "date": "2026-12-16T14:28:16-07:00",
-        "description": "",
+        "date": "2026-12-22T22:28:38-07:00",
+        "description": "Local self-hosted GitHub Actions runners now default to sleep mode (RunAtLoad = false) instead of staying resident in memory around the clock, reducing idle runner overhead from roughly 650 MB across 24 processes to a single lightweight wake daemon.\nRunners wake automatically before local pushes or when remote jobs are queued via scripts/ci/runnerctl.py, and return to sleep after job completion with zero cloud runners. Also records Epic #340 and tickets #336-#339 in wayfinder/map.md.",
+        "preview_surface": null,
+        "bento_recipe": null,
+        "bento_title": null
+      },
+      {
+        "sha": "ffae469d1aaf07d8f1ee55b4ceaeb694f4db1351",
+        "short_sha": "ffae469",
+        "category": "perf",
+        "commit_type": "perf",
+        "scope": "core,ai,store",
+        "subject": "enforce lightweight memory budgets, lazy AI runtimes, and non-blocking installs (#337)",
+        "raw_subject": "perf(core,ai,store): enforce lightweight memory budgets, lazy AI runtimes, and non-blocking installs (#337)",
+        "breaking": false,
+        "date": "2026-12-22T22:28:37-07:00",
+        "description": "Standalone app installations from the Store now run extraction, verification, and replacement off the main thread so the interface stays responsive during installs and updates.\nLocal speech AI runtimes now load weights lazily on demand instead of eagerly warming up on start, default to a 3-minute idle unload timeout, and automatically evict loaded weights under macOS memory pressure (also controllable on demand via ai.unloadAll). Process Monitor now compacts stored resource snapshots, migrates legacy databases to incremental auto-vacuum, and enforces a 16 MiB database size cap (perfMonitor.compactDatabase).",
+        "preview_surface": "localAI",
+        "bento_recipe": null,
+        "bento_title": null
+      },
+      {
+        "sha": "abf40dce5dcf223fd8b1c34b6a5c1b9ca48e41b5",
+        "short_sha": "abf40dc",
+        "category": "fix",
+        "commit_type": "fix",
+        "scope": "updates",
+        "subject": "eliminate 100% download stalls, AV re-scan friction, and updater failures (#336)",
+        "raw_subject": "fix(updates): eliminate 100% download stalls, AV re-scan friction, and updater failures (#336)",
+        "breaking": false,
+        "date": "2026-12-22T22:28:33-07:00",
+        "description": "In-app updates now move downloaded disk images in a single step with bounded timeouts and task cancellation, instead of performing redundant file moves that stall behind endpoint antivirus scanning.\nThe updater now displays explicit Verifying and Mounting progress states rather than sitting on 100% downloaded, skips unnecessary re-signing when the app bundle metadata is unchanged, hydrates missing checksum or signature metadata directly from the appcast feed, and writes rotated metadata-only diagnostic logs accessible via updates.diagnostics.",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
@@ -122,6 +194,197 @@
     ]
   },
   "releases": [
+    {
+      "version": "0.35.0",
+      "build": "743",
+      "tag": "v0.35.0-build.743",
+      "channel": "stable",
+      "commit": "3fec9f4a32e6d6beec51b656349cd95d7514600e",
+      "shortCommit": "3fec9f4",
+      "publishedAt": "2026-12-23T05:48:29Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 24358989,
+      "sha256": "9317c7b0de0ec7023239392bf8a356ba7c64681da9a80c4900d2124c5a30ec21",
+      "categories": [
+        {
+          "key": "feat",
+          "title": "Features",
+          "entries": [
+            {
+              "sha": "8582ce74a6e690c537e4b6becf95e2d8ad095b3c",
+              "short_sha": "8582ce7",
+              "category": "feat",
+              "commit_type": "feat",
+              "scope": "ci,infra",
+              "subject": "add on-demand wake/sleep orchestration for self-hosted runners (#339)",
+              "raw_subject": "feat(ci,infra): add on-demand wake/sleep orchestration for self-hosted runners (#339)",
+              "breaking": false,
+              "date": "2026-12-22T22:28:38-07:00",
+              "description": "Local self-hosted GitHub Actions runners now default to sleep mode (RunAtLoad = false) instead of staying resident in memory around the clock, reducing idle runner overhead from roughly 650 MB across 24 processes to a single lightweight wake daemon.\nRunners wake automatically before local pushes or when remote jobs are queued via scripts/ci/runnerctl.py, and return to sleep after job completion with zero cloud runners. Also records Epic #340 and tickets #336-#339 in wayfinder/map.md.",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "fix",
+          "title": "Bug Fixes",
+          "entries": [
+            {
+              "sha": "3a787159259a108ff494fdc17852276e19bdfa17",
+              "short_sha": "3a78715",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "capabilities",
+              "subject": "authorize declared systemPermission aliases only when granted",
+              "raw_subject": "fix(capabilities): authorize declared systemPermission aliases only when granted",
+              "breaking": false,
+              "date": "2026-12-22T22:33:58-07:00",
+              "description": "Allow extensions to satisfy host-bridge capability checks through declared systemPermission aliases only when the underlying macOS permission is actually granted, with regression coverage in HostBridgeSecurityTests.",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            },
+            {
+              "sha": "abf40dce5dcf223fd8b1c34b6a5c1b9ca48e41b5",
+              "short_sha": "abf40dc",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "updates",
+              "subject": "eliminate 100% download stalls, AV re-scan friction, and updater failures (#336)",
+              "raw_subject": "fix(updates): eliminate 100% download stalls, AV re-scan friction, and updater failures (#336)",
+              "breaking": false,
+              "date": "2026-12-22T22:28:33-07:00",
+              "description": "In-app updates now move downloaded disk images in a single step with bounded timeouts and task cancellation, instead of performing redundant file moves that stall behind endpoint antivirus scanning.\nThe updater now displays explicit Verifying and Mounting progress states rather than sitting on 100% downloaded, skips unnecessary re-signing when the app bundle metadata is unchanged, hydrates missing checksum or signature metadata directly from the appcast feed, and writes rotated metadata-only diagnostic logs accessible via updates.diagnostics.",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "perf",
+          "title": "Performance",
+          "entries": [
+            {
+              "sha": "ffae469d1aaf07d8f1ee55b4ceaeb694f4db1351",
+              "short_sha": "ffae469",
+              "category": "perf",
+              "commit_type": "perf",
+              "scope": "core,ai,store",
+              "subject": "enforce lightweight memory budgets, lazy AI runtimes, and non-blocking installs (#337)",
+              "raw_subject": "perf(core,ai,store): enforce lightweight memory budgets, lazy AI runtimes, and non-blocking installs (#337)",
+              "breaking": false,
+              "date": "2026-12-22T22:28:37-07:00",
+              "description": "Standalone app installations from the Store now run extraction, verification, and replacement off the main thread so the interface stays responsive during installs and updates.\nLocal speech AI runtimes now load weights lazily on demand instead of eagerly warming up on start, default to a 3-minute idle unload timeout, and automatically evict loaded weights under macOS memory pressure (also controllable on demand via ai.unloadAll). Process Monitor now compacts stored resource snapshots, migrates legacy databases to incremental auto-vacuum, and enforces a 16 MiB database size cap (perfMonitor.compactDatabase).",
+              "preview_surface": "localAI",
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "3fec9f4a32e6d6beec51b656349cd95d7514600e",
+              "short_sha": "3fec9f4",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.35.0",
+              "raw_subject": "chore(release): bump version to 0.35.0",
+              "breaking": false,
+              "date": "2026-12-22T22:41:33-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "3fec9f4a32e6d6beec51b656349cd95d7514600e",
+          "short_sha": "3fec9f4",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.35.0",
+          "raw_subject": "chore(release): bump version to 0.35.0",
+          "breaking": false,
+          "date": "2026-12-22T22:41:33-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "3a787159259a108ff494fdc17852276e19bdfa17",
+          "short_sha": "3a78715",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "capabilities",
+          "subject": "authorize declared systemPermission aliases only when granted",
+          "raw_subject": "fix(capabilities): authorize declared systemPermission aliases only when granted",
+          "breaking": false,
+          "date": "2026-12-22T22:33:58-07:00",
+          "description": "Allow extensions to satisfy host-bridge capability checks through declared systemPermission aliases only when the underlying macOS permission is actually granted, with regression coverage in HostBridgeSecurityTests.",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "8582ce74a6e690c537e4b6becf95e2d8ad095b3c",
+          "short_sha": "8582ce7",
+          "category": "feat",
+          "commit_type": "feat",
+          "scope": "ci,infra",
+          "subject": "add on-demand wake/sleep orchestration for self-hosted runners (#339)",
+          "raw_subject": "feat(ci,infra): add on-demand wake/sleep orchestration for self-hosted runners (#339)",
+          "breaking": false,
+          "date": "2026-12-22T22:28:38-07:00",
+          "description": "Local self-hosted GitHub Actions runners now default to sleep mode (RunAtLoad = false) instead of staying resident in memory around the clock, reducing idle runner overhead from roughly 650 MB across 24 processes to a single lightweight wake daemon.\nRunners wake automatically before local pushes or when remote jobs are queued via scripts/ci/runnerctl.py, and return to sleep after job completion with zero cloud runners. Also records Epic #340 and tickets #336-#339 in wayfinder/map.md.",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "ffae469d1aaf07d8f1ee55b4ceaeb694f4db1351",
+          "short_sha": "ffae469",
+          "category": "perf",
+          "commit_type": "perf",
+          "scope": "core,ai,store",
+          "subject": "enforce lightweight memory budgets, lazy AI runtimes, and non-blocking installs (#337)",
+          "raw_subject": "perf(core,ai,store): enforce lightweight memory budgets, lazy AI runtimes, and non-blocking installs (#337)",
+          "breaking": false,
+          "date": "2026-12-22T22:28:37-07:00",
+          "description": "Standalone app installations from the Store now run extraction, verification, and replacement off the main thread so the interface stays responsive during installs and updates.\nLocal speech AI runtimes now load weights lazily on demand instead of eagerly warming up on start, default to a 3-minute idle unload timeout, and automatically evict loaded weights under macOS memory pressure (also controllable on demand via ai.unloadAll). Process Monitor now compacts stored resource snapshots, migrates legacy databases to incremental auto-vacuum, and enforces a 16 MiB database size cap (perfMonitor.compactDatabase).",
+          "preview_surface": "localAI",
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "abf40dce5dcf223fd8b1c34b6a5c1b9ca48e41b5",
+          "short_sha": "abf40dc",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "updates",
+          "subject": "eliminate 100% download stalls, AV re-scan friction, and updater failures (#336)",
+          "raw_subject": "fix(updates): eliminate 100% download stalls, AV re-scan friction, and updater failures (#336)",
+          "breaking": false,
+          "date": "2026-12-22T22:28:33-07:00",
+          "description": "In-app updates now move downloaded disk images in a single step with bounded timeouts and task cancellation, instead of performing redundant file moves that stall behind endpoint antivirus scanning.\nThe updater now displays explicit Verifying and Mounting progress states rather than sitting on 100% downloaded, skips unnecessary re-signing when the app bundle metadata is unchanged, hydrates missing checksum or signature metadata directly from the appcast feed, and writes rotated metadata-only diagnostic logs accessible via updates.diagnostics.",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.34.1",
       "build": "738",
@@ -9660,87 +9923,6 @@
           "date": "2026-11-30T18:55:23-07:00",
           "description": "Extensions refactored from or inspired by existing projects now automatically display a standardized Credits card directly above Uninstall in extension settings, linking to the upstream repository and opening an Attributions sub-panel listing both extension and Archipelago app credits.\nArchipelago also adds first-class Local Network (`local_network`) permission tracking and Info.plist declarations so local-LAN extensions like Relay can request and report Wi-Fi discovery access inside the standard collapsible permissions header.\nRefs #201, #202",
           "preview_surface": "permissions"
-        }
-      ]
-    },
-    {
-      "version": "0.17.4",
-      "build": "430",
-      "tag": "v0.17.4-build.430",
-      "channel": "stable",
-      "commit": "f7832998e7029b759f724a2e99224b8807242c28",
-      "shortCommit": "f783299",
-      "publishedAt": "2026-11-30T18:56:11Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 17251762,
-      "sha256": "128a32e12c6387567eea6197ab3f511fde5e13a4a59bf188c569c53c3681ca12",
-      "categories": [
-        {
-          "key": "feat",
-          "title": "Features",
-          "entries": [
-            {
-              "sha": "ebce83cfea25902b9ef0bef02558f57f9ad547a8",
-              "short_sha": "ebce83c",
-              "category": "feat",
-              "commit_type": "feat",
-              "scope": "glass,ui",
-              "subject": "keep primary surface expanded live during Glass Tuning and remove typewriter card fill",
-              "raw_subject": "feat(glass,ui): keep primary surface expanded live during Glass Tuning and remove typewriter card fill",
-              "breaking": false,
-              "date": "2026-11-30T11:51:04-07:00",
-              "description": "Adjusting Glass Appearance controls now keeps the primary surface expanded in real time without outside clicks in Settings collapsing it, so you can preview clarity, tint, and wallpaper bleed changes directly on the live glass.\nAlso removed the translucent white card backdrop inside the expanded greeting view so the Liquid Glass surface stays pristine.\nRefs #198",
-              "preview_surface": "notification"
-            }
-          ]
-        },
-        {
-          "key": "maintenance",
-          "title": "Maintenance & Tooling",
-          "entries": [
-            {
-              "sha": "f7832998e7029b759f724a2e99224b8807242c28",
-              "short_sha": "f783299",
-              "category": "maintenance",
-              "commit_type": "chore",
-              "scope": "release",
-              "subject": "bump version to 0.17.4",
-              "raw_subject": "chore(release): bump version to 0.17.4",
-              "breaking": false,
-              "date": "2026-11-30T11:51:19-07:00",
-              "description": "",
-              "preview_surface": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "f7832998e7029b759f724a2e99224b8807242c28",
-          "short_sha": "f783299",
-          "category": "maintenance",
-          "commit_type": "chore",
-          "scope": "release",
-          "subject": "bump version to 0.17.4",
-          "raw_subject": "chore(release): bump version to 0.17.4",
-          "breaking": false,
-          "date": "2026-11-30T11:51:19-07:00",
-          "description": "",
-          "preview_surface": null
-        },
-        {
-          "sha": "ebce83cfea25902b9ef0bef02558f57f9ad547a8",
-          "short_sha": "ebce83c",
-          "category": "feat",
-          "commit_type": "feat",
-          "scope": "glass,ui",
-          "subject": "keep primary surface expanded live during Glass Tuning and remove typewriter card fill",
-          "raw_subject": "feat(glass,ui): keep primary surface expanded live during Glass Tuning and remove typewriter card fill",
-          "breaking": false,
-          "date": "2026-11-30T11:51:04-07:00",
-          "description": "Adjusting Glass Appearance controls now keeps the primary surface expanded in real time without outside clicks in Settings collapsing it, so you can preview clarity, tint, and wallpaper bleed changes directly on the live glass.\nAlso removed the translucent white card backdrop inside the expanded greeting view so the Liquid Glass surface stays pristine.\nRefs #198",
-          "preview_surface": "notification"
         }
       ]
     }
