@@ -1,50 +1,56 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-24T21:54:39Z",
+  "generatedAt": "2026-12-24T22:39:27Z",
   "latest": {
-    "version": "0.39.0",
-    "build": "778",
-    "tag": "v0.39.0-build.778",
+    "version": "0.39.1",
+    "build": "782",
+    "tag": "v0.39.1-build.782",
     "channel": "stable",
-    "commit": "2e1dbd32fef705a7bf086f007a653ecc2b63aa4b",
-    "shortCommit": "2e1dbd3",
-    "publishedAt": "2026-12-24T21:54:39Z",
+    "commit": "2fcda3ba94163caf4475514b8882ba514f359073",
+    "shortCommit": "2fcda3b",
+    "publishedAt": "2026-12-24T22:39:27Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 9744932,
-    "sha256": "15bd4553cbf5c5c543dfac23c1dde232792891237676b6ee89b1f093720e6ebc",
+    "contentLength": 9616154,
+    "sha256": "d7d0675fd58c4d3e3fcf436164d951e155c5cbf69da8bb40baaa97ea58716f1a",
     "categories": [
       {
         "key": "feat",
         "title": "Features",
         "entries": [
           {
-            "sha": "272155b542729886fddec591d57132b8e39bef7e",
-            "short_sha": "272155b",
+            "sha": "2becc7e2b904edd73e2f93aa2ebdcd46ff583259",
+            "short_sha": "2becc7e",
             "category": "feat",
             "commit_type": "feat",
-            "scope": "menubar",
-            "subject": "reorganize Menu Bar Settings with master toggle, live preview, and sub-panels (#362)",
-            "raw_subject": "feat(menubar): reorganize Menu Bar Settings with master toggle, live preview, and sub-panels (#362)",
+            "scope": "menuBar",
+            "subject": "unify Live Activities settings for Protection Override and Apple Now Playing",
+            "raw_subject": "feat(menuBar): unify Live Activities settings for Protection Override and Apple Now Playing",
             "breaking": false,
-            "date": "2026-12-24T14:48:36-07:00",
+            "date": "2026-12-24T15:25:48-07:00",
             "description": "",
             "preview_surface": "menuBarVisualizer",
             "bento_recipe": null,
             "bento_title": null
-          },
+          }
+        ]
+      },
+      {
+        "key": "fix",
+        "title": "Bug Fixes",
+        "entries": [
           {
-            "sha": "086ab73be11dc075103f6859b62f328c8d37688e",
-            "short_sha": "086ab73",
-            "category": "feat",
-            "commit_type": "feat",
-            "scope": "menubar",
-            "subject": "add macOS 27+ Menu Bar Icon Manager and Protection Override Indicator Hider",
-            "raw_subject": "feat(menubar): add macOS 27+ Menu Bar Icon Manager and Protection Override Indicator Hider",
+            "sha": "0e713f37112f845a59a32aa207b18bec74797fb6",
+            "short_sha": "0e713f3",
+            "category": "fix",
+            "commit_type": "fix",
+            "scope": "menuBar",
+            "subject": "clarify macOS 27 permission Live Activities descriptions",
+            "raw_subject": "fix(menuBar): clarify macOS 27 permission Live Activities descriptions",
             "breaking": false,
-            "date": "2026-12-24T14:32:50-07:00",
-            "description": "Implements the clean-room macOS 27.3+ Protection Override Indicator Hider and Menu Bar Icon Manager: - Independent Hide Live Activity Pill and Hide Fallback Menu Bar Icon toggles with a dedicated sub-panel and live miniature menu bar preview - Drag-and-drop section board (Always Visible, Collapsible, Floating Drawer, Always Hidden) showing live-only menu bar items including Archipelago's main icon, with off-main icon downsampling, negative caching, and duplicate-name disambiguation - Borderless theme-aware Overflow Popover (.menuBarOverflow inherited-with-override appearance target) with fixed click-to-toggle, search toggle, automatic type-to-search, selectable Glow-style toggle icons (direction-aware chevron default), and separate menu bar/popover counter toggles - Container-scoped CoreFoundation preference SPI (_CFPreferences*WithContainer), statusItemLocations allowlist matching, reversible VisibleCC fallback, and atomic recovery ledger - 22 typed CLI commands, cross-platform Rust MenuBarSettingsState parity, unit/performance/crash-regression tests, and ground-truth live E2E suite (restoring full pre-run config)\nRefs #359, #360, #361, #362, #363",
+            "date": "2026-12-24T15:34:01-07:00",
+            "description": "",
             "preview_surface": "menuBarVisualizer",
             "bento_recipe": null,
             "bento_title": null
@@ -56,15 +62,30 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "2e1dbd32fef705a7bf086f007a653ecc2b63aa4b",
-            "short_sha": "2e1dbd3",
+            "sha": "2fcda3ba94163caf4475514b8882ba514f359073",
+            "short_sha": "2fcda3b",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.39.0",
-            "raw_subject": "chore(release): bump version to 0.39.0",
+            "subject": "bump version to 0.39.1",
+            "raw_subject": "chore(release): bump version to 0.39.1",
             "breaking": false,
-            "date": "2026-12-24T14:48:42-07:00",
+            "date": "2026-12-24T15:34:01-07:00",
+            "description": "",
+            "preview_surface": null,
+            "bento_recipe": null,
+            "bento_title": null
+          },
+          {
+            "sha": "0a130ae92fc63c0c8c0398bc836b50cc16ed773d",
+            "short_sha": "0a130ae",
+            "category": "maintenance",
+            "commit_type": "chore",
+            "scope": "crates",
+            "subject": "bump archipelago-contracts to 0.1.1 and archipelago-sdk to 0.2.9",
+            "raw_subject": "chore(crates): bump archipelago-contracts to 0.1.1 and archipelago-sdk to 0.2.9",
+            "breaking": false,
+            "date": "2026-12-24T15:34:01-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -75,46 +96,61 @@
     ],
     "commits": [
       {
-        "sha": "2e1dbd32fef705a7bf086f007a653ecc2b63aa4b",
-        "short_sha": "2e1dbd3",
+        "sha": "2fcda3ba94163caf4475514b8882ba514f359073",
+        "short_sha": "2fcda3b",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.39.0",
-        "raw_subject": "chore(release): bump version to 0.39.0",
+        "subject": "bump version to 0.39.1",
+        "raw_subject": "chore(release): bump version to 0.39.1",
         "breaking": false,
-        "date": "2026-12-24T14:48:42-07:00",
+        "date": "2026-12-24T15:34:01-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "272155b542729886fddec591d57132b8e39bef7e",
-        "short_sha": "272155b",
-        "category": "feat",
-        "commit_type": "feat",
-        "scope": "menubar",
-        "subject": "reorganize Menu Bar Settings with master toggle, live preview, and sub-panels (#362)",
-        "raw_subject": "feat(menubar): reorganize Menu Bar Settings with master toggle, live preview, and sub-panels (#362)",
+        "sha": "0a130ae92fc63c0c8c0398bc836b50cc16ed773d",
+        "short_sha": "0a130ae",
+        "category": "maintenance",
+        "commit_type": "chore",
+        "scope": "crates",
+        "subject": "bump archipelago-contracts to 0.1.1 and archipelago-sdk to 0.2.9",
+        "raw_subject": "chore(crates): bump archipelago-contracts to 0.1.1 and archipelago-sdk to 0.2.9",
         "breaking": false,
-        "date": "2026-12-24T14:48:36-07:00",
+        "date": "2026-12-24T15:34:01-07:00",
+        "description": "",
+        "preview_surface": null,
+        "bento_recipe": null,
+        "bento_title": null
+      },
+      {
+        "sha": "0e713f37112f845a59a32aa207b18bec74797fb6",
+        "short_sha": "0e713f3",
+        "category": "fix",
+        "commit_type": "fix",
+        "scope": "menuBar",
+        "subject": "clarify macOS 27 permission Live Activities descriptions",
+        "raw_subject": "fix(menuBar): clarify macOS 27 permission Live Activities descriptions",
+        "breaking": false,
+        "date": "2026-12-24T15:34:01-07:00",
         "description": "",
         "preview_surface": "menuBarVisualizer",
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "086ab73be11dc075103f6859b62f328c8d37688e",
-        "short_sha": "086ab73",
+        "sha": "2becc7e2b904edd73e2f93aa2ebdcd46ff583259",
+        "short_sha": "2becc7e",
         "category": "feat",
         "commit_type": "feat",
-        "scope": "menubar",
-        "subject": "add macOS 27+ Menu Bar Icon Manager and Protection Override Indicator Hider",
-        "raw_subject": "feat(menubar): add macOS 27+ Menu Bar Icon Manager and Protection Override Indicator Hider",
+        "scope": "menuBar",
+        "subject": "unify Live Activities settings for Protection Override and Apple Now Playing",
+        "raw_subject": "feat(menuBar): unify Live Activities settings for Protection Override and Apple Now Playing",
         "breaking": false,
-        "date": "2026-12-24T14:32:50-07:00",
-        "description": "Implements the clean-room macOS 27.3+ Protection Override Indicator Hider and Menu Bar Icon Manager: - Independent Hide Live Activity Pill and Hide Fallback Menu Bar Icon toggles with a dedicated sub-panel and live miniature menu bar preview - Drag-and-drop section board (Always Visible, Collapsible, Floating Drawer, Always Hidden) showing live-only menu bar items including Archipelago's main icon, with off-main icon downsampling, negative caching, and duplicate-name disambiguation - Borderless theme-aware Overflow Popover (.menuBarOverflow inherited-with-override appearance target) with fixed click-to-toggle, search toggle, automatic type-to-search, selectable Glow-style toggle icons (direction-aware chevron default), and separate menu bar/popover counter toggles - Container-scoped CoreFoundation preference SPI (_CFPreferences*WithContainer), statusItemLocations allowlist matching, reversible VisibleCC fallback, and atomic recovery ledger - 22 typed CLI commands, cross-platform Rust MenuBarSettingsState parity, unit/performance/crash-regression tests, and ground-truth live E2E suite (restoring full pre-run config)\nRefs #359, #360, #361, #362, #363",
+        "date": "2026-12-24T15:25:48-07:00",
+        "description": "",
         "preview_surface": "menuBarVisualizer",
         "bento_recipe": null,
         "bento_title": null
@@ -122,6 +158,161 @@
     ]
   },
   "releases": [
+    {
+      "version": "0.39.1",
+      "build": "782",
+      "tag": "v0.39.1-build.782",
+      "channel": "stable",
+      "commit": "2fcda3ba94163caf4475514b8882ba514f359073",
+      "shortCommit": "2fcda3b",
+      "publishedAt": "2026-12-24T22:39:27Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 9616154,
+      "sha256": "d7d0675fd58c4d3e3fcf436164d951e155c5cbf69da8bb40baaa97ea58716f1a",
+      "categories": [
+        {
+          "key": "feat",
+          "title": "Features",
+          "entries": [
+            {
+              "sha": "2becc7e2b904edd73e2f93aa2ebdcd46ff583259",
+              "short_sha": "2becc7e",
+              "category": "feat",
+              "commit_type": "feat",
+              "scope": "menuBar",
+              "subject": "unify Live Activities settings for Protection Override and Apple Now Playing",
+              "raw_subject": "feat(menuBar): unify Live Activities settings for Protection Override and Apple Now Playing",
+              "breaking": false,
+              "date": "2026-12-24T15:25:48-07:00",
+              "description": "",
+              "preview_surface": "menuBarVisualizer",
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "fix",
+          "title": "Bug Fixes",
+          "entries": [
+            {
+              "sha": "0e713f37112f845a59a32aa207b18bec74797fb6",
+              "short_sha": "0e713f3",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "menuBar",
+              "subject": "clarify macOS 27 permission Live Activities descriptions",
+              "raw_subject": "fix(menuBar): clarify macOS 27 permission Live Activities descriptions",
+              "breaking": false,
+              "date": "2026-12-24T15:34:01-07:00",
+              "description": "",
+              "preview_surface": "menuBarVisualizer",
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "2fcda3ba94163caf4475514b8882ba514f359073",
+              "short_sha": "2fcda3b",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.39.1",
+              "raw_subject": "chore(release): bump version to 0.39.1",
+              "breaking": false,
+              "date": "2026-12-24T15:34:01-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            },
+            {
+              "sha": "0a130ae92fc63c0c8c0398bc836b50cc16ed773d",
+              "short_sha": "0a130ae",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "crates",
+              "subject": "bump archipelago-contracts to 0.1.1 and archipelago-sdk to 0.2.9",
+              "raw_subject": "chore(crates): bump archipelago-contracts to 0.1.1 and archipelago-sdk to 0.2.9",
+              "breaking": false,
+              "date": "2026-12-24T15:34:01-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "2fcda3ba94163caf4475514b8882ba514f359073",
+          "short_sha": "2fcda3b",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.39.1",
+          "raw_subject": "chore(release): bump version to 0.39.1",
+          "breaking": false,
+          "date": "2026-12-24T15:34:01-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "0a130ae92fc63c0c8c0398bc836b50cc16ed773d",
+          "short_sha": "0a130ae",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "crates",
+          "subject": "bump archipelago-contracts to 0.1.1 and archipelago-sdk to 0.2.9",
+          "raw_subject": "chore(crates): bump archipelago-contracts to 0.1.1 and archipelago-sdk to 0.2.9",
+          "breaking": false,
+          "date": "2026-12-24T15:34:01-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "0e713f37112f845a59a32aa207b18bec74797fb6",
+          "short_sha": "0e713f3",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "menuBar",
+          "subject": "clarify macOS 27 permission Live Activities descriptions",
+          "raw_subject": "fix(menuBar): clarify macOS 27 permission Live Activities descriptions",
+          "breaking": false,
+          "date": "2026-12-24T15:34:01-07:00",
+          "description": "",
+          "preview_surface": "menuBarVisualizer",
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "2becc7e2b904edd73e2f93aa2ebdcd46ff583259",
+          "short_sha": "2becc7e",
+          "category": "feat",
+          "commit_type": "feat",
+          "scope": "menuBar",
+          "subject": "unify Live Activities settings for Protection Override and Apple Now Playing",
+          "raw_subject": "feat(menuBar): unify Live Activities settings for Protection Override and Apple Now Playing",
+          "breaking": false,
+          "date": "2026-12-24T15:25:48-07:00",
+          "description": "",
+          "preview_surface": "menuBarVisualizer",
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.39.0",
       "build": "778",
@@ -7542,171 +7733,6 @@
           "preview_surface": "dockPreview",
           "bento_recipe": null,
           "bento_title": null
-        }
-      ]
-    },
-    {
-      "version": "0.23.0",
-      "build": "557",
-      "tag": "v0.23.0-build.557",
-      "channel": "stable",
-      "commit": "d510a19ef04491e5bd06175a2e91acec969def35",
-      "shortCommit": "d510a19",
-      "publishedAt": "2026-12-04T06:11:51Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 28285600,
-      "sha256": "b00c11cdcb62d63a66b579c9642f0d2c802d49bad3239901035dd8f40fd1291a",
-      "categories": [
-        {
-          "key": "feat",
-          "title": "Features",
-          "entries": [
-            {
-              "sha": "846323570262c1a96585f0742e1a35a3b71f8a11",
-              "short_sha": "8463235",
-              "category": "feat",
-              "commit_type": "feat",
-              "scope": "ai,settings,windows",
-              "subject": "redesign AI settings with Local/Cloud tabs, live loading HUD, and Copilot model discovery (#264)",
-              "raw_subject": "feat(ai,settings,windows): redesign AI settings with Local/Cloud tabs, live loading HUD, and Copilot model discovery (#264)",
-              "breaking": false,
-              "date": "2026-12-03T23:04:40-07:00",
-              "description": "AI settings now use a cleaner tabbed Local and Cloud layout with incremental provider addition and dedicated configuration sub-panels. Disabled providers automatically hide their configuration controls, default provider URLs stay read-only unless overridden with a custom toggle, model fields use dropdown selection from discovered catalogs rather than freeform text input, and GitHub Copilot CLI authentication discovers the live model catalog available to your account.\nClicking Load or Unload on local AI runtimes now shows live status badges and spinners in AI Settings alongside live Notch, Dynamic Island, and Pill surface notifications. Model Memory & Lifecycle moves into its own sub-panel under Local and filters runtimes to currently installed extensions, while per-provider metered usage appears inside each provider panel and AI access/approval policies live directly inside extension and Text Selection settings across macOS and Windows 11.",
-              "preview_surface": "localAI"
-            }
-          ]
-        },
-        {
-          "key": "fix",
-          "title": "Bug Fixes",
-          "entries": [
-            {
-              "sha": "2aa8f61430e74268f66f6d769ff42a132282bccc",
-              "short_sha": "2aa8f61",
-              "category": "fix",
-              "commit_type": "fix",
-              "scope": "surfaces",
-              "subject": "lock Notch and Pill notifications to display center across back-to-back transitions",
-              "raw_subject": "fix(surfaces): lock Notch and Pill notifications to display center across back-to-back transitions",
-              "breaking": false,
-              "date": "2026-12-03T23:04:52-07:00",
-              "description": "Back-to-back notifications with asymmetric titles and status text, such as update download/install updates and DMG transfers, previously shifted Notch and Pill surfaces up to 66pt to the left before snapping back to center when dismissed. Removing the external asymmetric shell padding and balancing Notch wings internally keeps the surface shell and hardware Notch cutout locked cleanly to display center (0.00pt drift) across every transition frame, verified by 60Hz live coordinate tests.",
-              "preview_surface": "notification"
-            },
-            {
-              "sha": "fa7f89e62644a19219211b2683045d3dfeedc8d9",
-              "short_sha": "fa7f89e",
-              "category": "fix",
-              "commit_type": "fix",
-              "scope": "windows",
-              "subject": "initialize toggleVal before conditional TryGetProperty in ExtensionSduiRenderer",
-              "raw_subject": "fix(windows): initialize toggleVal before conditional TryGetProperty in ExtensionSduiRenderer",
-              "breaking": false,
-              "date": "2026-12-03T21:34:38-07:00",
-              "description": "",
-              "preview_surface": null
-            },
-            {
-              "sha": "c67a160a11a70fd21a4f81b7038b0060f9da4208",
-              "short_sha": "c67a160",
-              "category": "fix",
-              "commit_type": "fix",
-              "scope": "ci,windows",
-              "subject": "isolate C ABI test settings path and build WinUI 3 host in windows-ci",
-              "raw_subject": "fix(ci,windows): isolate C ABI test settings path and build WinUI 3 host in windows-ci",
-              "breaking": false,
-              "date": "2026-12-03T21:24:58-07:00",
-              "description": "",
-              "preview_surface": null
-            }
-          ]
-        },
-        {
-          "key": "maintenance",
-          "title": "Maintenance & Tooling",
-          "entries": [
-            {
-              "sha": "d510a19ef04491e5bd06175a2e91acec969def35",
-              "short_sha": "d510a19",
-              "category": "maintenance",
-              "commit_type": "chore",
-              "scope": "release",
-              "subject": "bump version to 0.23.0",
-              "raw_subject": "chore(release): bump version to 0.23.0",
-              "breaking": false,
-              "date": "2026-12-03T23:05:02-07:00",
-              "description": "",
-              "preview_surface": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "d510a19ef04491e5bd06175a2e91acec969def35",
-          "short_sha": "d510a19",
-          "category": "maintenance",
-          "commit_type": "chore",
-          "scope": "release",
-          "subject": "bump version to 0.23.0",
-          "raw_subject": "chore(release): bump version to 0.23.0",
-          "breaking": false,
-          "date": "2026-12-03T23:05:02-07:00",
-          "description": "",
-          "preview_surface": null
-        },
-        {
-          "sha": "2aa8f61430e74268f66f6d769ff42a132282bccc",
-          "short_sha": "2aa8f61",
-          "category": "fix",
-          "commit_type": "fix",
-          "scope": "surfaces",
-          "subject": "lock Notch and Pill notifications to display center across back-to-back transitions",
-          "raw_subject": "fix(surfaces): lock Notch and Pill notifications to display center across back-to-back transitions",
-          "breaking": false,
-          "date": "2026-12-03T23:04:52-07:00",
-          "description": "Back-to-back notifications with asymmetric titles and status text, such as update download/install updates and DMG transfers, previously shifted Notch and Pill surfaces up to 66pt to the left before snapping back to center when dismissed. Removing the external asymmetric shell padding and balancing Notch wings internally keeps the surface shell and hardware Notch cutout locked cleanly to display center (0.00pt drift) across every transition frame, verified by 60Hz live coordinate tests.",
-          "preview_surface": "notification"
-        },
-        {
-          "sha": "846323570262c1a96585f0742e1a35a3b71f8a11",
-          "short_sha": "8463235",
-          "category": "feat",
-          "commit_type": "feat",
-          "scope": "ai,settings,windows",
-          "subject": "redesign AI settings with Local/Cloud tabs, live loading HUD, and Copilot model discovery (#264)",
-          "raw_subject": "feat(ai,settings,windows): redesign AI settings with Local/Cloud tabs, live loading HUD, and Copilot model discovery (#264)",
-          "breaking": false,
-          "date": "2026-12-03T23:04:40-07:00",
-          "description": "AI settings now use a cleaner tabbed Local and Cloud layout with incremental provider addition and dedicated configuration sub-panels. Disabled providers automatically hide their configuration controls, default provider URLs stay read-only unless overridden with a custom toggle, model fields use dropdown selection from discovered catalogs rather than freeform text input, and GitHub Copilot CLI authentication discovers the live model catalog available to your account.\nClicking Load or Unload on local AI runtimes now shows live status badges and spinners in AI Settings alongside live Notch, Dynamic Island, and Pill surface notifications. Model Memory & Lifecycle moves into its own sub-panel under Local and filters runtimes to currently installed extensions, while per-provider metered usage appears inside each provider panel and AI access/approval policies live directly inside extension and Text Selection settings across macOS and Windows 11.",
-          "preview_surface": "localAI"
-        },
-        {
-          "sha": "fa7f89e62644a19219211b2683045d3dfeedc8d9",
-          "short_sha": "fa7f89e",
-          "category": "fix",
-          "commit_type": "fix",
-          "scope": "windows",
-          "subject": "initialize toggleVal before conditional TryGetProperty in ExtensionSduiRenderer",
-          "raw_subject": "fix(windows): initialize toggleVal before conditional TryGetProperty in ExtensionSduiRenderer",
-          "breaking": false,
-          "date": "2026-12-03T21:34:38-07:00",
-          "description": "",
-          "preview_surface": null
-        },
-        {
-          "sha": "c67a160a11a70fd21a4f81b7038b0060f9da4208",
-          "short_sha": "c67a160",
-          "category": "fix",
-          "commit_type": "fix",
-          "scope": "ci,windows",
-          "subject": "isolate C ABI test settings path and build WinUI 3 host in windows-ci",
-          "raw_subject": "fix(ci,windows): isolate C ABI test settings path and build WinUI 3 host in windows-ci",
-          "breaking": false,
-          "date": "2026-12-03T21:24:58-07:00",
-          "description": "",
-          "preview_surface": null
         }
       ]
     }
