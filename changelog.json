@@ -1,36 +1,51 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-24T18:01:03Z",
+  "generatedAt": "2026-12-24T21:54:39Z",
   "latest": {
-    "version": "0.38.2",
-    "build": "775",
-    "tag": "v0.38.2-build.775",
+    "version": "0.39.0",
+    "build": "778",
+    "tag": "v0.39.0-build.778",
     "channel": "stable",
-    "commit": "a0240187a18e2a68e1849710b474cf26f709c9fc",
-    "shortCommit": "a024018",
-    "publishedAt": "2026-12-24T18:01:03Z",
+    "commit": "2e1dbd32fef705a7bf086f007a653ecc2b63aa4b",
+    "shortCommit": "2e1dbd3",
+    "publishedAt": "2026-12-24T21:54:39Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 10212686,
-    "sha256": "bc8742b4f90b4d3b18bc97b0e97a1b6e729af04667361e5776cf38723e920eb7",
+    "contentLength": 9744932,
+    "sha256": "15bd4553cbf5c5c543dfac23c1dde232792891237676b6ee89b1f093720e6ebc",
     "categories": [
       {
-        "key": "fix",
-        "title": "Bug Fixes",
+        "key": "feat",
+        "title": "Features",
         "entries": [
           {
-            "sha": "6c55a8ad13da72e72fd22d140dc0c06c50aaa7b3",
-            "short_sha": "6c55a8a",
-            "category": "fix",
-            "commit_type": "fix",
-            "scope": "quill,ai",
-            "subject": "anchor dictation pill to live cursor and clean up stale Parakeet port 8000 server",
-            "raw_subject": "fix(quill,ai): anchor dictation pill to live cursor and clean up stale Parakeet port 8000 server",
+            "sha": "272155b542729886fddec591d57132b8e39bef7e",
+            "short_sha": "272155b",
+            "category": "feat",
+            "commit_type": "feat",
+            "scope": "menubar",
+            "subject": "reorganize Menu Bar Settings with master toggle, live preview, and sub-panels (#362)",
+            "raw_subject": "feat(menubar): reorganize Menu Bar Settings with master toggle, live preview, and sub-panels (#362)",
             "breaking": false,
-            "date": "2026-12-24T10:55:20-07:00",
+            "date": "2026-12-24T14:48:36-07:00",
             "description": "",
-            "preview_surface": "localAI",
+            "preview_surface": "menuBarVisualizer",
+            "bento_recipe": null,
+            "bento_title": null
+          },
+          {
+            "sha": "086ab73be11dc075103f6859b62f328c8d37688e",
+            "short_sha": "086ab73",
+            "category": "feat",
+            "commit_type": "feat",
+            "scope": "menubar",
+            "subject": "add macOS 27+ Menu Bar Icon Manager and Protection Override Indicator Hider",
+            "raw_subject": "feat(menubar): add macOS 27+ Menu Bar Icon Manager and Protection Override Indicator Hider",
+            "breaking": false,
+            "date": "2026-12-24T14:32:50-07:00",
+            "description": "Implements the clean-room macOS 27.3+ Protection Override Indicator Hider and Menu Bar Icon Manager: - Independent Hide Live Activity Pill and Hide Fallback Menu Bar Icon toggles with a dedicated sub-panel and live miniature menu bar preview - Drag-and-drop section board (Always Visible, Collapsible, Floating Drawer, Always Hidden) showing live-only menu bar items including Archipelago's main icon, with off-main icon downsampling, negative caching, and duplicate-name disambiguation - Borderless theme-aware Overflow Popover (.menuBarOverflow inherited-with-override appearance target) with fixed click-to-toggle, search toggle, automatic type-to-search, selectable Glow-style toggle icons (direction-aware chevron default), and separate menu bar/popover counter toggles - Container-scoped CoreFoundation preference SPI (_CFPreferences*WithContainer), statusItemLocations allowlist matching, reversible VisibleCC fallback, and atomic recovery ledger - 22 typed CLI commands, cross-platform Rust MenuBarSettingsState parity, unit/performance/crash-regression tests, and ground-truth live E2E suite (restoring full pre-run config)\nRefs #359, #360, #361, #362, #363",
+            "preview_surface": "menuBarVisualizer",
             "bento_recipe": null,
             "bento_title": null
           }
@@ -41,15 +56,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "a0240187a18e2a68e1849710b474cf26f709c9fc",
-            "short_sha": "a024018",
+            "sha": "2e1dbd32fef705a7bf086f007a653ecc2b63aa4b",
+            "short_sha": "2e1dbd3",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.38.2",
-            "raw_subject": "chore(release): bump version to 0.38.2",
+            "subject": "bump version to 0.39.0",
+            "raw_subject": "chore(release): bump version to 0.39.0",
             "breaking": false,
-            "date": "2026-12-24T10:55:35-07:00",
+            "date": "2026-12-24T14:48:42-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -60,38 +75,172 @@
     ],
     "commits": [
       {
-        "sha": "a0240187a18e2a68e1849710b474cf26f709c9fc",
-        "short_sha": "a024018",
+        "sha": "2e1dbd32fef705a7bf086f007a653ecc2b63aa4b",
+        "short_sha": "2e1dbd3",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.38.2",
-        "raw_subject": "chore(release): bump version to 0.38.2",
+        "subject": "bump version to 0.39.0",
+        "raw_subject": "chore(release): bump version to 0.39.0",
         "breaking": false,
-        "date": "2026-12-24T10:55:35-07:00",
+        "date": "2026-12-24T14:48:42-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "6c55a8ad13da72e72fd22d140dc0c06c50aaa7b3",
-        "short_sha": "6c55a8a",
-        "category": "fix",
-        "commit_type": "fix",
-        "scope": "quill,ai",
-        "subject": "anchor dictation pill to live cursor and clean up stale Parakeet port 8000 server",
-        "raw_subject": "fix(quill,ai): anchor dictation pill to live cursor and clean up stale Parakeet port 8000 server",
+        "sha": "272155b542729886fddec591d57132b8e39bef7e",
+        "short_sha": "272155b",
+        "category": "feat",
+        "commit_type": "feat",
+        "scope": "menubar",
+        "subject": "reorganize Menu Bar Settings with master toggle, live preview, and sub-panels (#362)",
+        "raw_subject": "feat(menubar): reorganize Menu Bar Settings with master toggle, live preview, and sub-panels (#362)",
         "breaking": false,
-        "date": "2026-12-24T10:55:20-07:00",
+        "date": "2026-12-24T14:48:36-07:00",
         "description": "",
-        "preview_surface": "localAI",
+        "preview_surface": "menuBarVisualizer",
+        "bento_recipe": null,
+        "bento_title": null
+      },
+      {
+        "sha": "086ab73be11dc075103f6859b62f328c8d37688e",
+        "short_sha": "086ab73",
+        "category": "feat",
+        "commit_type": "feat",
+        "scope": "menubar",
+        "subject": "add macOS 27+ Menu Bar Icon Manager and Protection Override Indicator Hider",
+        "raw_subject": "feat(menubar): add macOS 27+ Menu Bar Icon Manager and Protection Override Indicator Hider",
+        "breaking": false,
+        "date": "2026-12-24T14:32:50-07:00",
+        "description": "Implements the clean-room macOS 27.3+ Protection Override Indicator Hider and Menu Bar Icon Manager: - Independent Hide Live Activity Pill and Hide Fallback Menu Bar Icon toggles with a dedicated sub-panel and live miniature menu bar preview - Drag-and-drop section board (Always Visible, Collapsible, Floating Drawer, Always Hidden) showing live-only menu bar items including Archipelago's main icon, with off-main icon downsampling, negative caching, and duplicate-name disambiguation - Borderless theme-aware Overflow Popover (.menuBarOverflow inherited-with-override appearance target) with fixed click-to-toggle, search toggle, automatic type-to-search, selectable Glow-style toggle icons (direction-aware chevron default), and separate menu bar/popover counter toggles - Container-scoped CoreFoundation preference SPI (_CFPreferences*WithContainer), statusItemLocations allowlist matching, reversible VisibleCC fallback, and atomic recovery ledger - 22 typed CLI commands, cross-platform Rust MenuBarSettingsState parity, unit/performance/crash-regression tests, and ground-truth live E2E suite (restoring full pre-run config)\nRefs #359, #360, #361, #362, #363",
+        "preview_surface": "menuBarVisualizer",
         "bento_recipe": null,
         "bento_title": null
       }
     ]
   },
   "releases": [
+    {
+      "version": "0.39.0",
+      "build": "778",
+      "tag": "v0.39.0-build.778",
+      "channel": "stable",
+      "commit": "2e1dbd32fef705a7bf086f007a653ecc2b63aa4b",
+      "shortCommit": "2e1dbd3",
+      "publishedAt": "2026-12-24T21:54:39Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 9744932,
+      "sha256": "15bd4553cbf5c5c543dfac23c1dde232792891237676b6ee89b1f093720e6ebc",
+      "categories": [
+        {
+          "key": "feat",
+          "title": "Features",
+          "entries": [
+            {
+              "sha": "272155b542729886fddec591d57132b8e39bef7e",
+              "short_sha": "272155b",
+              "category": "feat",
+              "commit_type": "feat",
+              "scope": "menubar",
+              "subject": "reorganize Menu Bar Settings with master toggle, live preview, and sub-panels (#362)",
+              "raw_subject": "feat(menubar): reorganize Menu Bar Settings with master toggle, live preview, and sub-panels (#362)",
+              "breaking": false,
+              "date": "2026-12-24T14:48:36-07:00",
+              "description": "",
+              "preview_surface": "menuBarVisualizer",
+              "bento_recipe": null,
+              "bento_title": null
+            },
+            {
+              "sha": "086ab73be11dc075103f6859b62f328c8d37688e",
+              "short_sha": "086ab73",
+              "category": "feat",
+              "commit_type": "feat",
+              "scope": "menubar",
+              "subject": "add macOS 27+ Menu Bar Icon Manager and Protection Override Indicator Hider",
+              "raw_subject": "feat(menubar): add macOS 27+ Menu Bar Icon Manager and Protection Override Indicator Hider",
+              "breaking": false,
+              "date": "2026-12-24T14:32:50-07:00",
+              "description": "Implements the clean-room macOS 27.3+ Protection Override Indicator Hider and Menu Bar Icon Manager: - Independent Hide Live Activity Pill and Hide Fallback Menu Bar Icon toggles with a dedicated sub-panel and live miniature menu bar preview - Drag-and-drop section board (Always Visible, Collapsible, Floating Drawer, Always Hidden) showing live-only menu bar items including Archipelago's main icon, with off-main icon downsampling, negative caching, and duplicate-name disambiguation - Borderless theme-aware Overflow Popover (.menuBarOverflow inherited-with-override appearance target) with fixed click-to-toggle, search toggle, automatic type-to-search, selectable Glow-style toggle icons (direction-aware chevron default), and separate menu bar/popover counter toggles - Container-scoped CoreFoundation preference SPI (_CFPreferences*WithContainer), statusItemLocations allowlist matching, reversible VisibleCC fallback, and atomic recovery ledger - 22 typed CLI commands, cross-platform Rust MenuBarSettingsState parity, unit/performance/crash-regression tests, and ground-truth live E2E suite (restoring full pre-run config)\nRefs #359, #360, #361, #362, #363",
+              "preview_surface": "menuBarVisualizer",
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "2e1dbd32fef705a7bf086f007a653ecc2b63aa4b",
+              "short_sha": "2e1dbd3",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.39.0",
+              "raw_subject": "chore(release): bump version to 0.39.0",
+              "breaking": false,
+              "date": "2026-12-24T14:48:42-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "2e1dbd32fef705a7bf086f007a653ecc2b63aa4b",
+          "short_sha": "2e1dbd3",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.39.0",
+          "raw_subject": "chore(release): bump version to 0.39.0",
+          "breaking": false,
+          "date": "2026-12-24T14:48:42-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "272155b542729886fddec591d57132b8e39bef7e",
+          "short_sha": "272155b",
+          "category": "feat",
+          "commit_type": "feat",
+          "scope": "menubar",
+          "subject": "reorganize Menu Bar Settings with master toggle, live preview, and sub-panels (#362)",
+          "raw_subject": "feat(menubar): reorganize Menu Bar Settings with master toggle, live preview, and sub-panels (#362)",
+          "breaking": false,
+          "date": "2026-12-24T14:48:36-07:00",
+          "description": "",
+          "preview_surface": "menuBarVisualizer",
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "086ab73be11dc075103f6859b62f328c8d37688e",
+          "short_sha": "086ab73",
+          "category": "feat",
+          "commit_type": "feat",
+          "scope": "menubar",
+          "subject": "add macOS 27+ Menu Bar Icon Manager and Protection Override Indicator Hider",
+          "raw_subject": "feat(menubar): add macOS 27+ Menu Bar Icon Manager and Protection Override Indicator Hider",
+          "breaking": false,
+          "date": "2026-12-24T14:32:50-07:00",
+          "description": "Implements the clean-room macOS 27.3+ Protection Override Indicator Hider and Menu Bar Icon Manager: - Independent Hide Live Activity Pill and Hide Fallback Menu Bar Icon toggles with a dedicated sub-panel and live miniature menu bar preview - Drag-and-drop section board (Always Visible, Collapsible, Floating Drawer, Always Hidden) showing live-only menu bar items including Archipelago's main icon, with off-main icon downsampling, negative caching, and duplicate-name disambiguation - Borderless theme-aware Overflow Popover (.menuBarOverflow inherited-with-override appearance target) with fixed click-to-toggle, search toggle, automatic type-to-search, selectable Glow-style toggle icons (direction-aware chevron default), and separate menu bar/popover counter toggles - Container-scoped CoreFoundation preference SPI (_CFPreferences*WithContainer), statusItemLocations allowlist matching, reversible VisibleCC fallback, and atomic recovery ledger - 22 typed CLI commands, cross-platform Rust MenuBarSettingsState parity, unit/performance/crash-regression tests, and ground-truth live E2E suite (restoring full pre-run config)\nRefs #359, #360, #361, #362, #363",
+          "preview_surface": "menuBarVisualizer",
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.38.2",
       "build": "775",
@@ -7556,113 +7705,6 @@
           "raw_subject": "fix(ci,windows): isolate C ABI test settings path and build WinUI 3 host in windows-ci",
           "breaking": false,
           "date": "2026-12-03T21:24:58-07:00",
-          "description": "",
-          "preview_surface": null
-        }
-      ]
-    },
-    {
-      "version": "0.22.3",
-      "build": "552",
-      "tag": "v0.22.3-build.552",
-      "channel": "stable",
-      "commit": "129dfbf03ab05a0383b41d0847f60c92eeed6492",
-      "shortCommit": "129dfbf",
-      "publishedAt": "2026-12-04T04:27:27Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 28100118,
-      "sha256": "996bd54f56b7248281ccf65628b8adee9acdba412a73cadb6a647a22f11632d8",
-      "categories": [
-        {
-          "key": "fix",
-          "title": "Bug Fixes",
-          "entries": [
-            {
-              "sha": "91ebae7f1ce76083b8fb546cb920c518aa7f001f",
-              "short_sha": "91ebae7",
-              "category": "fix",
-              "commit_type": "fix",
-              "scope": "surfaces,system-events",
-              "subject": "standardize vertical roll animations and partial-expansion card layout (#263)",
-              "raw_subject": "fix(surfaces,system-events): standardize vertical roll animations and partial-expansion card layout (#263)",
-              "breaking": false,
-              "date": "2026-12-03T21:21:03-07:00",
-              "description": "System events, mirrored notifications, and numeric counters now follow a consistent vertical motion grammar across Notch, Dynamic Island, Pill, and Windows 11: incoming content rolls smoothly downward from the top while fading in alongside shell expansion, and outgoing or replaced content rolls upward while fading out ahead of collapse with zero sideways sliding or text squashing.\nPartial-expansion event cards now use a strict 4px/8px spatial grid with leading-aligned semantic icons, clear separation between headlines and subtext, deduplicated copy across battery, Wi-Fi, VPN, Focus, media, and drive events, and end-to-end pixel and frame-by-frame motion telemetry verification (`surface.contentMotionTrace`).",
-              "preview_surface": "notification"
-            }
-          ]
-        },
-        {
-          "key": "maintenance",
-          "title": "Maintenance & Tooling",
-          "entries": [
-            {
-              "sha": "129dfbf03ab05a0383b41d0847f60c92eeed6492",
-              "short_sha": "129dfbf",
-              "category": "maintenance",
-              "commit_type": "chore",
-              "scope": "release",
-              "subject": "bump version to 0.22.3",
-              "raw_subject": "chore(release): bump version to 0.22.3",
-              "breaking": false,
-              "date": "2026-12-03T21:21:13-07:00",
-              "description": "",
-              "preview_surface": null
-            },
-            {
-              "sha": "6751a8755e17a4f1f0904e111fd4609a1ee3894e",
-              "short_sha": "6751a87",
-              "category": "maintenance",
-              "commit_type": "docs",
-              "scope": "agents",
-              "subject": "add plan-first anti-duplication and diff-hygiene gate",
-              "raw_subject": "docs(agents): add plan-first anti-duplication and diff-hygiene gate",
-              "breaking": false,
-              "date": "2026-12-03T21:20:55-07:00",
-              "description": "",
-              "preview_surface": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "129dfbf03ab05a0383b41d0847f60c92eeed6492",
-          "short_sha": "129dfbf",
-          "category": "maintenance",
-          "commit_type": "chore",
-          "scope": "release",
-          "subject": "bump version to 0.22.3",
-          "raw_subject": "chore(release): bump version to 0.22.3",
-          "breaking": false,
-          "date": "2026-12-03T21:21:13-07:00",
-          "description": "",
-          "preview_surface": null
-        },
-        {
-          "sha": "91ebae7f1ce76083b8fb546cb920c518aa7f001f",
-          "short_sha": "91ebae7",
-          "category": "fix",
-          "commit_type": "fix",
-          "scope": "surfaces,system-events",
-          "subject": "standardize vertical roll animations and partial-expansion card layout (#263)",
-          "raw_subject": "fix(surfaces,system-events): standardize vertical roll animations and partial-expansion card layout (#263)",
-          "breaking": false,
-          "date": "2026-12-03T21:21:03-07:00",
-          "description": "System events, mirrored notifications, and numeric counters now follow a consistent vertical motion grammar across Notch, Dynamic Island, Pill, and Windows 11: incoming content rolls smoothly downward from the top while fading in alongside shell expansion, and outgoing or replaced content rolls upward while fading out ahead of collapse with zero sideways sliding or text squashing.\nPartial-expansion event cards now use a strict 4px/8px spatial grid with leading-aligned semantic icons, clear separation between headlines and subtext, deduplicated copy across battery, Wi-Fi, VPN, Focus, media, and drive events, and end-to-end pixel and frame-by-frame motion telemetry verification (`surface.contentMotionTrace`).",
-          "preview_surface": "notification"
-        },
-        {
-          "sha": "6751a8755e17a4f1f0904e111fd4609a1ee3894e",
-          "short_sha": "6751a87",
-          "category": "maintenance",
-          "commit_type": "docs",
-          "scope": "agents",
-          "subject": "add plan-first anti-duplication and diff-hygiene gate",
-          "raw_subject": "docs(agents): add plan-first anti-duplication and diff-hygiene gate",
-          "breaking": false,
-          "date": "2026-12-03T21:20:55-07:00",
           "description": "",
           "preview_surface": null
         }
