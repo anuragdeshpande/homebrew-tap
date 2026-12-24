@@ -346,14 +346,14 @@
       ]
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-meetings-v1.0.2/meetings-1.0.2.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-meetings-v1.1.0/meetings-1.1.0.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.meetings",
-        "artifactSHA256": "386830ec428091caed9ce541ad4e68abaa1546f4ebd0de6096b1a4792e65bac0",
+        "artifactSHA256": "1aad657f84afed088957f5cb75fe7a91659fd96aa8d565cd2551ebe398bb2e13",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.meetings",
-          "artifactSHA256": "386830ec428091caed9ce541ad4e68abaa1546f4ebd0de6096b1a4792e65bac0",
+          "artifactSHA256": "1aad657f84afed088957f5cb75fe7a91659fd96aa8d565cd2551ebe398bb2e13",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -362,7 +362,7 @@
         },
         "version": {
           "major": 1,
-          "minor": 0
+          "minor": 1
         }
       },
       "category": "Productivity",
@@ -374,19 +374,9 @@
       "name": "Calls & Meetings",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-meetings-v1.0.2/meetings-1.0.2.tar.gz",
-          "sizeBytes": 1537019,
-          "sha256": "386830ec428091caed9ce541ad4e68abaa1546f4ebd0de6096b1a4792e65bac0"
-        },
-        "windows-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-meetings-v1.0.2/meetings-1.0.2-windows-x64.zip",
-          "sizeBytes": 599072,
-          "sha256": "684f70e57528012dc4bab69294629cd18ddd7281afeee6555e685010ab2988f9"
-        },
-        "windows-arm64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-meetings-v1.0.2/meetings-1.0.2-windows-arm64.zip",
-          "sizeBytes": 574570,
-          "sha256": "8834281b3696ce43f5a44f60a9282b5354385c45f2d195081826c9d42cf19b8c"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-meetings-v1.1.0/meetings-1.1.0.tar.gz",
+          "sizeBytes": 1536435,
+          "sha256": "1aad657f84afed088957f5cb75fe7a91659fd96aa8d565cd2551ebe398bb2e13"
         }
       },
       "platforms": [
@@ -430,7 +420,7 @@
           }
         ]
       },
-      "sizeBytes": 1537019,
+      "sizeBytes": 1536435,
       "subtitle": "Live call HUD controls, speaker waveforms & Dock widget",
       "supportedSurfaces": [
         "Notch",
@@ -446,8 +436,15 @@
       },
       "versionHistory": [
         {
-          "version": "1.0.2",
+          "version": "1.1.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Calls & Meetings v1.1.0 release."
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "dateLabel": "Previous",
           "changes": [
             "Calls & Meetings v1.0.2 release."
           ]
@@ -461,7 +458,9 @@
           "dateLabel": "Previous",
           "version": "1.0.0"
         }
-      ]
+      ],
+      "version": "1.1.0",
+      "artifactFilename": "meetings-1.1.0.tar.gz"
     },
     {
       "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-music-v1.3.0/music-1.3.0.tar.gz",
@@ -1822,8 +1821,8 @@
       }
     }
   ],
-  "revision": 72,
+  "revision": 73,
   "schemaVersion": 1,
-  "signature": "idf6gsq4gcXkhpgzn5QRAnQCxoYZMF2OijywjhY1uGwd9KFvzT4E3xaetAksKcHX0lxqUXjg9US8zdXSM7w4Bg==",
+  "signature": "NcqvcD1M4VnM1jA79qVvACQNyMtyqknSTP34Pq93nJq4H2TgQ+VM4EgaRhhVegLzOsUJI6QT96mNc/oeZ9xoAw==",
   "signerKeyID": "op-key-1"
 }
