@@ -1,72 +1,36 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-24T16:52:10Z",
+  "generatedAt": "2026-12-24T17:25:24Z",
   "latest": {
-    "version": "0.38.0",
-    "build": "771",
-    "tag": "v0.38.0-build.771",
+    "version": "0.38.1",
+    "build": "773",
+    "tag": "v0.38.1-build.773",
     "channel": "stable",
-    "commit": "8a0d16ee6f2709b9b7dfbac9d996c79d806cad15",
-    "shortCommit": "8a0d16e",
-    "publishedAt": "2026-12-24T16:52:10Z",
+    "commit": "62106b5526513e340e50d0e46ee31e410bc89f67",
+    "shortCommit": "62106b5",
+    "publishedAt": "2026-12-24T17:25:24Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 9344817,
-    "sha256": "ad6f09b451cb70b8325e8934db97d36a78b7a16cf2e68cbae7335eb0a54c75b9",
+    "contentLength": 9460521,
+    "sha256": "155e2bfbf0ccf16320ca1f3641d624d3dc02790f963104015a8b60a11c981bd8",
     "categories": [
-      {
-        "key": "feat",
-        "title": "Features",
-        "entries": [
-          {
-            "sha": "1fc26eba351e072351a156512815f3818370e9f7",
-            "short_sha": "1fc26eb",
-            "category": "feat",
-            "commit_type": "feat",
-            "scope": "visualizer,menuBar",
-            "subject": "move Global Visualizer SDK & Media Remote visualizer to Menu Bar settings with shared extension warning",
-            "raw_subject": "feat(visualizer,menuBar): move Global Visualizer SDK & Media Remote visualizer to Menu Bar settings with shared extension warning",
-            "breaking": false,
-            "date": "2026-12-24T09:46:50-07:00",
-            "description": "",
-            "preview_surface": "menuBarVisualizer",
-            "bento_recipe": null,
-            "bento_title": null
-          }
-        ]
-      },
       {
         "key": "fix",
         "title": "Bug Fixes",
         "entries": [
           {
-            "sha": "077ee036c2053fd4595638d8028e2f95f1cbab5f",
-            "short_sha": "077ee03",
+            "sha": "d29e0408913a515d621940c13f217ced4bee5f7c",
+            "short_sha": "d29e040",
             "category": "fix",
             "commit_type": "fix",
-            "scope": "ai",
-            "subject": "prevent SIGTRAP crash on macOS memory-pressure events (#352)",
-            "raw_subject": "fix(ai): prevent SIGTRAP crash on macOS memory-pressure events (#352)",
+            "scope": "menubar",
+            "subject": "sample top-strip wallpaper luminance and stop inverting black headers to white",
+            "raw_subject": "fix(menubar): sample top-strip wallpaper luminance and stop inverting black headers to white",
             "breaking": false,
-            "date": "2026-12-24T09:41:08-07:00",
-            "description": "Archipelago no longer crashes unexpectedly when macOS reports warning or critical memory pressure. Instead, it safely frees memory by unloading idle or active local AI runtimes as intended.\nRoot cause: AIManager is @MainActor-isolated, and its memory-pressure dispatch source on the background utility queue registered an unannotated event handler closure that inherited @MainActor isolation under Swift 6. When libdispatch invoked that handler off the main thread, the runtime executor assertion trapped with SIGTRAP before the inner MainActor Task could run. Extracting a nonisolated @Sendable handler factory eliminates the isolation trap and adds an off-main-thread regression test with clean source teardown.",
-            "preview_surface": "localAI",
-            "bento_recipe": null,
-            "bento_title": null
-          },
-          {
-            "sha": "7acc46c8b85c08439fec87749e50c3b7eb4a5114",
-            "short_sha": "7acc46c",
-            "category": "fix",
-            "commit_type": "fix",
-            "scope": "settings,store",
-            "subject": "show standalone app disclosure and Open Settings action instead of spinner (#356)",
-            "raw_subject": "fix(settings,store): show standalone app disclosure and Open Settings action instead of spinner (#356)",
-            "breaking": false,
-            "date": "2026-12-24T08:39:34-07:00",
+            "date": "2026-12-24T10:19:40-07:00",
             "description": "",
-            "preview_surface": null,
+            "preview_surface": "menuBarVisualizer",
             "bento_recipe": null,
             "bento_title": null
           }
@@ -77,15 +41,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "8a0d16ee6f2709b9b7dfbac9d996c79d806cad15",
-            "short_sha": "8a0d16e",
+            "sha": "62106b5526513e340e50d0e46ee31e410bc89f67",
+            "short_sha": "62106b5",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.38.0",
-            "raw_subject": "chore(release): bump version to 0.38.0",
+            "subject": "bump version to 0.38.1",
+            "raw_subject": "chore(release): bump version to 0.38.1",
             "breaking": false,
-            "date": "2026-12-24T09:46:51-07:00",
+            "date": "2026-12-24T10:19:41-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -96,68 +60,127 @@
     ],
     "commits": [
       {
-        "sha": "8a0d16ee6f2709b9b7dfbac9d996c79d806cad15",
-        "short_sha": "8a0d16e",
+        "sha": "62106b5526513e340e50d0e46ee31e410bc89f67",
+        "short_sha": "62106b5",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.38.0",
-        "raw_subject": "chore(release): bump version to 0.38.0",
+        "subject": "bump version to 0.38.1",
+        "raw_subject": "chore(release): bump version to 0.38.1",
         "breaking": false,
-        "date": "2026-12-24T09:46:51-07:00",
+        "date": "2026-12-24T10:19:41-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "1fc26eba351e072351a156512815f3818370e9f7",
-        "short_sha": "1fc26eb",
-        "category": "feat",
-        "commit_type": "feat",
-        "scope": "visualizer,menuBar",
-        "subject": "move Global Visualizer SDK & Media Remote visualizer to Menu Bar settings with shared extension warning",
-        "raw_subject": "feat(visualizer,menuBar): move Global Visualizer SDK & Media Remote visualizer to Menu Bar settings with shared extension warning",
+        "sha": "d29e0408913a515d621940c13f217ced4bee5f7c",
+        "short_sha": "d29e040",
+        "category": "fix",
+        "commit_type": "fix",
+        "scope": "menubar",
+        "subject": "sample top-strip wallpaper luminance and stop inverting black headers to white",
+        "raw_subject": "fix(menubar): sample top-strip wallpaper luminance and stop inverting black headers to white",
         "breaking": false,
-        "date": "2026-12-24T09:46:50-07:00",
+        "date": "2026-12-24T10:19:40-07:00",
         "description": "",
         "preview_surface": "menuBarVisualizer",
-        "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "077ee036c2053fd4595638d8028e2f95f1cbab5f",
-        "short_sha": "077ee03",
-        "category": "fix",
-        "commit_type": "fix",
-        "scope": "ai",
-        "subject": "prevent SIGTRAP crash on macOS memory-pressure events (#352)",
-        "raw_subject": "fix(ai): prevent SIGTRAP crash on macOS memory-pressure events (#352)",
-        "breaking": false,
-        "date": "2026-12-24T09:41:08-07:00",
-        "description": "Archipelago no longer crashes unexpectedly when macOS reports warning or critical memory pressure. Instead, it safely frees memory by unloading idle or active local AI runtimes as intended.\nRoot cause: AIManager is @MainActor-isolated, and its memory-pressure dispatch source on the background utility queue registered an unannotated event handler closure that inherited @MainActor isolation under Swift 6. When libdispatch invoked that handler off the main thread, the runtime executor assertion trapped with SIGTRAP before the inner MainActor Task could run. Extracting a nonisolated @Sendable handler factory eliminates the isolation trap and adds an off-main-thread regression test with clean source teardown.",
-        "preview_surface": "localAI",
-        "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "7acc46c8b85c08439fec87749e50c3b7eb4a5114",
-        "short_sha": "7acc46c",
-        "category": "fix",
-        "commit_type": "fix",
-        "scope": "settings,store",
-        "subject": "show standalone app disclosure and Open Settings action instead of spinner (#356)",
-        "raw_subject": "fix(settings,store): show standalone app disclosure and Open Settings action instead of spinner (#356)",
-        "breaking": false,
-        "date": "2026-12-24T08:39:34-07:00",
-        "description": "",
-        "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       }
     ]
   },
   "releases": [
+    {
+      "version": "0.38.1",
+      "build": "773",
+      "tag": "v0.38.1-build.773",
+      "channel": "stable",
+      "commit": "62106b5526513e340e50d0e46ee31e410bc89f67",
+      "shortCommit": "62106b5",
+      "publishedAt": "2026-12-24T17:25:24Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 9460521,
+      "sha256": "155e2bfbf0ccf16320ca1f3641d624d3dc02790f963104015a8b60a11c981bd8",
+      "categories": [
+        {
+          "key": "fix",
+          "title": "Bug Fixes",
+          "entries": [
+            {
+              "sha": "d29e0408913a515d621940c13f217ced4bee5f7c",
+              "short_sha": "d29e040",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "menubar",
+              "subject": "sample top-strip wallpaper luminance and stop inverting black headers to white",
+              "raw_subject": "fix(menubar): sample top-strip wallpaper luminance and stop inverting black headers to white",
+              "breaking": false,
+              "date": "2026-12-24T10:19:40-07:00",
+              "description": "",
+              "preview_surface": "menuBarVisualizer",
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "62106b5526513e340e50d0e46ee31e410bc89f67",
+              "short_sha": "62106b5",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.38.1",
+              "raw_subject": "chore(release): bump version to 0.38.1",
+              "breaking": false,
+              "date": "2026-12-24T10:19:41-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "62106b5526513e340e50d0e46ee31e410bc89f67",
+          "short_sha": "62106b5",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.38.1",
+          "raw_subject": "chore(release): bump version to 0.38.1",
+          "breaking": false,
+          "date": "2026-12-24T10:19:41-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "d29e0408913a515d621940c13f217ced4bee5f7c",
+          "short_sha": "d29e040",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "menubar",
+          "subject": "sample top-strip wallpaper luminance and stop inverting black headers to white",
+          "raw_subject": "fix(menubar): sample top-strip wallpaper luminance and stop inverting black headers to white",
+          "breaking": false,
+          "date": "2026-12-24T10:19:40-07:00",
+          "description": "",
+          "preview_surface": "menuBarVisualizer",
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.38.0",
       "build": "771",
@@ -7633,197 +7656,6 @@
           "breaking": false,
           "date": "2026-12-03T19:08:50-07:00",
           "description": "Extension settings sub-panels automatically close when their backing item or device is removed and keep pushed titles synchronized after renames. Adds WinUI 3 rendering support for navigation_link, text_input, and button_group controls on Windows 11. Refs #262.",
-          "preview_surface": null
-        }
-      ]
-    },
-    {
-      "version": "0.22.1",
-      "build": "547",
-      "tag": "v0.22.1-build.547",
-      "channel": "stable",
-      "commit": "4d270d9595664d03796b7e6ef5d7eb715fc10ebe",
-      "shortCommit": "4d270d9",
-      "publishedAt": "2026-12-04T00:50:02Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 28175839,
-      "sha256": "3ed3db0307fd4b837357a0e7d3663d42037a6ae03082be3721253506d2098908",
-      "categories": [
-        {
-          "key": "feat",
-          "title": "Features",
-          "entries": [
-            {
-              "sha": "250c1a04f36fe41027807485369d42abfbe4b6e4",
-              "short_sha": "250c1a0",
-              "category": "feat",
-              "commit_type": "feat",
-              "scope": "release",
-              "subject": "add first-party private extension publisher to homebrew-tap via gh auth",
-              "raw_subject": "feat(release): add first-party private extension publisher to homebrew-tap via gh auth",
-              "breaking": false,
-              "date": "2026-12-03T17:17:01-07:00",
-              "description": "",
-              "preview_surface": null
-            }
-          ]
-        },
-        {
-          "key": "fix",
-          "title": "Bug Fixes",
-          "entries": [
-            {
-              "sha": "d810d957dd3f5dd9a70d31d24512305c83c3415b",
-              "short_sha": "d810d95",
-              "category": "fix",
-              "commit_type": "fix",
-              "scope": "sdui",
-              "subject": "disable experimental transforming QR animation",
-              "raw_subject": "fix(sdui): disable experimental transforming QR animation",
-              "breaking": false,
-              "date": "2026-12-03T17:42:21-07:00",
-              "description": "Mesh join and extension QR codes now render directly in clean static scan mode on macOS and Windows while keeping the experimental animated diorama code preserved behind a feature flag for future polish.",
-              "preview_surface": null
-            },
-            {
-              "sha": "ca4df50f5e324dd1c402bbf33861ef8f42db65d3",
-              "short_sha": "ca4df50",
-              "category": "fix",
-              "commit_type": "fix",
-              "scope": "release",
-              "subject": "query GitHub /releases/latest via gh api in first-party tap publisher",
-              "raw_subject": "fix(release): query GitHub /releases/latest via gh api in first-party tap publisher",
-              "breaking": false,
-              "date": "2026-12-03T17:17:39-07:00",
-              "description": "",
-              "preview_surface": null
-            },
-            {
-              "sha": "dab31440cbdd7f29510896c333db4bed2e19cb96",
-              "short_sha": "dab3144",
-              "category": "fix",
-              "commit_type": "fix",
-              "scope": "release",
-              "subject": "avoid non-zero exit when --dry-run is false",
-              "raw_subject": "fix(release): avoid non-zero exit when --dry-run is false",
-              "breaking": false,
-              "date": "2026-12-03T16:13:56-07:00",
-              "description": "",
-              "preview_surface": null
-            }
-          ]
-        },
-        {
-          "key": "maintenance",
-          "title": "Maintenance & Tooling",
-          "entries": [
-            {
-              "sha": "4d270d9595664d03796b7e6ef5d7eb715fc10ebe",
-              "short_sha": "4d270d9",
-              "category": "maintenance",
-              "commit_type": "chore",
-              "scope": "release",
-              "subject": "bump version to 0.22.1",
-              "raw_subject": "chore(release): bump version to 0.22.1",
-              "breaking": false,
-              "date": "2026-12-03T17:42:31-07:00",
-              "description": "",
-              "preview_surface": null
-            },
-            {
-              "sha": "db194c1c0783e3870e46d13725b17be51c357a42",
-              "short_sha": "db194c1",
-              "category": "maintenance",
-              "commit_type": "docs",
-              "scope": "skills",
-              "subject": "require per-repo self-hosted runner setup for new extensions",
-              "raw_subject": "docs(skills): require per-repo self-hosted runner setup for new extensions",
-              "breaking": false,
-              "date": "2026-12-03T17:42:20-07:00",
-              "description": "",
-              "preview_surface": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "4d270d9595664d03796b7e6ef5d7eb715fc10ebe",
-          "short_sha": "4d270d9",
-          "category": "maintenance",
-          "commit_type": "chore",
-          "scope": "release",
-          "subject": "bump version to 0.22.1",
-          "raw_subject": "chore(release): bump version to 0.22.1",
-          "breaking": false,
-          "date": "2026-12-03T17:42:31-07:00",
-          "description": "",
-          "preview_surface": null
-        },
-        {
-          "sha": "d810d957dd3f5dd9a70d31d24512305c83c3415b",
-          "short_sha": "d810d95",
-          "category": "fix",
-          "commit_type": "fix",
-          "scope": "sdui",
-          "subject": "disable experimental transforming QR animation",
-          "raw_subject": "fix(sdui): disable experimental transforming QR animation",
-          "breaking": false,
-          "date": "2026-12-03T17:42:21-07:00",
-          "description": "Mesh join and extension QR codes now render directly in clean static scan mode on macOS and Windows while keeping the experimental animated diorama code preserved behind a feature flag for future polish.",
-          "preview_surface": null
-        },
-        {
-          "sha": "db194c1c0783e3870e46d13725b17be51c357a42",
-          "short_sha": "db194c1",
-          "category": "maintenance",
-          "commit_type": "docs",
-          "scope": "skills",
-          "subject": "require per-repo self-hosted runner setup for new extensions",
-          "raw_subject": "docs(skills): require per-repo self-hosted runner setup for new extensions",
-          "breaking": false,
-          "date": "2026-12-03T17:42:20-07:00",
-          "description": "",
-          "preview_surface": null
-        },
-        {
-          "sha": "ca4df50f5e324dd1c402bbf33861ef8f42db65d3",
-          "short_sha": "ca4df50",
-          "category": "fix",
-          "commit_type": "fix",
-          "scope": "release",
-          "subject": "query GitHub /releases/latest via gh api in first-party tap publisher",
-          "raw_subject": "fix(release): query GitHub /releases/latest via gh api in first-party tap publisher",
-          "breaking": false,
-          "date": "2026-12-03T17:17:39-07:00",
-          "description": "",
-          "preview_surface": null
-        },
-        {
-          "sha": "250c1a04f36fe41027807485369d42abfbe4b6e4",
-          "short_sha": "250c1a0",
-          "category": "feat",
-          "commit_type": "feat",
-          "scope": "release",
-          "subject": "add first-party private extension publisher to homebrew-tap via gh auth",
-          "raw_subject": "feat(release): add first-party private extension publisher to homebrew-tap via gh auth",
-          "breaking": false,
-          "date": "2026-12-03T17:17:01-07:00",
-          "description": "",
-          "preview_surface": null
-        },
-        {
-          "sha": "dab31440cbdd7f29510896c333db4bed2e19cb96",
-          "short_sha": "dab3144",
-          "category": "fix",
-          "commit_type": "fix",
-          "scope": "release",
-          "subject": "avoid non-zero exit when --dry-run is false",
-          "raw_subject": "fix(release): avoid non-zero exit when --dry-run is false",
-          "breaking": false,
-          "date": "2026-12-03T16:13:56-07:00",
-          "description": "",
           "preview_surface": null
         }
       ]
