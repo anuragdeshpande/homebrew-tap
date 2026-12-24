@@ -1,56 +1,56 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-24T07:40:55Z",
+  "generatedAt": "2026-12-24T14:04:28Z",
   "latest": {
-    "version": "0.35.3",
-    "build": "753",
-    "tag": "v0.35.3-build.753",
+    "version": "0.36.0",
+    "build": "757",
+    "tag": "v0.36.0-build.757",
     "channel": "stable",
-    "commit": "23a7269751eeb51ca0ac49d0bb33a43c2e81f216",
-    "shortCommit": "23a7269",
-    "publishedAt": "2026-12-24T07:40:55Z",
+    "commit": "5b1e3cedbf081fe12f8d783a527e2cab6d2a7c86",
+    "shortCommit": "5b1e3ce",
+    "publishedAt": "2026-12-24T14:04:28Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 9424333,
-    "sha256": "e5520b1fa8290f025c7c5290ec4cb67363486091134c2a1a6c26e093065b8a2d",
+    "contentLength": 9452605,
+    "sha256": "a8218db03e1874888223252df21ac7208b9304f67edb994cd758df005b2a6811",
     "categories": [
       {
         "key": "feat",
         "title": "Features",
         "entries": [
           {
-            "sha": "4bf817f6808e6e9b3e308a6a5fa5d9d273425883",
-            "short_sha": "4bf817f",
+            "sha": "ebfddff38c6abdec4c04375c0e550fb7c7739bfc",
+            "short_sha": "ebfddff",
             "category": "feat",
             "commit_type": "feat",
-            "scope": "ai",
-            "subject": "add OpenAI-compatible AI gateway, migrate Gemini to Antigravity CLI, and fix Copilot discovery (#346)",
-            "raw_subject": "feat(ai): add OpenAI-compatible AI gateway, migrate Gemini to Antigravity CLI, and fix Copilot discovery (#346)",
+            "scope": "dockWidgets,music",
+            "subject": "enforce standalone Dock space limits and fix Music app-bound previews (#351)",
+            "raw_subject": "feat(dockWidgets,music): enforce standalone Dock space limits and fix Music app-bound previews (#351)",
             "breaking": false,
-            "date": "2026-12-24T00:22:47-07:00",
-            "description": "",
-            "preview_surface": "localAI",
+            "date": "2026-12-24T06:58:07-07:00",
+            "description": "Detect available space beside the macOS Dock and clearly explain when no room remains for standalone widgets: disable standalone toggles, Arrange Dock Widgets, and the Standalone/Both placement options while keeping App Icon associations enabled. Also add backward-compatible decoding for legacy Music dock_icon_binding payloads so Apple Music and other enabled players immediately appear inside Dock Preview popovers.",
+            "preview_surface": "dockPreview",
             "bento_recipe": null,
             "bento_title": null
           }
         ]
       },
       {
-        "key": "perf",
-        "title": "Performance",
+        "key": "fix",
+        "title": "Bug Fixes",
         "entries": [
           {
-            "sha": "731db2632834630cae6ed3b4a6138c5e78a1d027",
-            "short_sha": "731db26",
-            "category": "perf",
-            "commit_type": "perf",
-            "scope": "build,packaging",
-            "subject": "strip release binaries, shrink DMG 61%, and cap Rust target/ bloat (#347)",
-            "raw_subject": "perf(build,packaging): strip release binaries, shrink DMG 61%, and cap Rust target/ bloat (#347)",
+            "sha": "6251608cb91a73f5ca65102920b3969d6d2121eb",
+            "short_sha": "6251608",
+            "category": "fix",
+            "commit_type": "fix",
+            "scope": "store",
+            "subject": "display Meridian's actual app icon in Store listings (#346)",
+            "raw_subject": "fix(store): display Meridian's actual app icon in Store listings (#346)",
             "breaking": false,
-            "date": "2026-12-24T00:29:51-07:00",
-            "description": "Shrink the macOS release app and DMG without removing features while reclaiming stale Rust target/ build data across local and CI runner workspaces:\n- Cargo.toml: add [profile.dev.package.\"*\"] debug = false and [profile.release] opt-level = \"s\", lto = \"thin\", codegen-units = 1, strip = \"symbols\" (preserving overflow-checks = true and panic = \"unwind\"). - scripts/package_app.sh: pass -Xswiftc -Osize -Xlinker -dead_strip for Swift release builds, thin Sparkle.framework to arm64-only, strip executables (-rSTx) and libarchipelago_core.dylib (-x to preserve C ABI exports) with optional ARCHIPELAGO_SAVE_DSYM=1, gate archipelago-harper-helper behind ARCHIPELAGO_BUNDLE_HARPER=1 using the workspace target path, and print a bundle size summary. - scripts/package_dmg.sh: default to ULMO (LZMA) DMG compression. - Sources/SurfaceMacPlatform/AI/WritingEngineManager.swift: check workspace target/{release,debug}/archipelago-harper-helper ahead of the legacy crate-local path. - scripts/maintenance/prune_rust_caches.sh & runner-cache-maintenance.yml: add 7d target / 2d incremental / 3d runner debug defaults, 4 GiB total target/ cap, repeatable --scan-root for isolated tests, matching Windows PowerShell cleanup, and unit tests in test_prune_rust_caches.py.\nVerified: dist/Archipelago.app 27 MB (Archipelago 56.54 -> 16.94 MB), dist/Archipelago.dmg 23.23 -> 9.00 MB (-61.3%), 13.22 GiB Rust target/ reclaimed, 31 C ABI exports preserved, codesign/hardening/mount/CLI/tests passing.",
+            "date": "2026-12-24T06:54:15-07:00",
+            "description": "",
             "preview_surface": null,
             "bento_recipe": null,
             "bento_title": null
@@ -62,31 +62,31 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "23a7269751eeb51ca0ac49d0bb33a43c2e81f216",
-            "short_sha": "23a7269",
+            "sha": "5b1e3cedbf081fe12f8d783a527e2cab6d2a7c86",
+            "short_sha": "5b1e3ce",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.35.3",
-            "raw_subject": "chore(release): bump version to 0.35.3",
+            "subject": "bump version to 0.36.0",
+            "raw_subject": "chore(release): bump version to 0.36.0",
             "breaking": false,
-            "date": "2026-12-24T00:35:56-07:00",
+            "date": "2026-12-24T06:58:08-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
             "bento_title": null
           },
           {
-            "sha": "b63837985c350450559de170423dbcf950950095",
-            "short_sha": "b638379",
+            "sha": "0c659d8bf8c8ace12087fbee5aa207259249eb90",
+            "short_sha": "0c659d8",
             "category": "maintenance",
             "commit_type": "docs",
-            "scope": "skills,ci",
-            "subject": "enforce lean binary packaging and Rust target cleanup for extensions (#347)",
-            "raw_subject": "docs(skills,ci): enforce lean binary packaging and Rust target cleanup for extensions (#347)",
+            "scope": "map",
+            "subject": "mark #347 closed after v0.35.3 release",
+            "raw_subject": "docs(map): mark #347 closed after v0.35.3 release",
             "breaking": false,
-            "date": "2026-12-24T00:33:30-07:00",
-            "description": "Document mandatory Rust dev/release size profiles, Swift -Osize -dead_strip + strip, CARGO_INCREMENTAL=0, cache exclusions, artifact size logging, and post-job target/debug + incremental cleanup in the extension-creation skill and CI templates (GitHub Actions + GitLab CI), with unit tests in test_prune_rust_caches.py.",
+            "date": "2026-12-24T00:42:31-07:00",
+            "description": "",
             "preview_surface": null,
             "bento_recipe": null,
             "bento_title": null
@@ -96,68 +96,223 @@
     ],
     "commits": [
       {
-        "sha": "23a7269751eeb51ca0ac49d0bb33a43c2e81f216",
-        "short_sha": "23a7269",
+        "sha": "5b1e3cedbf081fe12f8d783a527e2cab6d2a7c86",
+        "short_sha": "5b1e3ce",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.35.3",
-        "raw_subject": "chore(release): bump version to 0.35.3",
+        "subject": "bump version to 0.36.0",
+        "raw_subject": "chore(release): bump version to 0.36.0",
         "breaking": false,
-        "date": "2026-12-24T00:35:56-07:00",
+        "date": "2026-12-24T06:58:08-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "b63837985c350450559de170423dbcf950950095",
-        "short_sha": "b638379",
-        "category": "maintenance",
-        "commit_type": "docs",
-        "scope": "skills,ci",
-        "subject": "enforce lean binary packaging and Rust target cleanup for extensions (#347)",
-        "raw_subject": "docs(skills,ci): enforce lean binary packaging and Rust target cleanup for extensions (#347)",
-        "breaking": false,
-        "date": "2026-12-24T00:33:30-07:00",
-        "description": "Document mandatory Rust dev/release size profiles, Swift -Osize -dead_strip + strip, CARGO_INCREMENTAL=0, cache exclusions, artifact size logging, and post-job target/debug + incremental cleanup in the extension-creation skill and CI templates (GitHub Actions + GitLab CI), with unit tests in test_prune_rust_caches.py.",
-        "preview_surface": null,
-        "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "731db2632834630cae6ed3b4a6138c5e78a1d027",
-        "short_sha": "731db26",
-        "category": "perf",
-        "commit_type": "perf",
-        "scope": "build,packaging",
-        "subject": "strip release binaries, shrink DMG 61%, and cap Rust target/ bloat (#347)",
-        "raw_subject": "perf(build,packaging): strip release binaries, shrink DMG 61%, and cap Rust target/ bloat (#347)",
-        "breaking": false,
-        "date": "2026-12-24T00:29:51-07:00",
-        "description": "Shrink the macOS release app and DMG without removing features while reclaiming stale Rust target/ build data across local and CI runner workspaces:\n- Cargo.toml: add [profile.dev.package.\"*\"] debug = false and [profile.release] opt-level = \"s\", lto = \"thin\", codegen-units = 1, strip = \"symbols\" (preserving overflow-checks = true and panic = \"unwind\"). - scripts/package_app.sh: pass -Xswiftc -Osize -Xlinker -dead_strip for Swift release builds, thin Sparkle.framework to arm64-only, strip executables (-rSTx) and libarchipelago_core.dylib (-x to preserve C ABI exports) with optional ARCHIPELAGO_SAVE_DSYM=1, gate archipelago-harper-helper behind ARCHIPELAGO_BUNDLE_HARPER=1 using the workspace target path, and print a bundle size summary. - scripts/package_dmg.sh: default to ULMO (LZMA) DMG compression. - Sources/SurfaceMacPlatform/AI/WritingEngineManager.swift: check workspace target/{release,debug}/archipelago-harper-helper ahead of the legacy crate-local path. - scripts/maintenance/prune_rust_caches.sh & runner-cache-maintenance.yml: add 7d target / 2d incremental / 3d runner debug defaults, 4 GiB total target/ cap, repeatable --scan-root for isolated tests, matching Windows PowerShell cleanup, and unit tests in test_prune_rust_caches.py.\nVerified: dist/Archipelago.app 27 MB (Archipelago 56.54 -> 16.94 MB), dist/Archipelago.dmg 23.23 -> 9.00 MB (-61.3%), 13.22 GiB Rust target/ reclaimed, 31 C ABI exports preserved, codesign/hardening/mount/CLI/tests passing.",
-        "preview_surface": null,
-        "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "4bf817f6808e6e9b3e308a6a5fa5d9d273425883",
-        "short_sha": "4bf817f",
+        "sha": "ebfddff38c6abdec4c04375c0e550fb7c7739bfc",
+        "short_sha": "ebfddff",
         "category": "feat",
         "commit_type": "feat",
-        "scope": "ai",
-        "subject": "add OpenAI-compatible AI gateway, migrate Gemini to Antigravity CLI, and fix Copilot discovery (#346)",
-        "raw_subject": "feat(ai): add OpenAI-compatible AI gateway, migrate Gemini to Antigravity CLI, and fix Copilot discovery (#346)",
+        "scope": "dockWidgets,music",
+        "subject": "enforce standalone Dock space limits and fix Music app-bound previews (#351)",
+        "raw_subject": "feat(dockWidgets,music): enforce standalone Dock space limits and fix Music app-bound previews (#351)",
         "breaking": false,
-        "date": "2026-12-24T00:22:47-07:00",
+        "date": "2026-12-24T06:58:07-07:00",
+        "description": "Detect available space beside the macOS Dock and clearly explain when no room remains for standalone widgets: disable standalone toggles, Arrange Dock Widgets, and the Standalone/Both placement options while keeping App Icon associations enabled. Also add backward-compatible decoding for legacy Music dock_icon_binding payloads so Apple Music and other enabled players immediately appear inside Dock Preview popovers.",
+        "preview_surface": "dockPreview",
+        "bento_recipe": null,
+        "bento_title": null
+      },
+      {
+        "sha": "6251608cb91a73f5ca65102920b3969d6d2121eb",
+        "short_sha": "6251608",
+        "category": "fix",
+        "commit_type": "fix",
+        "scope": "store",
+        "subject": "display Meridian's actual app icon in Store listings (#346)",
+        "raw_subject": "fix(store): display Meridian's actual app icon in Store listings (#346)",
+        "breaking": false,
+        "date": "2026-12-24T06:54:15-07:00",
         "description": "",
-        "preview_surface": "localAI",
+        "preview_surface": null,
+        "bento_recipe": null,
+        "bento_title": null
+      },
+      {
+        "sha": "0c659d8bf8c8ace12087fbee5aa207259249eb90",
+        "short_sha": "0c659d8",
+        "category": "maintenance",
+        "commit_type": "docs",
+        "scope": "map",
+        "subject": "mark #347 closed after v0.35.3 release",
+        "raw_subject": "docs(map): mark #347 closed after v0.35.3 release",
+        "breaking": false,
+        "date": "2026-12-24T00:42:31-07:00",
+        "description": "",
+        "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       }
     ]
   },
   "releases": [
+    {
+      "version": "0.36.0",
+      "build": "757",
+      "tag": "v0.36.0-build.757",
+      "channel": "stable",
+      "commit": "5b1e3cedbf081fe12f8d783a527e2cab6d2a7c86",
+      "shortCommit": "5b1e3ce",
+      "publishedAt": "2026-12-24T14:04:28Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 9452605,
+      "sha256": "a8218db03e1874888223252df21ac7208b9304f67edb994cd758df005b2a6811",
+      "categories": [
+        {
+          "key": "feat",
+          "title": "Features",
+          "entries": [
+            {
+              "sha": "ebfddff38c6abdec4c04375c0e550fb7c7739bfc",
+              "short_sha": "ebfddff",
+              "category": "feat",
+              "commit_type": "feat",
+              "scope": "dockWidgets,music",
+              "subject": "enforce standalone Dock space limits and fix Music app-bound previews (#351)",
+              "raw_subject": "feat(dockWidgets,music): enforce standalone Dock space limits and fix Music app-bound previews (#351)",
+              "breaking": false,
+              "date": "2026-12-24T06:58:07-07:00",
+              "description": "Detect available space beside the macOS Dock and clearly explain when no room remains for standalone widgets: disable standalone toggles, Arrange Dock Widgets, and the Standalone/Both placement options while keeping App Icon associations enabled. Also add backward-compatible decoding for legacy Music dock_icon_binding payloads so Apple Music and other enabled players immediately appear inside Dock Preview popovers.",
+              "preview_surface": "dockPreview",
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "fix",
+          "title": "Bug Fixes",
+          "entries": [
+            {
+              "sha": "6251608cb91a73f5ca65102920b3969d6d2121eb",
+              "short_sha": "6251608",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "store",
+              "subject": "display Meridian's actual app icon in Store listings (#346)",
+              "raw_subject": "fix(store): display Meridian's actual app icon in Store listings (#346)",
+              "breaking": false,
+              "date": "2026-12-24T06:54:15-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "5b1e3cedbf081fe12f8d783a527e2cab6d2a7c86",
+              "short_sha": "5b1e3ce",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.36.0",
+              "raw_subject": "chore(release): bump version to 0.36.0",
+              "breaking": false,
+              "date": "2026-12-24T06:58:08-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            },
+            {
+              "sha": "0c659d8bf8c8ace12087fbee5aa207259249eb90",
+              "short_sha": "0c659d8",
+              "category": "maintenance",
+              "commit_type": "docs",
+              "scope": "map",
+              "subject": "mark #347 closed after v0.35.3 release",
+              "raw_subject": "docs(map): mark #347 closed after v0.35.3 release",
+              "breaking": false,
+              "date": "2026-12-24T00:42:31-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "5b1e3cedbf081fe12f8d783a527e2cab6d2a7c86",
+          "short_sha": "5b1e3ce",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.36.0",
+          "raw_subject": "chore(release): bump version to 0.36.0",
+          "breaking": false,
+          "date": "2026-12-24T06:58:08-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "ebfddff38c6abdec4c04375c0e550fb7c7739bfc",
+          "short_sha": "ebfddff",
+          "category": "feat",
+          "commit_type": "feat",
+          "scope": "dockWidgets,music",
+          "subject": "enforce standalone Dock space limits and fix Music app-bound previews (#351)",
+          "raw_subject": "feat(dockWidgets,music): enforce standalone Dock space limits and fix Music app-bound previews (#351)",
+          "breaking": false,
+          "date": "2026-12-24T06:58:07-07:00",
+          "description": "Detect available space beside the macOS Dock and clearly explain when no room remains for standalone widgets: disable standalone toggles, Arrange Dock Widgets, and the Standalone/Both placement options while keeping App Icon associations enabled. Also add backward-compatible decoding for legacy Music dock_icon_binding payloads so Apple Music and other enabled players immediately appear inside Dock Preview popovers.",
+          "preview_surface": "dockPreview",
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "6251608cb91a73f5ca65102920b3969d6d2121eb",
+          "short_sha": "6251608",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "store",
+          "subject": "display Meridian's actual app icon in Store listings (#346)",
+          "raw_subject": "fix(store): display Meridian's actual app icon in Store listings (#346)",
+          "breaking": false,
+          "date": "2026-12-24T06:54:15-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "0c659d8bf8c8ace12087fbee5aa207259249eb90",
+          "short_sha": "0c659d8",
+          "category": "maintenance",
+          "commit_type": "docs",
+          "scope": "map",
+          "subject": "mark #347 closed after v0.35.3 release",
+          "raw_subject": "docs(map): mark #347 closed after v0.35.3 release",
+          "breaking": false,
+          "date": "2026-12-24T00:42:31-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.35.3",
       "build": "753",
@@ -8943,87 +9098,6 @@
           "breaking": false,
           "date": "2026-12-02T12:15:34-07:00",
           "description": "Add Option A (ssh-add --apple-use-keychain and IdentityAgent=SSH_AUTH_SOCK for Macs with third-party SSH agents) and Option B (dedicated passphrase-less LAN key), document the untracked secrets.env WINDOWS_MACHINE_* keys, and clarify that Step 5 is a macOS-side SSH tunnel requiring no Windows-side setup.",
-          "preview_surface": null
-        }
-      ]
-    },
-    {
-      "version": "0.20.1",
-      "build": "477",
-      "tag": "v0.20.1-build.477",
-      "channel": "stable",
-      "commit": "06e2b49fa42388f2f01053b94a2528a866fc8656",
-      "shortCommit": "06e2b49",
-      "publishedAt": "2026-12-02T18:33:34Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 18094372,
-      "sha256": "1fc41cd77913aa439b7f7dddd04c868fef0345ade058c07bf5eb963336e45e9f",
-      "categories": [
-        {
-          "key": "fix",
-          "title": "Bug Fixes",
-          "entries": [
-            {
-              "sha": "5c7648bccb179dca781983bde2f7c36129b1901e",
-              "short_sha": "5c7648b",
-              "category": "fix",
-              "commit_type": "fix",
-              "scope": "store,relay,skills",
-              "subject": "publish Relay artifact to homebrew-tap and enforce live Store checks",
-              "raw_subject": "fix(store,relay,skills): publish Relay artifact to homebrew-tap and enforce live Store checks",
-              "breaking": false,
-              "date": "2026-12-02T11:15:45-07:00",
-              "description": "Updates the Relay Store catalog entry to point to the public ext-relay-v0.1.0 artifact on anuragdeshpande/homebrew-tap with its verified byte size and SHA-256 checksum, replacing the old unpublished source-repo URL and empty-file placeholder digest.\nTightens StoreCatalogServiceTests so no first-party extension can bypass the shared homebrew-tap URL or placeholder-digest checks, and updates the extension workflow template and creation skill with mandatory live HTTP 200, metadata, Sparkle /releases/latest preservation, and Swift 6 entrypoint checks.",
-              "preview_surface": null
-            }
-          ]
-        },
-        {
-          "key": "maintenance",
-          "title": "Maintenance & Tooling",
-          "entries": [
-            {
-              "sha": "06e2b49fa42388f2f01053b94a2528a866fc8656",
-              "short_sha": "06e2b49",
-              "category": "maintenance",
-              "commit_type": "chore",
-              "scope": "release",
-              "subject": "bump version to 0.20.1",
-              "raw_subject": "chore(release): bump version to 0.20.1",
-              "breaking": false,
-              "date": "2026-12-02T11:17:07-07:00",
-              "description": "Release v0.20.1 fixes Extension Store installation for the Relay phone bridge extension by pointing the curated catalog entry at the verified public artifact on anuragdeshpande/homebrew-tap (ext-relay-v0.1.0) with matching size and SHA-256 checksum.",
-              "preview_surface": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "06e2b49fa42388f2f01053b94a2528a866fc8656",
-          "short_sha": "06e2b49",
-          "category": "maintenance",
-          "commit_type": "chore",
-          "scope": "release",
-          "subject": "bump version to 0.20.1",
-          "raw_subject": "chore(release): bump version to 0.20.1",
-          "breaking": false,
-          "date": "2026-12-02T11:17:07-07:00",
-          "description": "Release v0.20.1 fixes Extension Store installation for the Relay phone bridge extension by pointing the curated catalog entry at the verified public artifact on anuragdeshpande/homebrew-tap (ext-relay-v0.1.0) with matching size and SHA-256 checksum.",
-          "preview_surface": null
-        },
-        {
-          "sha": "5c7648bccb179dca781983bde2f7c36129b1901e",
-          "short_sha": "5c7648b",
-          "category": "fix",
-          "commit_type": "fix",
-          "scope": "store,relay,skills",
-          "subject": "publish Relay artifact to homebrew-tap and enforce live Store checks",
-          "raw_subject": "fix(store,relay,skills): publish Relay artifact to homebrew-tap and enforce live Store checks",
-          "breaking": false,
-          "date": "2026-12-02T11:15:45-07:00",
-          "description": "Updates the Relay Store catalog entry to point to the public ext-relay-v0.1.0 artifact on anuragdeshpande/homebrew-tap with its verified byte size and SHA-256 checksum, replacing the old unpublished source-repo URL and empty-file placeholder digest.\nTightens StoreCatalogServiceTests so no first-party extension can bypass the shared homebrew-tap URL or placeholder-digest checks, and updates the extension workflow template and creation skill with mandatory live HTTP 200, metadata, Sparkle /releases/latest preservation, and Swift 6 entrypoint checks.",
           "preview_surface": null
         }
       ]
