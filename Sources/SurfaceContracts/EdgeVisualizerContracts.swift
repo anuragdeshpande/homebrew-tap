@@ -75,6 +75,65 @@ public struct EdgeVisualizerEdgeSpec: Codable, Equatable, Sendable {
         self.sensitivityOverride = sensitivityOverride.map { min(2.0, max(0.4, $0)) }
     }
 
+    enum CodingKeys: String, CodingKey {
+        case edge
+        case depthPt, snakeDepthPt = "depth_pt"
+        case signalSource, snakeSignalSource = "signal_source"
+        case styleOverride, snakeStyleOverride = "style_override"
+        case colorModeOverride, snakeColorModeOverride = "color_mode_override"
+        case solidColorHexOverride, snakeSolidColorHexOverride = "solid_color_hex_override"
+        case paletteHexStopsOverride, snakePaletteHexStopsOverride = "palette_hex_stops_override"
+        case opacityOverride, snakeOpacityOverride = "opacity_override"
+        case sensitivityOverride, snakeSensitivityOverride = "sensitivity_override"
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let edge = try c.decode(VisualizerScreenEdge.self, forKey: .edge)
+        let depthPt = try c.decodeIfPresent(Double.self, forKey: .depthPt)
+            ?? c.decodeIfPresent(Double.self, forKey: .snakeDepthPt)
+            ?? MenuBarVisualizerConfig.defaultEdgeDepthPt
+        let signalSource = try c.decodeIfPresent(EdgeVisualizerSignalSource.self, forKey: .signalSource)
+            ?? c.decodeIfPresent(EdgeVisualizerSignalSource.self, forKey: .snakeSignalSource)
+            ?? .systemAudio
+        let styleOverride = try c.decodeIfPresent(MenuBarVisualizerStyle.self, forKey: .styleOverride)
+            ?? c.decodeIfPresent(MenuBarVisualizerStyle.self, forKey: .snakeStyleOverride)
+        let colorModeOverride = try c.decodeIfPresent(MenuBarVisualizerColorMode.self, forKey: .colorModeOverride)
+            ?? c.decodeIfPresent(MenuBarVisualizerColorMode.self, forKey: .snakeColorModeOverride)
+        let solidColorHexOverride = try c.decodeIfPresent(String.self, forKey: .solidColorHexOverride)
+            ?? c.decodeIfPresent(String.self, forKey: .snakeSolidColorHexOverride)
+        let paletteHexStopsOverride = try c.decodeIfPresent([String].self, forKey: .paletteHexStopsOverride)
+            ?? c.decodeIfPresent([String].self, forKey: .snakePaletteHexStopsOverride)
+        let opacityOverride = try c.decodeIfPresent(Double.self, forKey: .opacityOverride)
+            ?? c.decodeIfPresent(Double.self, forKey: .snakeOpacityOverride)
+        let sensitivityOverride = try c.decodeIfPresent(Double.self, forKey: .sensitivityOverride)
+            ?? c.decodeIfPresent(Double.self, forKey: .snakeSensitivityOverride)
+        self.init(
+            edge: edge,
+            depthPt: depthPt,
+            signalSource: signalSource,
+            styleOverride: styleOverride,
+            colorModeOverride: colorModeOverride,
+            solidColorHexOverride: solidColorHexOverride,
+            paletteHexStopsOverride: paletteHexStopsOverride,
+            opacityOverride: opacityOverride,
+            sensitivityOverride: sensitivityOverride
+        )
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(edge, forKey: .edge)
+        try c.encode(depthPt, forKey: .depthPt)
+        try c.encode(signalSource, forKey: .signalSource)
+        try c.encodeIfPresent(styleOverride, forKey: .styleOverride)
+        try c.encodeIfPresent(colorModeOverride, forKey: .colorModeOverride)
+        try c.encodeIfPresent(solidColorHexOverride, forKey: .solidColorHexOverride)
+        try c.encodeIfPresent(paletteHexStopsOverride, forKey: .paletteHexStopsOverride)
+        try c.encodeIfPresent(opacityOverride, forKey: .opacityOverride)
+        try c.encodeIfPresent(sensitivityOverride, forKey: .sensitivityOverride)
+    }
+
     /// Produces a fully resolved `MenuBarVisualizerConfig` for rendering this edge,
     /// applying any per-edge overrides onto the lease's base appearance.
     public func resolvedConfig(base: MenuBarVisualizerConfig, activeEdges: Set<VisualizerScreenEdge>) -> MenuBarVisualizerConfig {
@@ -111,6 +170,59 @@ public struct EdgeVisualizerLease: Codable, Equatable, Sendable, Identifiable {
     public static let surroundPlayerPriority = 180
     public static let callsExtensionPriority = 200
     public static let previewSimulationPriority = 500
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case ownerId, snakeOwnerId = "owner_id"
+        case priority
+        case edges
+        case appearance
+        case showOnAllDisplays, snakeShowOnAllDisplays = "show_on_all_displays"
+        case requireLiveSignal, snakeRequireLiveSignal = "require_live_signal"
+        case accentColorOverride, snakeAccentColorOverride = "accent_color_override"
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let id = try c.decode(String.self, forKey: .id)
+        let ownerId = try c.decodeIfPresent(String.self, forKey: .ownerId)
+            ?? c.decodeIfPresent(String.self, forKey: .snakeOwnerId)
+            ?? id
+        let priority = try c.decodeIfPresent(Int.self, forKey: .priority)
+            ?? Self.extensionDefaultPriority
+        let edges = try c.decode([EdgeVisualizerEdgeSpec].self, forKey: .edges)
+        let appearance = try c.decodeIfPresent(MenuBarVisualizerConfig.self, forKey: .appearance) ?? .default
+        let showOnAllDisplays = try c.decodeIfPresent(Bool.self, forKey: .showOnAllDisplays)
+            ?? c.decodeIfPresent(Bool.self, forKey: .snakeShowOnAllDisplays)
+            ?? true
+        let requireLiveSignal = try c.decodeIfPresent(Bool.self, forKey: .requireLiveSignal)
+            ?? c.decodeIfPresent(Bool.self, forKey: .snakeRequireLiveSignal)
+            ?? true
+        let accentColorOverride = try c.decodeIfPresent(SurfaceMediaAccentColor.self, forKey: .accentColorOverride)
+            ?? c.decodeIfPresent(SurfaceMediaAccentColor.self, forKey: .snakeAccentColorOverride)
+        self.init(
+            id: id,
+            ownerId: ownerId,
+            priority: priority,
+            edges: edges,
+            appearance: appearance,
+            showOnAllDisplays: showOnAllDisplays,
+            requireLiveSignal: requireLiveSignal,
+            accentColorOverride: accentColorOverride
+        )
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(id, forKey: .id)
+        try c.encode(ownerId, forKey: .ownerId)
+        try c.encode(priority, forKey: .priority)
+        try c.encode(edges, forKey: .edges)
+        try c.encode(appearance, forKey: .appearance)
+        try c.encode(showOnAllDisplays, forKey: .showOnAllDisplays)
+        try c.encode(requireLiveSignal, forKey: .requireLiveSignal)
+        try c.encodeIfPresent(accentColorOverride, forKey: .accentColorOverride)
+    }
 
     public init(
         id: String,
