@@ -1485,8 +1485,8 @@
         "macOS 13+"
       ],
       "supportedSurfaces": [],
-      "version": "0.3.0",
-      "artifactFilename": "Meridian_0.3.0_aarch64.dmg",
+      "version": "0.3.1",
+      "artifactFilename": "Meridian_0.3.1_aarch64.dmg",
       "platformKey": "macos-universal",
       "dependencies": [],
       "catalogEntry": {
@@ -1496,10 +1496,10 @@
           "minor": 3
         },
         "channel": "stable",
-        "artifactSHA256": "d9020cca7bc89b019d4e4da7c3b84367983d39b94dffbb50047ff721a0202a4d",
+        "artifactSHA256": "9365bcb71bba47a2b04bf89b1e4829a447a10d65ee7f35482a687b94d4d76625",
         "trust": {
           "artifactID": "com.archipelago.meridian",
-          "artifactSHA256": "d9020cca7bc89b019d4e4da7c3b84367983d39b94dffbb50047ff721a0202a4d",
+          "artifactSHA256": "9365bcb71bba47a2b04bf89b1e4829a447a10d65ee7f35482a687b94d4d76625",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1533,8 +1533,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.3.0",
+          "version": "0.3.1",
           "dateLabel": "Latest",
+          "changes": [
+            "Fixes widget \u2318K action icons rendering as overlapping text labels (#342).",
+            "Hardens AI HTTP client timeouts & error diagnostics, normalizes Anthropic requests, registers Archipelago AI in Agents, and adds inline chat error banners (#343).",
+            "Signed with Developer ID Application and notarized by Apple."
+          ]
+        },
+        {
+          "version": "0.3.0",
+          "dateLabel": "Previous",
           "changes": [
             "Fixes startup 422 Network error when checking extension updates against GitHub repository URLs.",
             "Fixes freeze and crash when saving an AI provider API key for Tab-to-AI.",
@@ -1635,13 +1644,13 @@
           "Archipelago Store Direct Install"
         ]
       },
-      "sizeBytes": 27393761,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-meridian-v0.3.0/Meridian_0.3.0_aarch64.dmg",
+      "sizeBytes": 27465667,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-meridian-v0.3.1/Meridian_0.3.1_aarch64.dmg",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-meridian-v0.3.0/Meridian_0.3.0_aarch64.dmg",
-          "sizeBytes": 27393761,
-          "sha256": "d9020cca7bc89b019d4e4da7c3b84367983d39b94dffbb50047ff721a0202a4d"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-meridian-v0.3.1/Meridian_0.3.1_aarch64.dmg",
+          "sizeBytes": 27465667,
+          "sha256": "9365bcb71bba47a2b04bf89b1e4829a447a10d65ee7f35482a687b94d4d76625"
         }
       },
       "bundledExtensions": [
@@ -1806,8 +1815,8 @@
       }
     }
   ],
-  "revision": 70,
+  "revision": 71,
   "schemaVersion": 1,
-  "signature": "OMOEjjMRxF7NDU6UUgUvAU7c87dieTQEKafvYoVHJae6jOR3qqb27YRcQ2cniVF88nzIbpXuIHwd5LiZXK5PBA==",
+  "signature": "GgtJu/v5zB9GWsd0MGMsdHqVbYVfKeVgKrjBMQSNhElyuwwC01tJfAODvWonDmN67J6An6ksuO8+4Vi/ZSaxBA==",
   "signerKeyID": "op-key-1"
 }
