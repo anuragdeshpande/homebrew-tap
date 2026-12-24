@@ -463,14 +463,14 @@
       "artifactFilename": "meetings-1.1.0.tar.gz"
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-music-v1.3.0/music-1.3.0.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-music-v1.4.0/music-1.4.0.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.music",
-        "artifactSHA256": "9eccda1e52c1e2706ad338fe5127ff7daa91de306bf16865332876d150eac043",
+        "artifactSHA256": "2d4c2312387854c56bf5a66f0b5422e73b7226d605dca73a3e8f9375e858862a",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.music",
-          "artifactSHA256": "9eccda1e52c1e2706ad338fe5127ff7daa91de306bf16865332876d150eac043",
+          "artifactSHA256": "2d4c2312387854c56bf5a66f0b5422e73b7226d605dca73a3e8f9375e858862a",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -479,7 +479,7 @@
         },
         "version": {
           "major": 1,
-          "minor": 3
+          "minor": 4
         }
       },
       "category": "Media",
@@ -491,9 +491,9 @@
       "name": "Music",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-music-v1.3.0/music-1.3.0.tar.gz",
-          "sizeBytes": 1389314,
-          "sha256": "9eccda1e52c1e2706ad338fe5127ff7daa91de306bf16865332876d150eac043"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-music-v1.4.0/music-1.4.0.tar.gz",
+          "sizeBytes": 1393944,
+          "sha256": "2d4c2312387854c56bf5a66f0b5422e73b7226d605dca73a3e8f9375e858862a"
         }
       },
       "platforms": [
@@ -537,7 +537,7 @@
           }
         ]
       },
-      "sizeBytes": 1389314,
+      "sizeBytes": 1393944,
       "subtitle": "Unified player across Apple Music, Spotify, YouTube Music & Custom Apps",
       "supportedSurfaces": [
         "Notch",
@@ -553,8 +553,15 @@
       },
       "versionHistory": [
         {
-          "version": "1.3.0",
+          "version": "1.4.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Music v1.4.0 release."
+          ]
+        },
+        {
+          "version": "1.3.0",
+          "dateLabel": "Previous",
           "changes": [
             "Fix Music Dock Widget app-bound Dock Preview binding for Apple Music, enabled players, and active MediaRemote source apps"
           ]
@@ -576,8 +583,8 @@
           "version": "1.0.0"
         }
       ],
-      "version": "1.3.0",
-      "artifactFilename": "music-1.3.0.tar.gz"
+      "version": "1.4.0",
+      "artifactFilename": "music-1.4.0.tar.gz"
     },
     {
       "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-build-tracker-v0.2.1/build-tracker-0.2.1.tar.gz",
@@ -1821,8 +1828,8 @@
       }
     }
   ],
-  "revision": 73,
+  "revision": 74,
   "schemaVersion": 1,
-  "signature": "NcqvcD1M4VnM1jA79qVvACQNyMtyqknSTP34Pq93nJq4H2TgQ+VM4EgaRhhVegLzOsUJI6QT96mNc/oeZ9xoAw==",
+  "signature": "YwSAYz4gk4nRl3PlwLHgWPtG208EQQ6JOG+AKBZVxoYWBukF8sK93qKBt45z11ipAOHaU2LYF2+qpmHucEi1AA==",
   "signerKeyID": "op-key-1"
 }
