@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-24T17:25:24Z",
+  "generatedAt": "2026-12-24T18:01:03Z",
   "latest": {
-    "version": "0.38.1",
-    "build": "773",
-    "tag": "v0.38.1-build.773",
+    "version": "0.38.2",
+    "build": "775",
+    "tag": "v0.38.2-build.775",
     "channel": "stable",
-    "commit": "62106b5526513e340e50d0e46ee31e410bc89f67",
-    "shortCommit": "62106b5",
-    "publishedAt": "2026-12-24T17:25:24Z",
+    "commit": "a0240187a18e2a68e1849710b474cf26f709c9fc",
+    "shortCommit": "a024018",
+    "publishedAt": "2026-12-24T18:01:03Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 9460521,
-    "sha256": "155e2bfbf0ccf16320ca1f3641d624d3dc02790f963104015a8b60a11c981bd8",
+    "contentLength": 10212686,
+    "sha256": "bc8742b4f90b4d3b18bc97b0e97a1b6e729af04667361e5776cf38723e920eb7",
     "categories": [
       {
         "key": "fix",
         "title": "Bug Fixes",
         "entries": [
           {
-            "sha": "d29e0408913a515d621940c13f217ced4bee5f7c",
-            "short_sha": "d29e040",
+            "sha": "6c55a8ad13da72e72fd22d140dc0c06c50aaa7b3",
+            "short_sha": "6c55a8a",
             "category": "fix",
             "commit_type": "fix",
-            "scope": "menubar",
-            "subject": "sample top-strip wallpaper luminance and stop inverting black headers to white",
-            "raw_subject": "fix(menubar): sample top-strip wallpaper luminance and stop inverting black headers to white",
+            "scope": "quill,ai",
+            "subject": "anchor dictation pill to live cursor and clean up stale Parakeet port 8000 server",
+            "raw_subject": "fix(quill,ai): anchor dictation pill to live cursor and clean up stale Parakeet port 8000 server",
             "breaking": false,
-            "date": "2026-12-24T10:19:40-07:00",
+            "date": "2026-12-24T10:55:20-07:00",
             "description": "",
-            "preview_surface": "menuBarVisualizer",
+            "preview_surface": "localAI",
             "bento_recipe": null,
             "bento_title": null
           }
@@ -41,15 +41,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "62106b5526513e340e50d0e46ee31e410bc89f67",
-            "short_sha": "62106b5",
+            "sha": "a0240187a18e2a68e1849710b474cf26f709c9fc",
+            "short_sha": "a024018",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.38.1",
-            "raw_subject": "chore(release): bump version to 0.38.1",
+            "subject": "bump version to 0.38.2",
+            "raw_subject": "chore(release): bump version to 0.38.2",
             "breaking": false,
-            "date": "2026-12-24T10:19:41-07:00",
+            "date": "2026-12-24T10:55:35-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -60,38 +60,127 @@
     ],
     "commits": [
       {
-        "sha": "62106b5526513e340e50d0e46ee31e410bc89f67",
-        "short_sha": "62106b5",
+        "sha": "a0240187a18e2a68e1849710b474cf26f709c9fc",
+        "short_sha": "a024018",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.38.1",
-        "raw_subject": "chore(release): bump version to 0.38.1",
+        "subject": "bump version to 0.38.2",
+        "raw_subject": "chore(release): bump version to 0.38.2",
         "breaking": false,
-        "date": "2026-12-24T10:19:41-07:00",
+        "date": "2026-12-24T10:55:35-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "d29e0408913a515d621940c13f217ced4bee5f7c",
-        "short_sha": "d29e040",
+        "sha": "6c55a8ad13da72e72fd22d140dc0c06c50aaa7b3",
+        "short_sha": "6c55a8a",
         "category": "fix",
         "commit_type": "fix",
-        "scope": "menubar",
-        "subject": "sample top-strip wallpaper luminance and stop inverting black headers to white",
-        "raw_subject": "fix(menubar): sample top-strip wallpaper luminance and stop inverting black headers to white",
+        "scope": "quill,ai",
+        "subject": "anchor dictation pill to live cursor and clean up stale Parakeet port 8000 server",
+        "raw_subject": "fix(quill,ai): anchor dictation pill to live cursor and clean up stale Parakeet port 8000 server",
         "breaking": false,
-        "date": "2026-12-24T10:19:40-07:00",
+        "date": "2026-12-24T10:55:20-07:00",
         "description": "",
-        "preview_surface": "menuBarVisualizer",
+        "preview_surface": "localAI",
         "bento_recipe": null,
         "bento_title": null
       }
     ]
   },
   "releases": [
+    {
+      "version": "0.38.2",
+      "build": "775",
+      "tag": "v0.38.2-build.775",
+      "channel": "stable",
+      "commit": "a0240187a18e2a68e1849710b474cf26f709c9fc",
+      "shortCommit": "a024018",
+      "publishedAt": "2026-12-24T18:01:03Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 10212686,
+      "sha256": "bc8742b4f90b4d3b18bc97b0e97a1b6e729af04667361e5776cf38723e920eb7",
+      "categories": [
+        {
+          "key": "fix",
+          "title": "Bug Fixes",
+          "entries": [
+            {
+              "sha": "6c55a8ad13da72e72fd22d140dc0c06c50aaa7b3",
+              "short_sha": "6c55a8a",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "quill,ai",
+              "subject": "anchor dictation pill to live cursor and clean up stale Parakeet port 8000 server",
+              "raw_subject": "fix(quill,ai): anchor dictation pill to live cursor and clean up stale Parakeet port 8000 server",
+              "breaking": false,
+              "date": "2026-12-24T10:55:20-07:00",
+              "description": "",
+              "preview_surface": "localAI",
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "a0240187a18e2a68e1849710b474cf26f709c9fc",
+              "short_sha": "a024018",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.38.2",
+              "raw_subject": "chore(release): bump version to 0.38.2",
+              "breaking": false,
+              "date": "2026-12-24T10:55:35-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "a0240187a18e2a68e1849710b474cf26f709c9fc",
+          "short_sha": "a024018",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.38.2",
+          "raw_subject": "chore(release): bump version to 0.38.2",
+          "breaking": false,
+          "date": "2026-12-24T10:55:35-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "6c55a8ad13da72e72fd22d140dc0c06c50aaa7b3",
+          "short_sha": "6c55a8a",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "quill,ai",
+          "subject": "anchor dictation pill to live cursor and clean up stale Parakeet port 8000 server",
+          "raw_subject": "fix(quill,ai): anchor dictation pill to live cursor and clean up stale Parakeet port 8000 server",
+          "breaking": false,
+          "date": "2026-12-24T10:55:20-07:00",
+          "description": "",
+          "preview_surface": "localAI",
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.38.1",
       "build": "773",
@@ -7575,87 +7664,6 @@
           "breaking": false,
           "date": "2026-12-03T21:20:55-07:00",
           "description": "",
-          "preview_surface": null
-        }
-      ]
-    },
-    {
-      "version": "0.22.2",
-      "build": "549",
-      "tag": "v0.22.2-build.549",
-      "channel": "stable",
-      "commit": "0186a0c781e2383f85b8380f33e811e1a0ac17d7",
-      "shortCommit": "0186a0c",
-      "publishedAt": "2026-12-04T02:15:12Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 28179207,
-      "sha256": "b02eaf81847a4354e7a7407c904f66c94d5e95f5c1293e4fc87864c02d2637b1",
-      "categories": [
-        {
-          "key": "feat",
-          "title": "Features",
-          "entries": [
-            {
-              "sha": "97e6ed6e5144a57bed9d722dddfdd4b30df142e6",
-              "short_sha": "97e6ed6",
-              "category": "feat",
-              "commit_type": "feat",
-              "scope": "sdui",
-              "subject": "auto-pop removed extension subpages and add Windows navigation_link parity",
-              "raw_subject": "feat(sdui): auto-pop removed extension subpages and add Windows navigation_link parity",
-              "breaking": false,
-              "date": "2026-12-03T19:08:50-07:00",
-              "description": "Extension settings sub-panels automatically close when their backing item or device is removed and keep pushed titles synchronized after renames. Adds WinUI 3 rendering support for navigation_link, text_input, and button_group controls on Windows 11. Refs #262.",
-              "preview_surface": null
-            }
-          ]
-        },
-        {
-          "key": "maintenance",
-          "title": "Maintenance & Tooling",
-          "entries": [
-            {
-              "sha": "0186a0c781e2383f85b8380f33e811e1a0ac17d7",
-              "short_sha": "0186a0c",
-              "category": "maintenance",
-              "commit_type": "chore",
-              "scope": "release",
-              "subject": "bump version to 0.22.2",
-              "raw_subject": "chore(release): bump version to 0.22.2",
-              "breaking": false,
-              "date": "2026-12-03T19:08:51-07:00",
-              "description": "",
-              "preview_surface": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "0186a0c781e2383f85b8380f33e811e1a0ac17d7",
-          "short_sha": "0186a0c",
-          "category": "maintenance",
-          "commit_type": "chore",
-          "scope": "release",
-          "subject": "bump version to 0.22.2",
-          "raw_subject": "chore(release): bump version to 0.22.2",
-          "breaking": false,
-          "date": "2026-12-03T19:08:51-07:00",
-          "description": "",
-          "preview_surface": null
-        },
-        {
-          "sha": "97e6ed6e5144a57bed9d722dddfdd4b30df142e6",
-          "short_sha": "97e6ed6",
-          "category": "feat",
-          "commit_type": "feat",
-          "scope": "sdui",
-          "subject": "auto-pop removed extension subpages and add Windows navigation_link parity",
-          "raw_subject": "feat(sdui): auto-pop removed extension subpages and add Windows navigation_link parity",
-          "breaking": false,
-          "date": "2026-12-03T19:08:50-07:00",
-          "description": "Extension settings sub-panels automatically close when their backing item or device is removed and keep pushed titles synchronized after renames. Adds WinUI 3 rendering support for navigation_link, text_input, and button_group controls on Windows 11. Refs #262.",
           "preview_surface": null
         }
       ]
