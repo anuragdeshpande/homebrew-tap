@@ -57,6 +57,7 @@ public extension ExtensionSDUINode {
         case .interactiveKeyMap: return "interactive_key_map"
         case .surfaceAppearance: return "surface_appearance"
         case .credentialPicker: return "credential_picker"
+        case .visualizerGlobalWarning: return "visualizer_global_warning"
         case .iconPicker: return "icon_picker"
         }
     }

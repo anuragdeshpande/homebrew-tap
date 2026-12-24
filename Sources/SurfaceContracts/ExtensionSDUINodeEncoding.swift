@@ -402,6 +402,8 @@ private extension ExtensionSDUINode {
         case .credentialPicker(_, let payload):
             try c.encode("credential_picker", forKey: .type)
             try c.encode(payload, forKey: .payload)
+        case .visualizerGlobalWarning:
+            try c.encode("visualizer_global_warning", forKey: .type)
         default:
             break
         }

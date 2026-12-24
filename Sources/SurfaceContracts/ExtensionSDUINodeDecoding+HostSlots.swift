@@ -75,6 +75,9 @@ internal extension ExtensionSDUINode {
             let payload = try c.decode(ExtensionSDUICredentialPickerPayload.self, forKey: .payload)
             return .credentialPicker(id: id, payload: payload)
 
+        case "visualizer_global_warning", "visualizerGlobalWarning":
+            return .visualizerGlobalWarning(id: id)
+
         default:
             return nil
         }

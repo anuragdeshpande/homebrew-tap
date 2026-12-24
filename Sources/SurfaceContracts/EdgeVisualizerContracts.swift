@@ -164,6 +164,8 @@ public struct EdgeVisualizerLease: Codable, Equatable, Sendable, Identifiable {
     public var requireLiveSignal: Bool
     /// Optional accent RGB used when an edge's color mode is `.artwork`.
     public var accentColorOverride: SurfaceMediaAccentColor?
+    /// When true, suppresses all lower-priority leases across all 4 screen edges (even non-overlapping ones).
+    public var preemptsLowerPriorityLeases: Bool
 
     public static let musicSystemEventPriority = 100
     public static let extensionDefaultPriority = 150
@@ -180,6 +182,7 @@ public struct EdgeVisualizerLease: Codable, Equatable, Sendable, Identifiable {
         case showOnAllDisplays, snakeShowOnAllDisplays = "show_on_all_displays"
         case requireLiveSignal, snakeRequireLiveSignal = "require_live_signal"
         case accentColorOverride, snakeAccentColorOverride = "accent_color_override"
+        case preemptsLowerPriorityLeases, snakePreemptsLowerPriorityLeases = "preempts_lower_priority_leases"
     }
 
     public init(from decoder: Decoder) throws {
@@ -200,6 +203,9 @@ public struct EdgeVisualizerLease: Codable, Equatable, Sendable, Identifiable {
             ?? true
         let accentColorOverride = try c.decodeIfPresent(SurfaceMediaAccentColor.self, forKey: .accentColorOverride)
             ?? c.decodeIfPresent(SurfaceMediaAccentColor.self, forKey: .snakeAccentColorOverride)
+        let preemptsLowerPriorityLeases = try c.decodeIfPresent(Bool.self, forKey: .preemptsLowerPriorityLeases)
+            ?? c.decodeIfPresent(Bool.self, forKey: .snakePreemptsLowerPriorityLeases)
+            ?? false
         self.init(
             id: id,
             ownerId: ownerId,
@@ -208,7 +214,8 @@ public struct EdgeVisualizerLease: Codable, Equatable, Sendable, Identifiable {
             appearance: appearance,
             showOnAllDisplays: showOnAllDisplays,
             requireLiveSignal: requireLiveSignal,
-            accentColorOverride: accentColorOverride
+            accentColorOverride: accentColorOverride,
+            preemptsLowerPriorityLeases: preemptsLowerPriorityLeases
         )
     }
 
@@ -222,6 +229,9 @@ public struct EdgeVisualizerLease: Codable, Equatable, Sendable, Identifiable {
         try c.encode(showOnAllDisplays, forKey: .showOnAllDisplays)
         try c.encode(requireLiveSignal, forKey: .requireLiveSignal)
         try c.encodeIfPresent(accentColorOverride, forKey: .accentColorOverride)
+        if preemptsLowerPriorityLeases {
+            try c.encode(preemptsLowerPriorityLeases, forKey: .preemptsLowerPriorityLeases)
+        }
     }
 
     public init(
@@ -232,7 +242,8 @@ public struct EdgeVisualizerLease: Codable, Equatable, Sendable, Identifiable {
         appearance: MenuBarVisualizerConfig = .default,
         showOnAllDisplays: Bool = true,
         requireLiveSignal: Bool = true,
-        accentColorOverride: SurfaceMediaAccentColor? = nil
+        accentColorOverride: SurfaceMediaAccentColor? = nil,
+        preemptsLowerPriorityLeases: Bool = false
     ) {
         self.id = id
         self.ownerId = ownerId
@@ -242,6 +253,7 @@ public struct EdgeVisualizerLease: Codable, Equatable, Sendable, Identifiable {
         self.showOnAllDisplays = showOnAllDisplays
         self.requireLiveSignal = requireLiveSignal
         self.accentColorOverride = accentColorOverride
+        self.preemptsLowerPriorityLeases = preemptsLowerPriorityLeases
     }
 }
 
