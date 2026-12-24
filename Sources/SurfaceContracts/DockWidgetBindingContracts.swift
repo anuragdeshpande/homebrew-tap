@@ -107,6 +107,8 @@ public enum DockIconBindingTarget: Codable, Equatable, Hashable, Sendable {
         case bundleId = "bundle_id"
         case camelBundleId = "bundleIdentifier"
         case apps
+        case bundleIds = "bundle_ids"
+        case camelBundleIds = "bundleIds"
         case suggestedAppName = "suggested_app_name"
         case camelSuggestedAppName = "suggestedAppName"
         case suggestedBundleId = "suggested_bundle_id"
@@ -124,7 +126,16 @@ public enum DockIconBindingTarget: Codable, Equatable, Hashable, Sendable {
                 ?? c.decodeIfPresent(String.self, forKey: .camelBundleId)
             self = .fixedApp(appName: name, bundleIdentifier: bundle)
         case "multiple_apps", "multipleApps":
-            let apps = try c.decodeIfPresent([DockIconAppTarget].self, forKey: .apps) ?? []
+            var apps = try c.decodeIfPresent([DockIconAppTarget].self, forKey: .apps) ?? []
+            if apps.isEmpty {
+                let rawBundleIds = try c.decodeIfPresent([String].self, forKey: .bundleIds)
+                    ?? c.decodeIfPresent([String].self, forKey: .camelBundleIds)
+                    ?? []
+                apps = rawBundleIds
+                    .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                    .filter { !$0.isEmpty }
+                    .map { DockIconAppTarget(appName: Self.inferredAppName(fromBundleIdentifier: $0), bundleIdentifier: $0) }
+            }
             self = .multipleApps(apps: apps)
         default:
             let suggestedName = try c.decodeIfPresent(String.self, forKey: .suggestedAppName)
@@ -154,6 +165,20 @@ public enum DockIconBindingTarget: Codable, Equatable, Hashable, Sendable {
             try c.encodeIfPresent(suggestedBundleIdentifier, forKey: .suggestedBundleId)
         }
     }
+
+    private static func inferredAppName(fromBundleIdentifier bundleId: String) -> String {
+        let genericSegments: Set<String> = ["client", "app", "desktop", "nightly", "mac", "macos", "electron"]
+        let segments = bundleId
+            .split(separator: ".")
+            .map(String.init)
+            .filter { !$0.isEmpty }
+        guard let fallback = segments.last else { return bundleId }
+        let candidate = segments.reversed().first { !genericSegments.contains($0.lowercased()) } ?? fallback
+        if candidate == candidate.lowercased() {
+            return candidate.prefix(1).uppercased() + candidate.dropFirst()
+        }
+        return candidate
+    }
 }
 
 /// Wire & native specification for associating a Dock Widget with a Dock app icon (`IBindToDockIcon`).
@@ -169,8 +194,10 @@ public struct DockIconBindingSpec: Codable, Equatable, Hashable, Sendable {
         case target
         case placementCapability = "placement_capability"
         case camelPlacementCapability = "placementCapability"
+        case legacyPlacement = "placement"
         case supportsDynamicTint = "supports_dynamic_tint"
         case camelSupportsDynamicTint = "supportsDynamicTint"
+        case legacyDynamicTint = "dynamic_tint"
         case allowsMultipleAppBindings = "allows_multiple_app_bindings"
         case camelAllowsMultipleAppBindings = "allowsMultipleAppBindings"
     }
@@ -237,9 +264,11 @@ public struct DockIconBindingSpec: Codable, Equatable, Hashable, Sendable {
         self.target = try c.decode(DockIconBindingTarget.self, forKey: .target)
         self.placementCapability = try c.decodeIfPresent(DockWidgetPlacementCapability.self, forKey: .placementCapability)
             ?? c.decodeIfPresent(DockWidgetPlacementCapability.self, forKey: .camelPlacementCapability)
+            ?? c.decodeIfPresent(DockWidgetPlacementCapability.self, forKey: .legacyPlacement)
             ?? .both
         self.supportsDynamicTint = try c.decodeIfPresent(Bool.self, forKey: .supportsDynamicTint)
             ?? c.decodeIfPresent(Bool.self, forKey: .camelSupportsDynamicTint)
+            ?? c.decodeIfPresent(Bool.self, forKey: .legacyDynamicTint)
             ?? true
         self.allowsMultipleAppBindings = try c.decodeIfPresent(Bool.self, forKey: .allowsMultipleAppBindings)
             ?? c.decodeIfPresent(Bool.self, forKey: .camelAllowsMultipleAppBindings)

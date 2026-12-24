@@ -13,6 +13,7 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
     public let allowsVerticalExpansion: Bool
     public let dockIconBinding: DockIconBindingSpec?
     public let isLoading: Bool
+    public let edgeToEdgeAtRest: Bool
 
     enum CodingKeys: String, CodingKey {
         case id
@@ -33,8 +34,12 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         case camelAllowsVerticalExpansion = "allowsVerticalExpansion"
         case dockIconBinding = "dock_icon_binding"
         case camelDockIconBinding = "dockIconBinding"
+        case allowsMultipleAppBindings = "allows_multiple_app_bindings"
+        case camelAllowsMultipleAppBindings = "allowsMultipleAppBindings"
         case isLoading = "is_loading"
         case camelIsLoading = "isLoading"
+        case edgeToEdgeAtRest = "edge_to_edge_at_rest"
+        case camelEdgeToEdgeAtRest = "edgeToEdgeAtRest"
     }
 
     public init(
@@ -48,7 +53,8 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         verticalExpanded: ExtensionSDUINode? = nil,
         allowsVerticalExpansion: Bool? = nil,
         dockIconBinding: DockIconBindingSpec? = nil,
-        isLoading: Bool = false
+        isLoading: Bool = false,
+        edgeToEdgeAtRest: Bool = false
     ) {
         self.id = id
         self.title = title
@@ -61,6 +67,7 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         self.allowsVerticalExpansion = allowsVerticalExpansion ?? (verticalExpanded != nil)
         self.dockIconBinding = dockIconBinding
         self.isLoading = isLoading
+        self.edgeToEdgeAtRest = edgeToEdgeAtRest
     }
 
     public init(from decoder: Decoder) throws {
@@ -86,10 +93,26 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         self.allowsVerticalExpansion = try c.decodeIfPresent(Bool.self, forKey: .allowsVerticalExpansion)
             ?? c.decodeIfPresent(Bool.self, forKey: .camelAllowsVerticalExpansion)
             ?? (decodedVertical != nil)
-        self.dockIconBinding = try c.decodeIfPresent(DockIconBindingSpec.self, forKey: .dockIconBinding)
+        let decodedBinding = try c.decodeIfPresent(DockIconBindingSpec.self, forKey: .dockIconBinding)
             ?? c.decodeIfPresent(DockIconBindingSpec.self, forKey: .camelDockIconBinding)
+        let topLevelAllowsMultiple = try c.decodeIfPresent(Bool.self, forKey: .allowsMultipleAppBindings)
+            ?? c.decodeIfPresent(Bool.self, forKey: .camelAllowsMultipleAppBindings)
+            ?? false
+        if let binding = decodedBinding, topLevelAllowsMultiple, !binding.allowsMultipleAppBindings {
+            self.dockIconBinding = DockIconBindingSpec(
+                target: binding.target,
+                placementCapability: binding.placementCapability,
+                supportsDynamicTint: binding.supportsDynamicTint,
+                allowsMultipleAppBindings: true
+            )
+        } else {
+            self.dockIconBinding = decodedBinding
+        }
         self.isLoading = try c.decodeIfPresent(Bool.self, forKey: .isLoading)
             ?? c.decodeIfPresent(Bool.self, forKey: .camelIsLoading)
+            ?? false
+        self.edgeToEdgeAtRest = try c.decodeIfPresent(Bool.self, forKey: .edgeToEdgeAtRest)
+            ?? c.decodeIfPresent(Bool.self, forKey: .camelEdgeToEdgeAtRest)
             ?? false
     }
 
@@ -107,6 +130,9 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         try c.encodeIfPresent(dockIconBinding, forKey: .dockIconBinding)
         if isLoading {
             try c.encode(isLoading, forKey: .isLoading)
+        }
+        if edgeToEdgeAtRest {
+            try c.encode(edgeToEdgeAtRest, forKey: .edgeToEdgeAtRest)
         }
     }
 }
