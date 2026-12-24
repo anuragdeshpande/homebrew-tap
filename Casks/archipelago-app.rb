@@ -1,6 +1,6 @@
 cask "archipelago-app" do
-  version "0.37.0,759"
-  sha256 "751ed1f8190c6a09f9b700bad8ff89ddd82847520116622ebb58dab4f3294b51"
+  version "0.37.0,763"
+  sha256 "b9205659e6a830fed91bc656746fd9f7b5eccd4a893ae51fc7ddce7f8c3d6775"
 
   url "https://github.com/anuragdeshpande/homebrew-tap/releases/download/v#{version.csv.first}-build.#{version.csv.second}/Archipelago.dmg"
   name "Archipelago"
@@ -17,10 +17,6 @@ cask "archipelago-app" do
 
   app "Archipelago.app"
   binary "#{appdir}/Archipelago.app/Contents/MacOS/tools/archipelago"
-
-  postflight_steps do
-    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Archipelago.app"]
-  end
 
   uninstall quit: "com.archipelago.app"
 
