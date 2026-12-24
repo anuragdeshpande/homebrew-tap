@@ -78,6 +78,7 @@ public struct LocalAIProviderConfig: Codable, Equatable, Identifiable, Sendable 
     public var defaultModel: String?
     public var discoveredModels: [String]
     public var isReachable: Bool
+    public var lastError: String?
 
     public init(
         id: String = UUID().uuidString,
@@ -88,7 +89,8 @@ public struct LocalAIProviderConfig: Codable, Equatable, Identifiable, Sendable 
         isEnabled: Bool = true,
         defaultModel: String? = nil,
         discoveredModels: [String] = [],
-        isReachable: Bool = false
+        isReachable: Bool = false,
+        lastError: String? = nil
     ) {
         let resolvedURL = baseURL ?? kind.defaultBaseURL
         self.id = id
@@ -100,10 +102,11 @@ public struct LocalAIProviderConfig: Codable, Equatable, Identifiable, Sendable 
         self.defaultModel = defaultModel
         self.discoveredModels = discoveredModels
         self.isReachable = isReachable
+        self.lastError = lastError
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, name, kind, baseURL, customBaseURLEnabled, isEnabled, defaultModel, discoveredModels, isReachable
+        case id, name, kind, baseURL, customBaseURLEnabled, isEnabled, defaultModel, discoveredModels, isReachable, lastError
     }
 
     public init(from decoder: Decoder) throws {
@@ -120,6 +123,7 @@ public struct LocalAIProviderConfig: Codable, Equatable, Identifiable, Sendable 
         self.defaultModel = try c.decodeIfPresent(String.self, forKey: .defaultModel)
         self.discoveredModels = try c.decodeIfPresent([String].self, forKey: .discoveredModels) ?? []
         self.isReachable = try c.decodeIfPresent(Bool.self, forKey: .isReachable) ?? false
+        self.lastError = try c.decodeIfPresent(String.self, forKey: .lastError)
     }
 }
 
@@ -127,17 +131,33 @@ public struct LocalAIProviderConfig: Codable, Equatable, Identifiable, Sendable 
 public enum CloudAIProviderKind: String, CaseIterable, Codable, Identifiable, Sendable {
     case openai
     case claude
-    case gemini
+    case antigravity
     case openrouter
     case githubCopilot = "github_copilot"
 
     public var id: String { rawValue }
 
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let raw = try container.decode(String.self)
+        if raw == "gemini" {
+            self = .antigravity
+            return
+        }
+        guard let decoded = CloudAIProviderKind(rawValue: raw) else {
+            throw DecodingError.dataCorruptedError(
+                in: container,
+                debugDescription: "Unknown CloudAIProviderKind '\(raw)'"
+            )
+        }
+        self = decoded
+    }
+
     public var title: String {
         switch self {
         case .openai: return "OpenAI"
         case .claude: return "Claude"
-        case .gemini: return "Gemini"
+        case .antigravity: return "Antigravity"
         case .openrouter: return "OpenRouter"
         case .githubCopilot: return "GitHub Copilot"
         }
@@ -147,7 +167,7 @@ public enum CloudAIProviderKind: String, CaseIterable, Codable, Identifiable, Se
         switch self {
         case .openai: return "codex login"
         case .claude: return "claude login"
-        case .gemini: return "gemini auth login"
+        case .antigravity: return "agy login"
         case .openrouter: return "openrouter login"
         case .githubCopilot: return "gh auth login"
         }
@@ -157,7 +177,7 @@ public enum CloudAIProviderKind: String, CaseIterable, Codable, Identifiable, Se
         switch self {
         case .openai: return "https://api.openai.com/v1"
         case .claude: return "https://api.anthropic.com/v1"
-        case .gemini: return "https://generativelanguage.googleapis.com/v1beta"
+        case .antigravity: return "antigravity://cli"
         case .openrouter: return "https://openrouter.ai/api/v1"
         case .githubCopilot: return "copilot://acp"
         }
@@ -167,19 +187,9 @@ public enum CloudAIProviderKind: String, CaseIterable, Codable, Identifiable, Se
         switch self {
         case .openai: return "brain.head.profile"
         case .claude: return "text.bubble.fill"
-        case .gemini: return "sparkles"
+        case .antigravity: return "sparkles"
         case .openrouter: return "point.3.connected.trianglepath.dotted"
         case .githubCopilot: return "chevron.left.forwardslash.chevron.right"
-        }
-    }
-
-    public var suggestedModels: [String] {
-        switch self {
-        case .openai: return ["gpt-5.4", "gpt-5.4-mini", "gpt-4.1", "whisper-1"]
-        case .claude: return ["claude-opus-4-6", "claude-sonnet-4-6", "claude-haiku-4-5"]
-        case .gemini: return ["gemini-2.5-pro", "gemini-2.5-flash", "gemini-2.5-flash-lite"]
-        case .openrouter: return ["openai/gpt-5.4", "anthropic/claude-sonnet-4-6", "nvidia/parakeet-tdt-0.6b-v2"]
-        case .githubCopilot: return ["auto", "claude-sonnet-5", "gpt-6-luna", "gemini-4-neon"]
         }
     }
 }
@@ -203,6 +213,7 @@ public struct CloudAIProviderConfig: Codable, Equatable, Identifiable, Sendable 
     public var customBaseURLEnabled: Bool
     public var defaultModel: String?
     public var availableModels: [String]
+    public var lastError: String?
 
     public init(
         provider: CloudAIProviderKind,
@@ -213,7 +224,8 @@ public struct CloudAIProviderConfig: Codable, Equatable, Identifiable, Sendable 
         baseURL: String? = nil,
         customBaseURLEnabled: Bool = false,
         defaultModel: String? = nil,
-        availableModels: [String]? = nil
+        availableModels: [String]? = nil,
+        lastError: String? = nil
     ) {
         self.provider = provider
         self.isAdded = isAdded ?? (isEnabled || authStatus == .authenticated)
@@ -225,10 +237,11 @@ public struct CloudAIProviderConfig: Codable, Equatable, Identifiable, Sendable 
         self.customBaseURLEnabled = customBaseURLEnabled || (resolvedURL != provider.defaultBaseURL)
         self.defaultModel = defaultModel
         self.availableModels = availableModels ?? []
+        self.lastError = lastError
     }
 
     private enum CodingKeys: String, CodingKey {
-        case provider, isAdded, isEnabled, authStatus, accountLabel, baseURL, customBaseURLEnabled, defaultModel, availableModels
+        case provider, isAdded, isEnabled, authStatus, accountLabel, baseURL, customBaseURLEnabled, defaultModel, availableModels, lastError
     }
 
     public init(from decoder: Decoder) throws {
@@ -236,7 +249,14 @@ public struct CloudAIProviderConfig: Codable, Equatable, Identifiable, Sendable 
         let provider = try c.decode(CloudAIProviderKind.self, forKey: .provider)
         let isEnabled = try c.decodeIfPresent(Bool.self, forKey: .isEnabled) ?? false
         let authStatus = try c.decodeIfPresent(CloudAIAuthStatus.self, forKey: .authStatus) ?? .notConfigured
-        let resolvedURL = try c.decodeIfPresent(String.self, forKey: .baseURL) ?? provider.defaultBaseURL
+        let rawURL = try c.decodeIfPresent(String.self, forKey: .baseURL)
+        let legacyGeminiURL = "https://generativelanguage.googleapis.com/v1beta"
+        let resolvedURL: String
+        if provider == .antigravity && rawURL == legacyGeminiURL {
+            resolvedURL = provider.defaultBaseURL
+        } else {
+            resolvedURL = rawURL ?? provider.defaultBaseURL
+        }
         self.provider = provider
         self.isAdded = try c.decodeIfPresent(Bool.self, forKey: .isAdded) ?? (isEnabled || authStatus == .authenticated)
         self.isEnabled = isEnabled
@@ -249,6 +269,7 @@ public struct CloudAIProviderConfig: Codable, Equatable, Identifiable, Sendable 
         self.availableModels = authStatus == .authenticated ? decodedModels : []
         let decodedDefault = try c.decodeIfPresent(String.self, forKey: .defaultModel)
         self.defaultModel = authStatus == .authenticated ? decodedDefault : nil
+        self.lastError = try c.decodeIfPresent(String.self, forKey: .lastError)
     }
 }
 
