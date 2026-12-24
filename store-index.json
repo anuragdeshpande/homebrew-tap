@@ -1485,21 +1485,21 @@
         "macOS 13+"
       ],
       "supportedSurfaces": [],
-      "version": "0.2.0",
-      "artifactFilename": "Meridian_0.2.0_aarch64.dmg",
+      "version": "0.3.0",
+      "artifactFilename": "Meridian_0.3.0_aarch64.dmg",
       "platformKey": "macos-universal",
       "dependencies": [],
       "catalogEntry": {
         "artifactID": "com.archipelago.meridian",
         "version": {
           "major": 0,
-          "minor": 2
+          "minor": 3
         },
         "channel": "stable",
-        "artifactSHA256": "97aa51aac4dfb16b78c3f83c27c8b82bf0ae574ae4b5b6a79f9ab47bef5b9bd4",
+        "artifactSHA256": "d9020cca7bc89b019d4e4da7c3b84367983d39b94dffbb50047ff721a0202a4d",
         "trust": {
           "artifactID": "com.archipelago.meridian",
-          "artifactSHA256": "97aa51aac4dfb16b78c3f83c27c8b82bf0ae574ae4b5b6a79f9ab47bef5b9bd4",
+          "artifactSHA256": "d9020cca7bc89b019d4e4da7c3b84367983d39b94dffbb50047ff721a0202a4d",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1533,8 +1533,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.2.0",
+          "version": "0.3.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Fixes startup 422 Network error when checking extension updates against GitHub repository URLs.",
+            "Fixes freeze and crash when saving an AI provider API key for Tab-to-AI.",
+            "Adds first-class Archipelago AI provider tapping into Archipelago's local OpenAI-compatible AI gateway."
+          ]
+        },
+        {
+          "version": "0.2.0",
+          "dateLabel": "Previous",
           "changes": [
             "Synced 82 upstream Asyar commits (ab6cf5b) including Tier 2 migrations for Notes, Clipboard History, Scripts, Snippets, Portals, Window Layouts, Usage Stats, URL Opener, Raycast Import, and Create Extension (SDK v4.24.0).",
             "Fixed macOS Clipboard History image pasting into Microsoft Teams via native main-thread PNG+TIFF NSPasteboard and NSURL file writers.",
@@ -1626,13 +1635,13 @@
           "Archipelago Store Direct Install"
         ]
       },
-      "sizeBytes": 27308968,
-      "artifactURL": "https://github.com/anuragdeshpande/meridian/releases/download/v0.2.0/Meridian_0.2.0_aarch64.dmg",
+      "sizeBytes": 27393761,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-meridian-v0.3.0/Meridian_0.3.0_aarch64.dmg",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/meridian/releases/download/v0.2.0/Meridian_0.2.0_aarch64.dmg",
-          "sizeBytes": 27308968,
-          "sha256": "97aa51aac4dfb16b78c3f83c27c8b82bf0ae574ae4b5b6a79f9ab47bef5b9bd4"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-meridian-v0.3.0/Meridian_0.3.0_aarch64.dmg",
+          "sizeBytes": 27393761,
+          "sha256": "d9020cca7bc89b019d4e4da7c3b84367983d39b94dffbb50047ff721a0202a4d"
         }
       },
       "bundledExtensions": [
@@ -1797,8 +1806,8 @@
       }
     }
   ],
-  "revision": 69,
+  "revision": 70,
   "schemaVersion": 1,
-  "signature": "I1aIa7glQdJcLGrmZW1TV1snoYXSk0hhhCkr9LZ229kc9k0lbwGJSqOdwTlFuNb9KiWBtYsBrOEElWZazI6OAw==",
+  "signature": "OMOEjjMRxF7NDU6UUgUvAU7c87dieTQEKafvYoVHJae6jOR3qqb27YRcQ2cniVF88nzIbpXuIHwd5LiZXK5PBA==",
   "signerKeyID": "op-key-1"
 }
