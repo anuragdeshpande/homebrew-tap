@@ -50,6 +50,7 @@ public enum ArchipelagoSurfaceThemeTarget: String, Codable, CaseIterable, Sendab
     case dockWidget = "dockWidget"
     case dockPreview = "dockPreview"
     case extensionSurface = "extensionSurface"
+    case menuBarOverflow = "menuBarOverflow"
 
     public var title: String {
         switch self {
@@ -60,6 +61,7 @@ public enum ArchipelagoSurfaceThemeTarget: String, Codable, CaseIterable, Sendab
         case .dockWidget: return "Dock Widget"
         case .dockPreview: return "Dock Preview"
         case .extensionSurface: return "Extension Surface"
+        case .menuBarOverflow: return "Menu Bar Overflow Popover"
         }
     }
 }

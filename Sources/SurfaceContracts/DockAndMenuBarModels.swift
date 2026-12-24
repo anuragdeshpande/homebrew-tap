@@ -276,6 +276,8 @@ public struct MenuBarContent: Codable, Equatable, Sendable {
     public var screenCornerRadius: Double
     public var isColorCalibrationEnabled: Bool
     public var teamsMaterial: String
+    public var protectionIndicator: ProtectionOverrideIndicatorConfig
+    public var iconManager: MenuBarIconManagerConfig
 
     public init(
         isAdaptiveEnabled: Bool = true,
@@ -289,7 +291,9 @@ public struct MenuBarContent: Codable, Equatable, Sendable {
         isScreenCornersRounded: Bool = false,
         screenCornerRadius: Double = 16.0,
         isColorCalibrationEnabled: Bool = true,
-        teamsMaterial: String = "underWindowBackground"
+        teamsMaterial: String = "underWindowBackground",
+        protectionIndicator: ProtectionOverrideIndicatorConfig = ProtectionOverrideIndicatorConfig(),
+        iconManager: MenuBarIconManagerConfig = MenuBarIconManagerConfig()
     ) {
         self.isAdaptiveEnabled = isAdaptiveEnabled
         self.isVerticalFlipEnabled = isVerticalFlipEnabled
@@ -303,6 +307,8 @@ public struct MenuBarContent: Codable, Equatable, Sendable {
         self.screenCornerRadius = max(6.0, min(32.0, screenCornerRadius))
         self.isColorCalibrationEnabled = isColorCalibrationEnabled
         self.teamsMaterial = teamsMaterial.isEmpty ? "underWindowBackground" : teamsMaterial
+        self.protectionIndicator = protectionIndicator
+        self.iconManager = iconManager
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -318,6 +324,8 @@ public struct MenuBarContent: Codable, Equatable, Sendable {
         case screenCornerRadius
         case isColorCalibrationEnabled
         case teamsMaterial
+        case protectionIndicator
+        case iconManager
     }
 
     public init(from decoder: Decoder) throws {
@@ -339,5 +347,7 @@ public struct MenuBarContent: Codable, Equatable, Sendable {
         self.screenCornerRadius = max(6.0, min(32.0, rawRadius))
         self.isColorCalibrationEnabled = try container.decodeIfPresent(Bool.self, forKey: .isColorCalibrationEnabled) ?? true
         self.teamsMaterial = try container.decodeIfPresent(String.self, forKey: .teamsMaterial) ?? "underWindowBackground"
+        self.protectionIndicator = try container.decodeIfPresent(ProtectionOverrideIndicatorConfig.self, forKey: .protectionIndicator) ?? ProtectionOverrideIndicatorConfig()
+        self.iconManager = try container.decodeIfPresent(MenuBarIconManagerConfig.self, forKey: .iconManager) ?? MenuBarIconManagerConfig()
     }
 }
