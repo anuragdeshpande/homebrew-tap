@@ -1,35 +1,35 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-25T01:50:41Z",
+  "generatedAt": "2026-12-25T05:52:10Z",
   "latest": {
-    "version": "0.39.5",
-    "build": "793",
-    "tag": "v0.39.5-build.793",
+    "version": "0.39.6",
+    "build": "795",
+    "tag": "v0.39.6-build.795",
     "channel": "stable",
-    "commit": "64b7c8807b6f0419e7f7068252f32e1bb1290978",
-    "shortCommit": "64b7c88",
-    "publishedAt": "2026-12-25T01:50:41Z",
+    "commit": "1841560bc777317b228f23d4b95ab1ea77442186",
+    "shortCommit": "1841560",
+    "publishedAt": "2026-12-25T05:52:10Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 9782509,
-    "sha256": "c8c3ee82bb71787627613063ec2a926540cc9f5e918b43e490cce72af51e7eea",
+    "contentLength": 9649121,
+    "sha256": "be26c2a0266b77a613f7e1c5e941d2f03dec58dbbf5ad080681c8201954b5e75",
     "categories": [
       {
         "key": "fix",
         "title": "Bug Fixes",
         "entries": [
           {
-            "sha": "76f4fe24feeb354eaced4aeaed737dfb569fd7db",
-            "short_sha": "76f4fe2",
+            "sha": "c5b0a3f1c73a1f68909c9af18fb911bb364f5667",
+            "short_sha": "c5b0a3f",
             "category": "fix",
             "commit_type": "fix",
-            "scope": "store,icons",
-            "subject": "cap Store grid at 4 columns, group Browse cards, remove icon borders, add distinct colors & monochrome Meridian/Cove (#365)",
-            "raw_subject": "fix(store,icons): cap Store grid at 4 columns, group Browse cards, remove icon borders, add distinct colors & monochrome Meridian/Cove (#365)",
+            "scope": "store,surfaces",
+            "subject": "fix slow chunked downloads, batch progress race, and oversized notifications (#366)",
+            "raw_subject": "fix(store,surfaces): fix slow chunked downloads, batch progress race, and oversized notifications (#366)",
             "breaking": false,
-            "date": "2026-12-24T18:45:12-07:00",
-            "description": "Improves the Extension Storefront layout and icon clarity across macOS and Windows. Responsive grids are now capped at 4 columns even on full-screen and ultrawide displays, and Browse & Filter entries render inside distinct rounded cards spaced on a strict 4px scale (16px columns, 24px rows) so cards never visually blend across rows.\nRemoves unexpected borders around Store icons, assigns unique recognizable per-extension icon colors (replacing repeated blue gradients) with a deterministic fallback palette, and standardizes Meridian and Cove to pure monochrome icons across the Store, Settings sidebar, and menu bar entries. Updates Meridian's seed to v0.3.2.",
+            "date": "2026-12-24T22:46:49-07:00",
+            "description": "",
             "preview_surface": null,
             "bento_recipe": null,
             "bento_title": null
@@ -41,15 +41,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "64b7c8807b6f0419e7f7068252f32e1bb1290978",
-            "short_sha": "64b7c88",
+            "sha": "1841560bc777317b228f23d4b95ab1ea77442186",
+            "short_sha": "1841560",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.39.5",
-            "raw_subject": "chore(release): bump version to 0.39.5",
+            "subject": "bump version to 0.39.6",
+            "raw_subject": "chore(release): bump version to 0.39.6",
             "breaking": false,
-            "date": "2026-12-24T18:45:13-07:00",
+            "date": "2026-12-24T22:46:50-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -60,31 +60,31 @@
     ],
     "commits": [
       {
-        "sha": "64b7c8807b6f0419e7f7068252f32e1bb1290978",
-        "short_sha": "64b7c88",
+        "sha": "1841560bc777317b228f23d4b95ab1ea77442186",
+        "short_sha": "1841560",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.39.5",
-        "raw_subject": "chore(release): bump version to 0.39.5",
+        "subject": "bump version to 0.39.6",
+        "raw_subject": "chore(release): bump version to 0.39.6",
         "breaking": false,
-        "date": "2026-12-24T18:45:13-07:00",
+        "date": "2026-12-24T22:46:50-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "76f4fe24feeb354eaced4aeaed737dfb569fd7db",
-        "short_sha": "76f4fe2",
+        "sha": "c5b0a3f1c73a1f68909c9af18fb911bb364f5667",
+        "short_sha": "c5b0a3f",
         "category": "fix",
         "commit_type": "fix",
-        "scope": "store,icons",
-        "subject": "cap Store grid at 4 columns, group Browse cards, remove icon borders, add distinct colors & monochrome Meridian/Cove (#365)",
-        "raw_subject": "fix(store,icons): cap Store grid at 4 columns, group Browse cards, remove icon borders, add distinct colors & monochrome Meridian/Cove (#365)",
+        "scope": "store,surfaces",
+        "subject": "fix slow chunked downloads, batch progress race, and oversized notifications (#366)",
+        "raw_subject": "fix(store,surfaces): fix slow chunked downloads, batch progress race, and oversized notifications (#366)",
         "breaking": false,
-        "date": "2026-12-24T18:45:12-07:00",
-        "description": "Improves the Extension Storefront layout and icon clarity across macOS and Windows. Responsive grids are now capped at 4 columns even on full-screen and ultrawide displays, and Browse & Filter entries render inside distinct rounded cards spaced on a strict 4px scale (16px columns, 24px rows) so cards never visually blend across rows.\nRemoves unexpected borders around Store icons, assigns unique recognizable per-extension icon colors (replacing repeated blue gradients) with a deterministic fallback palette, and standardizes Meridian and Cove to pure monochrome icons across the Store, Settings sidebar, and menu bar entries. Updates Meridian's seed to v0.3.2.",
+        "date": "2026-12-24T22:46:49-07:00",
+        "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
@@ -92,6 +92,95 @@
     ]
   },
   "releases": [
+    {
+      "version": "0.39.6",
+      "build": "795",
+      "tag": "v0.39.6-build.795",
+      "channel": "stable",
+      "commit": "1841560bc777317b228f23d4b95ab1ea77442186",
+      "shortCommit": "1841560",
+      "publishedAt": "2026-12-25T05:52:10Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 9649121,
+      "sha256": "be26c2a0266b77a613f7e1c5e941d2f03dec58dbbf5ad080681c8201954b5e75",
+      "categories": [
+        {
+          "key": "fix",
+          "title": "Bug Fixes",
+          "entries": [
+            {
+              "sha": "c5b0a3f1c73a1f68909c9af18fb911bb364f5667",
+              "short_sha": "c5b0a3f",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "store,surfaces",
+              "subject": "fix slow chunked downloads, batch progress race, and oversized notifications (#366)",
+              "raw_subject": "fix(store,surfaces): fix slow chunked downloads, batch progress race, and oversized notifications (#366)",
+              "breaking": false,
+              "date": "2026-12-24T22:46:49-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "1841560bc777317b228f23d4b95ab1ea77442186",
+              "short_sha": "1841560",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.39.6",
+              "raw_subject": "chore(release): bump version to 0.39.6",
+              "breaking": false,
+              "date": "2026-12-24T22:46:50-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "1841560bc777317b228f23d4b95ab1ea77442186",
+          "short_sha": "1841560",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.39.6",
+          "raw_subject": "chore(release): bump version to 0.39.6",
+          "breaking": false,
+          "date": "2026-12-24T22:46:50-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "c5b0a3f1c73a1f68909c9af18fb911bb364f5667",
+          "short_sha": "c5b0a3f",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "store,surfaces",
+          "subject": "fix slow chunked downloads, batch progress race, and oversized notifications (#366)",
+          "raw_subject": "fix(store,surfaces): fix slow chunked downloads, batch progress race, and oversized notifications (#366)",
+          "breaking": false,
+          "date": "2026-12-24T22:46:49-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.39.5",
       "build": "793",
@@ -5614,59 +5703,6 @@
           "date": "2026-12-11T20:45:12-07:00",
           "description": "Adds structured status icon and badge rendering (`badge_icon`, `badge_tone`, and compact checkmark/status tokens) to `NavigationLink` rows across macOS, Rust SDK, and Windows 11, extends host secure-field context with macOS `LAContext` + `IOKit` detection for built-in MacBook Pro and Magic Keyboard Touch ID sensors, documents the flat-minimal-icons rule in `AGENTS.md` and `bestpractices.md`, and updates the curated Immurok Store seed to v0.4.0.",
           "preview_surface": "notification",
-          "bento_recipe": null,
-          "bento_title": null
-        }
-      ]
-    },
-    {
-      "version": "0.30.1",
-      "build": "635",
-      "tag": "v0.30.1-build.635",
-      "channel": "stable",
-      "commit": "e66d29446746c8c2976d8473d33b03c3c6e174b0",
-      "shortCommit": "e66d294",
-      "publishedAt": "2026-12-12T03:31:47Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 21338851,
-      "sha256": "1377a385d7bdc590dbc33e0d4ea0b941066cdbf9640f210e4197a63172b3ac08",
-      "categories": [
-        {
-          "key": "fix",
-          "title": "Bug Fixes",
-          "entries": [
-            {
-              "sha": "e66d29446746c8c2976d8473d33b03c3c6e174b0",
-              "short_sha": "e66d294",
-              "category": "fix",
-              "commit_type": "fix",
-              "scope": "selection",
-              "subject": "suppress right-click triggers, round edge highlights, and support custom action groups (v0.30.1)",
-              "raw_subject": "fix(selection): suppress right-click triggers, round edge highlights, and support custom action groups (v0.30.1)",
-              "breaking": false,
-              "date": "2026-12-11T20:22:11-07:00",
-              "description": "Suppress Text Selection HUD triggers on right-clicks, Control-clicks, and post-context-menu dismissals so right-clicking links no longer opens the toolbar. Fill outer edge button highlights flush to the pill's rounded corners and support extension-configured action order and grouped targets over the Selection Surface bridge alongside Quill v1.11.0 catalog seeds.",
-              "preview_surface": "selectionHUD",
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "e66d29446746c8c2976d8473d33b03c3c6e174b0",
-          "short_sha": "e66d294",
-          "category": "fix",
-          "commit_type": "fix",
-          "scope": "selection",
-          "subject": "suppress right-click triggers, round edge highlights, and support custom action groups (v0.30.1)",
-          "raw_subject": "fix(selection): suppress right-click triggers, round edge highlights, and support custom action groups (v0.30.1)",
-          "breaking": false,
-          "date": "2026-12-11T20:22:11-07:00",
-          "description": "Suppress Text Selection HUD triggers on right-clicks, Control-clicks, and post-context-menu dismissals so right-clicking links no longer opens the toolbar. Fill outer edge button highlights flush to the pill's rounded corners and support extension-configured action order and grouped targets over the Selection Surface bridge alongside Quill v1.11.0 catalog seeds.",
-          "preview_surface": "selectionHUD",
           "bento_recipe": null,
           "bento_title": null
         }
