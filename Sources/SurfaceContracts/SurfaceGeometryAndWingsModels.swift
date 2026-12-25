@@ -64,25 +64,77 @@ public enum SurfaceTransferPhase: String, Codable, Equatable, Sendable {
     case downloadCompleted
 }
 
+/// Completion state for an individual segment in a multi-item transfer progress bar.
+public enum SurfaceTransferSegmentStatus: String, Codable, Equatable, Sendable {
+    case pending
+    case active
+    case completed
+    case failed
+}
+
+/// Platform-neutral descriptor for one item inside a combined segmented transfer progress bar.
+public struct SurfaceTransferSegment: Codable, Equatable, Identifiable, Sendable {
+    public let id: String
+    public let label: String
+    public let iconName: String?
+    public let progress: Double
+    public let status: SurfaceTransferSegmentStatus
+
+    public init(
+        id: String,
+        label: String,
+        iconName: String? = nil,
+        progress: Double = 0.0,
+        status: SurfaceTransferSegmentStatus = .pending
+    ) {
+        self.id = id
+        self.label = label
+        self.iconName = iconName
+        self.progress = min(1.0, max(0.0, progress))
+        self.status = status
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id
+        case label
+        case iconName
+        case progress
+        case status
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.decode(String.self, forKey: .id)
+        self.label = try container.decode(String.self, forKey: .label)
+        self.iconName = try container.decodeIfPresent(String.self, forKey: .iconName)
+        let rawProgress = try container.decodeIfPresent(Double.self, forKey: .progress) ?? 0.0
+        self.progress = min(1.0, max(0.0, rawProgress))
+        self.status = try container.decode(SurfaceTransferSegmentStatus.self, forKey: .status)
+    }
+}
+
 public struct SurfaceTransferState: Codable, Equatable, Sendable {
     public let phase: SurfaceTransferPhase
     public let progress: Double?
     public let hoverText: String
     public let actionId: String?
     public let downloads: [DownloadProgressSnapshot]?
+    public let segments: [SurfaceTransferSegment]?
 
     public init(
         phase: SurfaceTransferPhase,
         progress: Double? = nil,
         hoverText: String,
         actionId: String? = nil,
-        downloads: [DownloadProgressSnapshot]? = nil
+        downloads: [DownloadProgressSnapshot]? = nil,
+        segments: [SurfaceTransferSegment]? = nil
     ) {
         self.phase = phase
         self.progress = progress.map { min(1.0, max(0.0, $0)) }
         self.hoverText = hoverText
         self.actionId = actionId
         self.downloads = downloads
+        self.segments = segments
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -91,6 +143,7 @@ public struct SurfaceTransferState: Codable, Equatable, Sendable {
         case hoverText
         case actionId
         case downloads
+        case segments
     }
 
     public init(from decoder: Decoder) throws {
@@ -101,6 +154,7 @@ public struct SurfaceTransferState: Codable, Equatable, Sendable {
         self.hoverText = try container.decode(String.self, forKey: .hoverText)
         self.actionId = try container.decodeIfPresent(String.self, forKey: .actionId)
         self.downloads = try container.decodeIfPresent([DownloadProgressSnapshot].self, forKey: .downloads)
+        self.segments = try container.decodeIfPresent([SurfaceTransferSegment].self, forKey: .segments)
     }
 }
 
