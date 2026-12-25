@@ -1969,10 +1969,132 @@
           "revoked": false
         }
       }
+    },
+    {
+      "id": "com.archipelago.system-monitor",
+      "name": "System Monitor",
+      "subtitle": "Live CPU, Memory, GPU, System & Network telemetry for MacroPad, Dock Widgets & Meridian",
+      "description": "Lightweight Rust companion extension for System Monitor. Streams CPU, Memory, GPU, System, and Network metrics with raw NeoHtop process & subprocess trees into Archipelago Dock Widgets, MacroPad live tiles, and Meridian commands/widgets\u2014with zero idle polling when unsubscribed.",
+      "developer": "Archipelago",
+      "category": "System",
+      "licenseSPDX": "Proprietary",
+      "pricingTier": "free",
+      "platforms": [
+        "macOS 13+",
+        "Windows 11+"
+      ],
+      "supportedSurfaces": [
+        "Dock Widget",
+        "MacroPad",
+        "Settings"
+      ],
+      "dependencies": [],
+      "usageFacts": {
+        "cpu": "Insignificant",
+        "ram": "Low",
+        "gpu": "Insignificant",
+        "externalDownloads": []
+      },
+      "privacyAndAttributions": {
+        "hostCapabilities": [
+          {
+            "id": "smc1",
+            "iconName": "cpu",
+            "title": "System Telemetry",
+            "detail": "Demand-driven CPU, Memory, GPU, System & Network sampling"
+          },
+          {
+            "id": "smc2",
+            "iconName": "dock.rectangle",
+            "title": "Dock Widget & MacroPad",
+            "detail": "5 metric targets with raw NeoHtop process trees"
+          },
+          {
+            "id": "smc3",
+            "iconName": "link",
+            "title": "Deep Links",
+            "detail": "Opens System Monitor tabs via archipelago-sysmon://"
+          }
+        ],
+        "attributions": [
+          {
+            "id": "smca1",
+            "iconName": "doc.text",
+            "title": "NeoHtop",
+            "detail": "MIT License \u2022 https://github.com/Abdenasser/neohtop"
+          },
+          {
+            "id": "smca2",
+            "iconName": "shippingbox",
+            "title": "sysinfo & if-addrs",
+            "detail": "MIT / Apache-2.0 cross-platform telemetry crates"
+          }
+        ],
+        "basedOn": {
+          "name": "NeoHtop",
+          "repositoryURL": "https://github.com/Abdenasser/neohtop",
+          "author": "Abdenasser",
+          "license": "MIT",
+          "notes": "System Monitor and its companion extension build on NeoHtop's cross-platform Rust monitoring design."
+        }
+      },
+      "versionHistory": [
+        {
+          "version": "0.1.0",
+          "dateLabel": "Latest",
+          "changes": [
+            "System Monitor v0.1.0 release."
+          ]
+        }
+      ],
+      "previewScenes": [
+        {
+          "id": "smp1",
+          "title": "CPU & Process Tree",
+          "subtitle": "5 metric targets & raw NeoHtop subprocesses",
+          "leadingIcon": "cpu",
+          "leadingText": "System Monitor",
+          "trailingIcon": "",
+          "trailingText": "Live",
+          "hoverDetailValue": "CPU \u2022 Memory \u2022 GPU \u2022 System \u2022 Network",
+          "surfaceKind": "dockWidget",
+          "widgetKey": "system-monitor",
+          "isVideo": false
+        }
+      ],
+      "version": "0.1.0",
+      "artifactFilename": "system-monitor-0.1.0.tar.gz",
+      "sizeBytes": 1303259,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-system-monitor-v0.1.0/system-monitor-0.1.0.tar.gz",
+      "platformArtifacts": {
+        "macos-universal": {
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-system-monitor-v0.1.0/system-monitor-0.1.0.tar.gz",
+          "sizeBytes": 1303259,
+          "sha256": "bbc142ab092e276bd8dce4c93e8a9b86c17688f174fddb8999c65a3b12b7fb24"
+        }
+      },
+      "catalogEntry": {
+        "artifactID": "com.archipelago.system-monitor",
+        "version": {
+          "major": 0,
+          "minor": 1
+        },
+        "channel": "stable",
+        "artifactSHA256": "bbc142ab092e276bd8dce4c93e8a9b86c17688f174fddb8999c65a3b12b7fb24",
+        "trust": {
+          "artifactID": "com.archipelago.system-monitor",
+          "artifactSHA256": "bbc142ab092e276bd8dce4c93e8a9b86c17688f174fddb8999c65a3b12b7fb24",
+          "publisherID": "pub.archipelago",
+          "operatorKeyID": "op-key-1",
+          "trustAnchorID": "archipelago-operator-root",
+          "tier": "approved",
+          "revoked": false
+        }
+      }
     }
   ],
-  "revision": 81,
+  "revision": 82,
   "schemaVersion": 1,
-  "signature": "j9J3gKuoCZySQafRqqoV/sk8Bzrob417FlFNbIbVnM+5bTOniDysM1hlTHHjUkteyDffxKORibIeUZIC6TIxAQ==",
+  "signature": "SZHDroaK4oPcjaaVGrDWrBGt9Q2CvHHd3i7gJeMPChMuLPJAYQpmPrsY+uIo0e45v+bQNBq30Vwu5eqqrCqpCg==",
   "signerKeyID": "op-key-1"
 }
