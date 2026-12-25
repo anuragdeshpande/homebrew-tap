@@ -404,6 +404,15 @@ private extension ExtensionSDUINode {
             try c.encode(payload, forKey: .payload)
         case .visualizerGlobalWarning:
             try c.encode("visualizer_global_warning", forKey: .type)
+        case .miniIconGrid(_, let payload):
+            try c.encode("mini_icon_grid", forKey: .type)
+            try c.encode(payload, forKey: .payload)
+        case .folderGrid(_, let payload):
+            try c.encode("folder_grid", forKey: .type)
+            try c.encode(payload, forKey: .payload)
+        case .metricSparkline(_, let payload):
+            try c.encode("metric_sparkline", forKey: .type)
+            try c.encode(payload, forKey: .payload)
         default:
             break
         }

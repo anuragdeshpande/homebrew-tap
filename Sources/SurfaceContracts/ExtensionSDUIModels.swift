@@ -281,6 +281,9 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
     case surfaceAppearance(id: String, surfaceKey: String, surfaceTitle: String, headerTitle: String?)
     case credentialPicker(id: String, payload: ExtensionSDUICredentialPickerPayload)
     case visualizerGlobalWarning(id: String)
+    case miniIconGrid(id: String, payload: ExtensionSDUIMiniIconGridPayload)
+    case folderGrid(id: String, payload: ExtensionSDUIFolderGridPayload)
+    case metricSparkline(id: String, payload: ExtensionSDUIMetricSparklinePayload)
     case iconPicker(
         id: String,
         label: String,
@@ -348,6 +351,9 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         case .surfaceAppearance(let id, _, _, _): return id
         case .credentialPicker(let id, _): return id
         case .visualizerGlobalWarning(let id): return id
+        case .miniIconGrid(let id, _): return id
+        case .folderGrid(let id, _): return id
+        case .metricSparkline(let id, _): return id
         case .iconPicker(let id, _, _, _, _, _, _): return id
         }
     }

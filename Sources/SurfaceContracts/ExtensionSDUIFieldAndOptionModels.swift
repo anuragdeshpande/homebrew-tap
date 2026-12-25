@@ -54,19 +54,22 @@ public struct ExtensionSDUIImageSource: Codable, Equatable, Sendable {
     public let name: String?
     public let url: String?
     public let dataUrl: String?
+    public let path: String?
 
     enum CodingKeys: String, CodingKey {
         case kind
         case name
         case url
         case dataUrl = "data_url"
+        case path
     }
 
-    public init(kind: String, name: String? = nil, url: String? = nil, dataUrl: String? = nil) {
+    public init(kind: String, name: String? = nil, url: String? = nil, dataUrl: String? = nil, path: String? = nil) {
         self.kind = kind
         self.name = name
         self.url = url
         self.dataUrl = dataUrl
+        self.path = path
     }
 }
 

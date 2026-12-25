@@ -58,6 +58,9 @@ public extension ExtensionSDUINode {
         case .surfaceAppearance: return "surface_appearance"
         case .credentialPicker: return "credential_picker"
         case .visualizerGlobalWarning: return "visualizer_global_warning"
+        case .miniIconGrid: return "mini_icon_grid"
+        case .folderGrid: return "folder_grid"
+        case .metricSparkline: return "metric_sparkline"
         case .iconPicker: return "icon_picker"
         }
     }

@@ -1,6 +1,28 @@
 import Foundation
 
-/// Generic 3-state Dock Widget specification emitted by out-of-process extensions via `set_dock_widget`.
+/// Defines how a Dock Widget responds when the pointer hovers over its collapsed tile.
+public enum DockWidgetHoverBehavior: String, Codable, Equatable, Sendable {
+    /// Expands horizontally into the preview pill (default for all legacy widgets).
+    case preview
+    /// Stays square at rest with a subtle hover scale and floating pill label.
+    case tooltipOnly = "tooltip_only"
+    /// Automatically expands vertically after a short hover dwell.
+    case expandOnHover = "expand_on_hover"
+
+    public init(from decoder: Decoder) throws {
+        let raw = (try? decoder.singleValueContainer().decode(String.self))?.lowercased() ?? "preview"
+        switch raw {
+        case "tooltip_only", "tooltiponly", "tooltip":
+            self = .tooltipOnly
+        case "expand_on_hover", "expandonhover", "expand":
+            self = .expandOnHover
+        default:
+            self = .preview
+        }
+    }
+}
+
+/// Generic 3-state Dock Widget specification emitted by out-of-process extensions via `set_dock_widget` / `set_dock_widgets`.
 public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendable {
     public let id: String
     public let title: String
@@ -14,6 +36,11 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
     public let dockIconBinding: DockIconBindingSpec?
     public let isLoading: Bool
     public let edgeToEdgeAtRest: Bool
+    public let hoverBehavior: DockWidgetHoverBehavior
+    public let hoverLabel: String?
+    public let acceptsFileDrops: Bool
+    public let tintHex: String?
+    public let defaultEnabled: Bool
 
     enum CodingKeys: String, CodingKey {
         case id
@@ -40,6 +67,16 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         case camelIsLoading = "isLoading"
         case edgeToEdgeAtRest = "edge_to_edge_at_rest"
         case camelEdgeToEdgeAtRest = "edgeToEdgeAtRest"
+        case hoverBehavior = "hover_behavior"
+        case camelHoverBehavior = "hoverBehavior"
+        case hoverLabel = "hover_label"
+        case camelHoverLabel = "hoverLabel"
+        case acceptsFileDrops = "accepts_file_drops"
+        case camelAcceptsFileDrops = "acceptsFileDrops"
+        case tintHex = "tint_hex"
+        case camelTintHex = "tintHex"
+        case defaultEnabled = "default_enabled"
+        case camelDefaultEnabled = "defaultEnabled"
     }
 
     public init(
@@ -54,7 +91,12 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         allowsVerticalExpansion: Bool? = nil,
         dockIconBinding: DockIconBindingSpec? = nil,
         isLoading: Bool = false,
-        edgeToEdgeAtRest: Bool = false
+        edgeToEdgeAtRest: Bool = false,
+        hoverBehavior: DockWidgetHoverBehavior = .preview,
+        hoverLabel: String? = nil,
+        acceptsFileDrops: Bool = false,
+        tintHex: String? = nil,
+        defaultEnabled: Bool = false
     ) {
         self.id = id
         self.title = title
@@ -68,6 +110,11 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         self.dockIconBinding = dockIconBinding
         self.isLoading = isLoading
         self.edgeToEdgeAtRest = edgeToEdgeAtRest
+        self.hoverBehavior = hoverBehavior
+        self.hoverLabel = hoverLabel
+        self.acceptsFileDrops = acceptsFileDrops
+        self.tintHex = tintHex
+        self.defaultEnabled = defaultEnabled
     }
 
     public init(from decoder: Decoder) throws {
@@ -114,6 +161,19 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         self.edgeToEdgeAtRest = try c.decodeIfPresent(Bool.self, forKey: .edgeToEdgeAtRest)
             ?? c.decodeIfPresent(Bool.self, forKey: .camelEdgeToEdgeAtRest)
             ?? false
+        self.hoverBehavior = try c.decodeIfPresent(DockWidgetHoverBehavior.self, forKey: .hoverBehavior)
+            ?? c.decodeIfPresent(DockWidgetHoverBehavior.self, forKey: .camelHoverBehavior)
+            ?? .preview
+        self.hoverLabel = try c.decodeIfPresent(String.self, forKey: .hoverLabel)
+            ?? c.decodeIfPresent(String.self, forKey: .camelHoverLabel)
+        self.acceptsFileDrops = try c.decodeIfPresent(Bool.self, forKey: .acceptsFileDrops)
+            ?? c.decodeIfPresent(Bool.self, forKey: .camelAcceptsFileDrops)
+            ?? false
+        self.tintHex = try c.decodeIfPresent(String.self, forKey: .tintHex)
+            ?? c.decodeIfPresent(String.self, forKey: .camelTintHex)
+        self.defaultEnabled = try c.decodeIfPresent(Bool.self, forKey: .defaultEnabled)
+            ?? c.decodeIfPresent(Bool.self, forKey: .camelDefaultEnabled)
+            ?? false
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -133,6 +193,17 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         }
         if edgeToEdgeAtRest {
             try c.encode(edgeToEdgeAtRest, forKey: .edgeToEdgeAtRest)
+        }
+        if hoverBehavior != .preview {
+            try c.encode(hoverBehavior, forKey: .hoverBehavior)
+        }
+        try c.encodeIfPresent(hoverLabel, forKey: .hoverLabel)
+        if acceptsFileDrops {
+            try c.encode(acceptsFileDrops, forKey: .acceptsFileDrops)
+        }
+        try c.encodeIfPresent(tintHex, forKey: .tintHex)
+        if defaultEnabled {
+            try c.encode(defaultEnabled, forKey: .defaultEnabled)
         }
     }
 }

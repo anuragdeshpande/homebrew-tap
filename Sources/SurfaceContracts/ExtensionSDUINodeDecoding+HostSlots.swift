@@ -78,6 +78,18 @@ internal extension ExtensionSDUINode {
         case "visualizer_global_warning", "visualizerGlobalWarning":
             return .visualizerGlobalWarning(id: id)
 
+        case "mini_icon_grid", "miniIconGrid":
+            let payload = try c.decode(ExtensionSDUIMiniIconGridPayload.self, forKey: .payload)
+            return .miniIconGrid(id: id, payload: payload)
+
+        case "folder_grid", "folderGrid":
+            let payload = try c.decode(ExtensionSDUIFolderGridPayload.self, forKey: .payload)
+            return .folderGrid(id: id, payload: payload)
+
+        case "metric_sparkline", "metricSparkline":
+            let payload = try c.decode(ExtensionSDUIMetricSparklinePayload.self, forKey: .payload)
+            return .metricSparkline(id: id, payload: payload)
+
         default:
             return nil
         }
