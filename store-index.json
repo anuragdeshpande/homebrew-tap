@@ -1512,8 +1512,8 @@
         "macOS 13+"
       ],
       "supportedSurfaces": [],
-      "version": "0.3.1",
-      "artifactFilename": "Meridian_0.3.1_aarch64.dmg",
+      "version": "0.3.2",
+      "artifactFilename": "Meridian_0.3.2_aarch64.dmg",
       "platformKey": "macos-universal",
       "dependencies": [],
       "catalogEntry": {
@@ -1523,10 +1523,10 @@
           "minor": 3
         },
         "channel": "stable",
-        "artifactSHA256": "9365bcb71bba47a2b04bf89b1e4829a447a10d65ee7f35482a687b94d4d76625",
+        "artifactSHA256": "6cf1a7dda7746f8246d7f0bda1c6a3dcbc605f91d55bead565374eb816af6319",
         "trust": {
           "artifactID": "com.archipelago.meridian",
-          "artifactSHA256": "9365bcb71bba47a2b04bf89b1e4829a447a10d65ee7f35482a687b94d4d76625",
+          "artifactSHA256": "6cf1a7dda7746f8246d7f0bda1c6a3dcbc605f91d55bead565374eb816af6319",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1560,8 +1560,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.3.1",
+          "version": "0.3.2",
           "dateLabel": "Latest",
+          "changes": [
+            "Remove outer icon border and residual blue assets for pure monochrome app and menu bar branding."
+          ]
+        },
+        {
+          "version": "0.3.1",
+          "dateLabel": "Previous",
           "changes": [
             "Fixes widget \u2318K action icons rendering as overlapping text labels (#342).",
             "Hardens AI HTTP client timeouts & error diagnostics, normalizes Anthropic requests, registers Archipelago AI in Agents, and adds inline chat error banners (#343).",
@@ -1671,13 +1678,13 @@
           "Archipelago Store Direct Install"
         ]
       },
-      "sizeBytes": 27465667,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-meridian-v0.3.1/Meridian_0.3.1_aarch64.dmg",
+      "sizeBytes": 24045071,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-meridian-v0.3.2/Meridian_0.3.2_aarch64.dmg",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-meridian-v0.3.1/Meridian_0.3.1_aarch64.dmg",
-          "sizeBytes": 27465667,
-          "sha256": "9365bcb71bba47a2b04bf89b1e4829a447a10d65ee7f35482a687b94d4d76625"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-meridian-v0.3.2/Meridian_0.3.2_aarch64.dmg",
+          "sizeBytes": 24045071,
+          "sha256": "6cf1a7dda7746f8246d7f0bda1c6a3dcbc605f91d55bead565374eb816af6319"
         }
       },
       "bundledExtensions": [
@@ -1849,8 +1856,8 @@
       }
     }
   ],
-  "revision": 78,
+  "revision": 79,
   "schemaVersion": 1,
-  "signature": "BdFR1UXyEHDMivzF3nb5KIZ1YyGlJWNd5i3yhkLLgBpFe6zt+AmqSi/srj3x1nZRn9jlfwSY/Kz0jtSfRPeBBw==",
+  "signature": "S3KAXreMp6ZNaLr5XWT91n6iXrQXBjp1DGQ6fKqJU/3Z9R9PanwNtZrBjr7jKHVTp+THBA3rFA7rVfgMWuiKDQ==",
   "signerKeyID": "op-key-1"
 }
