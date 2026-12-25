@@ -1,4 +1,4 @@
-# Archipelago Swift SDK (`v0.39.4`)
+# Archipelago Swift SDK (`v0.39.5`)
 
 Auto-published from `archipelago-universal` (`Sources/SurfaceContracts` + `Sources/SurfaceSDK`).
 
