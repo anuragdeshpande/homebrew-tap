@@ -1,34 +1,34 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-25T05:52:10Z",
+  "generatedAt": "2026-12-25T12:29:48Z",
   "latest": {
-    "version": "0.39.6",
-    "build": "795",
-    "tag": "v0.39.6-build.795",
+    "version": "0.39.7",
+    "build": "797",
+    "tag": "v0.39.7-build.797",
     "channel": "stable",
-    "commit": "1841560bc777317b228f23d4b95ab1ea77442186",
-    "shortCommit": "1841560",
-    "publishedAt": "2026-12-25T05:52:10Z",
+    "commit": "cfae12b0ba11c3458c129848802c3bcfed520ae3",
+    "shortCommit": "cfae12b",
+    "publishedAt": "2026-12-25T12:29:48Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 9649121,
-    "sha256": "be26c2a0266b77a613f7e1c5e941d2f03dec58dbbf5ad080681c8201954b5e75",
+    "contentLength": 11888297,
+    "sha256": "ff73debb05fb8591d5e3a2c67d779c3b86ec2d3a68e5dcb649d46d07d6904ffc",
     "categories": [
       {
         "key": "fix",
         "title": "Bug Fixes",
         "entries": [
           {
-            "sha": "c5b0a3f1c73a1f68909c9af18fb911bb364f5667",
-            "short_sha": "c5b0a3f",
+            "sha": "1557dcf035f4545b296a6800800d7dd25b1c6afb",
+            "short_sha": "1557dcf",
             "category": "fix",
             "commit_type": "fix",
-            "scope": "store,surfaces",
-            "subject": "fix slow chunked downloads, batch progress race, and oversized notifications (#366)",
-            "raw_subject": "fix(store,surfaces): fix slow chunked downloads, batch progress race, and oversized notifications (#366)",
+            "scope": "store,previews,changelog",
+            "subject": "prevent Store card clipping, render real Meridian/Cove screenshots, and wrap What's New titles (#372)",
+            "raw_subject": "fix(store,previews,changelog): prevent Store card clipping, render real Meridian/Cove screenshots, and wrap What's New titles (#372)",
             "breaking": false,
-            "date": "2026-12-24T22:46:49-07:00",
+            "date": "2026-12-25T05:23:47-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -41,15 +41,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "1841560bc777317b228f23d4b95ab1ea77442186",
-            "short_sha": "1841560",
+            "sha": "cfae12b0ba11c3458c129848802c3bcfed520ae3",
+            "short_sha": "cfae12b",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.39.6",
-            "raw_subject": "chore(release): bump version to 0.39.6",
+            "subject": "bump version to 0.39.7",
+            "raw_subject": "chore(release): bump version to 0.39.7",
             "breaking": false,
-            "date": "2026-12-24T22:46:50-07:00",
+            "date": "2026-12-25T05:23:47-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -60,30 +60,30 @@
     ],
     "commits": [
       {
-        "sha": "1841560bc777317b228f23d4b95ab1ea77442186",
-        "short_sha": "1841560",
+        "sha": "cfae12b0ba11c3458c129848802c3bcfed520ae3",
+        "short_sha": "cfae12b",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.39.6",
-        "raw_subject": "chore(release): bump version to 0.39.6",
+        "subject": "bump version to 0.39.7",
+        "raw_subject": "chore(release): bump version to 0.39.7",
         "breaking": false,
-        "date": "2026-12-24T22:46:50-07:00",
+        "date": "2026-12-25T05:23:47-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "c5b0a3f1c73a1f68909c9af18fb911bb364f5667",
-        "short_sha": "c5b0a3f",
+        "sha": "1557dcf035f4545b296a6800800d7dd25b1c6afb",
+        "short_sha": "1557dcf",
         "category": "fix",
         "commit_type": "fix",
-        "scope": "store,surfaces",
-        "subject": "fix slow chunked downloads, batch progress race, and oversized notifications (#366)",
-        "raw_subject": "fix(store,surfaces): fix slow chunked downloads, batch progress race, and oversized notifications (#366)",
+        "scope": "store,previews,changelog",
+        "subject": "prevent Store card clipping, render real Meridian/Cove screenshots, and wrap What's New titles (#372)",
+        "raw_subject": "fix(store,previews,changelog): prevent Store card clipping, render real Meridian/Cove screenshots, and wrap What's New titles (#372)",
         "breaking": false,
-        "date": "2026-12-24T22:46:49-07:00",
+        "date": "2026-12-25T05:23:47-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
@@ -92,6 +92,95 @@
     ]
   },
   "releases": [
+    {
+      "version": "0.39.7",
+      "build": "797",
+      "tag": "v0.39.7-build.797",
+      "channel": "stable",
+      "commit": "cfae12b0ba11c3458c129848802c3bcfed520ae3",
+      "shortCommit": "cfae12b",
+      "publishedAt": "2026-12-25T12:29:48Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 11888297,
+      "sha256": "ff73debb05fb8591d5e3a2c67d779c3b86ec2d3a68e5dcb649d46d07d6904ffc",
+      "categories": [
+        {
+          "key": "fix",
+          "title": "Bug Fixes",
+          "entries": [
+            {
+              "sha": "1557dcf035f4545b296a6800800d7dd25b1c6afb",
+              "short_sha": "1557dcf",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "store,previews,changelog",
+              "subject": "prevent Store card clipping, render real Meridian/Cove screenshots, and wrap What's New titles (#372)",
+              "raw_subject": "fix(store,previews,changelog): prevent Store card clipping, render real Meridian/Cove screenshots, and wrap What's New titles (#372)",
+              "breaking": false,
+              "date": "2026-12-25T05:23:47-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "cfae12b0ba11c3458c129848802c3bcfed520ae3",
+              "short_sha": "cfae12b",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.39.7",
+              "raw_subject": "chore(release): bump version to 0.39.7",
+              "breaking": false,
+              "date": "2026-12-25T05:23:47-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "cfae12b0ba11c3458c129848802c3bcfed520ae3",
+          "short_sha": "cfae12b",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.39.7",
+          "raw_subject": "chore(release): bump version to 0.39.7",
+          "breaking": false,
+          "date": "2026-12-25T05:23:47-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "1557dcf035f4545b296a6800800d7dd25b1c6afb",
+          "short_sha": "1557dcf",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "store,previews,changelog",
+          "subject": "prevent Store card clipping, render real Meridian/Cove screenshots, and wrap What's New titles (#372)",
+          "raw_subject": "fix(store,previews,changelog): prevent Store card clipping, render real Meridian/Cove screenshots, and wrap What's New titles (#372)",
+          "breaking": false,
+          "date": "2026-12-25T05:23:47-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.39.6",
       "build": "795",
@@ -5650,59 +5739,6 @@
           "date": "2026-12-11T22:46:37-07:00",
           "description": "Adds cross-platform secure password input support (is_secure) to SDUI TextInput across Rust SDK v0.2.6, macOS SwiftUI SecureField with reveal toggle, and Windows WinUI 3 PasswordBox; adds host-cached set_credential_catalog delivery with popover refresh spinner and an 8 MB IPC frame backstop; and updates the curated Immurok Store seed to v0.4.1.",
           "preview_surface": null,
-          "bento_recipe": null,
-          "bento_title": null
-        }
-      ]
-    },
-    {
-      "version": "0.31.0",
-      "build": "636",
-      "tag": "v0.31.0-build.636",
-      "channel": "stable",
-      "commit": "8764a4330b21d60477751d87535f5f3d534fa00e",
-      "shortCommit": "8764a43",
-      "publishedAt": "2026-12-12T03:54:52Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 21341467,
-      "sha256": "876a10766fd295d43297ff887d9ce005ab2130ce9ab24c761d129888565a94dc",
-      "categories": [
-        {
-          "key": "feat",
-          "title": "Features",
-          "entries": [
-            {
-              "sha": "8764a4330b21d60477751d87535f5f3d534fa00e",
-              "short_sha": "8764a43",
-              "category": "feat",
-              "commit_type": "feat",
-              "scope": "sdui,security",
-              "subject": "add NavigationLink status checkmarks, macOS Touch ID detection, and Immurok v0.4.0 store seed (v0.31.0)",
-              "raw_subject": "feat(sdui,security): add NavigationLink status checkmarks, macOS Touch ID detection, and Immurok v0.4.0 store seed (v0.31.0)",
-              "breaking": false,
-              "date": "2026-12-11T20:45:12-07:00",
-              "description": "Adds structured status icon and badge rendering (`badge_icon`, `badge_tone`, and compact checkmark/status tokens) to `NavigationLink` rows across macOS, Rust SDK, and Windows 11, extends host secure-field context with macOS `LAContext` + `IOKit` detection for built-in MacBook Pro and Magic Keyboard Touch ID sensors, documents the flat-minimal-icons rule in `AGENTS.md` and `bestpractices.md`, and updates the curated Immurok Store seed to v0.4.0.",
-              "preview_surface": "notification",
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "8764a4330b21d60477751d87535f5f3d534fa00e",
-          "short_sha": "8764a43",
-          "category": "feat",
-          "commit_type": "feat",
-          "scope": "sdui,security",
-          "subject": "add NavigationLink status checkmarks, macOS Touch ID detection, and Immurok v0.4.0 store seed (v0.31.0)",
-          "raw_subject": "feat(sdui,security): add NavigationLink status checkmarks, macOS Touch ID detection, and Immurok v0.4.0 store seed (v0.31.0)",
-          "breaking": false,
-          "date": "2026-12-11T20:45:12-07:00",
-          "description": "Adds structured status icon and badge rendering (`badge_icon`, `badge_tone`, and compact checkmark/status tokens) to `NavigationLink` rows across macOS, Rust SDK, and Windows 11, extends host secure-field context with macOS `LAContext` + `IOKit` detection for built-in MacBook Pro and Magic Keyboard Touch ID sensors, documents the flat-minimal-icons rule in `AGENTS.md` and `bestpractices.md`, and updates the curated Immurok Store seed to v0.4.0.",
-          "preview_surface": "notification",
           "bento_recipe": null,
           "bento_title": null
         }
