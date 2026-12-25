@@ -1,57 +1,36 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-25T00:49:36Z",
+  "generatedAt": "2026-12-25T01:13:37Z",
   "latest": {
-    "version": "0.39.3",
-    "build": "789",
-    "tag": "v0.39.3-build.789",
+    "version": "0.39.4",
+    "build": "791",
+    "tag": "v0.39.4-build.791",
     "channel": "stable",
-    "commit": "dc0b573ea1f6eaac013ed01ab2bab9817c7f6c63",
-    "shortCommit": "dc0b573",
-    "publishedAt": "2026-12-25T00:49:36Z",
+    "commit": "7605832e83aeb836b7a8e77c8b691d295f2dfb48",
+    "shortCommit": "7605832",
+    "publishedAt": "2026-12-25T01:13:37Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 9774174,
-    "sha256": "bc965e56659897e6f05e125808e188570a15f8e88f3b082aee4cc635ad4cd154",
+    "contentLength": 9634411,
+    "sha256": "882c9a9aa780fd27e109a6b245b40beef6fecf57e53f7d040edc7ce8aa06f84e",
     "categories": [
-      {
-        "key": "feat",
-        "title": "Features",
-        "entries": [
-          {
-            "sha": "0616f92243dacca6ac485fcd09437d779b72eb83",
-            "short_sha": "0616f92",
-            "category": "feat",
-            "commit_type": "feat",
-            "scope": "statusMenu,store",
-            "subject": "group extension updates in hover submenu with segmented batch progress",
-            "raw_subject": "feat(statusMenu,store): group extension updates in hover submenu with segmented batch progress",
-            "breaking": false,
-            "date": "2026-12-24T17:42:49-07:00",
-            "description": "",
-            "preview_surface": null,
-            "bento_recipe": null,
-            "bento_title": null
-          }
-        ]
-      },
       {
         "key": "fix",
         "title": "Bug Fixes",
         "entries": [
           {
-            "sha": "0d4891527c2db8a992734519b889516f8dae7f9b",
-            "short_sha": "0d48915",
+            "sha": "08b90877e84b92a3a1617a7d9282aa60be2b5194",
+            "short_sha": "08b9087",
             "category": "fix",
             "commit_type": "fix",
-            "scope": "ci",
-            "subject": "make SDK publish idempotent with retries, stabilize backoff test, and stop Windows tag-cache pileups",
-            "raw_subject": "fix(ci): make SDK publish idempotent with retries, stabilize backoff test, and stop Windows tag-cache pileups",
+            "scope": "dockWidgets",
+            "subject": "remove unintended Archipelago corner icon badge from Dock widgets (#349)",
+            "raw_subject": "fix(dockWidgets): remove unintended Archipelago corner icon badge from Dock widgets (#349)",
             "breaking": false,
-            "date": "2026-12-24T15:55:44-07:00",
-            "description": "",
-            "preview_surface": null,
+            "date": "2026-12-24T18:06:43-07:00",
+            "description": "Dock widgets no longer display an unintended Archipelago app icon badge in the bottom-right corner at rest, while keeping edge-to-edge at-rest rendering intact across built-in and extension widgets.\nEnabling artwork options for edge-to-edge rendering in 5fa906e had inadvertently activated a legacy corner source-badge overlay that defaulted to on. This removes that overlay, its layout helper, unused source icon wiring, and the obsolete Show Source App Icon setting across macOS, shared Rust core, and Windows. Media album artwork source badges remain unchanged.",
+            "preview_surface": "dockPreview",
             "bento_recipe": null,
             "bento_title": null
           }
@@ -62,45 +41,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "dc0b573ea1f6eaac013ed01ab2bab9817c7f6c63",
-            "short_sha": "dc0b573",
+            "sha": "7605832e83aeb836b7a8e77c8b691d295f2dfb48",
+            "short_sha": "7605832",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.39.3",
-            "raw_subject": "chore(release): bump version to 0.39.3",
+            "subject": "bump version to 0.39.4",
+            "raw_subject": "chore(release): bump version to 0.39.4",
             "breaking": false,
-            "date": "2026-12-24T17:43:01-07:00",
-            "description": "",
-            "preview_surface": null,
-            "bento_recipe": null,
-            "bento_title": null
-          },
-          {
-            "sha": "cdc75f0f82b9c276d97cff46ec82ef72b3c86072",
-            "short_sha": "cdc75f0",
-            "category": "maintenance",
-            "commit_type": "ci",
-            "scope": "store",
-            "subject": "retry final store-index verification curl on transient 503",
-            "raw_subject": "ci(store): retry final store-index verification curl on transient 503",
-            "breaking": false,
-            "date": "2026-12-24T17:42:46-07:00",
-            "description": "",
-            "preview_surface": null,
-            "bento_recipe": null,
-            "bento_title": null
-          },
-          {
-            "sha": "a03a9d0a52b3869be9bc4c8938702eff35300ee0",
-            "short_sha": "a03a9d0",
-            "category": "maintenance",
-            "commit_type": "ci",
-            "scope": null,
-            "subject": "automate Actions artifact cleanup (keep <= 5) and stale tag cache pruning",
-            "raw_subject": "ci: automate Actions artifact cleanup (keep <= 5) and stale tag cache pruning",
-            "breaking": false,
-            "date": "2026-12-24T15:50:23-07:00",
+            "date": "2026-12-24T18:06:46-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -111,83 +60,127 @@
     ],
     "commits": [
       {
-        "sha": "dc0b573ea1f6eaac013ed01ab2bab9817c7f6c63",
-        "short_sha": "dc0b573",
+        "sha": "7605832e83aeb836b7a8e77c8b691d295f2dfb48",
+        "short_sha": "7605832",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.39.3",
-        "raw_subject": "chore(release): bump version to 0.39.3",
+        "subject": "bump version to 0.39.4",
+        "raw_subject": "chore(release): bump version to 0.39.4",
         "breaking": false,
-        "date": "2026-12-24T17:43:01-07:00",
+        "date": "2026-12-24T18:06:46-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "0616f92243dacca6ac485fcd09437d779b72eb83",
-        "short_sha": "0616f92",
-        "category": "feat",
-        "commit_type": "feat",
-        "scope": "statusMenu,store",
-        "subject": "group extension updates in hover submenu with segmented batch progress",
-        "raw_subject": "feat(statusMenu,store): group extension updates in hover submenu with segmented batch progress",
-        "breaking": false,
-        "date": "2026-12-24T17:42:49-07:00",
-        "description": "",
-        "preview_surface": null,
-        "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "cdc75f0f82b9c276d97cff46ec82ef72b3c86072",
-        "short_sha": "cdc75f0",
-        "category": "maintenance",
-        "commit_type": "ci",
-        "scope": "store",
-        "subject": "retry final store-index verification curl on transient 503",
-        "raw_subject": "ci(store): retry final store-index verification curl on transient 503",
-        "breaking": false,
-        "date": "2026-12-24T17:42:46-07:00",
-        "description": "",
-        "preview_surface": null,
-        "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "0d4891527c2db8a992734519b889516f8dae7f9b",
-        "short_sha": "0d48915",
+        "sha": "08b90877e84b92a3a1617a7d9282aa60be2b5194",
+        "short_sha": "08b9087",
         "category": "fix",
         "commit_type": "fix",
-        "scope": "ci",
-        "subject": "make SDK publish idempotent with retries, stabilize backoff test, and stop Windows tag-cache pileups",
-        "raw_subject": "fix(ci): make SDK publish idempotent with retries, stabilize backoff test, and stop Windows tag-cache pileups",
+        "scope": "dockWidgets",
+        "subject": "remove unintended Archipelago corner icon badge from Dock widgets (#349)",
+        "raw_subject": "fix(dockWidgets): remove unintended Archipelago corner icon badge from Dock widgets (#349)",
         "breaking": false,
-        "date": "2026-12-24T15:55:44-07:00",
-        "description": "",
-        "preview_surface": null,
-        "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "a03a9d0a52b3869be9bc4c8938702eff35300ee0",
-        "short_sha": "a03a9d0",
-        "category": "maintenance",
-        "commit_type": "ci",
-        "scope": null,
-        "subject": "automate Actions artifact cleanup (keep <= 5) and stale tag cache pruning",
-        "raw_subject": "ci: automate Actions artifact cleanup (keep <= 5) and stale tag cache pruning",
-        "breaking": false,
-        "date": "2026-12-24T15:50:23-07:00",
-        "description": "",
-        "preview_surface": null,
+        "date": "2026-12-24T18:06:43-07:00",
+        "description": "Dock widgets no longer display an unintended Archipelago app icon badge in the bottom-right corner at rest, while keeping edge-to-edge at-rest rendering intact across built-in and extension widgets.\nEnabling artwork options for edge-to-edge rendering in 5fa906e had inadvertently activated a legacy corner source-badge overlay that defaulted to on. This removes that overlay, its layout helper, unused source icon wiring, and the obsolete Show Source App Icon setting across macOS, shared Rust core, and Windows. Media album artwork source badges remain unchanged.",
+        "preview_surface": "dockPreview",
         "bento_recipe": null,
         "bento_title": null
       }
     ]
   },
   "releases": [
+    {
+      "version": "0.39.4",
+      "build": "791",
+      "tag": "v0.39.4-build.791",
+      "channel": "stable",
+      "commit": "7605832e83aeb836b7a8e77c8b691d295f2dfb48",
+      "shortCommit": "7605832",
+      "publishedAt": "2026-12-25T01:13:37Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 9634411,
+      "sha256": "882c9a9aa780fd27e109a6b245b40beef6fecf57e53f7d040edc7ce8aa06f84e",
+      "categories": [
+        {
+          "key": "fix",
+          "title": "Bug Fixes",
+          "entries": [
+            {
+              "sha": "08b90877e84b92a3a1617a7d9282aa60be2b5194",
+              "short_sha": "08b9087",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "dockWidgets",
+              "subject": "remove unintended Archipelago corner icon badge from Dock widgets (#349)",
+              "raw_subject": "fix(dockWidgets): remove unintended Archipelago corner icon badge from Dock widgets (#349)",
+              "breaking": false,
+              "date": "2026-12-24T18:06:43-07:00",
+              "description": "Dock widgets no longer display an unintended Archipelago app icon badge in the bottom-right corner at rest, while keeping edge-to-edge at-rest rendering intact across built-in and extension widgets.\nEnabling artwork options for edge-to-edge rendering in 5fa906e had inadvertently activated a legacy corner source-badge overlay that defaulted to on. This removes that overlay, its layout helper, unused source icon wiring, and the obsolete Show Source App Icon setting across macOS, shared Rust core, and Windows. Media album artwork source badges remain unchanged.",
+              "preview_surface": "dockPreview",
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "7605832e83aeb836b7a8e77c8b691d295f2dfb48",
+              "short_sha": "7605832",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.39.4",
+              "raw_subject": "chore(release): bump version to 0.39.4",
+              "breaking": false,
+              "date": "2026-12-24T18:06:46-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "7605832e83aeb836b7a8e77c8b691d295f2dfb48",
+          "short_sha": "7605832",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.39.4",
+          "raw_subject": "chore(release): bump version to 0.39.4",
+          "breaking": false,
+          "date": "2026-12-24T18:06:46-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "08b90877e84b92a3a1617a7d9282aa60be2b5194",
+          "short_sha": "08b9087",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "dockWidgets",
+          "subject": "remove unintended Archipelago corner icon badge from Dock widgets (#349)",
+          "raw_subject": "fix(dockWidgets): remove unintended Archipelago corner icon badge from Dock widgets (#349)",
+          "breaking": false,
+          "date": "2026-12-24T18:06:43-07:00",
+          "description": "Dock widgets no longer display an unintended Archipelago app icon badge in the bottom-right corner at rest, while keeping edge-to-edge at-rest rendering intact across built-in and extension widgets.\nEnabling artwork options for edge-to-edge rendering in 5fa906e had inadvertently activated a legacy corner source-badge overlay that defaulted to on. This removes that overlay, its layout helper, unused source icon wiring, and the obsolete Show Source App Icon setting across macOS, shared Rust core, and Windows. Media album artwork source badges remain unchanged.",
+          "preview_surface": "dockPreview",
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.39.3",
       "build": "789",
@@ -6279,161 +6272,6 @@
           "breaking": false,
           "date": "2026-12-11T09:27:16-07:00",
           "description": "Keymap editors and configuration popovers now automatically flush pending text edits before running actions, dismissing the popover, or changing navigation context so edits are never lost when navigating between folder levels or closing a popover.\nAdds support for a minimal danger-tinted header clear button next to Done, double-click key actions in the interactive keymap canvas, inline TextField placeholder prompts, and a draggable multi-page strip supporting button, keyboard arrow, horizontal scroll, and drag-and-drop page reordering.",
-          "preview_surface": null,
-          "bento_recipe": null,
-          "bento_title": null
-        }
-      ]
-    },
-    {
-      "version": "0.28.0",
-      "build": "612",
-      "tag": "v0.28.0-build.612",
-      "channel": "stable",
-      "commit": "822e1d473d2f70fd00120b1add397ecfc7f1bf72",
-      "shortCommit": "822e1d4",
-      "publishedAt": "2026-12-11T16:06:59Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 19997650,
-      "sha256": "4b73b3e73bbedc34d22499f0059c62de81b9574e915b15d10db990929ef17c2a",
-      "categories": [
-        {
-          "key": "feat",
-          "title": "Features",
-          "entries": [
-            {
-              "sha": "703cbce6cd6acc74094864504f882041d3e4140d",
-              "short_sha": "703cbce",
-              "category": "feat",
-              "commit_type": "feat",
-              "scope": "icons,overlay",
-              "subject": "add custom icon library with Nucleo Free default and 4-edge overlay titles",
-              "raw_subject": "feat(icons,overlay): add custom icon library with Nucleo Free default and 4-edge overlay titles",
-              "breaking": false,
-              "date": "2026-12-11T08:29:51-07:00",
-              "description": "Adds a generic host icon library supporting Apple SF Symbols, Nucleo Free by default (augmented by a Keychain-stored Nucleo license key), on-demand downloads of Bootstrap Icons, Google Material Symbols, and Font Awesome Free, and custom SVG/PNG imports via a new searchable SDUI icon_picker control.\nAlso adds configurable always-visible 4-edge pad name placements (top center, bottom center, vertical left/right center, or hidden) with dedicated side bezel clearance on floating macropad overlays, plus pixel-coordinate inspection fields.",
-              "preview_surface": null,
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        },
-        {
-          "key": "fix",
-          "title": "Bug Fixes",
-          "entries": [
-            {
-              "sha": "52a88f05b66516071b63ddfd12cb91eab5c6b296",
-              "short_sha": "52a88f0",
-              "category": "fix",
-              "commit_type": "fix",
-              "scope": "windows",
-              "subject": "render extension header status pill alongside toggle in CreateHeroHeaderCard",
-              "raw_subject": "fix(windows): render extension header status pill alongside toggle in CreateHeroHeaderCard",
-              "breaking": false,
-              "date": "2026-12-10T20:23:42-07:00",
-              "description": "Fixes a WinUI 3 compile error where ExtensionSduiRenderer passed a StackPanel into SettingsCardBuilder.CreateHeroHeaderCard's ToggleSwitch parameter, by allowing CreateHeroHeaderCard to display its status pill directly beside primaryToggle.",
-              "preview_surface": null,
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        },
-        {
-          "key": "maintenance",
-          "title": "Maintenance & Tooling",
-          "entries": [
-            {
-              "sha": "822e1d473d2f70fd00120b1add397ecfc7f1bf72",
-              "short_sha": "822e1d4",
-              "category": "maintenance",
-              "commit_type": "chore",
-              "scope": "release",
-              "subject": "bump Archipelago to v0.28.0 and update MacroPad Store seed to v0.4.0",
-              "raw_subject": "chore(release): bump Archipelago to v0.28.0 and update MacroPad Store seed to v0.4.0",
-              "breaking": false,
-              "date": "2026-12-11T08:57:47-07:00",
-              "description": "Bumps the Archipelago host app to v0.28.0 with custom icon library support (Nucleo Free out of the box plus Keychain-backed license augmentation, Bootstrap, Material, Font Awesome, and custom uploads) and 4-edge overlay pad name placement, and updates the Store seed catalog for MacroPad v0.4.0.",
-              "preview_surface": null,
-              "bento_recipe": null,
-              "bento_title": null
-            },
-            {
-              "sha": "029d0488b8b0e9c9fd577e104563086e480e2827",
-              "short_sha": "029d048",
-              "category": "maintenance",
-              "commit_type": "docs",
-              "scope": "agents",
-              "subject": "forbid GitHub cloud runners and enforce pre-push local runner gate",
-              "raw_subject": "docs(agents): forbid GitHub cloud runners and enforce pre-push local runner gate",
-              "breaking": false,
-              "date": "2026-12-11T07:16:07-07:00",
-              "description": "",
-              "preview_surface": null,
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "822e1d473d2f70fd00120b1add397ecfc7f1bf72",
-          "short_sha": "822e1d4",
-          "category": "maintenance",
-          "commit_type": "chore",
-          "scope": "release",
-          "subject": "bump Archipelago to v0.28.0 and update MacroPad Store seed to v0.4.0",
-          "raw_subject": "chore(release): bump Archipelago to v0.28.0 and update MacroPad Store seed to v0.4.0",
-          "breaking": false,
-          "date": "2026-12-11T08:57:47-07:00",
-          "description": "Bumps the Archipelago host app to v0.28.0 with custom icon library support (Nucleo Free out of the box plus Keychain-backed license augmentation, Bootstrap, Material, Font Awesome, and custom uploads) and 4-edge overlay pad name placement, and updates the Store seed catalog for MacroPad v0.4.0.",
-          "preview_surface": null,
-          "bento_recipe": null,
-          "bento_title": null
-        },
-        {
-          "sha": "703cbce6cd6acc74094864504f882041d3e4140d",
-          "short_sha": "703cbce",
-          "category": "feat",
-          "commit_type": "feat",
-          "scope": "icons,overlay",
-          "subject": "add custom icon library with Nucleo Free default and 4-edge overlay titles",
-          "raw_subject": "feat(icons,overlay): add custom icon library with Nucleo Free default and 4-edge overlay titles",
-          "breaking": false,
-          "date": "2026-12-11T08:29:51-07:00",
-          "description": "Adds a generic host icon library supporting Apple SF Symbols, Nucleo Free by default (augmented by a Keychain-stored Nucleo license key), on-demand downloads of Bootstrap Icons, Google Material Symbols, and Font Awesome Free, and custom SVG/PNG imports via a new searchable SDUI icon_picker control.\nAlso adds configurable always-visible 4-edge pad name placements (top center, bottom center, vertical left/right center, or hidden) with dedicated side bezel clearance on floating macropad overlays, plus pixel-coordinate inspection fields.",
-          "preview_surface": null,
-          "bento_recipe": null,
-          "bento_title": null
-        },
-        {
-          "sha": "029d0488b8b0e9c9fd577e104563086e480e2827",
-          "short_sha": "029d048",
-          "category": "maintenance",
-          "commit_type": "docs",
-          "scope": "agents",
-          "subject": "forbid GitHub cloud runners and enforce pre-push local runner gate",
-          "raw_subject": "docs(agents): forbid GitHub cloud runners and enforce pre-push local runner gate",
-          "breaking": false,
-          "date": "2026-12-11T07:16:07-07:00",
-          "description": "",
-          "preview_surface": null,
-          "bento_recipe": null,
-          "bento_title": null
-        },
-        {
-          "sha": "52a88f05b66516071b63ddfd12cb91eab5c6b296",
-          "short_sha": "52a88f0",
-          "category": "fix",
-          "commit_type": "fix",
-          "scope": "windows",
-          "subject": "render extension header status pill alongside toggle in CreateHeroHeaderCard",
-          "raw_subject": "fix(windows): render extension header status pill alongside toggle in CreateHeroHeaderCard",
-          "breaking": false,
-          "date": "2026-12-10T20:23:42-07:00",
-          "description": "Fixes a WinUI 3 compile error where ExtensionSduiRenderer passed a StackPanel into SettingsCardBuilder.CreateHeroHeaderCard's ToggleSwitch parameter, by allowing CreateHeroHeaderCard to display its status pill directly beside primaryToggle.",
           "preview_surface": null,
           "bento_recipe": null,
           "bento_title": null
