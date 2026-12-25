@@ -49,7 +49,7 @@
       ],
       "previewScenes": [
         {
-          "hoverDetailValue": "Friendly • 4.2/5",
+          "hoverDetailValue": "Friendly \u2022 4.2/5",
           "id": "q1",
           "isVideo": false,
           "leadingIcon": "pencil.and.outline",
@@ -188,7 +188,7 @@
           "dateLabel": "Previous",
           "changes": [
             "Moves Text Selection settings, smart detectors, and editable Detection Rules under Quill -> Features -> Text Selection.",
-            "Adds direct OS-default-browser URL opening, local file/folder Open & Reveal actions, compact structured result cards, and tighter 2010–2035 Unix timestamp bounds with Possible Timestamp notices."
+            "Adds direct OS-default-browser URL opening, local file/folder Open & Reveal actions, compact structured result cards, and tighter 2010\u20132035 Unix timestamp bounds with Possible Timestamp notices."
           ]
         },
         {
@@ -279,7 +279,7 @@
       ],
       "previewScenes": [
         {
-          "hoverDetailValue": "10:00 AM • Work",
+          "hoverDetailValue": "10:00 AM \u2022 Work",
           "id": "c1",
           "isVideo": false,
           "leadingIcon": "calendar",
@@ -385,7 +385,7 @@
       ],
       "previewScenes": [
         {
-          "hoverDetailValue": "Mute • Camera • Share • End Call",
+          "hoverDetailValue": "Mute \u2022 Camera \u2022 Share \u2022 End Call",
           "id": "m1",
           "isVideo": false,
           "leadingIcon": "video.fill",
@@ -502,7 +502,7 @@
       ],
       "previewScenes": [
         {
-          "hoverDetailValue": "Play • Queue • Playlists • Audio Output",
+          "hoverDetailValue": "Play \u2022 Queue \u2022 Playlists \u2022 Audio Output",
           "id": "mu1",
           "isVideo": false,
           "leadingIcon": "music.note",
@@ -625,7 +625,7 @@
       ],
       "previewScenes": [
         {
-          "hoverDetailValue": "GitHub • GitLab • Local • Docker",
+          "hoverDetailValue": "GitHub \u2022 GitLab \u2022 Local \u2022 Docker",
           "id": "bt1",
           "isVideo": false,
           "leadingIcon": "hammer.fill",
@@ -750,7 +750,7 @@
       ],
       "previewScenes": [
         {
-          "hoverDetailValue": "Multi-Device • Files • Notifications • Mirror",
+          "hoverDetailValue": "Multi-Device \u2022 Files \u2022 Notifications \u2022 Mirror",
           "id": "relp1",
           "isVideo": false,
           "leadingIcon": "iphone.and.arrow.left.and.arrow.right",
@@ -765,31 +765,31 @@
       "privacyAndAttributions": {
         "attributions": [
           {
-            "detail": "Venu005 · MIT · https://github.com/Venu005/unison",
+            "detail": "Venu005 \u00b7 MIT \u00b7 https://github.com/Venu005/unison",
             "iconName": "iphone.and.arrow.left.and.arrow.right",
             "id": "rel-attr-1",
             "title": "Unison (MacDroid)"
           },
           {
-            "detail": "Hummingbird Project · Apache-2.0 · https://github.com/hummingbird-project/hummingbird",
+            "detail": "Hummingbird Project \u00b7 Apache-2.0 \u00b7 https://github.com/hummingbird-project/hummingbird",
             "iconName": "server.rack",
             "id": "rel-attr-2",
             "title": "Hummingbird 2"
           },
           {
-            "detail": "Apple Inc. · Apache-2.0 · https://github.com/apple/swift-nio",
+            "detail": "Apple Inc. \u00b7 Apache-2.0 \u00b7 https://github.com/apple/swift-nio",
             "iconName": "lock.shield",
             "id": "rel-attr-3",
             "title": "SwiftNIO & SwiftNIO SSL"
           },
           {
-            "detail": "Apple Inc. · Apache-2.0 · https://github.com/apple/swift-crypto",
+            "detail": "Apple Inc. \u00b7 Apache-2.0 \u00b7 https://github.com/apple/swift-crypto",
             "iconName": "key.fill",
             "id": "rel-attr-4",
             "title": "Swift Crypto & Certificates"
           },
           {
-            "detail": "jamesjingyi · Open Source · https://github.com/jamesjingyi/mockup-device-frames",
+            "detail": "jamesjingyi \u00b7 Open Source \u00b7 https://github.com/jamesjingyi/mockup-device-frames",
             "iconName": "iphone",
             "id": "rel-attr-5",
             "title": "jamesjingyi/mockup-device-frames"
@@ -979,13 +979,13 @@
             "id": "leed1",
             "iconName": "arrow.down.circle",
             "title": "Bun JS Runtime (optional, on-demand)",
-            "detail": "https://github.com/oven-sh/bun/releases — Executes user-selected open-source MIT launcher extensions"
+            "detail": "https://github.com/oven-sh/bun/releases \u2014 Executes user-selected open-source MIT launcher extensions"
           },
           {
             "id": "leed2",
             "iconName": "square.stack.3d.down.right",
             "title": "MIT Community Extensions Catalog",
-            "detail": "https://github.com/raycast/extensions — Downloads and builds user-selected open-source MIT extensions"
+            "detail": "https://github.com/raycast/extensions \u2014 Downloads and builds user-selected open-source MIT extensions"
           }
         ]
       },
@@ -1051,7 +1051,7 @@
           "leadingText": "Launcher Extensions",
           "trailingIcon": "",
           "trailingText": "Ready",
-          "hoverDetailValue": "Meridian & Asyar Bridge • Bun • MIT Catalog",
+          "hoverDetailValue": "Meridian & Asyar Bridge \u2022 Bun \u2022 MIT Catalog",
           "isVideo": false
         }
       ]
@@ -1134,7 +1134,7 @@
             "id": "mp-attr-1",
             "iconName": "shippingbox",
             "title": "archipelago-sdk",
-            "detail": "Archipelago Contributors · MIT"
+            "detail": "Archipelago Contributors \u00b7 MIT"
           },
           {
             "id": "mp-attr-2",
@@ -1225,8 +1225,8 @@
           "leadingIcon": "dial.medium.fill",
           "leadingText": "MacroPad",
           "trailingIcon": "",
-          "trailingText": "G1 · Zoom",
-          "hoverDetailValue": "XP-Pen ACK05 • Stream Deck • Learn Mode",
+          "trailingText": "G1 \u00b7 Zoom",
+          "hoverDetailValue": "XP-Pen ACK05 \u2022 Stream Deck \u2022 Learn Mode",
           "isVideo": false
         }
       ],
@@ -1237,7 +1237,7 @@
       "id": "com.archipelago.immurok",
       "name": "Immurok",
       "subtitle": "Fingerprint password autofill HUD, shortcut window capture & 1Password sync",
-      "description": "Companion bridge for Immurok BLE fingerprint authentication on macOS and Windows. Shows Live Activity prompts when a configured or eligible password field is focused, provides a shortcut-triggered (⌘⇧I) Accessibility window capture overlay for one-click rule setup, and syncs 1Password (op://) credentials into Immurok Keychain without persisting raw secrets.",
+      "description": "Companion bridge for Immurok BLE fingerprint authentication on macOS and Windows. Shows Live Activity prompts when a configured or eligible password field is focused, provides a shortcut-triggered (\u2318\u21e7I) Accessibility window capture overlay for one-click rule setup, and syncs 1Password (op://) credentials into Immurok Keychain without persisting raw secrets.",
       "developer": "Archipelago",
       "category": "Utilities",
       "licenseSPDX": "Proprietary",
@@ -1299,19 +1299,19 @@
             "id": "imk-attr-1",
             "iconName": "laptopcomputer",
             "title": "immurok/app-macos",
-            "detail": "immurok · Apache-2.0"
+            "detail": "immurok \u00b7 Apache-2.0"
           },
           {
             "id": "imk-attr-2",
             "iconName": "pc",
             "title": "immurok/app-win",
-            "detail": "immurok · Apache-2.0"
+            "detail": "immurok \u00b7 Apache-2.0"
           },
           {
             "id": "imk-attr-3",
             "iconName": "shippingbox",
             "title": "archipelago-sdk",
-            "detail": "Archipelago Contributors · MIT"
+            "detail": "Archipelago Contributors \u00b7 MIT"
           }
         ]
       },
@@ -1362,7 +1362,7 @@
           "dateLabel": "Previous",
           "changes": [
             "Added per-rule and Terminal Integration Test & Diagnostics cards with 5-second non-persistent Simulate Live Activity previews and real OS/Terminal test triggers.",
-            "Added MacBook and Magic Keyboard Touch ID precedence guidance, Use Password… fallback clarity, and explanations for password-only prompts (Keychain Access and Software Update).",
+            "Added MacBook and Magic Keyboard Touch ID precedence guidance, Use Password\u2026 fallback clarity, and explanations for password-only prompts (Keychain Access and Software Update).",
             "Added Terminal readiness diagnostics (Immurok.app status, stock vs. extended IPC, imk CLI) and one-click recovery buttons (Open Immurok.app, Clear App Snooze)."
           ]
         },
@@ -1479,7 +1479,7 @@
           "version": "0.1.0",
           "dateLabel": "2026-12-09",
           "changes": [
-            "Initial Store release with secure-field Live Activity prompts, ⌘⇧I Accessibility window capture overlay, 1Password (op://) sync, and Immurok local IPC bridge."
+            "Initial Store release with secure-field Live Activity prompts, \u2318\u21e7I Accessibility window capture overlay, 1Password (op://) sync, and Immurok local IPC bridge."
           ]
         }
       ],
@@ -1487,12 +1487,12 @@
         {
           "id": "imk1",
           "title": "Fingerprint Prompt & Capture",
-          "subtitle": "Live secure-field HUD, ⌘⇧I overlay & 1Password sync",
+          "subtitle": "Live secure-field HUD, \u2318\u21e7I overlay & 1Password sync",
           "leadingIcon": "touchid",
           "leadingText": "Immurok",
           "trailingIcon": "",
           "trailingText": "Ready",
-          "hoverDetailValue": "Fingerprint Prompt • ⌘⇧I Capture • 1Password Sync",
+          "hoverDetailValue": "Fingerprint Prompt \u2022 \u2318\u21e7I Capture \u2022 1Password Sync",
           "isVideo": false
         }
       ],
@@ -1570,7 +1570,7 @@
           "version": "0.3.1",
           "dateLabel": "Previous",
           "changes": [
-            "Fixes widget ⌘K action icons rendering as overlapping text labels (#342).",
+            "Fixes widget \u2318K action icons rendering as overlapping text labels (#342).",
             "Hardens AI HTTP client timeouts & error diagnostics, normalizes Anthropic requests, registers Archipelago AI in Agents, and adds inline chat error banners (#343).",
             "Signed with Developer ID Application and notarized by Apple."
           ]
@@ -1645,8 +1645,8 @@
           "subtitle": "Live Clock, Media & Timers with monochrome UI",
           "leadingIcon": "command.square.fill",
           "leadingText": "Meridian",
-          "trailingText": "⌘K",
-          "hoverDetailValue": "Standalone App • GPL-3.0-only",
+          "trailingText": "\u2318K",
+          "hoverDetailValue": "Standalone App \u2022 GPL-3.0-only",
           "surfaceKind": "notification",
           "customMediaURL": "https://raw.githubusercontent.com/anuragdeshpande/homebrew-tap/main/assets/store-previews/meridian-preview-1.png"
         },
@@ -1818,7 +1818,7 @@
           "leadingIcon": "viewfinder",
           "leadingText": "Cove",
           "trailingText": "macOS 14+",
-          "hoverDetailValue": "Standalone App • GPL-3.0-or-later",
+          "hoverDetailValue": "Standalone App \u2022 GPL-3.0-or-later",
           "surfaceKind": "notification",
           "customMediaURL": "https://raw.githubusercontent.com/anuragdeshpande/homebrew-tap/main/assets/store-previews/cove-preview-1.png"
         },
@@ -1858,10 +1858,121 @@
           "sha256": "fa3e829546c22ea570d99ac1d852a97fe29baf8eac76cdec609b7843ab42c1d1"
         }
       }
+    },
+    {
+      "id": "com.archipelago.system-monitor.app",
+      "name": "System Monitor",
+      "subtitle": "Live CPU, Memory, GPU, System & Network monitor powered by NeoHtop",
+      "description": "Standalone macOS System Monitor based on NeoHtop (MIT), signed with Developer ID Application and notarized by Apple. Bundles the lightweight System Monitor companion extension for Archipelago MacroPad live tiles, Dock Widgets, and Meridian commands/widgets.",
+      "developer": "Archipelago",
+      "category": "System",
+      "licenseSPDX": "Proprietary",
+      "pricingTier": "free",
+      "platforms": [
+        "macOS 13+"
+      ],
+      "supportedSurfaces": [],
+      "dependencies": [],
+      "usageFacts": {
+        "cpu": "Low",
+        "ram": "Low",
+        "gpu": "Insignificant",
+        "externalDownloads": []
+      },
+      "privacyAndAttributions": {
+        "hostCapabilities": [],
+        "attributions": [
+          {
+            "id": "sma1",
+            "iconName": "doc.text",
+            "title": "NeoHtop",
+            "detail": "MIT License upstream"
+          }
+        ],
+        "basedOn": {
+          "name": "NeoHtop",
+          "repositoryURL": "https://github.com/Abdenasser/neohtop",
+          "author": "Abdenasser",
+          "license": "MIT",
+          "notes": "System Monitor is an Archipelago-packaged distribution based on NeoHtop with archipelago-sysmon:// deep-link routing and a bundled MacroPad/Meridian companion extension."
+        }
+      },
+      "versionHistory": [
+        {
+          "version": "1.3.0",
+          "dateLabel": "Latest",
+          "changes": [
+            "Initial Archipelago Store release based on NeoHtop v1.3.0 (MIT).",
+            "Adds archipelago-sysmon:// deep-link routing and bundles the com.archipelago.system-monitor companion extension for MacroPad, Dock Widgets, and Meridian.",
+            "Signed with Developer ID Application and notarized by Apple."
+          ]
+        }
+      ],
+      "previewScenes": [
+        {
+          "id": "sm1",
+          "title": "System Overview & Process Table",
+          "subtitle": "Live CPU cores, memory, storage, system load & network I/O",
+          "leadingIcon": "cpu",
+          "leadingText": "System Monitor",
+          "trailingText": "v1.3.0",
+          "hoverDetailValue": "Standalone App \u2022 NeoHtop (MIT) upstream",
+          "customMediaURL": "https://raw.githubusercontent.com/anuragdeshpande/homebrew-tap/main/assets/store-previews/system-monitor-preview-1.png",
+          "surfaceKind": "notification",
+          "trailingIcon": "",
+          "isVideo": false
+        }
+      ],
+      "packageKind": "standaloneApp",
+      "standaloneApp": {
+        "bundleId": "com.archipelago.system-monitor.app",
+        "appBundleName": "System Monitor.app",
+        "artifactFormat": "dmg",
+        "installScope": "applications",
+        "launchURIScheme": "archipelago-sysmon",
+        "sourceCodeUrl": "https://github.com/anuragdeshpande/archipelago-system-monitor",
+        "archipelagoEnhancements": [
+          "archipelago-sysmon:// Deep-Link Tab Routing",
+          "Bundled MacroPad & Meridian Companion Extension",
+          "Developer ID Signed & Apple Notarized"
+        ]
+      },
+      "bundledExtensions": [
+        "com.archipelago.system-monitor"
+      ],
+      "version": "1.3.0",
+      "artifactFilename": "SystemMonitor_1.3.0_aarch64.dmg",
+      "sizeBytes": 3246103,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-system-monitor-v1.3.0/SystemMonitor_1.3.0_aarch64.dmg",
+      "platformArtifacts": {
+        "macos-universal": {
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-system-monitor-v1.3.0/SystemMonitor_1.3.0_aarch64.dmg",
+          "sizeBytes": 3246103,
+          "sha256": "e736a8de9764e30c0a777c1db710bea1ba7af992cb46f026b6b3aca7aab38c06"
+        }
+      },
+      "catalogEntry": {
+        "artifactID": "com.archipelago.system-monitor.app",
+        "version": {
+          "major": 1,
+          "minor": 3
+        },
+        "channel": "stable",
+        "artifactSHA256": "e736a8de9764e30c0a777c1db710bea1ba7af992cb46f026b6b3aca7aab38c06",
+        "trust": {
+          "artifactID": "com.archipelago.system-monitor.app",
+          "artifactSHA256": "e736a8de9764e30c0a777c1db710bea1ba7af992cb46f026b6b3aca7aab38c06",
+          "publisherID": "pub.archipelago",
+          "operatorKeyID": "op-key-1",
+          "trustAnchorID": "archipelago-operator-root",
+          "tier": "approved",
+          "revoked": false
+        }
+      }
     }
   ],
-  "revision": 80,
+  "revision": 81,
   "schemaVersion": 1,
-  "signature": "xcITh0yoFDTyvgL+oYXzaZqlLnfiarV9IT7ao/bnW+JA0TTHTef0Z0QMONGGeevl3hsBd8K3gOWcm+2lhsOMCw==",
+  "signature": "j9J3gKuoCZySQafRqqoV/sk8Bzrob417FlFNbIbVnM+5bTOniDysM1hlTHHjUkteyDffxKORibIeUZIC6TIxAQ==",
   "signerKeyID": "op-key-1"
 }
