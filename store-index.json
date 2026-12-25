@@ -700,14 +700,14 @@
       ]
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.8.0/relay-0.8.0-macos-universal.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.8.1/relay-0.8.1-macos-universal.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.relay",
-        "artifactSHA256": "dc6f91c644f5db6ce110cba54124608b56b5e79b7dd5ac9b4686db3f0e1068ad",
+        "artifactSHA256": "bd0fc954b4bae6bc1b143cd91502278949bdc46817a3953885330e4923e637da",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.relay",
-          "artifactSHA256": "dc6f91c644f5db6ce110cba54124608b56b5e79b7dd5ac9b4686db3f0e1068ad",
+          "artifactSHA256": "bd0fc954b4bae6bc1b143cd91502278949bdc46817a3953885330e4923e637da",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -728,19 +728,19 @@
       "name": "Relay",
       "platformArtifacts": {
         "linux-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.8.0/relay-0.8.0-linux-x64.tar.gz",
-          "sizeBytes": 14084157,
-          "sha256": "d5bd6e315ec8c2302d9ec5c6e3f48a3c285d4fa1749ae01c8d000af95080107e"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.8.1/relay-0.8.1-linux-x64.tar.gz",
+          "sizeBytes": 14087672,
+          "sha256": "67469c98926e6ff07304f8532ebb69c7b1dcc2af0d94912a43e3de169733954b"
         },
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.8.0/relay-0.8.0-macos-universal.tar.gz",
-          "sizeBytes": 27076679,
-          "sha256": "dc6f91c644f5db6ce110cba54124608b56b5e79b7dd5ac9b4686db3f0e1068ad"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.8.1/relay-0.8.1-macos-universal.tar.gz",
+          "sizeBytes": 27091471,
+          "sha256": "bd0fc954b4bae6bc1b143cd91502278949bdc46817a3953885330e4923e637da"
         },
         "windows-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.8.0/relay-0.8.0-windows-x64.tar.gz",
-          "sizeBytes": 13559528,
-          "sha256": "f18bdc6f24a5e2424db3d1f7a97de7b50d0ee8e2f309df6d539d734ee5b6c308"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.8.1/relay-0.8.1-windows-x64.tar.gz",
+          "sizeBytes": 13559537,
+          "sha256": "f8de07141af8be90a87d4a2e0499a2787cd06588db3bf53782e2b0e057c06abd"
         }
       },
       "platforms": [
@@ -823,7 +823,7 @@
           }
         ]
       },
-      "sizeBytes": 27076679,
+      "sizeBytes": 27091471,
       "subtitle": "Multi-device phone bridge for files, notifications, calls, clipboard & mirroring",
       "supportedSurfaces": [
         "Notch",
@@ -839,8 +839,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.8.0",
+          "version": "0.8.1",
           "dateLabel": "Latest",
+          "changes": [
+            "Relay v0.8.1 release."
+          ]
+        },
+        {
+          "version": "0.8.0",
+          "dateLabel": "Previous",
           "changes": [
             "Relay v0.8.0 release."
           ]
@@ -914,8 +921,8 @@
           "version": "0.1.0"
         }
       ],
-      "version": "0.8.0",
-      "artifactFilename": "relay-0.8.0-macos-universal.tar.gz"
+      "version": "0.8.1",
+      "artifactFilename": "relay-0.8.1-macos-universal.tar.gz"
     },
     {
       "id": "com.archipelago.launcher-extensions",
@@ -1835,8 +1842,8 @@
       }
     }
   ],
-  "revision": 75,
+  "revision": 76,
   "schemaVersion": 1,
-  "signature": "/l0k4sFjEhINCQHPHttsOZdvoLgd/dkkyXL6UwyOT7kZIXNsu+eXOAGxBN5MTJUh1CC+D91uYX3E2ujlpXFXBw==",
+  "signature": "xZ7zv9yc/39lLBpHmZHE8gTnC6XXakwFIJaj/tY8zwYUsEBpJfKMLw1Gq3uhLc6qx35YRec4tux7yuUVGEcgDg==",
   "signerKeyID": "op-key-1"
 }
