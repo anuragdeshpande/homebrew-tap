@@ -1697,8 +1697,8 @@
         "macOS 26+"
       ],
       "supportedSurfaces": [],
-      "version": "1.0.0",
-      "artifactFilename": "Cove-1.0.0-arm64.dmg",
+      "version": "1.0.1",
+      "artifactFilename": "Cove-1.0.1-arm64.dmg",
       "platformKey": "macos-universal",
       "dependencies": [],
       "catalogEntry": {
@@ -1708,10 +1708,10 @@
           "minor": 0
         },
         "channel": "stable",
-        "artifactSHA256": "edd1ef74db0e228ce7abb025c4da1995ec4b8f0cc75fb127ff2fee8400768de2",
+        "artifactSHA256": "fa3e829546c22ea570d99ac1d852a97fe29baf8eac76cdec609b7843ab42c1d1",
         "trust": {
           "artifactID": "com.archipelago.cove",
-          "artifactSHA256": "edd1ef74db0e228ce7abb025c4da1995ec4b8f0cc75fb127ff2fee8400768de2",
+          "artifactSHA256": "fa3e829546c22ea570d99ac1d852a97fe29baf8eac76cdec609b7843ab42c1d1",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1784,8 +1784,15 @@
       },
       "versionHistory": [
         {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "dateLabel": "Latest",
+          "changes": [
+            "Standardize Cove app icon and macOS menu bar icon to pure monochrome template styling."
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "dateLabel": "Previous",
           "changes": [
             "Rebranded ground-up as Cove (com.archipelago.cove) with a custom coastal cove + aperture icon, obsidian squircle app icon, and in-app GPL-3.0 attribution to upstream Skyshot.",
             "Added a dedicated Global | Annotation sub-tab under Settings > Shortcuts to view, customize, clear, and reset all 13 annotation tool shortcuts (A/L/R/O/P/M/T/N/B/H/I/V/Space).",
@@ -1831,19 +1838,19 @@
           "Live Side Stitched Scroll Preview"
         ]
       },
-      "sizeBytes": 2351616,
-      "artifactURL": "https://github.com/anuragdeshpande/cove/releases/download/v1.0.0/Cove-1.0.0-arm64.dmg",
+      "sizeBytes": 2147539,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-cove-v1.0.1/Cove-1.0.1-arm64.dmg",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/cove/releases/download/v1.0.0/Cove-1.0.0-arm64.dmg",
-          "sizeBytes": 2351616,
-          "sha256": "edd1ef74db0e228ce7abb025c4da1995ec4b8f0cc75fb127ff2fee8400768de2"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-cove-v1.0.1/Cove-1.0.1-arm64.dmg",
+          "sizeBytes": 2147539,
+          "sha256": "fa3e829546c22ea570d99ac1d852a97fe29baf8eac76cdec609b7843ab42c1d1"
         }
       }
     }
   ],
-  "revision": 76,
+  "revision": 77,
   "schemaVersion": 1,
-  "signature": "xZ7zv9yc/39lLBpHmZHE8gTnC6XXakwFIJaj/tY8zwYUsEBpJfKMLw1Gq3uhLc6qx35YRec4tux7yuUVGEcgDg==",
+  "signature": "g2B+bt+qtlMTDnMcKK2ZQkt5siN+QZgHAnWYzmODch6pFAO+ibj8HQ9ZBCAtyZw3f3naL1WUntxXzoLzo24hCQ==",
   "signerKeyID": "op-key-1"
 }
