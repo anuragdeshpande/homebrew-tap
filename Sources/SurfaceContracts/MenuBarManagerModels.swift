@@ -291,6 +291,7 @@ public struct MenuBarIconManagerConfig: Codable, Equatable, Sendable {
     public var dividerCustomImagePath: String?
     public var itemSections: [String: MenuBarItemSection]
     public var sectionOrder: [String: [String]]
+    public var customPopoverSections: [MenuBarPopoverCustomSection]
 
     public init(
         isEnabled: Bool = false,
@@ -304,7 +305,8 @@ public struct MenuBarIconManagerConfig: Codable, Equatable, Sendable {
         dividerCustomSymbolName: String = "sparkles",
         dividerCustomImagePath: String? = nil,
         itemSections: [String: MenuBarItemSection] = [:],
-        sectionOrder: [String: [String]] = [:]
+        sectionOrder: [String: [String]] = [:],
+        customPopoverSections: [MenuBarPopoverCustomSection] = []
     ) {
         self.isEnabled = isEnabled
         self.revealTrigger = revealTrigger
@@ -319,21 +321,14 @@ public struct MenuBarIconManagerConfig: Codable, Equatable, Sendable {
         self.dividerCustomImagePath = dividerCustomImagePath
         self.itemSections = itemSections
         self.sectionOrder = sectionOrder
+        self.customPopoverSections = customPopoverSections
     }
 
     private enum CodingKeys: String, CodingKey {
-        case isEnabled
-        case revealTrigger
-        case hoverDelayMilliseconds
-        case autoRehideEnabled
-        case autoRehideDelaySeconds
-        case showHiddenItemCountBadge
-        case showFloatingPopoverItemCount
-        case dividerIconStyle
-        case dividerCustomSymbolName
-        case dividerCustomImagePath
-        case itemSections
-        case sectionOrder
+        case isEnabled, revealTrigger, hoverDelayMilliseconds, autoRehideEnabled, autoRehideDelaySeconds
+        case showHiddenItemCountBadge, showFloatingPopoverItemCount
+        case dividerIconStyle, dividerCustomSymbolName, dividerCustomImagePath
+        case itemSections, sectionOrder, customPopoverSections
     }
 
     public init(from decoder: Decoder) throws {
@@ -350,7 +345,8 @@ public struct MenuBarIconManagerConfig: Codable, Equatable, Sendable {
             dividerCustomSymbolName: try container.decodeIfPresent(String.self, forKey: .dividerCustomSymbolName) ?? "sparkles",
             dividerCustomImagePath: try container.decodeIfPresent(String.self, forKey: .dividerCustomImagePath),
             itemSections: try container.decodeIfPresent([String: MenuBarItemSection].self, forKey: .itemSections) ?? [:],
-            sectionOrder: try container.decodeIfPresent([String: [String]].self, forKey: .sectionOrder) ?? [:]
+            sectionOrder: try container.decodeIfPresent([String: [String]].self, forKey: .sectionOrder) ?? [:],
+            customPopoverSections: try container.decodeIfPresent([MenuBarPopoverCustomSection].self, forKey: .customPopoverSections) ?? []
         )
     }
 }
