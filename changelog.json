@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-26T21:10:29Z",
+  "generatedAt": "2026-12-26T22:14:23Z",
   "latest": {
-    "version": "0.42.1",
-    "build": "826",
-    "tag": "v0.42.1-build.826",
+    "version": "0.42.2",
+    "build": "828",
+    "tag": "v0.42.2-build.828",
     "channel": "stable",
-    "commit": "356c9479338f808d190b8fb74819380a8f3bdcd7",
-    "shortCommit": "356c947",
-    "publishedAt": "2026-12-26T21:10:29Z",
+    "commit": "4f9df7551b802196b2f0bf7561e83e6b9e9d5a57",
+    "shortCommit": "4f9df75",
+    "publishedAt": "2026-12-26T22:14:23Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 12893059,
-    "sha256": "2ba147313216e431c871f72c7e0db57a94847b5edb0396696da2dfc552b40c9a",
+    "contentLength": 12892887,
+    "sha256": "12c2dfd0ab55cb155d548c053419d9b99a1fb63b1cd566a7dd33a09205dd6e44",
     "categories": [
       {
-        "key": "feat",
-        "title": "Features",
+        "key": "fix",
+        "title": "Bug Fixes",
         "entries": [
           {
-            "sha": "a3050d5fc077778156d7c0f60a56a11294800ea4",
-            "short_sha": "a3050d5",
-            "category": "feat",
-            "commit_type": "feat",
-            "scope": "sdui,dock",
-            "subject": "extend metric_sparkline, add SDK dock_surface_layout (0.2.11), and emit surface_state_changed (#387)",
-            "raw_subject": "feat(sdui,dock): extend metric_sparkline, add SDK dock_surface_layout (0.2.11), and emit surface_state_changed (#387)",
+            "sha": "3c395094e8938223545db8b0473b61b3406d496a",
+            "short_sha": "3c39509",
+            "category": "fix",
+            "commit_type": "fix",
+            "scope": "settings",
+            "subject": "defer SwiftUI teardown on Settings window close (#395)",
+            "raw_subject": "fix(settings): defer SwiftUI teardown on Settings window close (#395)",
             "breaking": false,
-            "date": "2026-12-26T13:52:33-07:00",
+            "date": "2026-12-26T15:07:12-07:00",
             "description": "",
-            "preview_surface": "dockPreview",
+            "preview_surface": null,
             "bento_recipe": null,
             "bento_title": null
           }
@@ -41,15 +41,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "356c9479338f808d190b8fb74819380a8f3bdcd7",
-            "short_sha": "356c947",
+            "sha": "4f9df7551b802196b2f0bf7561e83e6b9e9d5a57",
+            "short_sha": "4f9df75",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.42.1",
-            "raw_subject": "chore(release): bump version to 0.42.1",
+            "subject": "bump version to 0.42.2",
+            "raw_subject": "chore(release): bump version to 0.42.2",
             "breaking": false,
-            "date": "2026-12-26T14:04:03-07:00",
+            "date": "2026-12-26T15:07:19-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -60,38 +60,127 @@
     ],
     "commits": [
       {
-        "sha": "356c9479338f808d190b8fb74819380a8f3bdcd7",
-        "short_sha": "356c947",
+        "sha": "4f9df7551b802196b2f0bf7561e83e6b9e9d5a57",
+        "short_sha": "4f9df75",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.42.1",
-        "raw_subject": "chore(release): bump version to 0.42.1",
+        "subject": "bump version to 0.42.2",
+        "raw_subject": "chore(release): bump version to 0.42.2",
         "breaking": false,
-        "date": "2026-12-26T14:04:03-07:00",
+        "date": "2026-12-26T15:07:19-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "a3050d5fc077778156d7c0f60a56a11294800ea4",
-        "short_sha": "a3050d5",
-        "category": "feat",
-        "commit_type": "feat",
-        "scope": "sdui,dock",
-        "subject": "extend metric_sparkline, add SDK dock_surface_layout (0.2.11), and emit surface_state_changed (#387)",
-        "raw_subject": "feat(sdui,dock): extend metric_sparkline, add SDK dock_surface_layout (0.2.11), and emit surface_state_changed (#387)",
+        "sha": "3c395094e8938223545db8b0473b61b3406d496a",
+        "short_sha": "3c39509",
+        "category": "fix",
+        "commit_type": "fix",
+        "scope": "settings",
+        "subject": "defer SwiftUI teardown on Settings window close (#395)",
+        "raw_subject": "fix(settings): defer SwiftUI teardown on Settings window close (#395)",
         "breaking": false,
-        "date": "2026-12-26T13:52:33-07:00",
+        "date": "2026-12-26T15:07:12-07:00",
         "description": "",
-        "preview_surface": "dockPreview",
+        "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       }
     ]
   },
   "releases": [
+    {
+      "version": "0.42.2",
+      "build": "828",
+      "tag": "v0.42.2-build.828",
+      "channel": "stable",
+      "commit": "4f9df7551b802196b2f0bf7561e83e6b9e9d5a57",
+      "shortCommit": "4f9df75",
+      "publishedAt": "2026-12-26T22:14:23Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 12892887,
+      "sha256": "12c2dfd0ab55cb155d548c053419d9b99a1fb63b1cd566a7dd33a09205dd6e44",
+      "categories": [
+        {
+          "key": "fix",
+          "title": "Bug Fixes",
+          "entries": [
+            {
+              "sha": "3c395094e8938223545db8b0473b61b3406d496a",
+              "short_sha": "3c39509",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "settings",
+              "subject": "defer SwiftUI teardown on Settings window close (#395)",
+              "raw_subject": "fix(settings): defer SwiftUI teardown on Settings window close (#395)",
+              "breaking": false,
+              "date": "2026-12-26T15:07:12-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "4f9df7551b802196b2f0bf7561e83e6b9e9d5a57",
+              "short_sha": "4f9df75",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.42.2",
+              "raw_subject": "chore(release): bump version to 0.42.2",
+              "breaking": false,
+              "date": "2026-12-26T15:07:19-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "4f9df7551b802196b2f0bf7561e83e6b9e9d5a57",
+          "short_sha": "4f9df75",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.42.2",
+          "raw_subject": "chore(release): bump version to 0.42.2",
+          "breaking": false,
+          "date": "2026-12-26T15:07:19-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "3c395094e8938223545db8b0473b61b3406d496a",
+          "short_sha": "3c39509",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "settings",
+          "subject": "defer SwiftUI teardown on Settings window close (#395)",
+          "raw_subject": "fix(settings): defer SwiftUI teardown on Settings window close (#395)",
+          "breaking": false,
+          "date": "2026-12-26T15:07:12-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.42.1",
       "build": "826",
