@@ -2085,8 +2085,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.2.0",
+          "version": "0.2.1",
           "dateLabel": "Latest",
+          "changes": [
+            "Matched Archipelago Performance Monitor horizontal preview badge, typography, and 112x24 peak/Now sparkline with dynamic normalization",
+            "Added scroll-morphing expanded chart, compact Dock Widget row/disclosure typography, and native GPU tab glyph",
+            "Added persistent snapshot_cache.json, two-tier Fast/Full async sampling, and zero-blocking open/tab transitions"
+          ]
+        },
+        {
+          "version": "0.2.0",
+          "dateLabel": "Previous",
           "changes": [
             "Overhauled 3-state Dock Widget with 6 pinned tabs (All/CPU/RAM/GPU/System/Network), full-bleed overlay sparkline, and raw NeoHtop process trees",
             "Rebuilt Settings pane with live telemetry, collapsible Dock Widget & Spike Notifications cards, and persisted configuration",
@@ -2116,15 +2125,15 @@
           "isVideo": false
         }
       ],
-      "version": "0.2.0",
-      "artifactFilename": "system-monitor-0.2.0.tar.gz",
-      "sizeBytes": 1400715,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-system-monitor-v0.2.0/system-monitor-0.2.0.tar.gz",
+      "version": "0.2.1",
+      "artifactFilename": "system-monitor-0.2.1.tar.gz",
+      "sizeBytes": 1479204,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-system-monitor-v0.2.1/system-monitor-0.2.1.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-system-monitor-v0.2.0/system-monitor-0.2.0.tar.gz",
-          "sizeBytes": 1400715,
-          "sha256": "9566d4cfb3302d2db340bacd6795eaa2f33bfd9132c53bba1f3852ad6c656170"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-system-monitor-v0.2.1/system-monitor-0.2.1.tar.gz",
+          "sizeBytes": 1479204,
+          "sha256": "d5189b457a7e7d3be3cbb27411fab8c19cfbe64ea4fd91a4ab4371c17a5783b0"
         }
       },
       "catalogEntry": {
@@ -2134,10 +2143,10 @@
           "minor": 2
         },
         "channel": "stable",
-        "artifactSHA256": "9566d4cfb3302d2db340bacd6795eaa2f33bfd9132c53bba1f3852ad6c656170",
+        "artifactSHA256": "d5189b457a7e7d3be3cbb27411fab8c19cfbe64ea4fd91a4ab4371c17a5783b0",
         "trust": {
           "artifactID": "com.archipelago.system-monitor",
-          "artifactSHA256": "9566d4cfb3302d2db340bacd6795eaa2f33bfd9132c53bba1f3852ad6c656170",
+          "artifactSHA256": "d5189b457a7e7d3be3cbb27411fab8c19cfbe64ea4fd91a4ab4371c17a5783b0",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -2147,8 +2156,8 @@
       }
     }
   ],
-  "revision": 89,
+  "revision": 90,
   "schemaVersion": 1,
-  "signature": "PR6eQb65yQ1W9Y89vUJveSftN2FxTZUwtP29Z77OaUVSk+QFssEYG5SUu96nXuyywwN3odfF8jfxt6kv5FQbDA==",
+  "signature": "tD6LFErmp4iB9MoZWejvKdhL4vl7fG+rr3k3zn+CIEoKPFWgD/oY+kT2XolXla0T50l4u5FZlEc7Cdb9UsJpCA==",
   "signerKeyID": "op-key-1"
 }
