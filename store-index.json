@@ -2008,8 +2008,8 @@
       "licenseSPDX": "Proprietary",
       "pricingTier": "free",
       "platforms": [
-        "macOS 13+",
-        "Windows 11+"
+        "macos-universal",
+        "windows-x64"
       ],
       "supportedSurfaces": [
         "Dock Widget",
@@ -2068,8 +2068,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.1.0",
+          "version": "0.2.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Overhauled 3-state Dock Widget with 6 pinned tabs (All/CPU/RAM/GPU/System/Network), full-bleed overlay sparkline, and raw NeoHtop process trees",
+            "Rebuilt Settings pane with live telemetry, collapsible Dock Widget & Spike Notifications cards, and persisted configuration",
+            "Added visibility-gated sampling (0 Hz when hidden) and NeoHtop MIT Credits & Attributions"
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "dateLabel": "Previous",
           "changes": [
             "System Monitor v0.1.0 release."
           ]
@@ -2079,7 +2088,7 @@
         {
           "id": "smp1",
           "title": "CPU & Process Tree",
-          "subtitle": "5 metric targets & raw NeoHtop subprocesses",
+          "subtitle": "6-tab Dock Widget, 5 metric targets & raw NeoHtop subprocesses",
           "leadingIcon": "cpu",
           "leadingText": "System Monitor",
           "trailingIcon": "",
@@ -2090,28 +2099,28 @@
           "isVideo": false
         }
       ],
-      "version": "0.1.0",
-      "artifactFilename": "system-monitor-0.1.0.tar.gz",
-      "sizeBytes": 1303259,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-system-monitor-v0.1.0/system-monitor-0.1.0.tar.gz",
+      "version": "0.2.0",
+      "artifactFilename": "system-monitor-0.2.0.tar.gz",
+      "sizeBytes": 1400715,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-system-monitor-v0.2.0/system-monitor-0.2.0.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-system-monitor-v0.1.0/system-monitor-0.1.0.tar.gz",
-          "sizeBytes": 1303259,
-          "sha256": "bbc142ab092e276bd8dce4c93e8a9b86c17688f174fddb8999c65a3b12b7fb24"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-system-monitor-v0.2.0/system-monitor-0.2.0.tar.gz",
+          "sizeBytes": 1400715,
+          "sha256": "9566d4cfb3302d2db340bacd6795eaa2f33bfd9132c53bba1f3852ad6c656170"
         }
       },
       "catalogEntry": {
         "artifactID": "com.archipelago.system-monitor",
         "version": {
           "major": 0,
-          "minor": 1
+          "minor": 2
         },
         "channel": "stable",
-        "artifactSHA256": "bbc142ab092e276bd8dce4c93e8a9b86c17688f174fddb8999c65a3b12b7fb24",
+        "artifactSHA256": "9566d4cfb3302d2db340bacd6795eaa2f33bfd9132c53bba1f3852ad6c656170",
         "trust": {
           "artifactID": "com.archipelago.system-monitor",
-          "artifactSHA256": "bbc142ab092e276bd8dce4c93e8a9b86c17688f174fddb8999c65a3b12b7fb24",
+          "artifactSHA256": "9566d4cfb3302d2db340bacd6795eaa2f33bfd9132c53bba1f3852ad6c656170",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -2121,8 +2130,8 @@
       }
     }
   ],
-  "revision": 86,
+  "revision": 87,
   "schemaVersion": 1,
-  "signature": "ObLkbHcRpZpSyEOResHmwKprkcEXofI+rwDsQoVIZQ8lRGG5Vkjq738wjHwO79b68LXnx4g6Uof2ndOxD8Z2Cg==",
+  "signature": "IeFCuSs/g3bni8spDbhcv9nwiebXoMGnTrzgZv8xXUWpvrEdpAS0AUtodisLCqiMiviM8ZN0FXu7vvIaPM/mBQ==",
   "signerKeyID": "op-key-1"
 }
