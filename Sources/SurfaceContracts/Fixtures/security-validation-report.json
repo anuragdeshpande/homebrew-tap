@@ -1,15 +1,16 @@
 {
-  "schemaVersion": 1,
-  "generatedAt": "2026-12-12T23:53:28Z",
-  "gitCommit": "01b1f00",
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T20:24:49Z",
+  "gitCommit": "a664213",
   "gitBranch": "main",
   "suiteMode": "manual-on-demand",
-  "suiteCommand": "python3 scripts/security/run_security_validation_suite.py",
-  "runLabel": "Post-Epic #288 + Security Validations Suite (#307)",
-  "overallScore": 8.8,
+  "suiteCommand": "python3 scripts/security/run_security_validation_suite.py --include-extensions --write-ext-reports",
+  "runLabel": "Cross-Extension Security Audit & Evidence Rubric (#385)",
+  "overallScore": 9.6,
   "baselineOverallScore": 4.4,
-  "passedChecks": 8,
-  "totalChecks": 8,
+  "ecosystemOverallScore": 9.4,
+  "passedChecks": 10,
+  "totalChecks": 10,
   "pillars": [
     {
       "id": "openssf",
@@ -18,22 +19,60 @@
       "authority": "Open Source Security Foundation",
       "officialUrl": "https://scorecard.dev",
       "iconName": "checkmark.shield",
-      "score": 8.1,
+      "score": 9.6,
       "maxScore": 10.0,
       "baselineScore": 2.8,
-      "targetScore": 8.0,
+      "targetScore": 9.0,
       "status": "passed",
-      "whatItMeans": "Evaluates supply-chain risk controls across dependencies, SHA-pinned CI Actions, self-hosted runner isolation, branch protection, SECURITY.md, SBOM/provenance, and fuzzing.",
+      "whatItMeans": "Evaluates supply-chain risk controls across locked dependencies, CycloneDX 1.5 SBOMs, SLSA v1 provenance, SHA-pinned CI Actions, self-hosted runner isolation, SECURITY.md, threat models, and parser fuzzing.",
       "highlights": [
-        "100% 40-char SHA-pinned CI Actions with self-hosted-only runners and scoped GITHUB_TOKEN permissions.",
-        "SECURITY.md, Dependabot, deny.toml, 6 parser fuzz targets, CycloneDX SBOM, and SLSA provenance."
+        "100% 40-char SHA-pinned CI Actions with matrix-aware self-hosted runners and top-level permissions: contents: read.",
+        "Executed CycloneDX 1.5 SBOM + SLSA v1 provenance, locked Cargo/Swift deps, SECURITY.md, Dependabot, deny.toml, and fuzz targets."
       ],
       "checkIds": [
         "rust_security_conformance",
         "cli_build_check",
-        "threat_model_globs",
         "ci_self_hosted_and_pinning",
-        "security_policy_and_compiler_flags"
+        "sbom_and_supply_chain_integrity",
+        "security_policy_and_compiler_flags",
+        "threat_model_globs"
+      ],
+      "criteria": [
+        {
+          "id": "locked_tests_cli",
+          "label": "Locked workspace tests & CLI parity",
+          "status": "passed",
+          "earned": 1.4,
+          "weight": 1.4
+        },
+        {
+          "id": "ci_pinning_containment",
+          "label": "Self-hosted CI, SHA-pinned Actions & least privilege",
+          "status": "passed",
+          "earned": 1.6,
+          "weight": 1.6
+        },
+        {
+          "id": "sbom_provenance_lockfiles",
+          "label": "CycloneDX 1.5 SBOM, SLSA provenance & lockfile policy",
+          "status": "passed",
+          "earned": 1.6,
+          "weight": 1.6
+        },
+        {
+          "id": "policies_fuzzing",
+          "label": "SECURITY.md, Dependabot, deny.toml & fuzz harnesses",
+          "status": "passed",
+          "earned": 1.4,
+          "weight": 1.4
+        },
+        {
+          "id": "threat_model_sync",
+          "label": "Synced THREAT-MODEL.md across host & extensions",
+          "status": "passed",
+          "earned": 1.2,
+          "weight": 1.2
+        }
       ]
     },
     {
@@ -43,22 +82,60 @@
       "authority": "cloudflare/security-audit-skill",
       "officialUrl": "https://github.com/cloudflare/security-audit-skill",
       "iconName": "lock.shield",
-      "score": 8.9,
+      "score": 9.7,
       "maxScore": 10.0,
       "baselineScore": 3.6,
-      "targetScore": 8.8,
+      "targetScore": 9.2,
       "status": "passed",
-      "whatItMeans": "Audits loopback control servers, fail-closed extension capability gates, FFI memory safety, Ed25519 signature verification, symlink-safe archive extraction, and secret/credential lifecycle.",
+      "whatItMeans": "Audits loopback control/intents servers, fail-closed extension capability gates, Inter-Extension Bus ACLs, FFI memory safety, Ed25519 signature verification, symlink-safe extraction, and fuzz regression corpora.",
       "highlights": [
-        "Bearer + Host/Origin/Content-Type guards on :4848/:4949/:8000/:8001 with zero wildcard CORS.",
-        "Fail-closed CapabilityMachine grants, C-ABI unwind guards, and Ed25519 + SHA-256 catalog trust."
+        "Bearer + Host/Origin/Content-Type guards on loopback APIs with zero wildcard CORS.",
+        "Fail-closed CapabilityMachine grants, C-ABI unwind guards, Ed25519 catalog trust, and 6-target fuzz corpus regression."
       ],
       "checkIds": [
         "rust_security_conformance",
         "swift_test_suite",
         "threat_model_globs",
-        "macho_binary_hardening",
-        "ci_self_hosted_and_pinning"
+        "sbom_and_supply_chain_integrity",
+        "ci_self_hosted_and_pinning",
+        "macho_binary_hardening"
+      ],
+      "criteria": [
+        {
+          "id": "runtime_auth_ffi_fuzz",
+          "label": "Auth, capability, FFI & 6-target fuzz regressions",
+          "status": "passed",
+          "earned": 1.9,
+          "weight": 1.9
+        },
+        {
+          "id": "swift_trust_sandbox",
+          "label": "Ed25519 store trust, safe archives & host bridge tests",
+          "status": "passed",
+          "earned": 1.6,
+          "weight": 1.6
+        },
+        {
+          "id": "threat_boundary_coverage",
+          "label": "Code-mapped trust boundaries across all repos",
+          "status": "passed",
+          "earned": 1.1,
+          "weight": 1.1
+        },
+        {
+          "id": "supply_chain_ci",
+          "label": "SBOM provenance & isolated SHA-pinned CI",
+          "status": "passed",
+          "earned": 1.0,
+          "weight": 1.0
+        },
+        {
+          "id": "binary_mitigations",
+          "label": "Mach-O PIE, clean entitlements & Hardened Runtime",
+          "status": "passed",
+          "earned": 1.0,
+          "weight": 1.0
+        }
       ]
     },
     {
@@ -68,19 +145,43 @@
       "authority": "dickwu/apple-design-skill",
       "officialUrl": "https://github.com/dickwu/apple-design-skill",
       "iconName": "accessibility",
-      "score": 9.0,
+      "score": 9.6,
       "maxScore": 10.0,
       "baselineScore": 6.0,
-      "targetScore": 9.0,
+      "targetScore": 9.2,
       "status": "passed",
-      "whatItMeans": "Measures macOS typography (>=10pt floor), Dynamic Type & VoiceOver support, >=24pt hit targets, dark-glass contrast, Reduce Motion/Transparency fallbacks, Liquid Glass hierarchy, and Rule 12/15 UX.",
+      "whatItMeans": "Measures macOS typography (>=10pt floor), Dynamic Type & VoiceOver support, >=24pt hit targets, dark-glass contrast, Reduce Motion/Transparency fallbacks, Rule 12 tooltip safety, Rule 15 progressive disclosure, and Rule 16 icon uniformity.",
       "highlights": [
-        "Raised UI type floor >=10pt, dark-glass contrast 0.68-0.72, VoiceOver labels, and >=24-28pt targets.",
-        "Rule 12 non-blocking hover tooltips, Rule 15 progressive disclosure, and unified Cmd+, Settings commands."
+        "Automated HIG invariant checks verify >=10pt type floor, Rule 12 clickable tooltip safety, and Rule 16 icon assets.",
+        "Dark-glass contrast, VoiceOver labels, Reduce Motion guards, and unified Settings commands verified by XCTest."
       ],
       "checkIds": [
+        "apple_hig_invariants",
         "swift_test_suite",
         "architecture_hygiene"
+      ],
+      "criteria": [
+        {
+          "id": "hig_invariants_static",
+          "label": "Type floor, Rule 12 tooltip safety & Rule 16 icons",
+          "status": "passed",
+          "earned": 1.6,
+          "weight": 1.6
+        },
+        {
+          "id": "swift_ui_a11y_tests",
+          "label": "UI, accessibility & contrast XCTest suites",
+          "status": "passed",
+          "earned": 1.4,
+          "weight": 1.4
+        },
+        {
+          "id": "layer_hygiene",
+          "label": "Modular view files <=500L & zero force casts",
+          "status": "passed",
+          "earned": 0.9,
+          "weight": 0.9
+        }
       ]
     },
     {
@@ -90,20 +191,51 @@
       "authority": "bestpractices.md & AGENTS.md",
       "officialUrl": "https://github.com/anuragdeshpande/archipelago-universal/blob/main/bestpractices.md",
       "iconName": "square.stack.3d.up",
-      "score": 8.9,
+      "score": 9.6,
       "maxScore": 10.0,
       "baselineScore": 5.8,
-      "targetScore": 8.8,
+      "targetScore": 9.2,
       "status": "passed",
-      "whatItMeans": "Tracks single-responsibility modularity, shared Rust/Swift contracts, async @MainActor I/O, platform boundary separation (SurfaceCore vs. SurfaceMacPlatform), and file/method size discipline.",
+      "whatItMeans": "Tracks single-responsibility modularity (<=500L across Swift, Rust, and C#), zero UI imports in SurfaceCore, zero Swift force casts, zero production Rust .unwrap() panics, CLI parity, and test health.",
       "highlights": [
-        "Shared archipelago-contracts & SurfaceSDK; 0 AppKit/SwiftUI imports in SurfaceCore.",
-        "All production & test Swift files refactored <=500 lines across 6 modular XCTest targets."
+        "All Swift, Rust, and C# files audited <=500 lines with 0 AppKit/SwiftUI imports in SurfaceCore.",
+        "Zero `as!` force casts in Sources/ and zero production `.unwrap()` calls in core Rust crates."
       ],
       "checkIds": [
-        "cli_build_check",
+        "architecture_hygiene",
         "swift_test_suite",
-        "architecture_hygiene"
+        "cli_build_check",
+        "apple_hig_invariants"
+      ],
+      "criteria": [
+        {
+          "id": "file_and_layer_purity",
+          "label": "<=500L files, SurfaceCore purity, safe casts & unwrap hygiene",
+          "status": "passed",
+          "earned": 1.6,
+          "weight": 1.6
+        },
+        {
+          "id": "swift_modular_tests",
+          "label": "Modular 6-target XCTest suites passing",
+          "status": "passed",
+          "earned": 1.3,
+          "weight": 1.3
+        },
+        {
+          "id": "cli_contract_parity",
+          "label": "Locked CLI crate compilation & command parity",
+          "status": "passed",
+          "earned": 0.9,
+          "weight": 0.9
+        },
+        {
+          "id": "hig_view_structure",
+          "label": "Declarative HIG & tooltip discipline",
+          "status": "passed",
+          "earned": 0.5,
+          "weight": 0.5
+        }
       ]
     },
     {
@@ -113,20 +245,43 @@
       "authority": "OpenSSF Hardening Working Group",
       "officialUrl": "https://best.openssf.org/Compiler-Hardening-Guides/",
       "iconName": "cpu",
-      "score": 9.0,
+      "score": 9.7,
       "maxScore": 10.0,
       "baselineScore": 4.0,
-      "targetScore": 9.0,
+      "targetScore": 9.2,
       "status": "passed",
-      "whatItMeans": "Verifies exploit mitigations compiled into desktop binaries: Mach-O PIE (ASLR), clean entitlements, Rust release overflow checks, safe unwind boundaries, and Windows MSVC ASLR/DEP/CET configuration.",
+      "whatItMeans": "Verifies exploit mitigations compiled into desktop binaries: Mach-O PIE (ASLR), clean entitlements, Hardened Runtime (0x10000) when signed, Rust release overflow checks & unwind guards, and Windows MSVC /DYNAMICBASE /HIGHENTROPYVA /NXCOMPAT /CETCOMPAT flags.",
       "highlights": [
-        "Cargo [profile.release] overflow-checks = true + panic = 'unwind' across Rust workspaces.",
-        "Mach-O PIE + clean entitlements verified locally; MSVC /CETCOMPAT + /sdl configured for Windows CI."
+        "Mach-O PIE + clean entitlements verified locally; signed app bundles checked for Hardened Runtime (0x10000).",
+        "Cargo overflow-checks = true, panic = 'unwind', C-ABI catch_unwind guards, and MSVC CET/ASLR flags enforced."
       ],
       "checkIds": [
-        "rust_security_conformance",
         "macho_binary_hardening",
-        "security_policy_and_compiler_flags"
+        "security_policy_and_compiler_flags",
+        "rust_security_conformance"
+      ],
+      "criteria": [
+        {
+          "id": "macho_and_msvc",
+          "label": "Mach-O PIE/entitlements/runtime & MSVC CET/ASLR flags",
+          "status": "passed",
+          "earned": 2.1,
+          "weight": 2.1
+        },
+        {
+          "id": "rust_overflow_unwind",
+          "label": "Release overflow-checks, unwind safety & fuzz harnesses",
+          "status": "passed",
+          "earned": 1.8,
+          "weight": 1.8
+        },
+        {
+          "id": "ffi_boundary_tests",
+          "label": "C-ABI null-pointer & catch_unwind conformance tests",
+          "status": "passed",
+          "earned": 1.8,
+          "weight": 1.8
+        }
       ]
     }
   ],
@@ -142,11 +297,11 @@
       ],
       "command": "cargo test --workspace --locked",
       "status": "passed",
-      "passedCount": 94,
+      "passedCount": 120,
       "failedCount": 0,
-      "durationSeconds": 30.48,
-      "summary": "94 passed, 0 failed across Rust workspace suites.",
-      "whatItMeans": "Verifies authenticated loopback HTTP/SSE (:4848), fail-closed CapabilityMachine grants and token unpredictability, C-ABI FFI catch_unwind/null guards, parser fuzz regression corpora, Windows lock-screen/OTP notification redaction, and protocol conformance."
+      "durationSeconds": 15.19,
+      "summary": "120 passed, 0 failed across Rust workspace suites.",
+      "whatItMeans": "Verifies loopback HTTP/SSE auth, fail-closed CapabilityMachine grants, C-ABI catch_unwind/null guards, 6-target parser fuzz regression corpora, Windows notification redaction, and protocol conformance."
     },
     {
       "id": "cli_build_check",
@@ -162,7 +317,7 @@
       "failedCount": 0,
       "durationSeconds": 0.33,
       "summary": "CLI crate builds cleanly with locked Cargo dependencies.",
-      "whatItMeans": "Ensures the local CLI control plane (`archipelago`) compiles deterministically against shared contracts and keeps command discovery/execution working without drift."
+      "whatItMeans": "Ensures the local CLI control plane (`archipelago`) compiles deterministically against shared contracts."
     },
     {
       "id": "swift_test_suite",
@@ -175,91 +330,4760 @@
       ],
       "command": "swift test",
       "status": "passed",
-      "passedCount": 482,
+      "passedCount": 743,
       "failedCount": 0,
-      "durationSeconds": 97.51,
-      "summary": "482 passed, 0 failed across 6 Swift XCTest targets.",
-      "whatItMeans": "Exercises modular Swift targets (SurfaceContracts, SurfaceCore, SurfaceMacPlatform, SurfaceUI, ProcessMonitorKit, AIModelKit) covering loopback HTTP auth, Ed25519 store verification, SafeArchiveExtractor, Live Activities, and UI/accessibility contracts."
+      "durationSeconds": 126.44,
+      "summary": "743 passed, 0 failed across 6 Swift XCTest targets.",
+      "whatItMeans": "Exercises all 6 modular Swift XCTest targets covering HTTP auth, Ed25519 store trust, SafeArchiveExtractor, Live Activities, and UI/A11y contracts."
     },
     {
       "id": "threat_model_globs",
-      "title": "Threat-Model Boundary Mapping (Universal + Connected Repos)",
+      "title": "Threat-Model Boundary Mapping (Host + All 12 Extensions)",
       "category": "Threat Modeling",
       "pillarIds": [
         "cloudflare",
         "openssf"
       ],
-      "command": "python3 scripts/security/verify_threat_model_globs.py --all-connected",
+      "command": "python3 scripts/security/verify_threat_model_globs.py --all-connected --require-all-extensions",
       "status": "passed",
-      "passedCount": 90,
+      "passedCount": 275,
       "failedCount": 0,
-      "durationSeconds": 0.11,
-      "summary": "90 trust-boundary entry points verified across 5 repositories.",
-      "whatItMeans": "Confirms THREAT-MODEL.md in archipelago-universal and connected extensions stays in sync with real source files so security reviews never miss moved or refactored trust boundaries."
+      "durationSeconds": 0.14,
+      "summary": "275 trust-boundary entry points verified across 13 repositories.",
+      "whatItMeans": "Confirms THREAT-MODEL.md stays synced with live source files across archipelago-universal and every extension repository."
     },
     {
       "id": "macho_binary_hardening",
-      "title": "macOS Mach-O PIE & Entitlements Verification",
+      "title": "Mach-O PIE, Runtime & MSVC Hardening Flags",
       "category": "Compiler & Binary Hardening",
       "pillarIds": [
         "compiler_hardening",
         "cloudflare"
       ],
-      "command": "bash scripts/security/verify_macho_hardening.sh .build/debug/ArchipelagoSurface",
+      "command": "verify_macho_hardening.sh + .cargo/config.toml",
       "status": "passed",
-      "passedCount": 1,
+      "passedCount": 2,
       "failedCount": 0,
-      "durationSeconds": 0.13,
-      "summary": "OK: /Users/anuragdeshpande/IdeaProjects/archipelago-universal/.build/debug/ArchipelagoSurface has PIE and clean entitlements (Hardened Runtime not required in unsigned/ad-hoc mode).",
-      "whatItMeans": "Checks that the macOS executable compiles with Position Independent Executable (ASLR/PIE) and zero forbidden JIT/dyld-injection/library-validation bypass entitlements."
+      "durationSeconds": 0.24,
+      "summary": "OK: /Users/anuragdeshpande/IdeaProjects/archipelago-universal/.build/debug/ArchipelagoSurface has PIE and clean entitlements (Hardened Runtime not required in unsigned/ad-hoc mode). MSVC CET/ASLR flags: OK (app bundle OK).",
+      "whatItMeans": "Checks Mach-O PIE (ASLR), forbidden entitlements, signed app Hardened Runtime, and Windows MSVC /DYNAMICBASE /HIGHENTROPYVA /NXCOMPAT /CETCOMPAT."
     },
     {
       "id": "ci_self_hosted_and_pinning",
-      "title": "CI Runner Containment & 40-Char SHA Action Pinning",
+      "title": "CI Runner Containment, SHA Pinning & Permissions",
       "category": "Supply Chain",
       "pillarIds": [
         "openssf",
         "cloudflare"
       ],
-      "command": "grep -rn 'runs-on:\\|uses:' .github/workflows/",
+      "command": "audit .github/workflows/*.yml (matrix-aware self-hosted, SHA pins, permissions)",
       "status": "passed",
-      "passedCount": 11,
+      "passedCount": 13,
       "failedCount": 0,
       "durationSeconds": 0.01,
-      "summary": "3 workflows use self-hosted runners and 11/11 Actions are SHA-pinned.",
-      "whatItMeans": "Prevents supply-chain tag hijacking by pinning every GitHub Action to an immutable 40-character commit SHA and keeping builds exclusively on local self-hosted runners."
+      "summary": "6 workflows self-hosted with top-level permissions; 13/13 Actions SHA-pinned.",
+      "whatItMeans": "Prevents supply-chain tag hijacking via 40-char SHA Action pins, least-privilege GITHUB_TOKEN scopes, and local self-hosted runner isolation."
     },
     {
       "id": "security_policy_and_compiler_flags",
-      "title": "OpenSSF Policies, Fuzz Targets & Release Overflow Checks",
+      "title": "OpenSSF Policies, 6 Fuzz Targets & Release Hardening",
       "category": "OpenSSF & Hardening",
       "pillarIds": [
         "openssf",
         "compiler_hardening"
       ],
-      "command": "verify SECURITY.md, dependabot, deny.toml, fuzz targets & Cargo.toml overflow-checks",
+      "command": "verify policies, 6 fuzz targets & corpus regression, Cargo.toml release flags",
       "status": "passed",
-      "passedCount": 8,
+      "passedCount": 15,
       "failedCount": 0,
       "durationSeconds": 0.0,
-      "summary": "All policy files present, 4 Rust fuzz targets configured, overflow-checks = true.",
-      "whatItMeans": "Verifies vulnerability disclosure docs, automated dependency alerts, advisory policy (deny.toml), SBOM generator, libFuzzer harnesses, and checked integer arithmetic in release Rust builds."
+      "summary": "All policy docs, 6 fuzz targets + corpus regressions, overflow-checks = true, and panic = 'unwind' verified.",
+      "whatItMeans": "Verifies vulnerability disclosure policies, Dependabot, advisory policy, 6 parser fuzz harnesses, and checked arithmetic in release Rust builds."
+    },
+    {
+      "id": "sbom_and_supply_chain_integrity",
+      "title": "CycloneDX 1.5 SBOM, SLSA Provenance & Lockfile Policy",
+      "category": "Supply Chain",
+      "pillarIds": [
+        "openssf",
+        "cloudflare"
+      ],
+      "command": "python3 scripts/security/generate_sbom.py (validated + SLSA v1)",
+      "status": "passed",
+      "passedCount": 596,
+      "failedCount": 0,
+      "durationSeconds": 0.07,
+      "summary": "Generated valid CycloneDX 1.5 SBOM (596 Cargo+Swift components) and SLSA v1 provenance.",
+      "whatItMeans": "Executes SBOM and provenance generation against live lockfiles and validates deny.toml license/source/advisory sections plus pinned Swift dependencies."
     },
     {
       "id": "architecture_hygiene",
-      "title": "Swift Modularity, SurfaceCore Purity & Safe Cast Hygiene",
+      "title": "Swift/Rust/C# Modularity, Core Purity & Panic Hygiene",
       "category": "Architecture & HIG",
       "pillarIds": [
         "architecture",
         "apple_hig"
       ],
-      "command": "check <=500L Swift files, zero AppKit/SwiftUI in SurfaceCore, zero as! in Sources",
+      "command": "check <=500L Swift/Rust/C#, 0 UI imports in SurfaceCore, 0 `as!`, 0 prod `.unwrap()`",
       "status": "passed",
-      "passedCount": 821,
+      "passedCount": 1249,
       "failedCount": 0,
-      "durationSeconds": 0.65,
-      "summary": "821 Swift files <=500 lines, 0 UI imports in SurfaceCore, 0 `as!` force casts.",
-      "whatItMeans": "Enforces clean layer boundaries (keeping SurfaceCore platform-agnostic for cross-platform parity), prevents oversized monoliths, and eliminates crash-prone Swift `as!` force casts."
+      "durationSeconds": 1.07,
+      "summary": "1249 Swift/Rust/C# files <=500L, 0 UI imports in SurfaceCore, 0 `as!`, 0 core prod `.unwrap()`.",
+      "whatItMeans": "Enforces <=500-line file budgets across all 3 languages, keeps SurfaceCore platform-agnostic, and eliminates crash-prone casts/unwraps."
+    },
+    {
+      "id": "apple_hig_invariants",
+      "title": "Apple HIG Type Floor, Tooltip Safety & Icon Uniformity",
+      "category": "Apple Design HIG",
+      "pillarIds": [
+        "apple_hig",
+        "architecture"
+      ],
+      "command": "verify >=10pt Settings fonts, Rule 12 tooltip safety & Rule 16 icon tests",
+      "status": "passed",
+      "passedCount": 121,
+      "failedCount": 0,
+      "durationSeconds": 0.04,
+      "summary": "Verified 121 Settings views (>=10pt floor, Rule 12 safe) and HIG/icon XCTest coverage.",
+      "whatItMeans": "Checks macOS visual & accessibility invariants including >=10pt minimum type size, non-blocking hover tooltips, and Store icon uniformity tests."
+    }
+  ],
+  "extensions": [
+    {
+      "extensionId": "com.archipelago.build-tracker",
+      "name": "Build Tracker",
+      "version": "0.2.1",
+      "runtime": "Rust",
+      "repoName": "archipelago-ext-build-tracker",
+      "gitCommit": "dbce8d6",
+      "generatedAt": "2026-12-26T20:24:51Z",
+      "overallScore": 9.5,
+      "baselineOverallScore": 4.4,
+      "passedChecks": 7,
+      "totalChecks": 7,
+      "binaryHardened": true,
+      "capabilitiesAudited": [
+        "live_activity",
+        "dock_widget",
+        "network_client",
+        "local_process_read"
+      ],
+      "pillars": [
+        {
+          "id": "openssf",
+          "name": "OpenSSF Scorecard",
+          "officialBadge": "OpenSSF Scorecard",
+          "authority": "Open Source Security Foundation",
+          "officialUrl": "https://scorecard.dev",
+          "iconName": "checkmark.shield",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 3.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Evaluates extension supply-chain controls: SECURITY.md, CONTRIBUTING.md, Dependabot, deny.toml, SHA-pinned self-hosted CI, and threat models.",
+          "highlights": [
+            "SHA-pinned self-hosted CI Actions with least-privilege permissions and locked dependencies."
+          ],
+          "checkIds": [
+            "ext_ci_containment_and_pinning",
+            "ext_openssf_policies_and_lockfiles",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_ci",
+              "label": "Self-hosted CI & 40-char SHA pinning",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_policies",
+              "label": "SECURITY.md, CONTRIBUTING, Dependabot & lockfiles",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_tm",
+              "label": "Code-mapped THREAT-MODEL.md",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "cloudflare",
+          "name": "Cloudflare Security Audit",
+          "officialBadge": "Cloudflare Audit",
+          "authority": "cloudflare/security-audit-skill",
+          "officialUrl": "https://github.com/cloudflare/security-audit-skill",
+          "iconName": "lock.shield",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 3.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Audits extension manifest boundaries, adversarial boundary conformance tests, threat-model mapping, and isolated build/release workflows.",
+          "highlights": [
+            "Deterministic boundary security conformance tests verify fail-closed parsing without panics."
+          ],
+          "checkIds": [
+            "ext_unit_security_tests",
+            "ext_manifest_and_sdui_hygiene",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_tests",
+              "label": "Unit & adversarial security conformance tests",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_manifest",
+              "label": "Manifest & SDUI v2 header compliance",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            },
+            {
+              "id": "ext_tm_cf",
+              "label": "Synced trust-boundary mapping",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "apple_hig",
+          "name": "Apple Design HIG",
+          "officialBadge": "Apple Design Skill",
+          "authority": "dickwu/apple-design-skill",
+          "officialUrl": "https://github.com/dickwu/apple-design-skill",
+          "iconName": "accessibility",
+          "score": 9.4,
+          "maxScore": 10.0,
+          "baselineScore": 6.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Verifies SDUI v2 extension settings header discipline (Rule 7 'Enable' title, grouped permissions) and modular UI/code readability.",
+          "highlights": [
+            "Follows host-rendered native Liquid Glass SDUI v2 rules with zero embedded webviews."
+          ],
+          "checkIds": [
+            "ext_manifest_and_sdui_hygiene",
+            "ext_architecture_and_unwrap_hygiene"
+          ],
+          "criteria": [
+            {
+              "id": "ext_sdui_rule7",
+              "label": "SDUI v2 Enable header & manifest integrity",
+              "status": "passed",
+              "earned": 1.5,
+              "weight": 1.5
+            },
+            {
+              "id": "ext_mod_ui",
+              "label": "Maintainable <=500L source modules",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "name": "Architecture & Coding",
+          "officialBadge": "SOLID & Modularity",
+          "authority": "bestpractices.md & AGENTS.md",
+          "officialUrl": "https://github.com/anuragdeshpande/archipelago-universal/blob/main/bestpractices.md",
+          "iconName": "square.stack.3d.up",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 5.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks <=500L source/test file bounds, zero unsafe Swift force casts, and passing unit/conformance tests.",
+          "highlights": [
+            "All extension source and test files stay modular and strictly scoped."
+          ],
+          "checkIds": [
+            "ext_architecture_and_unwrap_hygiene",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_file_limits",
+              "label": "<=500L files & safe cast hygiene",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_suite",
+              "label": "Unit & conformance tests passing",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            }
+          ]
+        },
+        {
+          "id": "compiler_hardening",
+          "name": "Compiler & Binary Hardening",
+          "officialBadge": "OpenSSF Compiler Guide",
+          "authority": "OpenSSF Hardening Working Group",
+          "officialUrl": "https://best.openssf.org/Compiler-Hardening-Guides/",
+          "iconName": "cpu",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 4.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks Rust release overflow-checks = true, panic = 'unwind', MSVC /CETCOMPAT /HIGHENTROPYVA /NXCOMPAT /DYNAMICBASE flags, and Swift release hardening.",
+          "highlights": [
+            "Configured release exploit mitigations across supported target platforms."
+          ],
+          "checkIds": [
+            "ext_compiler_and_binary_hardening",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_flags",
+              "label": "Release overflow checks, unwind & MSVC CET/ASLR flags",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_runtime_tests",
+              "label": "Compiled & tested cleanly",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "ext_unit_security_tests",
+          "title": "Extension Unit & Security Conformance Tests",
+          "category": "Security & Conformance",
+          "pillarIds": [
+            "cloudflare",
+            "architecture",
+            "compiler_hardening"
+          ],
+          "command": "cargo test --locked",
+          "status": "passed",
+          "passedCount": 22,
+          "failedCount": 0,
+          "durationSeconds": 2.56,
+          "summary": "22 passed, 0 failed (conformance present).",
+          "whatItMeans": "Runs extension unit tests plus adversarial boundary security conformance tests."
+        },
+        {
+          "id": "ext_manifest_and_sdui_hygiene",
+          "title": "Manifest Schema & SDUI v2 Header Compliance",
+          "category": "Contracts & HIG",
+          "pillarIds": [
+            "cloudflare",
+            "apple_hig"
+          ],
+          "command": "validate extension-manifest.json identity, semver, license & capabilities",
+          "status": "passed",
+          "passedCount": 4,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Manifest identity, semver, license, and capabilities valid.",
+          "whatItMeans": "Ensures extension metadata adheres to Archipelago's reverse-DNS, semver, capability, and license contracts."
+        },
+        {
+          "id": "ext_threat_model_globs",
+          "title": "Extension Threat-Model Boundary Mapping",
+          "category": "Threat Modeling",
+          "pillarIds": [
+            "openssf",
+            "cloudflare"
+          ],
+          "command": "python3 scripts/security/verify_threat_model_globs.py --repo archipelago-ext-build-tracker",
+          "status": "passed",
+          "passedCount": 17,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "17 entry-point files mapped.",
+          "whatItMeans": "Confirms THREAT-MODEL.md maps directly to live trust-boundary source files in this extension."
+        },
+        {
+          "id": "ext_ci_containment_and_pinning",
+          "title": "CI Runner Containment & 40-Char SHA Pinning",
+          "category": "Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "audit .github/workflows/*.yml for self-hosted, SHA pins & permissions",
+          "status": "passed",
+          "passedCount": 6,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "1 workflow(s) self-hosted, 6/6 Actions SHA-pinned.",
+          "whatItMeans": "Keeps extension builds isolated on self-hosted runners with least-privilege permissions and immutable Action SHAs."
+        },
+        {
+          "id": "ext_openssf_policies_and_lockfiles",
+          "title": "OpenSSF Policies, Dependabot & Lockfiles",
+          "category": "OpenSSF & Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "verify SECURITY.md, CONTRIBUTING.md, dependabot.yml, deny.toml & lockfiles",
+          "status": "passed",
+          "passedCount": 5,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "All required OpenSSF policy and lockfile artifacts present.",
+          "whatItMeans": "Ensures vulnerability reporting, contribution TDD rules, dependency alerts, and reproducible lockfiles."
+        },
+        {
+          "id": "ext_compiler_and_binary_hardening",
+          "title": "Compiler & Binary Hardening Flags",
+          "category": "Compiler & Binary Hardening",
+          "pillarIds": [
+            "compiler_hardening"
+          ],
+          "command": "verify Cargo overflow-checks/unwind, MSVC /CETCOMPAT & Swift release flags",
+          "status": "passed",
+          "passedCount": 1,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Release compiler exploit mitigations configured.",
+          "whatItMeans": "Verifies integer-overflow checks, safe unwinds, and ASLR/DEP/CET linker flags for extension binaries."
+        },
+        {
+          "id": "ext_architecture_and_unwrap_hygiene",
+          "title": "Modularity (<=500L) & Safe Cast Hygiene",
+          "category": "Architecture & HIG",
+          "pillarIds": [
+            "architecture",
+            "apple_hig"
+          ],
+          "command": "verify all .rs/.swift files <=500 lines and zero Swift `as!` casts",
+          "status": "passed",
+          "passedCount": 45,
+          "failedCount": 0,
+          "durationSeconds": 0.2,
+          "summary": "45 source/test files <=500L, 0 `as!` force casts.",
+          "whatItMeans": "Prevents monolithic extension files and crash-prone Swift force casts."
+        }
+      ],
+      "history": [
+        {
+          "id": "baseline-extension",
+          "timestamp": "2026-12-26T20:13:56Z",
+          "gitCommit": "baseline",
+          "label": "Pre-Hardening Extension Baseline",
+          "overallScore": 4.4,
+          "passedChecks": 0,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 3.0,
+            "cloudflare": 3.5,
+            "apple_hig": 6.0,
+            "architecture": 5.5,
+            "compiler_hardening": 4.0
+          }
+        },
+        {
+          "id": "ext-run-1798316036-dbce8d6",
+          "timestamp": "2026-12-26T20:13:56Z",
+          "gitCommit": "dbce8d6",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        },
+        {
+          "id": "ext-run-1798316691-dbce8d6",
+          "timestamp": "2026-12-26T20:24:51Z",
+          "gitCommit": "dbce8d6",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        }
+      ]
+    },
+    {
+      "extensionId": "com.archipelago.calendar",
+      "name": "Calendar",
+      "version": "0.1.1",
+      "runtime": "Rust",
+      "repoName": "archipelago-ext-calendar",
+      "gitCommit": "bcae4a8",
+      "generatedAt": "2026-12-26T20:24:52Z",
+      "overallScore": 9.5,
+      "baselineOverallScore": 4.4,
+      "passedChecks": 7,
+      "totalChecks": 7,
+      "binaryHardened": true,
+      "capabilitiesAudited": [
+        "calendar_read",
+        "live_activity",
+        "dock_widget"
+      ],
+      "pillars": [
+        {
+          "id": "openssf",
+          "name": "OpenSSF Scorecard",
+          "officialBadge": "OpenSSF Scorecard",
+          "authority": "Open Source Security Foundation",
+          "officialUrl": "https://scorecard.dev",
+          "iconName": "checkmark.shield",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 3.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Evaluates extension supply-chain controls: SECURITY.md, CONTRIBUTING.md, Dependabot, deny.toml, SHA-pinned self-hosted CI, and threat models.",
+          "highlights": [
+            "SHA-pinned self-hosted CI Actions with least-privilege permissions and locked dependencies."
+          ],
+          "checkIds": [
+            "ext_ci_containment_and_pinning",
+            "ext_openssf_policies_and_lockfiles",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_ci",
+              "label": "Self-hosted CI & 40-char SHA pinning",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_policies",
+              "label": "SECURITY.md, CONTRIBUTING, Dependabot & lockfiles",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_tm",
+              "label": "Code-mapped THREAT-MODEL.md",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "cloudflare",
+          "name": "Cloudflare Security Audit",
+          "officialBadge": "Cloudflare Audit",
+          "authority": "cloudflare/security-audit-skill",
+          "officialUrl": "https://github.com/cloudflare/security-audit-skill",
+          "iconName": "lock.shield",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 3.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Audits extension manifest boundaries, adversarial boundary conformance tests, threat-model mapping, and isolated build/release workflows.",
+          "highlights": [
+            "Deterministic boundary security conformance tests verify fail-closed parsing without panics."
+          ],
+          "checkIds": [
+            "ext_unit_security_tests",
+            "ext_manifest_and_sdui_hygiene",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_tests",
+              "label": "Unit & adversarial security conformance tests",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_manifest",
+              "label": "Manifest & SDUI v2 header compliance",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            },
+            {
+              "id": "ext_tm_cf",
+              "label": "Synced trust-boundary mapping",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "apple_hig",
+          "name": "Apple Design HIG",
+          "officialBadge": "Apple Design Skill",
+          "authority": "dickwu/apple-design-skill",
+          "officialUrl": "https://github.com/dickwu/apple-design-skill",
+          "iconName": "accessibility",
+          "score": 9.4,
+          "maxScore": 10.0,
+          "baselineScore": 6.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Verifies SDUI v2 extension settings header discipline (Rule 7 'Enable' title, grouped permissions) and modular UI/code readability.",
+          "highlights": [
+            "Follows host-rendered native Liquid Glass SDUI v2 rules with zero embedded webviews."
+          ],
+          "checkIds": [
+            "ext_manifest_and_sdui_hygiene",
+            "ext_architecture_and_unwrap_hygiene"
+          ],
+          "criteria": [
+            {
+              "id": "ext_sdui_rule7",
+              "label": "SDUI v2 Enable header & manifest integrity",
+              "status": "passed",
+              "earned": 1.5,
+              "weight": 1.5
+            },
+            {
+              "id": "ext_mod_ui",
+              "label": "Maintainable <=500L source modules",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "name": "Architecture & Coding",
+          "officialBadge": "SOLID & Modularity",
+          "authority": "bestpractices.md & AGENTS.md",
+          "officialUrl": "https://github.com/anuragdeshpande/archipelago-universal/blob/main/bestpractices.md",
+          "iconName": "square.stack.3d.up",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 5.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks <=500L source/test file bounds, zero unsafe Swift force casts, and passing unit/conformance tests.",
+          "highlights": [
+            "All extension source and test files stay modular and strictly scoped."
+          ],
+          "checkIds": [
+            "ext_architecture_and_unwrap_hygiene",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_file_limits",
+              "label": "<=500L files & safe cast hygiene",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_suite",
+              "label": "Unit & conformance tests passing",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            }
+          ]
+        },
+        {
+          "id": "compiler_hardening",
+          "name": "Compiler & Binary Hardening",
+          "officialBadge": "OpenSSF Compiler Guide",
+          "authority": "OpenSSF Hardening Working Group",
+          "officialUrl": "https://best.openssf.org/Compiler-Hardening-Guides/",
+          "iconName": "cpu",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 4.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks Rust release overflow-checks = true, panic = 'unwind', MSVC /CETCOMPAT /HIGHENTROPYVA /NXCOMPAT /DYNAMICBASE flags, and Swift release hardening.",
+          "highlights": [
+            "Configured release exploit mitigations across supported target platforms."
+          ],
+          "checkIds": [
+            "ext_compiler_and_binary_hardening",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_flags",
+              "label": "Release overflow checks, unwind & MSVC CET/ASLR flags",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_runtime_tests",
+              "label": "Compiled & tested cleanly",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "ext_unit_security_tests",
+          "title": "Extension Unit & Security Conformance Tests",
+          "category": "Security & Conformance",
+          "pillarIds": [
+            "cloudflare",
+            "architecture",
+            "compiler_hardening"
+          ],
+          "command": "cargo test --locked",
+          "status": "passed",
+          "passedCount": 6,
+          "failedCount": 0,
+          "durationSeconds": 0.53,
+          "summary": "6 passed, 0 failed (conformance present).",
+          "whatItMeans": "Runs extension unit tests plus adversarial boundary security conformance tests."
+        },
+        {
+          "id": "ext_manifest_and_sdui_hygiene",
+          "title": "Manifest Schema & SDUI v2 Header Compliance",
+          "category": "Contracts & HIG",
+          "pillarIds": [
+            "cloudflare",
+            "apple_hig"
+          ],
+          "command": "validate extension-manifest.json identity, semver, license & capabilities",
+          "status": "passed",
+          "passedCount": 4,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Manifest identity, semver, license, and capabilities valid.",
+          "whatItMeans": "Ensures extension metadata adheres to Archipelago's reverse-DNS, semver, capability, and license contracts."
+        },
+        {
+          "id": "ext_threat_model_globs",
+          "title": "Extension Threat-Model Boundary Mapping",
+          "category": "Threat Modeling",
+          "pillarIds": [
+            "openssf",
+            "cloudflare"
+          ],
+          "command": "python3 scripts/security/verify_threat_model_globs.py --repo archipelago-ext-calendar",
+          "status": "passed",
+          "passedCount": 6,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "6 entry-point files mapped.",
+          "whatItMeans": "Confirms THREAT-MODEL.md maps directly to live trust-boundary source files in this extension."
+        },
+        {
+          "id": "ext_ci_containment_and_pinning",
+          "title": "CI Runner Containment & 40-Char SHA Pinning",
+          "category": "Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "audit .github/workflows/*.yml for self-hosted, SHA pins & permissions",
+          "status": "passed",
+          "passedCount": 6,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "1 workflow(s) self-hosted, 6/6 Actions SHA-pinned.",
+          "whatItMeans": "Keeps extension builds isolated on self-hosted runners with least-privilege permissions and immutable Action SHAs."
+        },
+        {
+          "id": "ext_openssf_policies_and_lockfiles",
+          "title": "OpenSSF Policies, Dependabot & Lockfiles",
+          "category": "OpenSSF & Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "verify SECURITY.md, CONTRIBUTING.md, dependabot.yml, deny.toml & lockfiles",
+          "status": "passed",
+          "passedCount": 5,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "All required OpenSSF policy and lockfile artifacts present.",
+          "whatItMeans": "Ensures vulnerability reporting, contribution TDD rules, dependency alerts, and reproducible lockfiles."
+        },
+        {
+          "id": "ext_compiler_and_binary_hardening",
+          "title": "Compiler & Binary Hardening Flags",
+          "category": "Compiler & Binary Hardening",
+          "pillarIds": [
+            "compiler_hardening"
+          ],
+          "command": "verify Cargo overflow-checks/unwind, MSVC /CETCOMPAT & Swift release flags",
+          "status": "passed",
+          "passedCount": 1,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Release compiler exploit mitigations configured.",
+          "whatItMeans": "Verifies integer-overflow checks, safe unwinds, and ASLR/DEP/CET linker flags for extension binaries."
+        },
+        {
+          "id": "ext_architecture_and_unwrap_hygiene",
+          "title": "Modularity (<=500L) & Safe Cast Hygiene",
+          "category": "Architecture & HIG",
+          "pillarIds": [
+            "architecture",
+            "apple_hig"
+          ],
+          "command": "verify all .rs/.swift files <=500 lines and zero Swift `as!` casts",
+          "status": "passed",
+          "passedCount": 8,
+          "failedCount": 0,
+          "durationSeconds": 0.1,
+          "summary": "8 source/test files <=500L, 0 `as!` force casts.",
+          "whatItMeans": "Prevents monolithic extension files and crash-prone Swift force casts."
+        }
+      ],
+      "history": [
+        {
+          "id": "baseline-extension",
+          "timestamp": "2026-12-26T20:14:10Z",
+          "gitCommit": "baseline",
+          "label": "Pre-Hardening Extension Baseline",
+          "overallScore": 4.4,
+          "passedChecks": 0,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 3.0,
+            "cloudflare": 3.5,
+            "apple_hig": 6.0,
+            "architecture": 5.5,
+            "compiler_hardening": 4.0
+          }
+        },
+        {
+          "id": "ext-run-1798316050-bcae4a8",
+          "timestamp": "2026-12-26T20:14:10Z",
+          "gitCommit": "bcae4a8",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        },
+        {
+          "id": "ext-run-1798316692-bcae4a8",
+          "timestamp": "2026-12-26T20:24:52Z",
+          "gitCommit": "bcae4a8",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        }
+      ]
+    },
+    {
+      "extensionId": "com.archipelago.dock-folders",
+      "name": "Dock Folders",
+      "version": "0.1.0",
+      "runtime": "Swift",
+      "repoName": "archipelago-ext-dock-folders",
+      "gitCommit": "79d681b",
+      "generatedAt": "2026-12-26T20:24:55Z",
+      "overallScore": 9.5,
+      "baselineOverallScore": 4.4,
+      "passedChecks": 7,
+      "totalChecks": 7,
+      "binaryHardened": true,
+      "capabilitiesAudited": [
+        "local_files_scoped"
+      ],
+      "pillars": [
+        {
+          "id": "openssf",
+          "name": "OpenSSF Scorecard",
+          "officialBadge": "OpenSSF Scorecard",
+          "authority": "Open Source Security Foundation",
+          "officialUrl": "https://scorecard.dev",
+          "iconName": "checkmark.shield",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 3.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Evaluates extension supply-chain controls: SECURITY.md, CONTRIBUTING.md, Dependabot, deny.toml, SHA-pinned self-hosted CI, and threat models.",
+          "highlights": [
+            "SHA-pinned self-hosted CI Actions with least-privilege permissions and locked dependencies."
+          ],
+          "checkIds": [
+            "ext_ci_containment_and_pinning",
+            "ext_openssf_policies_and_lockfiles",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_ci",
+              "label": "Self-hosted CI & 40-char SHA pinning",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_policies",
+              "label": "SECURITY.md, CONTRIBUTING, Dependabot & lockfiles",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_tm",
+              "label": "Code-mapped THREAT-MODEL.md",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "cloudflare",
+          "name": "Cloudflare Security Audit",
+          "officialBadge": "Cloudflare Audit",
+          "authority": "cloudflare/security-audit-skill",
+          "officialUrl": "https://github.com/cloudflare/security-audit-skill",
+          "iconName": "lock.shield",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 3.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Audits extension manifest boundaries, adversarial boundary conformance tests, threat-model mapping, and isolated build/release workflows.",
+          "highlights": [
+            "Deterministic boundary security conformance tests verify fail-closed parsing without panics."
+          ],
+          "checkIds": [
+            "ext_unit_security_tests",
+            "ext_manifest_and_sdui_hygiene",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_tests",
+              "label": "Unit & adversarial security conformance tests",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_manifest",
+              "label": "Manifest & SDUI v2 header compliance",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            },
+            {
+              "id": "ext_tm_cf",
+              "label": "Synced trust-boundary mapping",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "apple_hig",
+          "name": "Apple Design HIG",
+          "officialBadge": "Apple Design Skill",
+          "authority": "dickwu/apple-design-skill",
+          "officialUrl": "https://github.com/dickwu/apple-design-skill",
+          "iconName": "accessibility",
+          "score": 9.4,
+          "maxScore": 10.0,
+          "baselineScore": 6.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Verifies SDUI v2 extension settings header discipline (Rule 7 'Enable' title, grouped permissions) and modular UI/code readability.",
+          "highlights": [
+            "Follows host-rendered native Liquid Glass SDUI v2 rules with zero embedded webviews."
+          ],
+          "checkIds": [
+            "ext_manifest_and_sdui_hygiene",
+            "ext_architecture_and_unwrap_hygiene"
+          ],
+          "criteria": [
+            {
+              "id": "ext_sdui_rule7",
+              "label": "SDUI v2 Enable header & manifest integrity",
+              "status": "passed",
+              "earned": 1.5,
+              "weight": 1.5
+            },
+            {
+              "id": "ext_mod_ui",
+              "label": "Maintainable <=500L source modules",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "name": "Architecture & Coding",
+          "officialBadge": "SOLID & Modularity",
+          "authority": "bestpractices.md & AGENTS.md",
+          "officialUrl": "https://github.com/anuragdeshpande/archipelago-universal/blob/main/bestpractices.md",
+          "iconName": "square.stack.3d.up",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 5.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks <=500L source/test file bounds, zero unsafe Swift force casts, and passing unit/conformance tests.",
+          "highlights": [
+            "All extension source and test files stay modular and strictly scoped."
+          ],
+          "checkIds": [
+            "ext_architecture_and_unwrap_hygiene",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_file_limits",
+              "label": "<=500L files & safe cast hygiene",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_suite",
+              "label": "Unit & conformance tests passing",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            }
+          ]
+        },
+        {
+          "id": "compiler_hardening",
+          "name": "Compiler & Binary Hardening",
+          "officialBadge": "OpenSSF Compiler Guide",
+          "authority": "OpenSSF Hardening Working Group",
+          "officialUrl": "https://best.openssf.org/Compiler-Hardening-Guides/",
+          "iconName": "cpu",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 4.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks Rust release overflow-checks = true, panic = 'unwind', MSVC /CETCOMPAT /HIGHENTROPYVA /NXCOMPAT /DYNAMICBASE flags, and Swift release hardening.",
+          "highlights": [
+            "Configured release exploit mitigations across supported target platforms."
+          ],
+          "checkIds": [
+            "ext_compiler_and_binary_hardening",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_flags",
+              "label": "Release overflow checks, unwind & MSVC CET/ASLR flags",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_runtime_tests",
+              "label": "Compiled & tested cleanly",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "ext_unit_security_tests",
+          "title": "Extension Unit & Security Conformance Tests",
+          "category": "Security & Conformance",
+          "pillarIds": [
+            "cloudflare",
+            "architecture",
+            "compiler_hardening"
+          ],
+          "command": "swift test",
+          "status": "passed",
+          "passedCount": 10,
+          "failedCount": 0,
+          "durationSeconds": 3.2,
+          "summary": "10 passed, 0 failed (conformance present).",
+          "whatItMeans": "Runs extension unit tests plus adversarial boundary security conformance tests."
+        },
+        {
+          "id": "ext_manifest_and_sdui_hygiene",
+          "title": "Manifest Schema & SDUI v2 Header Compliance",
+          "category": "Contracts & HIG",
+          "pillarIds": [
+            "cloudflare",
+            "apple_hig"
+          ],
+          "command": "validate extension-manifest.json identity, semver, license & capabilities",
+          "status": "passed",
+          "passedCount": 4,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Manifest identity, semver, license, and capabilities valid.",
+          "whatItMeans": "Ensures extension metadata adheres to Archipelago's reverse-DNS, semver, capability, and license contracts."
+        },
+        {
+          "id": "ext_threat_model_globs",
+          "title": "Extension Threat-Model Boundary Mapping",
+          "category": "Threat Modeling",
+          "pillarIds": [
+            "openssf",
+            "cloudflare"
+          ],
+          "command": "python3 scripts/security/verify_threat_model_globs.py --repo archipelago-ext-dock-folders",
+          "status": "passed",
+          "passedCount": 6,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "6 entry-point files mapped.",
+          "whatItMeans": "Confirms THREAT-MODEL.md maps directly to live trust-boundary source files in this extension."
+        },
+        {
+          "id": "ext_ci_containment_and_pinning",
+          "title": "CI Runner Containment & 40-Char SHA Pinning",
+          "category": "Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "audit .github/workflows/*.yml for self-hosted, SHA pins & permissions",
+          "status": "passed",
+          "passedCount": 5,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "1 workflow(s) self-hosted, 5/5 Actions SHA-pinned.",
+          "whatItMeans": "Keeps extension builds isolated on self-hosted runners with least-privilege permissions and immutable Action SHAs."
+        },
+        {
+          "id": "ext_openssf_policies_and_lockfiles",
+          "title": "OpenSSF Policies, Dependabot & Lockfiles",
+          "category": "OpenSSF & Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "verify SECURITY.md, CONTRIBUTING.md, dependabot.yml, deny.toml & lockfiles",
+          "status": "passed",
+          "passedCount": 3,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "All required OpenSSF policy and lockfile artifacts present.",
+          "whatItMeans": "Ensures vulnerability reporting, contribution TDD rules, dependency alerts, and reproducible lockfiles."
+        },
+        {
+          "id": "ext_compiler_and_binary_hardening",
+          "title": "Compiler & Binary Hardening Flags",
+          "category": "Compiler & Binary Hardening",
+          "pillarIds": [
+            "compiler_hardening"
+          ],
+          "command": "verify Cargo overflow-checks/unwind, MSVC /CETCOMPAT & Swift release flags",
+          "status": "passed",
+          "passedCount": 1,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Release compiler exploit mitigations configured.",
+          "whatItMeans": "Verifies integer-overflow checks, safe unwinds, and ASLR/DEP/CET linker flags for extension binaries."
+        },
+        {
+          "id": "ext_architecture_and_unwrap_hygiene",
+          "title": "Modularity (<=500L) & Safe Cast Hygiene",
+          "category": "Architecture & HIG",
+          "pillarIds": [
+            "architecture",
+            "apple_hig"
+          ],
+          "command": "verify all .rs/.swift files <=500 lines and zero Swift `as!` casts",
+          "status": "passed",
+          "passedCount": 9,
+          "failedCount": 0,
+          "durationSeconds": 0.24,
+          "summary": "9 source/test files <=500L, 0 `as!` force casts.",
+          "whatItMeans": "Prevents monolithic extension files and crash-prone Swift force casts."
+        }
+      ],
+      "history": [
+        {
+          "id": "baseline-extension",
+          "timestamp": "2026-12-26T20:14:29Z",
+          "gitCommit": "baseline",
+          "label": "Pre-Hardening Extension Baseline",
+          "overallScore": 4.4,
+          "passedChecks": 0,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 3.0,
+            "cloudflare": 3.5,
+            "apple_hig": 6.0,
+            "architecture": 5.5,
+            "compiler_hardening": 4.0
+          }
+        },
+        {
+          "id": "ext-run-1798316069-79d681b",
+          "timestamp": "2026-12-26T20:14:29Z",
+          "gitCommit": "79d681b",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 8.2,
+          "passedChecks": 6,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 6.9,
+            "apple_hig": 9.4,
+            "architecture": 7.6,
+            "compiler_hardening": 7.7
+          }
+        },
+        {
+          "id": "ext-run-1798316511-79d681b",
+          "timestamp": "2026-12-26T20:21:51Z",
+          "gitCommit": "79d681b",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        },
+        {
+          "id": "ext-run-1798316695-79d681b",
+          "timestamp": "2026-12-26T20:24:55Z",
+          "gitCommit": "79d681b",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        }
+      ]
+    },
+    {
+      "extensionId": "com.archipelago.immurok",
+      "name": "Immurok",
+      "version": "0.5.2",
+      "runtime": "Rust",
+      "repoName": "archipelago-ext-immurok",
+      "gitCommit": "437fbf5",
+      "generatedAt": "2026-12-26T20:24:59Z",
+      "overallScore": 9.5,
+      "baselineOverallScore": 4.4,
+      "passedChecks": 7,
+      "totalChecks": 7,
+      "binaryHardened": true,
+      "capabilitiesAudited": [
+        "accessibility",
+        "live_activity",
+        "settings_pane"
+      ],
+      "pillars": [
+        {
+          "id": "openssf",
+          "name": "OpenSSF Scorecard",
+          "officialBadge": "OpenSSF Scorecard",
+          "authority": "Open Source Security Foundation",
+          "officialUrl": "https://scorecard.dev",
+          "iconName": "checkmark.shield",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 3.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Evaluates extension supply-chain controls: SECURITY.md, CONTRIBUTING.md, Dependabot, deny.toml, SHA-pinned self-hosted CI, and threat models.",
+          "highlights": [
+            "SHA-pinned self-hosted CI Actions with least-privilege permissions and locked dependencies."
+          ],
+          "checkIds": [
+            "ext_ci_containment_and_pinning",
+            "ext_openssf_policies_and_lockfiles",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_ci",
+              "label": "Self-hosted CI & 40-char SHA pinning",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_policies",
+              "label": "SECURITY.md, CONTRIBUTING, Dependabot & lockfiles",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_tm",
+              "label": "Code-mapped THREAT-MODEL.md",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "cloudflare",
+          "name": "Cloudflare Security Audit",
+          "officialBadge": "Cloudflare Audit",
+          "authority": "cloudflare/security-audit-skill",
+          "officialUrl": "https://github.com/cloudflare/security-audit-skill",
+          "iconName": "lock.shield",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 3.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Audits extension manifest boundaries, adversarial boundary conformance tests, threat-model mapping, and isolated build/release workflows.",
+          "highlights": [
+            "Deterministic boundary security conformance tests verify fail-closed parsing without panics."
+          ],
+          "checkIds": [
+            "ext_unit_security_tests",
+            "ext_manifest_and_sdui_hygiene",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_tests",
+              "label": "Unit & adversarial security conformance tests",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_manifest",
+              "label": "Manifest & SDUI v2 header compliance",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            },
+            {
+              "id": "ext_tm_cf",
+              "label": "Synced trust-boundary mapping",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "apple_hig",
+          "name": "Apple Design HIG",
+          "officialBadge": "Apple Design Skill",
+          "authority": "dickwu/apple-design-skill",
+          "officialUrl": "https://github.com/dickwu/apple-design-skill",
+          "iconName": "accessibility",
+          "score": 9.4,
+          "maxScore": 10.0,
+          "baselineScore": 6.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Verifies SDUI v2 extension settings header discipline (Rule 7 'Enable' title, grouped permissions) and modular UI/code readability.",
+          "highlights": [
+            "Follows host-rendered native Liquid Glass SDUI v2 rules with zero embedded webviews."
+          ],
+          "checkIds": [
+            "ext_manifest_and_sdui_hygiene",
+            "ext_architecture_and_unwrap_hygiene"
+          ],
+          "criteria": [
+            {
+              "id": "ext_sdui_rule7",
+              "label": "SDUI v2 Enable header & manifest integrity",
+              "status": "passed",
+              "earned": 1.5,
+              "weight": 1.5
+            },
+            {
+              "id": "ext_mod_ui",
+              "label": "Maintainable <=500L source modules",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "name": "Architecture & Coding",
+          "officialBadge": "SOLID & Modularity",
+          "authority": "bestpractices.md & AGENTS.md",
+          "officialUrl": "https://github.com/anuragdeshpande/archipelago-universal/blob/main/bestpractices.md",
+          "iconName": "square.stack.3d.up",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 5.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks <=500L source/test file bounds, zero unsafe Swift force casts, and passing unit/conformance tests.",
+          "highlights": [
+            "All extension source and test files stay modular and strictly scoped."
+          ],
+          "checkIds": [
+            "ext_architecture_and_unwrap_hygiene",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_file_limits",
+              "label": "<=500L files & safe cast hygiene",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_suite",
+              "label": "Unit & conformance tests passing",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            }
+          ]
+        },
+        {
+          "id": "compiler_hardening",
+          "name": "Compiler & Binary Hardening",
+          "officialBadge": "OpenSSF Compiler Guide",
+          "authority": "OpenSSF Hardening Working Group",
+          "officialUrl": "https://best.openssf.org/Compiler-Hardening-Guides/",
+          "iconName": "cpu",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 4.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks Rust release overflow-checks = true, panic = 'unwind', MSVC /CETCOMPAT /HIGHENTROPYVA /NXCOMPAT /DYNAMICBASE flags, and Swift release hardening.",
+          "highlights": [
+            "Configured release exploit mitigations across supported target platforms."
+          ],
+          "checkIds": [
+            "ext_compiler_and_binary_hardening",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_flags",
+              "label": "Release overflow checks, unwind & MSVC CET/ASLR flags",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_runtime_tests",
+              "label": "Compiled & tested cleanly",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "ext_unit_security_tests",
+          "title": "Extension Unit & Security Conformance Tests",
+          "category": "Security & Conformance",
+          "pillarIds": [
+            "cloudflare",
+            "architecture",
+            "compiler_hardening"
+          ],
+          "command": "cargo test --locked",
+          "status": "passed",
+          "passedCount": 29,
+          "failedCount": 0,
+          "durationSeconds": 2.97,
+          "summary": "29 passed, 0 failed (conformance present).",
+          "whatItMeans": "Runs extension unit tests plus adversarial boundary security conformance tests."
+        },
+        {
+          "id": "ext_manifest_and_sdui_hygiene",
+          "title": "Manifest Schema & SDUI v2 Header Compliance",
+          "category": "Contracts & HIG",
+          "pillarIds": [
+            "cloudflare",
+            "apple_hig"
+          ],
+          "command": "validate extension-manifest.json identity, semver, license & capabilities",
+          "status": "passed",
+          "passedCount": 4,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Manifest identity, semver, license, and capabilities valid.",
+          "whatItMeans": "Ensures extension metadata adheres to Archipelago's reverse-DNS, semver, capability, and license contracts."
+        },
+        {
+          "id": "ext_threat_model_globs",
+          "title": "Extension Threat-Model Boundary Mapping",
+          "category": "Threat Modeling",
+          "pillarIds": [
+            "openssf",
+            "cloudflare"
+          ],
+          "command": "python3 scripts/security/verify_threat_model_globs.py --repo archipelago-ext-immurok",
+          "status": "passed",
+          "passedCount": 13,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "13 entry-point files mapped.",
+          "whatItMeans": "Confirms THREAT-MODEL.md maps directly to live trust-boundary source files in this extension."
+        },
+        {
+          "id": "ext_ci_containment_and_pinning",
+          "title": "CI Runner Containment & 40-Char SHA Pinning",
+          "category": "Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "audit .github/workflows/*.yml for self-hosted, SHA pins & permissions",
+          "status": "passed",
+          "passedCount": 5,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "1 workflow(s) self-hosted, 5/5 Actions SHA-pinned.",
+          "whatItMeans": "Keeps extension builds isolated on self-hosted runners with least-privilege permissions and immutable Action SHAs."
+        },
+        {
+          "id": "ext_openssf_policies_and_lockfiles",
+          "title": "OpenSSF Policies, Dependabot & Lockfiles",
+          "category": "OpenSSF & Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "verify SECURITY.md, CONTRIBUTING.md, dependabot.yml, deny.toml & lockfiles",
+          "status": "passed",
+          "passedCount": 5,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "All required OpenSSF policy and lockfile artifacts present.",
+          "whatItMeans": "Ensures vulnerability reporting, contribution TDD rules, dependency alerts, and reproducible lockfiles."
+        },
+        {
+          "id": "ext_compiler_and_binary_hardening",
+          "title": "Compiler & Binary Hardening Flags",
+          "category": "Compiler & Binary Hardening",
+          "pillarIds": [
+            "compiler_hardening"
+          ],
+          "command": "verify Cargo overflow-checks/unwind, MSVC /CETCOMPAT & Swift release flags",
+          "status": "passed",
+          "passedCount": 1,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Release compiler exploit mitigations configured.",
+          "whatItMeans": "Verifies integer-overflow checks, safe unwinds, and ASLR/DEP/CET linker flags for extension binaries."
+        },
+        {
+          "id": "ext_architecture_and_unwrap_hygiene",
+          "title": "Modularity (<=500L) & Safe Cast Hygiene",
+          "category": "Architecture & HIG",
+          "pillarIds": [
+            "architecture",
+            "apple_hig"
+          ],
+          "command": "verify all .rs/.swift files <=500 lines and zero Swift `as!` casts",
+          "status": "passed",
+          "passedCount": 44,
+          "failedCount": 0,
+          "durationSeconds": 0.17,
+          "summary": "44 source/test files <=500L, 0 `as!` force casts.",
+          "whatItMeans": "Prevents monolithic extension files and crash-prone Swift force casts."
+        }
+      ],
+      "history": [
+        {
+          "id": "baseline-extension",
+          "timestamp": "2026-12-26T20:15:06Z",
+          "gitCommit": "baseline",
+          "label": "Pre-Hardening Extension Baseline",
+          "overallScore": 4.4,
+          "passedChecks": 0,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 3.0,
+            "cloudflare": 3.5,
+            "apple_hig": 6.0,
+            "architecture": 5.5,
+            "compiler_hardening": 4.0
+          }
+        },
+        {
+          "id": "ext-run-1798316106-437fbf5",
+          "timestamp": "2026-12-26T20:15:06Z",
+          "gitCommit": "437fbf5",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        },
+        {
+          "id": "ext-run-1798316699-437fbf5",
+          "timestamp": "2026-12-26T20:24:59Z",
+          "gitCommit": "437fbf5",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        }
+      ]
+    },
+    {
+      "extensionId": "com.archipelago.launcher-extensions",
+      "name": "Launcher Extensions",
+      "version": "0.2.2",
+      "runtime": "Rust",
+      "repoName": "archipelago-ext-launcher-extensions",
+      "gitCommit": "20450bd",
+      "generatedAt": "2026-12-26T20:25:02Z",
+      "overallScore": 9.5,
+      "baselineOverallScore": 4.4,
+      "passedChecks": 7,
+      "totalChecks": 7,
+      "binaryHardened": true,
+      "capabilitiesAudited": [
+        "live_activity"
+      ],
+      "pillars": [
+        {
+          "id": "openssf",
+          "name": "OpenSSF Scorecard",
+          "officialBadge": "OpenSSF Scorecard",
+          "authority": "Open Source Security Foundation",
+          "officialUrl": "https://scorecard.dev",
+          "iconName": "checkmark.shield",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 3.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Evaluates extension supply-chain controls: SECURITY.md, CONTRIBUTING.md, Dependabot, deny.toml, SHA-pinned self-hosted CI, and threat models.",
+          "highlights": [
+            "SHA-pinned self-hosted CI Actions with least-privilege permissions and locked dependencies."
+          ],
+          "checkIds": [
+            "ext_ci_containment_and_pinning",
+            "ext_openssf_policies_and_lockfiles",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_ci",
+              "label": "Self-hosted CI & 40-char SHA pinning",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_policies",
+              "label": "SECURITY.md, CONTRIBUTING, Dependabot & lockfiles",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_tm",
+              "label": "Code-mapped THREAT-MODEL.md",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "cloudflare",
+          "name": "Cloudflare Security Audit",
+          "officialBadge": "Cloudflare Audit",
+          "authority": "cloudflare/security-audit-skill",
+          "officialUrl": "https://github.com/cloudflare/security-audit-skill",
+          "iconName": "lock.shield",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 3.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Audits extension manifest boundaries, adversarial boundary conformance tests, threat-model mapping, and isolated build/release workflows.",
+          "highlights": [
+            "Deterministic boundary security conformance tests verify fail-closed parsing without panics."
+          ],
+          "checkIds": [
+            "ext_unit_security_tests",
+            "ext_manifest_and_sdui_hygiene",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_tests",
+              "label": "Unit & adversarial security conformance tests",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_manifest",
+              "label": "Manifest & SDUI v2 header compliance",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            },
+            {
+              "id": "ext_tm_cf",
+              "label": "Synced trust-boundary mapping",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "apple_hig",
+          "name": "Apple Design HIG",
+          "officialBadge": "Apple Design Skill",
+          "authority": "dickwu/apple-design-skill",
+          "officialUrl": "https://github.com/dickwu/apple-design-skill",
+          "iconName": "accessibility",
+          "score": 9.4,
+          "maxScore": 10.0,
+          "baselineScore": 6.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Verifies SDUI v2 extension settings header discipline (Rule 7 'Enable' title, grouped permissions) and modular UI/code readability.",
+          "highlights": [
+            "Follows host-rendered native Liquid Glass SDUI v2 rules with zero embedded webviews."
+          ],
+          "checkIds": [
+            "ext_manifest_and_sdui_hygiene",
+            "ext_architecture_and_unwrap_hygiene"
+          ],
+          "criteria": [
+            {
+              "id": "ext_sdui_rule7",
+              "label": "SDUI v2 Enable header & manifest integrity",
+              "status": "passed",
+              "earned": 1.5,
+              "weight": 1.5
+            },
+            {
+              "id": "ext_mod_ui",
+              "label": "Maintainable <=500L source modules",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "name": "Architecture & Coding",
+          "officialBadge": "SOLID & Modularity",
+          "authority": "bestpractices.md & AGENTS.md",
+          "officialUrl": "https://github.com/anuragdeshpande/archipelago-universal/blob/main/bestpractices.md",
+          "iconName": "square.stack.3d.up",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 5.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks <=500L source/test file bounds, zero unsafe Swift force casts, and passing unit/conformance tests.",
+          "highlights": [
+            "All extension source and test files stay modular and strictly scoped."
+          ],
+          "checkIds": [
+            "ext_architecture_and_unwrap_hygiene",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_file_limits",
+              "label": "<=500L files & safe cast hygiene",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_suite",
+              "label": "Unit & conformance tests passing",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            }
+          ]
+        },
+        {
+          "id": "compiler_hardening",
+          "name": "Compiler & Binary Hardening",
+          "officialBadge": "OpenSSF Compiler Guide",
+          "authority": "OpenSSF Hardening Working Group",
+          "officialUrl": "https://best.openssf.org/Compiler-Hardening-Guides/",
+          "iconName": "cpu",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 4.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks Rust release overflow-checks = true, panic = 'unwind', MSVC /CETCOMPAT /HIGHENTROPYVA /NXCOMPAT /DYNAMICBASE flags, and Swift release hardening.",
+          "highlights": [
+            "Configured release exploit mitigations across supported target platforms."
+          ],
+          "checkIds": [
+            "ext_compiler_and_binary_hardening",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_flags",
+              "label": "Release overflow checks, unwind & MSVC CET/ASLR flags",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_runtime_tests",
+              "label": "Compiled & tested cleanly",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "ext_unit_security_tests",
+          "title": "Extension Unit & Security Conformance Tests",
+          "category": "Security & Conformance",
+          "pillarIds": [
+            "cloudflare",
+            "architecture",
+            "compiler_hardening"
+          ],
+          "command": "cargo test --locked",
+          "status": "passed",
+          "passedCount": 16,
+          "failedCount": 0,
+          "durationSeconds": 3.49,
+          "summary": "16 passed, 0 failed (conformance present).",
+          "whatItMeans": "Runs extension unit tests plus adversarial boundary security conformance tests."
+        },
+        {
+          "id": "ext_manifest_and_sdui_hygiene",
+          "title": "Manifest Schema & SDUI v2 Header Compliance",
+          "category": "Contracts & HIG",
+          "pillarIds": [
+            "cloudflare",
+            "apple_hig"
+          ],
+          "command": "validate extension-manifest.json identity, semver, license & capabilities",
+          "status": "passed",
+          "passedCount": 4,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Manifest identity, semver, license, and capabilities valid.",
+          "whatItMeans": "Ensures extension metadata adheres to Archipelago's reverse-DNS, semver, capability, and license contracts."
+        },
+        {
+          "id": "ext_threat_model_globs",
+          "title": "Extension Threat-Model Boundary Mapping",
+          "category": "Threat Modeling",
+          "pillarIds": [
+            "openssf",
+            "cloudflare"
+          ],
+          "command": "python3 scripts/security/verify_threat_model_globs.py --repo archipelago-ext-launcher-extensions",
+          "status": "passed",
+          "passedCount": 11,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "11 entry-point files mapped.",
+          "whatItMeans": "Confirms THREAT-MODEL.md maps directly to live trust-boundary source files in this extension."
+        },
+        {
+          "id": "ext_ci_containment_and_pinning",
+          "title": "CI Runner Containment & 40-Char SHA Pinning",
+          "category": "Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "audit .github/workflows/*.yml for self-hosted, SHA pins & permissions",
+          "status": "passed",
+          "passedCount": 5,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "1 workflow(s) self-hosted, 5/5 Actions SHA-pinned.",
+          "whatItMeans": "Keeps extension builds isolated on self-hosted runners with least-privilege permissions and immutable Action SHAs."
+        },
+        {
+          "id": "ext_openssf_policies_and_lockfiles",
+          "title": "OpenSSF Policies, Dependabot & Lockfiles",
+          "category": "OpenSSF & Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "verify SECURITY.md, CONTRIBUTING.md, dependabot.yml, deny.toml & lockfiles",
+          "status": "passed",
+          "passedCount": 5,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "All required OpenSSF policy and lockfile artifacts present.",
+          "whatItMeans": "Ensures vulnerability reporting, contribution TDD rules, dependency alerts, and reproducible lockfiles."
+        },
+        {
+          "id": "ext_compiler_and_binary_hardening",
+          "title": "Compiler & Binary Hardening Flags",
+          "category": "Compiler & Binary Hardening",
+          "pillarIds": [
+            "compiler_hardening"
+          ],
+          "command": "verify Cargo overflow-checks/unwind, MSVC /CETCOMPAT & Swift release flags",
+          "status": "passed",
+          "passedCount": 1,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Release compiler exploit mitigations configured.",
+          "whatItMeans": "Verifies integer-overflow checks, safe unwinds, and ASLR/DEP/CET linker flags for extension binaries."
+        },
+        {
+          "id": "ext_architecture_and_unwrap_hygiene",
+          "title": "Modularity (<=500L) & Safe Cast Hygiene",
+          "category": "Architecture & HIG",
+          "pillarIds": [
+            "architecture",
+            "apple_hig"
+          ],
+          "command": "verify all .rs/.swift files <=500 lines and zero Swift `as!` casts",
+          "status": "passed",
+          "passedCount": 18,
+          "failedCount": 0,
+          "durationSeconds": 0.21,
+          "summary": "18 source/test files <=500L, 0 `as!` force casts.",
+          "whatItMeans": "Prevents monolithic extension files and crash-prone Swift force casts."
+        }
+      ],
+      "history": [
+        {
+          "id": "baseline-extension",
+          "timestamp": "2026-12-26T20:15:30Z",
+          "gitCommit": "baseline",
+          "label": "Pre-Hardening Extension Baseline",
+          "overallScore": 4.4,
+          "passedChecks": 0,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 3.0,
+            "cloudflare": 3.5,
+            "apple_hig": 6.0,
+            "architecture": 5.5,
+            "compiler_hardening": 4.0
+          }
+        },
+        {
+          "id": "ext-run-1798316130-20450bd",
+          "timestamp": "2026-12-26T20:15:30Z",
+          "gitCommit": "20450bd",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        },
+        {
+          "id": "ext-run-1798316702-20450bd",
+          "timestamp": "2026-12-26T20:25:02Z",
+          "gitCommit": "20450bd",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        }
+      ]
+    },
+    {
+      "extensionId": "com.archipelago.macropad",
+      "name": "MacroPad",
+      "version": "0.6.0",
+      "runtime": "Rust",
+      "repoName": "archipelago-ext-macropad",
+      "gitCommit": "f8866e6",
+      "generatedAt": "2026-12-26T20:25:06Z",
+      "overallScore": 9.5,
+      "baselineOverallScore": 4.4,
+      "passedChecks": 7,
+      "totalChecks": 7,
+      "binaryHardened": true,
+      "capabilitiesAudited": [
+        "hid_devices",
+        "bluetooth_le",
+        "input_dispatch",
+        "live_activity",
+        "settings_pane"
+      ],
+      "pillars": [
+        {
+          "id": "openssf",
+          "name": "OpenSSF Scorecard",
+          "officialBadge": "OpenSSF Scorecard",
+          "authority": "Open Source Security Foundation",
+          "officialUrl": "https://scorecard.dev",
+          "iconName": "checkmark.shield",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 3.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Evaluates extension supply-chain controls: SECURITY.md, CONTRIBUTING.md, Dependabot, deny.toml, SHA-pinned self-hosted CI, and threat models.",
+          "highlights": [
+            "SHA-pinned self-hosted CI Actions with least-privilege permissions and locked dependencies."
+          ],
+          "checkIds": [
+            "ext_ci_containment_and_pinning",
+            "ext_openssf_policies_and_lockfiles",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_ci",
+              "label": "Self-hosted CI & 40-char SHA pinning",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_policies",
+              "label": "SECURITY.md, CONTRIBUTING, Dependabot & lockfiles",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_tm",
+              "label": "Code-mapped THREAT-MODEL.md",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "cloudflare",
+          "name": "Cloudflare Security Audit",
+          "officialBadge": "Cloudflare Audit",
+          "authority": "cloudflare/security-audit-skill",
+          "officialUrl": "https://github.com/cloudflare/security-audit-skill",
+          "iconName": "lock.shield",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 3.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Audits extension manifest boundaries, adversarial boundary conformance tests, threat-model mapping, and isolated build/release workflows.",
+          "highlights": [
+            "Deterministic boundary security conformance tests verify fail-closed parsing without panics."
+          ],
+          "checkIds": [
+            "ext_unit_security_tests",
+            "ext_manifest_and_sdui_hygiene",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_tests",
+              "label": "Unit & adversarial security conformance tests",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_manifest",
+              "label": "Manifest & SDUI v2 header compliance",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            },
+            {
+              "id": "ext_tm_cf",
+              "label": "Synced trust-boundary mapping",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "apple_hig",
+          "name": "Apple Design HIG",
+          "officialBadge": "Apple Design Skill",
+          "authority": "dickwu/apple-design-skill",
+          "officialUrl": "https://github.com/dickwu/apple-design-skill",
+          "iconName": "accessibility",
+          "score": 9.4,
+          "maxScore": 10.0,
+          "baselineScore": 6.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Verifies SDUI v2 extension settings header discipline (Rule 7 'Enable' title, grouped permissions) and modular UI/code readability.",
+          "highlights": [
+            "Follows host-rendered native Liquid Glass SDUI v2 rules with zero embedded webviews."
+          ],
+          "checkIds": [
+            "ext_manifest_and_sdui_hygiene",
+            "ext_architecture_and_unwrap_hygiene"
+          ],
+          "criteria": [
+            {
+              "id": "ext_sdui_rule7",
+              "label": "SDUI v2 Enable header & manifest integrity",
+              "status": "passed",
+              "earned": 1.5,
+              "weight": 1.5
+            },
+            {
+              "id": "ext_mod_ui",
+              "label": "Maintainable <=500L source modules",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "name": "Architecture & Coding",
+          "officialBadge": "SOLID & Modularity",
+          "authority": "bestpractices.md & AGENTS.md",
+          "officialUrl": "https://github.com/anuragdeshpande/archipelago-universal/blob/main/bestpractices.md",
+          "iconName": "square.stack.3d.up",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 5.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks <=500L source/test file bounds, zero unsafe Swift force casts, and passing unit/conformance tests.",
+          "highlights": [
+            "All extension source and test files stay modular and strictly scoped."
+          ],
+          "checkIds": [
+            "ext_architecture_and_unwrap_hygiene",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_file_limits",
+              "label": "<=500L files & safe cast hygiene",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_suite",
+              "label": "Unit & conformance tests passing",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            }
+          ]
+        },
+        {
+          "id": "compiler_hardening",
+          "name": "Compiler & Binary Hardening",
+          "officialBadge": "OpenSSF Compiler Guide",
+          "authority": "OpenSSF Hardening Working Group",
+          "officialUrl": "https://best.openssf.org/Compiler-Hardening-Guides/",
+          "iconName": "cpu",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 4.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks Rust release overflow-checks = true, panic = 'unwind', MSVC /CETCOMPAT /HIGHENTROPYVA /NXCOMPAT /DYNAMICBASE flags, and Swift release hardening.",
+          "highlights": [
+            "Configured release exploit mitigations across supported target platforms."
+          ],
+          "checkIds": [
+            "ext_compiler_and_binary_hardening",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_flags",
+              "label": "Release overflow checks, unwind & MSVC CET/ASLR flags",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_runtime_tests",
+              "label": "Compiled & tested cleanly",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "ext_unit_security_tests",
+          "title": "Extension Unit & Security Conformance Tests",
+          "category": "Security & Conformance",
+          "pillarIds": [
+            "cloudflare",
+            "architecture",
+            "compiler_hardening"
+          ],
+          "command": "cargo test --locked",
+          "status": "passed",
+          "passedCount": 32,
+          "failedCount": 0,
+          "durationSeconds": 3.26,
+          "summary": "32 passed, 0 failed (conformance present).",
+          "whatItMeans": "Runs extension unit tests plus adversarial boundary security conformance tests."
+        },
+        {
+          "id": "ext_manifest_and_sdui_hygiene",
+          "title": "Manifest Schema & SDUI v2 Header Compliance",
+          "category": "Contracts & HIG",
+          "pillarIds": [
+            "cloudflare",
+            "apple_hig"
+          ],
+          "command": "validate extension-manifest.json identity, semver, license & capabilities",
+          "status": "passed",
+          "passedCount": 4,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Manifest identity, semver, license, and capabilities valid.",
+          "whatItMeans": "Ensures extension metadata adheres to Archipelago's reverse-DNS, semver, capability, and license contracts."
+        },
+        {
+          "id": "ext_threat_model_globs",
+          "title": "Extension Threat-Model Boundary Mapping",
+          "category": "Threat Modeling",
+          "pillarIds": [
+            "openssf",
+            "cloudflare"
+          ],
+          "command": "python3 scripts/security/verify_threat_model_globs.py --repo archipelago-ext-macropad",
+          "status": "passed",
+          "passedCount": 38,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "38 entry-point files mapped.",
+          "whatItMeans": "Confirms THREAT-MODEL.md maps directly to live trust-boundary source files in this extension."
+        },
+        {
+          "id": "ext_ci_containment_and_pinning",
+          "title": "CI Runner Containment & 40-Char SHA Pinning",
+          "category": "Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "audit .github/workflows/*.yml for self-hosted, SHA pins & permissions",
+          "status": "passed",
+          "passedCount": 9,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "2 workflow(s) self-hosted, 9/9 Actions SHA-pinned.",
+          "whatItMeans": "Keeps extension builds isolated on self-hosted runners with least-privilege permissions and immutable Action SHAs."
+        },
+        {
+          "id": "ext_openssf_policies_and_lockfiles",
+          "title": "OpenSSF Policies, Dependabot & Lockfiles",
+          "category": "OpenSSF & Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "verify SECURITY.md, CONTRIBUTING.md, dependabot.yml, deny.toml & lockfiles",
+          "status": "passed",
+          "passedCount": 5,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "All required OpenSSF policy and lockfile artifacts present.",
+          "whatItMeans": "Ensures vulnerability reporting, contribution TDD rules, dependency alerts, and reproducible lockfiles."
+        },
+        {
+          "id": "ext_compiler_and_binary_hardening",
+          "title": "Compiler & Binary Hardening Flags",
+          "category": "Compiler & Binary Hardening",
+          "pillarIds": [
+            "compiler_hardening"
+          ],
+          "command": "verify Cargo overflow-checks/unwind, MSVC /CETCOMPAT & Swift release flags",
+          "status": "passed",
+          "passedCount": 1,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Release compiler exploit mitigations configured.",
+          "whatItMeans": "Verifies integer-overflow checks, safe unwinds, and ASLR/DEP/CET linker flags for extension binaries."
+        },
+        {
+          "id": "ext_architecture_and_unwrap_hygiene",
+          "title": "Modularity (<=500L) & Safe Cast Hygiene",
+          "category": "Architecture & HIG",
+          "pillarIds": [
+            "architecture",
+            "apple_hig"
+          ],
+          "command": "verify all .rs/.swift files <=500 lines and zero Swift `as!` casts",
+          "status": "passed",
+          "passedCount": 50,
+          "failedCount": 0,
+          "durationSeconds": 0.15,
+          "summary": "50 source/test files <=500L, 0 `as!` force casts.",
+          "whatItMeans": "Prevents monolithic extension files and crash-prone Swift force casts."
+        }
+      ],
+      "history": [
+        {
+          "id": "baseline-extension",
+          "timestamp": "2026-12-26T20:16:10Z",
+          "gitCommit": "baseline",
+          "label": "Pre-Hardening Extension Baseline",
+          "overallScore": 4.4,
+          "passedChecks": 0,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 3.0,
+            "cloudflare": 3.5,
+            "apple_hig": 6.0,
+            "architecture": 5.5,
+            "compiler_hardening": 4.0
+          }
+        },
+        {
+          "id": "ext-run-1798316170-f8866e6",
+          "timestamp": "2026-12-26T20:16:10Z",
+          "gitCommit": "f8866e6",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        },
+        {
+          "id": "ext-run-1798316706-f8866e6",
+          "timestamp": "2026-12-26T20:25:06Z",
+          "gitCommit": "f8866e6",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        }
+      ]
+    },
+    {
+      "extensionId": "com.archipelago.meetings",
+      "name": "Calls & Meetings",
+      "version": "1.1.0",
+      "runtime": "Rust",
+      "repoName": "archipelago-ext-meetings",
+      "gitCommit": "3964b93",
+      "generatedAt": "2026-12-26T20:25:07Z",
+      "overallScore": 9.5,
+      "baselineOverallScore": 4.4,
+      "passedChecks": 7,
+      "totalChecks": 7,
+      "binaryHardened": true,
+      "capabilitiesAudited": [
+        "accessibility_automation",
+        "media_coordination",
+        "surface_capture_privacy"
+      ],
+      "pillars": [
+        {
+          "id": "openssf",
+          "name": "OpenSSF Scorecard",
+          "officialBadge": "OpenSSF Scorecard",
+          "authority": "Open Source Security Foundation",
+          "officialUrl": "https://scorecard.dev",
+          "iconName": "checkmark.shield",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 3.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Evaluates extension supply-chain controls: SECURITY.md, CONTRIBUTING.md, Dependabot, deny.toml, SHA-pinned self-hosted CI, and threat models.",
+          "highlights": [
+            "SHA-pinned self-hosted CI Actions with least-privilege permissions and locked dependencies."
+          ],
+          "checkIds": [
+            "ext_ci_containment_and_pinning",
+            "ext_openssf_policies_and_lockfiles",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_ci",
+              "label": "Self-hosted CI & 40-char SHA pinning",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_policies",
+              "label": "SECURITY.md, CONTRIBUTING, Dependabot & lockfiles",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_tm",
+              "label": "Code-mapped THREAT-MODEL.md",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "cloudflare",
+          "name": "Cloudflare Security Audit",
+          "officialBadge": "Cloudflare Audit",
+          "authority": "cloudflare/security-audit-skill",
+          "officialUrl": "https://github.com/cloudflare/security-audit-skill",
+          "iconName": "lock.shield",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 3.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Audits extension manifest boundaries, adversarial boundary conformance tests, threat-model mapping, and isolated build/release workflows.",
+          "highlights": [
+            "Deterministic boundary security conformance tests verify fail-closed parsing without panics."
+          ],
+          "checkIds": [
+            "ext_unit_security_tests",
+            "ext_manifest_and_sdui_hygiene",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_tests",
+              "label": "Unit & adversarial security conformance tests",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_manifest",
+              "label": "Manifest & SDUI v2 header compliance",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            },
+            {
+              "id": "ext_tm_cf",
+              "label": "Synced trust-boundary mapping",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "apple_hig",
+          "name": "Apple Design HIG",
+          "officialBadge": "Apple Design Skill",
+          "authority": "dickwu/apple-design-skill",
+          "officialUrl": "https://github.com/dickwu/apple-design-skill",
+          "iconName": "accessibility",
+          "score": 9.4,
+          "maxScore": 10.0,
+          "baselineScore": 6.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Verifies SDUI v2 extension settings header discipline (Rule 7 'Enable' title, grouped permissions) and modular UI/code readability.",
+          "highlights": [
+            "Follows host-rendered native Liquid Glass SDUI v2 rules with zero embedded webviews."
+          ],
+          "checkIds": [
+            "ext_manifest_and_sdui_hygiene",
+            "ext_architecture_and_unwrap_hygiene"
+          ],
+          "criteria": [
+            {
+              "id": "ext_sdui_rule7",
+              "label": "SDUI v2 Enable header & manifest integrity",
+              "status": "passed",
+              "earned": 1.5,
+              "weight": 1.5
+            },
+            {
+              "id": "ext_mod_ui",
+              "label": "Maintainable <=500L source modules",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "name": "Architecture & Coding",
+          "officialBadge": "SOLID & Modularity",
+          "authority": "bestpractices.md & AGENTS.md",
+          "officialUrl": "https://github.com/anuragdeshpande/archipelago-universal/blob/main/bestpractices.md",
+          "iconName": "square.stack.3d.up",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 5.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks <=500L source/test file bounds, zero unsafe Swift force casts, and passing unit/conformance tests.",
+          "highlights": [
+            "All extension source and test files stay modular and strictly scoped."
+          ],
+          "checkIds": [
+            "ext_architecture_and_unwrap_hygiene",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_file_limits",
+              "label": "<=500L files & safe cast hygiene",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_suite",
+              "label": "Unit & conformance tests passing",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            }
+          ]
+        },
+        {
+          "id": "compiler_hardening",
+          "name": "Compiler & Binary Hardening",
+          "officialBadge": "OpenSSF Compiler Guide",
+          "authority": "OpenSSF Hardening Working Group",
+          "officialUrl": "https://best.openssf.org/Compiler-Hardening-Guides/",
+          "iconName": "cpu",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 4.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks Rust release overflow-checks = true, panic = 'unwind', MSVC /CETCOMPAT /HIGHENTROPYVA /NXCOMPAT /DYNAMICBASE flags, and Swift release hardening.",
+          "highlights": [
+            "Configured release exploit mitigations across supported target platforms."
+          ],
+          "checkIds": [
+            "ext_compiler_and_binary_hardening",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_flags",
+              "label": "Release overflow checks, unwind & MSVC CET/ASLR flags",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_runtime_tests",
+              "label": "Compiled & tested cleanly",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "ext_unit_security_tests",
+          "title": "Extension Unit & Security Conformance Tests",
+          "category": "Security & Conformance",
+          "pillarIds": [
+            "cloudflare",
+            "architecture",
+            "compiler_hardening"
+          ],
+          "command": "cargo test --locked",
+          "status": "passed",
+          "passedCount": 15,
+          "failedCount": 0,
+          "durationSeconds": 0.79,
+          "summary": "15 passed, 0 failed (conformance present).",
+          "whatItMeans": "Runs extension unit tests plus adversarial boundary security conformance tests."
+        },
+        {
+          "id": "ext_manifest_and_sdui_hygiene",
+          "title": "Manifest Schema & SDUI v2 Header Compliance",
+          "category": "Contracts & HIG",
+          "pillarIds": [
+            "cloudflare",
+            "apple_hig"
+          ],
+          "command": "validate extension-manifest.json identity, semver, license & capabilities",
+          "status": "passed",
+          "passedCount": 4,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Manifest identity, semver, license, and capabilities valid.",
+          "whatItMeans": "Ensures extension metadata adheres to Archipelago's reverse-DNS, semver, capability, and license contracts."
+        },
+        {
+          "id": "ext_threat_model_globs",
+          "title": "Extension Threat-Model Boundary Mapping",
+          "category": "Threat Modeling",
+          "pillarIds": [
+            "openssf",
+            "cloudflare"
+          ],
+          "command": "python3 scripts/security/verify_threat_model_globs.py --repo archipelago-ext-meetings",
+          "status": "passed",
+          "passedCount": 21,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "21 entry-point files mapped.",
+          "whatItMeans": "Confirms THREAT-MODEL.md maps directly to live trust-boundary source files in this extension."
+        },
+        {
+          "id": "ext_ci_containment_and_pinning",
+          "title": "CI Runner Containment & 40-Char SHA Pinning",
+          "category": "Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "audit .github/workflows/*.yml for self-hosted, SHA pins & permissions",
+          "status": "passed",
+          "passedCount": 7,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "1 workflow(s) self-hosted, 7/7 Actions SHA-pinned.",
+          "whatItMeans": "Keeps extension builds isolated on self-hosted runners with least-privilege permissions and immutable Action SHAs."
+        },
+        {
+          "id": "ext_openssf_policies_and_lockfiles",
+          "title": "OpenSSF Policies, Dependabot & Lockfiles",
+          "category": "OpenSSF & Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "verify SECURITY.md, CONTRIBUTING.md, dependabot.yml, deny.toml & lockfiles",
+          "status": "passed",
+          "passedCount": 5,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "All required OpenSSF policy and lockfile artifacts present.",
+          "whatItMeans": "Ensures vulnerability reporting, contribution TDD rules, dependency alerts, and reproducible lockfiles."
+        },
+        {
+          "id": "ext_compiler_and_binary_hardening",
+          "title": "Compiler & Binary Hardening Flags",
+          "category": "Compiler & Binary Hardening",
+          "pillarIds": [
+            "compiler_hardening"
+          ],
+          "command": "verify Cargo overflow-checks/unwind, MSVC /CETCOMPAT & Swift release flags",
+          "status": "passed",
+          "passedCount": 1,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Release compiler exploit mitigations configured.",
+          "whatItMeans": "Verifies integer-overflow checks, safe unwinds, and ASLR/DEP/CET linker flags for extension binaries."
+        },
+        {
+          "id": "ext_architecture_and_unwrap_hygiene",
+          "title": "Modularity (<=500L) & Safe Cast Hygiene",
+          "category": "Architecture & HIG",
+          "pillarIds": [
+            "architecture",
+            "apple_hig"
+          ],
+          "command": "verify all .rs/.swift files <=500 lines and zero Swift `as!` casts",
+          "status": "passed",
+          "passedCount": 25,
+          "failedCount": 0,
+          "durationSeconds": 0.35,
+          "summary": "25 source/test files <=500L, 0 `as!` force casts.",
+          "whatItMeans": "Prevents monolithic extension files and crash-prone Swift force casts."
+        }
+      ],
+      "history": [
+        {
+          "id": "baseline-extension",
+          "timestamp": "2026-12-26T20:16:18Z",
+          "gitCommit": "baseline",
+          "label": "Pre-Hardening Extension Baseline",
+          "overallScore": 4.4,
+          "passedChecks": 0,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 3.0,
+            "cloudflare": 3.5,
+            "apple_hig": 6.0,
+            "architecture": 5.5,
+            "compiler_hardening": 4.0
+          }
+        },
+        {
+          "id": "ext-run-1798316178-3964b93",
+          "timestamp": "2026-12-26T20:16:18Z",
+          "gitCommit": "3964b93",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        },
+        {
+          "id": "ext-run-1798316707-3964b93",
+          "timestamp": "2026-12-26T20:25:07Z",
+          "gitCommit": "3964b93",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        }
+      ]
+    },
+    {
+      "extensionId": "com.archipelago.music",
+      "name": "Music",
+      "version": "1.4.0",
+      "runtime": "Rust",
+      "repoName": "archipelago-ext-music",
+      "gitCommit": "298750f",
+      "generatedAt": "2026-12-26T20:25:08Z",
+      "overallScore": 9.5,
+      "baselineOverallScore": 4.4,
+      "passedChecks": 7,
+      "totalChecks": 7,
+      "binaryHardened": true,
+      "capabilitiesAudited": [
+        "media_coordination",
+        "automation"
+      ],
+      "pillars": [
+        {
+          "id": "openssf",
+          "name": "OpenSSF Scorecard",
+          "officialBadge": "OpenSSF Scorecard",
+          "authority": "Open Source Security Foundation",
+          "officialUrl": "https://scorecard.dev",
+          "iconName": "checkmark.shield",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 3.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Evaluates extension supply-chain controls: SECURITY.md, CONTRIBUTING.md, Dependabot, deny.toml, SHA-pinned self-hosted CI, and threat models.",
+          "highlights": [
+            "SHA-pinned self-hosted CI Actions with least-privilege permissions and locked dependencies."
+          ],
+          "checkIds": [
+            "ext_ci_containment_and_pinning",
+            "ext_openssf_policies_and_lockfiles",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_ci",
+              "label": "Self-hosted CI & 40-char SHA pinning",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_policies",
+              "label": "SECURITY.md, CONTRIBUTING, Dependabot & lockfiles",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_tm",
+              "label": "Code-mapped THREAT-MODEL.md",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "cloudflare",
+          "name": "Cloudflare Security Audit",
+          "officialBadge": "Cloudflare Audit",
+          "authority": "cloudflare/security-audit-skill",
+          "officialUrl": "https://github.com/cloudflare/security-audit-skill",
+          "iconName": "lock.shield",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 3.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Audits extension manifest boundaries, adversarial boundary conformance tests, threat-model mapping, and isolated build/release workflows.",
+          "highlights": [
+            "Deterministic boundary security conformance tests verify fail-closed parsing without panics."
+          ],
+          "checkIds": [
+            "ext_unit_security_tests",
+            "ext_manifest_and_sdui_hygiene",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_tests",
+              "label": "Unit & adversarial security conformance tests",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_manifest",
+              "label": "Manifest & SDUI v2 header compliance",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            },
+            {
+              "id": "ext_tm_cf",
+              "label": "Synced trust-boundary mapping",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "apple_hig",
+          "name": "Apple Design HIG",
+          "officialBadge": "Apple Design Skill",
+          "authority": "dickwu/apple-design-skill",
+          "officialUrl": "https://github.com/dickwu/apple-design-skill",
+          "iconName": "accessibility",
+          "score": 9.4,
+          "maxScore": 10.0,
+          "baselineScore": 6.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Verifies SDUI v2 extension settings header discipline (Rule 7 'Enable' title, grouped permissions) and modular UI/code readability.",
+          "highlights": [
+            "Follows host-rendered native Liquid Glass SDUI v2 rules with zero embedded webviews."
+          ],
+          "checkIds": [
+            "ext_manifest_and_sdui_hygiene",
+            "ext_architecture_and_unwrap_hygiene"
+          ],
+          "criteria": [
+            {
+              "id": "ext_sdui_rule7",
+              "label": "SDUI v2 Enable header & manifest integrity",
+              "status": "passed",
+              "earned": 1.5,
+              "weight": 1.5
+            },
+            {
+              "id": "ext_mod_ui",
+              "label": "Maintainable <=500L source modules",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "name": "Architecture & Coding",
+          "officialBadge": "SOLID & Modularity",
+          "authority": "bestpractices.md & AGENTS.md",
+          "officialUrl": "https://github.com/anuragdeshpande/archipelago-universal/blob/main/bestpractices.md",
+          "iconName": "square.stack.3d.up",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 5.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks <=500L source/test file bounds, zero unsafe Swift force casts, and passing unit/conformance tests.",
+          "highlights": [
+            "All extension source and test files stay modular and strictly scoped."
+          ],
+          "checkIds": [
+            "ext_architecture_and_unwrap_hygiene",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_file_limits",
+              "label": "<=500L files & safe cast hygiene",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_suite",
+              "label": "Unit & conformance tests passing",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            }
+          ]
+        },
+        {
+          "id": "compiler_hardening",
+          "name": "Compiler & Binary Hardening",
+          "officialBadge": "OpenSSF Compiler Guide",
+          "authority": "OpenSSF Hardening Working Group",
+          "officialUrl": "https://best.openssf.org/Compiler-Hardening-Guides/",
+          "iconName": "cpu",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 4.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks Rust release overflow-checks = true, panic = 'unwind', MSVC /CETCOMPAT /HIGHENTROPYVA /NXCOMPAT /DYNAMICBASE flags, and Swift release hardening.",
+          "highlights": [
+            "Configured release exploit mitigations across supported target platforms."
+          ],
+          "checkIds": [
+            "ext_compiler_and_binary_hardening",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_flags",
+              "label": "Release overflow checks, unwind & MSVC CET/ASLR flags",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_runtime_tests",
+              "label": "Compiled & tested cleanly",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "ext_unit_security_tests",
+          "title": "Extension Unit & Security Conformance Tests",
+          "category": "Security & Conformance",
+          "pillarIds": [
+            "cloudflare",
+            "architecture",
+            "compiler_hardening"
+          ],
+          "command": "cargo test --locked",
+          "status": "passed",
+          "passedCount": 13,
+          "failedCount": 0,
+          "durationSeconds": 0.73,
+          "summary": "13 passed, 0 failed (conformance present).",
+          "whatItMeans": "Runs extension unit tests plus adversarial boundary security conformance tests."
+        },
+        {
+          "id": "ext_manifest_and_sdui_hygiene",
+          "title": "Manifest Schema & SDUI v2 Header Compliance",
+          "category": "Contracts & HIG",
+          "pillarIds": [
+            "cloudflare",
+            "apple_hig"
+          ],
+          "command": "validate extension-manifest.json identity, semver, license & capabilities",
+          "status": "passed",
+          "passedCount": 4,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Manifest identity, semver, license, and capabilities valid.",
+          "whatItMeans": "Ensures extension metadata adheres to Archipelago's reverse-DNS, semver, capability, and license contracts."
+        },
+        {
+          "id": "ext_threat_model_globs",
+          "title": "Extension Threat-Model Boundary Mapping",
+          "category": "Threat Modeling",
+          "pillarIds": [
+            "openssf",
+            "cloudflare"
+          ],
+          "command": "python3 scripts/security/verify_threat_model_globs.py --repo archipelago-ext-music",
+          "status": "passed",
+          "passedCount": 18,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "18 entry-point files mapped.",
+          "whatItMeans": "Confirms THREAT-MODEL.md maps directly to live trust-boundary source files in this extension."
+        },
+        {
+          "id": "ext_ci_containment_and_pinning",
+          "title": "CI Runner Containment & 40-Char SHA Pinning",
+          "category": "Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "audit .github/workflows/*.yml for self-hosted, SHA pins & permissions",
+          "status": "passed",
+          "passedCount": 7,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "1 workflow(s) self-hosted, 7/7 Actions SHA-pinned.",
+          "whatItMeans": "Keeps extension builds isolated on self-hosted runners with least-privilege permissions and immutable Action SHAs."
+        },
+        {
+          "id": "ext_openssf_policies_and_lockfiles",
+          "title": "OpenSSF Policies, Dependabot & Lockfiles",
+          "category": "OpenSSF & Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "verify SECURITY.md, CONTRIBUTING.md, dependabot.yml, deny.toml & lockfiles",
+          "status": "passed",
+          "passedCount": 5,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "All required OpenSSF policy and lockfile artifacts present.",
+          "whatItMeans": "Ensures vulnerability reporting, contribution TDD rules, dependency alerts, and reproducible lockfiles."
+        },
+        {
+          "id": "ext_compiler_and_binary_hardening",
+          "title": "Compiler & Binary Hardening Flags",
+          "category": "Compiler & Binary Hardening",
+          "pillarIds": [
+            "compiler_hardening"
+          ],
+          "command": "verify Cargo overflow-checks/unwind, MSVC /CETCOMPAT & Swift release flags",
+          "status": "passed",
+          "passedCount": 1,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Release compiler exploit mitigations configured.",
+          "whatItMeans": "Verifies integer-overflow checks, safe unwinds, and ASLR/DEP/CET linker flags for extension binaries."
+        },
+        {
+          "id": "ext_architecture_and_unwrap_hygiene",
+          "title": "Modularity (<=500L) & Safe Cast Hygiene",
+          "category": "Architecture & HIG",
+          "pillarIds": [
+            "architecture",
+            "apple_hig"
+          ],
+          "command": "verify all .rs/.swift files <=500 lines and zero Swift `as!` casts",
+          "status": "passed",
+          "passedCount": 21,
+          "failedCount": 0,
+          "durationSeconds": 0.58,
+          "summary": "21 source/test files <=500L, 0 `as!` force casts.",
+          "whatItMeans": "Prevents monolithic extension files and crash-prone Swift force casts."
+        }
+      ],
+      "history": [
+        {
+          "id": "baseline-extension",
+          "timestamp": "2026-12-26T20:16:22Z",
+          "gitCommit": "baseline",
+          "label": "Pre-Hardening Extension Baseline",
+          "overallScore": 4.4,
+          "passedChecks": 0,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 3.0,
+            "cloudflare": 3.5,
+            "apple_hig": 6.0,
+            "architecture": 5.5,
+            "compiler_hardening": 4.0
+          }
+        },
+        {
+          "id": "ext-run-1798316182-298750f",
+          "timestamp": "2026-12-26T20:16:22Z",
+          "gitCommit": "298750f",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        },
+        {
+          "id": "ext-run-1798316708-298750f",
+          "timestamp": "2026-12-26T20:25:08Z",
+          "gitCommit": "298750f",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        }
+      ]
+    },
+    {
+      "extensionId": "com.archipelago.parrot",
+      "name": "Parrot",
+      "version": "0.1.0",
+      "runtime": "Rust",
+      "repoName": "archipelago-ext-parrot",
+      "gitCommit": "7bcfa73",
+      "generatedAt": "2026-12-26T20:25:10Z",
+      "overallScore": 9.5,
+      "baselineOverallScore": 4.4,
+      "passedChecks": 7,
+      "totalChecks": 7,
+      "binaryHardened": true,
+      "capabilitiesAudited": [
+        "local_network"
+      ],
+      "pillars": [
+        {
+          "id": "openssf",
+          "name": "OpenSSF Scorecard",
+          "officialBadge": "OpenSSF Scorecard",
+          "authority": "Open Source Security Foundation",
+          "officialUrl": "https://scorecard.dev",
+          "iconName": "checkmark.shield",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 3.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Evaluates extension supply-chain controls: SECURITY.md, CONTRIBUTING.md, Dependabot, deny.toml, SHA-pinned self-hosted CI, and threat models.",
+          "highlights": [
+            "SHA-pinned self-hosted CI Actions with least-privilege permissions and locked dependencies."
+          ],
+          "checkIds": [
+            "ext_ci_containment_and_pinning",
+            "ext_openssf_policies_and_lockfiles",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_ci",
+              "label": "Self-hosted CI & 40-char SHA pinning",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_policies",
+              "label": "SECURITY.md, CONTRIBUTING, Dependabot & lockfiles",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_tm",
+              "label": "Code-mapped THREAT-MODEL.md",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "cloudflare",
+          "name": "Cloudflare Security Audit",
+          "officialBadge": "Cloudflare Audit",
+          "authority": "cloudflare/security-audit-skill",
+          "officialUrl": "https://github.com/cloudflare/security-audit-skill",
+          "iconName": "lock.shield",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 3.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Audits extension manifest boundaries, adversarial boundary conformance tests, threat-model mapping, and isolated build/release workflows.",
+          "highlights": [
+            "Deterministic boundary security conformance tests verify fail-closed parsing without panics."
+          ],
+          "checkIds": [
+            "ext_unit_security_tests",
+            "ext_manifest_and_sdui_hygiene",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_tests",
+              "label": "Unit & adversarial security conformance tests",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_manifest",
+              "label": "Manifest & SDUI v2 header compliance",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            },
+            {
+              "id": "ext_tm_cf",
+              "label": "Synced trust-boundary mapping",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "apple_hig",
+          "name": "Apple Design HIG",
+          "officialBadge": "Apple Design Skill",
+          "authority": "dickwu/apple-design-skill",
+          "officialUrl": "https://github.com/dickwu/apple-design-skill",
+          "iconName": "accessibility",
+          "score": 9.4,
+          "maxScore": 10.0,
+          "baselineScore": 6.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Verifies SDUI v2 extension settings header discipline (Rule 7 'Enable' title, grouped permissions) and modular UI/code readability.",
+          "highlights": [
+            "Follows host-rendered native Liquid Glass SDUI v2 rules with zero embedded webviews."
+          ],
+          "checkIds": [
+            "ext_manifest_and_sdui_hygiene",
+            "ext_architecture_and_unwrap_hygiene"
+          ],
+          "criteria": [
+            {
+              "id": "ext_sdui_rule7",
+              "label": "SDUI v2 Enable header & manifest integrity",
+              "status": "passed",
+              "earned": 1.5,
+              "weight": 1.5
+            },
+            {
+              "id": "ext_mod_ui",
+              "label": "Maintainable <=500L source modules",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "name": "Architecture & Coding",
+          "officialBadge": "SOLID & Modularity",
+          "authority": "bestpractices.md & AGENTS.md",
+          "officialUrl": "https://github.com/anuragdeshpande/archipelago-universal/blob/main/bestpractices.md",
+          "iconName": "square.stack.3d.up",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 5.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks <=500L source/test file bounds, zero unsafe Swift force casts, and passing unit/conformance tests.",
+          "highlights": [
+            "All extension source and test files stay modular and strictly scoped."
+          ],
+          "checkIds": [
+            "ext_architecture_and_unwrap_hygiene",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_file_limits",
+              "label": "<=500L files & safe cast hygiene",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_suite",
+              "label": "Unit & conformance tests passing",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            }
+          ]
+        },
+        {
+          "id": "compiler_hardening",
+          "name": "Compiler & Binary Hardening",
+          "officialBadge": "OpenSSF Compiler Guide",
+          "authority": "OpenSSF Hardening Working Group",
+          "officialUrl": "https://best.openssf.org/Compiler-Hardening-Guides/",
+          "iconName": "cpu",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 4.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks Rust release overflow-checks = true, panic = 'unwind', MSVC /CETCOMPAT /HIGHENTROPYVA /NXCOMPAT /DYNAMICBASE flags, and Swift release hardening.",
+          "highlights": [
+            "Configured release exploit mitigations across supported target platforms."
+          ],
+          "checkIds": [
+            "ext_compiler_and_binary_hardening",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_flags",
+              "label": "Release overflow checks, unwind & MSVC CET/ASLR flags",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_runtime_tests",
+              "label": "Compiled & tested cleanly",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "ext_unit_security_tests",
+          "title": "Extension Unit & Security Conformance Tests",
+          "category": "Security & Conformance",
+          "pillarIds": [
+            "cloudflare",
+            "architecture",
+            "compiler_hardening"
+          ],
+          "command": "cargo test --locked",
+          "status": "passed",
+          "passedCount": 24,
+          "failedCount": 0,
+          "durationSeconds": 1.78,
+          "summary": "24 passed, 0 failed (conformance present).",
+          "whatItMeans": "Runs extension unit tests plus adversarial boundary security conformance tests."
+        },
+        {
+          "id": "ext_manifest_and_sdui_hygiene",
+          "title": "Manifest Schema & SDUI v2 Header Compliance",
+          "category": "Contracts & HIG",
+          "pillarIds": [
+            "cloudflare",
+            "apple_hig"
+          ],
+          "command": "validate extension-manifest.json identity, semver, license & capabilities",
+          "status": "passed",
+          "passedCount": 4,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Manifest identity, semver, license, and capabilities valid.",
+          "whatItMeans": "Ensures extension metadata adheres to Archipelago's reverse-DNS, semver, capability, and license contracts."
+        },
+        {
+          "id": "ext_threat_model_globs",
+          "title": "Extension Threat-Model Boundary Mapping",
+          "category": "Threat Modeling",
+          "pillarIds": [
+            "openssf",
+            "cloudflare"
+          ],
+          "command": "python3 scripts/security/verify_threat_model_globs.py --repo archipelago-ext-parrot",
+          "status": "passed",
+          "passedCount": 48,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "48 entry-point files mapped.",
+          "whatItMeans": "Confirms THREAT-MODEL.md maps directly to live trust-boundary source files in this extension."
+        },
+        {
+          "id": "ext_ci_containment_and_pinning",
+          "title": "CI Runner Containment & 40-Char SHA Pinning",
+          "category": "Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "audit .github/workflows/*.yml for self-hosted, SHA pins & permissions",
+          "status": "passed",
+          "passedCount": 5,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "1 workflow(s) self-hosted, 5/5 Actions SHA-pinned.",
+          "whatItMeans": "Keeps extension builds isolated on self-hosted runners with least-privilege permissions and immutable Action SHAs."
+        },
+        {
+          "id": "ext_openssf_policies_and_lockfiles",
+          "title": "OpenSSF Policies, Dependabot & Lockfiles",
+          "category": "OpenSSF & Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "verify SECURITY.md, CONTRIBUTING.md, dependabot.yml, deny.toml & lockfiles",
+          "status": "passed",
+          "passedCount": 5,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "All required OpenSSF policy and lockfile artifacts present.",
+          "whatItMeans": "Ensures vulnerability reporting, contribution TDD rules, dependency alerts, and reproducible lockfiles."
+        },
+        {
+          "id": "ext_compiler_and_binary_hardening",
+          "title": "Compiler & Binary Hardening Flags",
+          "category": "Compiler & Binary Hardening",
+          "pillarIds": [
+            "compiler_hardening"
+          ],
+          "command": "verify Cargo overflow-checks/unwind, MSVC /CETCOMPAT & Swift release flags",
+          "status": "passed",
+          "passedCount": 1,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Release compiler exploit mitigations configured.",
+          "whatItMeans": "Verifies integer-overflow checks, safe unwinds, and ASLR/DEP/CET linker flags for extension binaries."
+        },
+        {
+          "id": "ext_architecture_and_unwrap_hygiene",
+          "title": "Modularity (<=500L) & Safe Cast Hygiene",
+          "category": "Architecture & HIG",
+          "pillarIds": [
+            "architecture",
+            "apple_hig"
+          ],
+          "command": "verify all .rs/.swift files <=500 lines and zero Swift `as!` casts",
+          "status": "passed",
+          "passedCount": 53,
+          "failedCount": 0,
+          "durationSeconds": 0.22,
+          "summary": "53 source/test files <=500L, 0 `as!` force casts.",
+          "whatItMeans": "Prevents monolithic extension files and crash-prone Swift force casts."
+        }
+      ],
+      "history": [
+        {
+          "id": "baseline-extension",
+          "timestamp": "2026-12-26T20:16:23Z",
+          "gitCommit": "baseline",
+          "label": "Pre-Hardening Extension Baseline",
+          "overallScore": 4.4,
+          "passedChecks": 0,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 3.0,
+            "cloudflare": 3.5,
+            "apple_hig": 6.0,
+            "architecture": 5.5,
+            "compiler_hardening": 4.0
+          }
+        },
+        {
+          "id": "ext-run-1798316183-7bcfa73",
+          "timestamp": "2026-12-26T20:16:23Z",
+          "gitCommit": "7bcfa73",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 8.2,
+          "passedChecks": 6,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 6.9,
+            "apple_hig": 9.4,
+            "architecture": 7.6,
+            "compiler_hardening": 7.7
+          }
+        },
+        {
+          "id": "ext-run-1798316710-7bcfa73",
+          "timestamp": "2026-12-26T20:25:10Z",
+          "gitCommit": "7bcfa73",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        }
+      ]
+    },
+    {
+      "extensionId": "com.archipelago.quill",
+      "name": "Quill",
+      "version": "1.13.1",
+      "runtime": "Rust+Swift",
+      "repoName": "archipelago-ext-quill",
+      "gitCommit": "904382d",
+      "generatedAt": "2026-12-26T20:25:19Z",
+      "overallScore": 9.5,
+      "baselineOverallScore": 4.4,
+      "passedChecks": 7,
+      "totalChecks": 7,
+      "binaryHardened": true,
+      "capabilitiesAudited": [
+        "accessibility_text_caret",
+        "microphone_audio",
+        "overlay_surface",
+        "local_model_storage"
+      ],
+      "pillars": [
+        {
+          "id": "openssf",
+          "name": "OpenSSF Scorecard",
+          "officialBadge": "OpenSSF Scorecard",
+          "authority": "Open Source Security Foundation",
+          "officialUrl": "https://scorecard.dev",
+          "iconName": "checkmark.shield",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 3.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Evaluates extension supply-chain controls: SECURITY.md, CONTRIBUTING.md, Dependabot, deny.toml, SHA-pinned self-hosted CI, and threat models.",
+          "highlights": [
+            "SHA-pinned self-hosted CI Actions with least-privilege permissions and locked dependencies."
+          ],
+          "checkIds": [
+            "ext_ci_containment_and_pinning",
+            "ext_openssf_policies_and_lockfiles",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_ci",
+              "label": "Self-hosted CI & 40-char SHA pinning",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_policies",
+              "label": "SECURITY.md, CONTRIBUTING, Dependabot & lockfiles",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_tm",
+              "label": "Code-mapped THREAT-MODEL.md",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "cloudflare",
+          "name": "Cloudflare Security Audit",
+          "officialBadge": "Cloudflare Audit",
+          "authority": "cloudflare/security-audit-skill",
+          "officialUrl": "https://github.com/cloudflare/security-audit-skill",
+          "iconName": "lock.shield",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 3.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Audits extension manifest boundaries, adversarial boundary conformance tests, threat-model mapping, and isolated build/release workflows.",
+          "highlights": [
+            "Deterministic boundary security conformance tests verify fail-closed parsing without panics."
+          ],
+          "checkIds": [
+            "ext_unit_security_tests",
+            "ext_manifest_and_sdui_hygiene",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_tests",
+              "label": "Unit & adversarial security conformance tests",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_manifest",
+              "label": "Manifest & SDUI v2 header compliance",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            },
+            {
+              "id": "ext_tm_cf",
+              "label": "Synced trust-boundary mapping",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "apple_hig",
+          "name": "Apple Design HIG",
+          "officialBadge": "Apple Design Skill",
+          "authority": "dickwu/apple-design-skill",
+          "officialUrl": "https://github.com/dickwu/apple-design-skill",
+          "iconName": "accessibility",
+          "score": 9.4,
+          "maxScore": 10.0,
+          "baselineScore": 6.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Verifies SDUI v2 extension settings header discipline (Rule 7 'Enable' title, grouped permissions) and modular UI/code readability.",
+          "highlights": [
+            "Follows host-rendered native Liquid Glass SDUI v2 rules with zero embedded webviews."
+          ],
+          "checkIds": [
+            "ext_manifest_and_sdui_hygiene",
+            "ext_architecture_and_unwrap_hygiene"
+          ],
+          "criteria": [
+            {
+              "id": "ext_sdui_rule7",
+              "label": "SDUI v2 Enable header & manifest integrity",
+              "status": "passed",
+              "earned": 1.5,
+              "weight": 1.5
+            },
+            {
+              "id": "ext_mod_ui",
+              "label": "Maintainable <=500L source modules",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "name": "Architecture & Coding",
+          "officialBadge": "SOLID & Modularity",
+          "authority": "bestpractices.md & AGENTS.md",
+          "officialUrl": "https://github.com/anuragdeshpande/archipelago-universal/blob/main/bestpractices.md",
+          "iconName": "square.stack.3d.up",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 5.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks <=500L source/test file bounds, zero unsafe Swift force casts, and passing unit/conformance tests.",
+          "highlights": [
+            "All extension source and test files stay modular and strictly scoped."
+          ],
+          "checkIds": [
+            "ext_architecture_and_unwrap_hygiene",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_file_limits",
+              "label": "<=500L files & safe cast hygiene",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_suite",
+              "label": "Unit & conformance tests passing",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            }
+          ]
+        },
+        {
+          "id": "compiler_hardening",
+          "name": "Compiler & Binary Hardening",
+          "officialBadge": "OpenSSF Compiler Guide",
+          "authority": "OpenSSF Hardening Working Group",
+          "officialUrl": "https://best.openssf.org/Compiler-Hardening-Guides/",
+          "iconName": "cpu",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 4.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks Rust release overflow-checks = true, panic = 'unwind', MSVC /CETCOMPAT /HIGHENTROPYVA /NXCOMPAT /DYNAMICBASE flags, and Swift release hardening.",
+          "highlights": [
+            "Configured release exploit mitigations across supported target platforms."
+          ],
+          "checkIds": [
+            "ext_compiler_and_binary_hardening",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_flags",
+              "label": "Release overflow checks, unwind & MSVC CET/ASLR flags",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_runtime_tests",
+              "label": "Compiled & tested cleanly",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "ext_unit_security_tests",
+          "title": "Extension Unit & Security Conformance Tests",
+          "category": "Security & Conformance",
+          "pillarIds": [
+            "cloudflare",
+            "architecture",
+            "compiler_hardening"
+          ],
+          "command": "cargo test --locked && swift test",
+          "status": "passed",
+          "passedCount": 8,
+          "failedCount": 0,
+          "durationSeconds": 8.04,
+          "summary": "8 passed, 0 failed (conformance present).",
+          "whatItMeans": "Runs extension unit tests plus adversarial boundary security conformance tests."
+        },
+        {
+          "id": "ext_manifest_and_sdui_hygiene",
+          "title": "Manifest Schema & SDUI v2 Header Compliance",
+          "category": "Contracts & HIG",
+          "pillarIds": [
+            "cloudflare",
+            "apple_hig"
+          ],
+          "command": "validate extension-manifest.json identity, semver, license & capabilities",
+          "status": "passed",
+          "passedCount": 4,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Manifest identity, semver, license, and capabilities valid.",
+          "whatItMeans": "Ensures extension metadata adheres to Archipelago's reverse-DNS, semver, capability, and license contracts."
+        },
+        {
+          "id": "ext_threat_model_globs",
+          "title": "Extension Threat-Model Boundary Mapping",
+          "category": "Threat Modeling",
+          "pillarIds": [
+            "openssf",
+            "cloudflare"
+          ],
+          "command": "python3 scripts/security/verify_threat_model_globs.py --repo archipelago-ext-quill",
+          "status": "passed",
+          "passedCount": 11,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "11 entry-point files mapped.",
+          "whatItMeans": "Confirms THREAT-MODEL.md maps directly to live trust-boundary source files in this extension."
+        },
+        {
+          "id": "ext_ci_containment_and_pinning",
+          "title": "CI Runner Containment & 40-Char SHA Pinning",
+          "category": "Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "audit .github/workflows/*.yml for self-hosted, SHA pins & permissions",
+          "status": "passed",
+          "passedCount": 6,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "1 workflow(s) self-hosted, 6/6 Actions SHA-pinned.",
+          "whatItMeans": "Keeps extension builds isolated on self-hosted runners with least-privilege permissions and immutable Action SHAs."
+        },
+        {
+          "id": "ext_openssf_policies_and_lockfiles",
+          "title": "OpenSSF Policies, Dependabot & Lockfiles",
+          "category": "OpenSSF & Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "verify SECURITY.md, CONTRIBUTING.md, dependabot.yml, deny.toml & lockfiles",
+          "status": "passed",
+          "passedCount": 5,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "All required OpenSSF policy and lockfile artifacts present.",
+          "whatItMeans": "Ensures vulnerability reporting, contribution TDD rules, dependency alerts, and reproducible lockfiles."
+        },
+        {
+          "id": "ext_compiler_and_binary_hardening",
+          "title": "Compiler & Binary Hardening Flags",
+          "category": "Compiler & Binary Hardening",
+          "pillarIds": [
+            "compiler_hardening"
+          ],
+          "command": "verify Cargo overflow-checks/unwind, MSVC /CETCOMPAT & Swift release flags",
+          "status": "passed",
+          "passedCount": 1,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Release compiler exploit mitigations configured.",
+          "whatItMeans": "Verifies integer-overflow checks, safe unwinds, and ASLR/DEP/CET linker flags for extension binaries."
+        },
+        {
+          "id": "ext_architecture_and_unwrap_hygiene",
+          "title": "Modularity (<=500L) & Safe Cast Hygiene",
+          "category": "Architecture & HIG",
+          "pillarIds": [
+            "architecture",
+            "apple_hig"
+          ],
+          "command": "verify all .rs/.swift files <=500 lines and zero Swift `as!` casts",
+          "status": "passed",
+          "passedCount": 36,
+          "failedCount": 0,
+          "durationSeconds": 0.5,
+          "summary": "36 source/test files <=500L, 0 `as!` force casts.",
+          "whatItMeans": "Prevents monolithic extension files and crash-prone Swift force casts."
+        }
+      ],
+      "history": [
+        {
+          "id": "baseline-extension",
+          "timestamp": "2026-12-26T20:17:47Z",
+          "gitCommit": "baseline",
+          "label": "Pre-Hardening Extension Baseline",
+          "overallScore": 4.4,
+          "passedChecks": 0,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 3.0,
+            "cloudflare": 3.5,
+            "apple_hig": 6.0,
+            "architecture": 5.5,
+            "compiler_hardening": 4.0
+          }
+        },
+        {
+          "id": "ext-run-1798316267-904382d",
+          "timestamp": "2026-12-26T20:17:47Z",
+          "gitCommit": "904382d",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 8.2,
+          "passedChecks": 6,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 6.9,
+            "apple_hig": 9.4,
+            "architecture": 7.6,
+            "compiler_hardening": 7.7
+          }
+        },
+        {
+          "id": "ext-run-1798316527-904382d",
+          "timestamp": "2026-12-26T20:22:07Z",
+          "gitCommit": "904382d",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        },
+        {
+          "id": "ext-run-1798316719-904382d",
+          "timestamp": "2026-12-26T20:25:19Z",
+          "gitCommit": "904382d",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        }
+      ]
+    },
+    {
+      "extensionId": "com.archipelago.relay",
+      "name": "Relay",
+      "version": "0.8.2",
+      "runtime": "Rust",
+      "repoName": "archipelago-ext-relay",
+      "gitCommit": "1e5dbcf",
+      "generatedAt": "2026-12-26T20:25:37Z",
+      "overallScore": 8.2,
+      "baselineOverallScore": 4.4,
+      "passedChecks": 6,
+      "totalChecks": 7,
+      "binaryHardened": true,
+      "capabilitiesAudited": [
+        "local_network",
+        "notifications"
+      ],
+      "pillars": [
+        {
+          "id": "openssf",
+          "name": "OpenSSF Scorecard",
+          "officialBadge": "OpenSSF Scorecard",
+          "authority": "Open Source Security Foundation",
+          "officialUrl": "https://scorecard.dev",
+          "iconName": "checkmark.shield",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 3.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Evaluates extension supply-chain controls: SECURITY.md, CONTRIBUTING.md, Dependabot, deny.toml, SHA-pinned self-hosted CI, and threat models.",
+          "highlights": [
+            "SHA-pinned self-hosted CI Actions with least-privilege permissions and locked dependencies."
+          ],
+          "checkIds": [
+            "ext_ci_containment_and_pinning",
+            "ext_openssf_policies_and_lockfiles",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_ci",
+              "label": "Self-hosted CI & 40-char SHA pinning",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_policies",
+              "label": "SECURITY.md, CONTRIBUTING, Dependabot & lockfiles",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_tm",
+              "label": "Code-mapped THREAT-MODEL.md",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "cloudflare",
+          "name": "Cloudflare Security Audit",
+          "officialBadge": "Cloudflare Audit",
+          "authority": "cloudflare/security-audit-skill",
+          "officialUrl": "https://github.com/cloudflare/security-audit-skill",
+          "iconName": "lock.shield",
+          "score": 6.9,
+          "maxScore": 10.0,
+          "baselineScore": 3.5,
+          "targetScore": 9.0,
+          "status": "failed",
+          "whatItMeans": "Audits extension manifest boundaries, adversarial boundary conformance tests, threat-model mapping, and isolated build/release workflows.",
+          "highlights": [
+            "Deterministic boundary security conformance tests verify fail-closed parsing without panics."
+          ],
+          "checkIds": [
+            "ext_unit_security_tests",
+            "ext_manifest_and_sdui_hygiene",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_tests",
+              "label": "Unit & adversarial security conformance tests",
+              "status": "failed",
+              "earned": 0.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_manifest",
+              "label": "Manifest & SDUI v2 header compliance",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            },
+            {
+              "id": "ext_tm_cf",
+              "label": "Synced trust-boundary mapping",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "apple_hig",
+          "name": "Apple Design HIG",
+          "officialBadge": "Apple Design Skill",
+          "authority": "dickwu/apple-design-skill",
+          "officialUrl": "https://github.com/dickwu/apple-design-skill",
+          "iconName": "accessibility",
+          "score": 9.4,
+          "maxScore": 10.0,
+          "baselineScore": 6.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Verifies SDUI v2 extension settings header discipline (Rule 7 'Enable' title, grouped permissions) and modular UI/code readability.",
+          "highlights": [
+            "Follows host-rendered native Liquid Glass SDUI v2 rules with zero embedded webviews."
+          ],
+          "checkIds": [
+            "ext_manifest_and_sdui_hygiene",
+            "ext_architecture_and_unwrap_hygiene"
+          ],
+          "criteria": [
+            {
+              "id": "ext_sdui_rule7",
+              "label": "SDUI v2 Enable header & manifest integrity",
+              "status": "passed",
+              "earned": 1.5,
+              "weight": 1.5
+            },
+            {
+              "id": "ext_mod_ui",
+              "label": "Maintainable <=500L source modules",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "name": "Architecture & Coding",
+          "officialBadge": "SOLID & Modularity",
+          "authority": "bestpractices.md & AGENTS.md",
+          "officialUrl": "https://github.com/anuragdeshpande/archipelago-universal/blob/main/bestpractices.md",
+          "iconName": "square.stack.3d.up",
+          "score": 7.6,
+          "maxScore": 10.0,
+          "baselineScore": 5.5,
+          "targetScore": 9.0,
+          "status": "failed",
+          "whatItMeans": "Checks <=500L source/test file bounds, zero unsafe Swift force casts, and passing unit/conformance tests.",
+          "highlights": [
+            "All extension source and test files stay modular and strictly scoped."
+          ],
+          "checkIds": [
+            "ext_architecture_and_unwrap_hygiene",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_file_limits",
+              "label": "<=500L files & safe cast hygiene",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_suite",
+              "label": "Unit & conformance tests passing",
+              "status": "failed",
+              "earned": 0.0,
+              "weight": 1.4
+            }
+          ]
+        },
+        {
+          "id": "compiler_hardening",
+          "name": "Compiler & Binary Hardening",
+          "officialBadge": "OpenSSF Compiler Guide",
+          "authority": "OpenSSF Hardening Working Group",
+          "officialUrl": "https://best.openssf.org/Compiler-Hardening-Guides/",
+          "iconName": "cpu",
+          "score": 7.7,
+          "maxScore": 10.0,
+          "baselineScore": 4.0,
+          "targetScore": 9.0,
+          "status": "failed",
+          "whatItMeans": "Checks Rust release overflow-checks = true, panic = 'unwind', MSVC /CETCOMPAT /HIGHENTROPYVA /NXCOMPAT /DYNAMICBASE flags, and Swift release hardening.",
+          "highlights": [
+            "Configured release exploit mitigations across supported target platforms."
+          ],
+          "checkIds": [
+            "ext_compiler_and_binary_hardening",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_flags",
+              "label": "Release overflow checks, unwind & MSVC CET/ASLR flags",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_runtime_tests",
+              "label": "Compiled & tested cleanly",
+              "status": "failed",
+              "earned": 0.0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "ext_unit_security_tests",
+          "title": "Extension Unit & Security Conformance Tests",
+          "category": "Security & Conformance",
+          "pillarIds": [
+            "cloudflare",
+            "architecture",
+            "compiler_hardening"
+          ],
+          "command": "cargo test --locked",
+          "status": "failed",
+          "passedCount": 84,
+          "failedCount": 1,
+          "durationSeconds": 15.73,
+          "summary": "84 passed, 0 failed (conformance present).",
+          "whatItMeans": "Runs extension unit tests plus adversarial boundary security conformance tests."
+        },
+        {
+          "id": "ext_manifest_and_sdui_hygiene",
+          "title": "Manifest Schema & SDUI v2 Header Compliance",
+          "category": "Contracts & HIG",
+          "pillarIds": [
+            "cloudflare",
+            "apple_hig"
+          ],
+          "command": "validate extension-manifest.json identity, semver, license & capabilities",
+          "status": "passed",
+          "passedCount": 4,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Manifest identity, semver, license, and capabilities valid.",
+          "whatItMeans": "Ensures extension metadata adheres to Archipelago's reverse-DNS, semver, capability, and license contracts."
+        },
+        {
+          "id": "ext_threat_model_globs",
+          "title": "Extension Threat-Model Boundary Mapping",
+          "category": "Threat Modeling",
+          "pillarIds": [
+            "openssf",
+            "cloudflare"
+          ],
+          "command": "python3 scripts/security/verify_threat_model_globs.py --repo archipelago-ext-relay",
+          "status": "passed",
+          "passedCount": 36,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "36 entry-point files mapped.",
+          "whatItMeans": "Confirms THREAT-MODEL.md maps directly to live trust-boundary source files in this extension."
+        },
+        {
+          "id": "ext_ci_containment_and_pinning",
+          "title": "CI Runner Containment & 40-Char SHA Pinning",
+          "category": "Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "audit .github/workflows/*.yml for self-hosted, SHA pins & permissions",
+          "status": "passed",
+          "passedCount": 13,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "2 workflow(s) self-hosted, 13/13 Actions SHA-pinned.",
+          "whatItMeans": "Keeps extension builds isolated on self-hosted runners with least-privilege permissions and immutable Action SHAs."
+        },
+        {
+          "id": "ext_openssf_policies_and_lockfiles",
+          "title": "OpenSSF Policies, Dependabot & Lockfiles",
+          "category": "OpenSSF & Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "verify SECURITY.md, CONTRIBUTING.md, dependabot.yml, deny.toml & lockfiles",
+          "status": "passed",
+          "passedCount": 5,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "All required OpenSSF policy and lockfile artifacts present.",
+          "whatItMeans": "Ensures vulnerability reporting, contribution TDD rules, dependency alerts, and reproducible lockfiles."
+        },
+        {
+          "id": "ext_compiler_and_binary_hardening",
+          "title": "Compiler & Binary Hardening Flags",
+          "category": "Compiler & Binary Hardening",
+          "pillarIds": [
+            "compiler_hardening"
+          ],
+          "command": "verify Cargo overflow-checks/unwind, MSVC /CETCOMPAT & Swift release flags",
+          "status": "passed",
+          "passedCount": 1,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Release compiler exploit mitigations configured.",
+          "whatItMeans": "Verifies integer-overflow checks, safe unwinds, and ASLR/DEP/CET linker flags for extension binaries."
+        },
+        {
+          "id": "ext_architecture_and_unwrap_hygiene",
+          "title": "Modularity (<=500L) & Safe Cast Hygiene",
+          "category": "Architecture & HIG",
+          "pillarIds": [
+            "architecture",
+            "apple_hig"
+          ],
+          "command": "verify all .rs/.swift files <=500 lines and zero Swift `as!` casts",
+          "status": "passed",
+          "passedCount": 129,
+          "failedCount": 0,
+          "durationSeconds": 1.82,
+          "summary": "129 source/test files <=500L, 0 `as!` force casts.",
+          "whatItMeans": "Prevents monolithic extension files and crash-prone Swift force casts."
+        }
+      ],
+      "history": [
+        {
+          "id": "baseline-extension",
+          "timestamp": "2026-12-26T20:19:25Z",
+          "gitCommit": "baseline",
+          "label": "Pre-Hardening Extension Baseline",
+          "overallScore": 4.4,
+          "passedChecks": 0,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 3.0,
+            "cloudflare": 3.5,
+            "apple_hig": 6.0,
+            "architecture": 5.5,
+            "compiler_hardening": 4.0
+          }
+        },
+        {
+          "id": "ext-run-1798316365-1e5dbcf",
+          "timestamp": "2026-12-26T20:19:25Z",
+          "gitCommit": "1e5dbcf",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        },
+        {
+          "id": "ext-run-1798316737-1e5dbcf",
+          "timestamp": "2026-12-26T20:25:37Z",
+          "gitCommit": "1e5dbcf",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 8.2,
+          "passedChecks": 6,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 6.9,
+            "apple_hig": 9.4,
+            "architecture": 7.6,
+            "compiler_hardening": 7.7
+          }
+        }
+      ]
+    },
+    {
+      "extensionId": "com.archipelago.system-monitor",
+      "name": "System Monitor",
+      "version": "0.1.0",
+      "runtime": "Rust",
+      "repoName": "archipelago-ext-system-monitor",
+      "gitCommit": "c035f60",
+      "generatedAt": "2026-12-26T20:25:37Z",
+      "overallScore": 9.5,
+      "baselineOverallScore": 4.4,
+      "passedChecks": 7,
+      "totalChecks": 7,
+      "binaryHardened": true,
+      "capabilitiesAudited": [
+        "dock_widgets",
+        "external_urls"
+      ],
+      "pillars": [
+        {
+          "id": "openssf",
+          "name": "OpenSSF Scorecard",
+          "officialBadge": "OpenSSF Scorecard",
+          "authority": "Open Source Security Foundation",
+          "officialUrl": "https://scorecard.dev",
+          "iconName": "checkmark.shield",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 3.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Evaluates extension supply-chain controls: SECURITY.md, CONTRIBUTING.md, Dependabot, deny.toml, SHA-pinned self-hosted CI, and threat models.",
+          "highlights": [
+            "SHA-pinned self-hosted CI Actions with least-privilege permissions and locked dependencies."
+          ],
+          "checkIds": [
+            "ext_ci_containment_and_pinning",
+            "ext_openssf_policies_and_lockfiles",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_ci",
+              "label": "Self-hosted CI & 40-char SHA pinning",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_policies",
+              "label": "SECURITY.md, CONTRIBUTING, Dependabot & lockfiles",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_tm",
+              "label": "Code-mapped THREAT-MODEL.md",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "cloudflare",
+          "name": "Cloudflare Security Audit",
+          "officialBadge": "Cloudflare Audit",
+          "authority": "cloudflare/security-audit-skill",
+          "officialUrl": "https://github.com/cloudflare/security-audit-skill",
+          "iconName": "lock.shield",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 3.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Audits extension manifest boundaries, adversarial boundary conformance tests, threat-model mapping, and isolated build/release workflows.",
+          "highlights": [
+            "Deterministic boundary security conformance tests verify fail-closed parsing without panics."
+          ],
+          "checkIds": [
+            "ext_unit_security_tests",
+            "ext_manifest_and_sdui_hygiene",
+            "ext_threat_model_globs"
+          ],
+          "criteria": [
+            {
+              "id": "ext_tests",
+              "label": "Unit & adversarial security conformance tests",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_manifest",
+              "label": "Manifest & SDUI v2 header compliance",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            },
+            {
+              "id": "ext_tm_cf",
+              "label": "Synced trust-boundary mapping",
+              "status": "passed",
+              "earned": 1.2,
+              "weight": 1.2
+            }
+          ]
+        },
+        {
+          "id": "apple_hig",
+          "name": "Apple Design HIG",
+          "officialBadge": "Apple Design Skill",
+          "authority": "dickwu/apple-design-skill",
+          "officialUrl": "https://github.com/dickwu/apple-design-skill",
+          "iconName": "accessibility",
+          "score": 9.4,
+          "maxScore": 10.0,
+          "baselineScore": 6.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Verifies SDUI v2 extension settings header discipline (Rule 7 'Enable' title, grouped permissions) and modular UI/code readability.",
+          "highlights": [
+            "Follows host-rendered native Liquid Glass SDUI v2 rules with zero embedded webviews."
+          ],
+          "checkIds": [
+            "ext_manifest_and_sdui_hygiene",
+            "ext_architecture_and_unwrap_hygiene"
+          ],
+          "criteria": [
+            {
+              "id": "ext_sdui_rule7",
+              "label": "SDUI v2 Enable header & manifest integrity",
+              "status": "passed",
+              "earned": 1.5,
+              "weight": 1.5
+            },
+            {
+              "id": "ext_mod_ui",
+              "label": "Maintainable <=500L source modules",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "name": "Architecture & Coding",
+          "officialBadge": "SOLID & Modularity",
+          "authority": "bestpractices.md & AGENTS.md",
+          "officialUrl": "https://github.com/anuragdeshpande/archipelago-universal/blob/main/bestpractices.md",
+          "iconName": "square.stack.3d.up",
+          "score": 9.5,
+          "maxScore": 10.0,
+          "baselineScore": 5.5,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks <=500L source/test file bounds, zero unsafe Swift force casts, and passing unit/conformance tests.",
+          "highlights": [
+            "All extension source and test files stay modular and strictly scoped."
+          ],
+          "checkIds": [
+            "ext_architecture_and_unwrap_hygiene",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_file_limits",
+              "label": "<=500L files & safe cast hygiene",
+              "status": "passed",
+              "earned": 1.6,
+              "weight": 1.6
+            },
+            {
+              "id": "ext_suite",
+              "label": "Unit & conformance tests passing",
+              "status": "passed",
+              "earned": 1.4,
+              "weight": 1.4
+            }
+          ]
+        },
+        {
+          "id": "compiler_hardening",
+          "name": "Compiler & Binary Hardening",
+          "officialBadge": "OpenSSF Compiler Guide",
+          "authority": "OpenSSF Hardening Working Group",
+          "officialUrl": "https://best.openssf.org/Compiler-Hardening-Guides/",
+          "iconName": "cpu",
+          "score": 9.6,
+          "maxScore": 10.0,
+          "baselineScore": 4.0,
+          "targetScore": 9.0,
+          "status": "passed",
+          "whatItMeans": "Checks Rust release overflow-checks = true, panic = 'unwind', MSVC /CETCOMPAT /HIGHENTROPYVA /NXCOMPAT /DYNAMICBASE flags, and Swift release hardening.",
+          "highlights": [
+            "Configured release exploit mitigations across supported target platforms."
+          ],
+          "checkIds": [
+            "ext_compiler_and_binary_hardening",
+            "ext_unit_security_tests"
+          ],
+          "criteria": [
+            {
+              "id": "ext_flags",
+              "label": "Release overflow checks, unwind & MSVC CET/ASLR flags",
+              "status": "passed",
+              "earned": 2.0,
+              "weight": 2.0
+            },
+            {
+              "id": "ext_runtime_tests",
+              "label": "Compiled & tested cleanly",
+              "status": "passed",
+              "earned": 1.0,
+              "weight": 1.0
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "ext_unit_security_tests",
+          "title": "Extension Unit & Security Conformance Tests",
+          "category": "Security & Conformance",
+          "pillarIds": [
+            "cloudflare",
+            "architecture",
+            "compiler_hardening"
+          ],
+          "command": "cargo test --locked",
+          "status": "passed",
+          "passedCount": 7,
+          "failedCount": 0,
+          "durationSeconds": 0.53,
+          "summary": "7 passed, 0 failed (conformance present).",
+          "whatItMeans": "Runs extension unit tests plus adversarial boundary security conformance tests."
+        },
+        {
+          "id": "ext_manifest_and_sdui_hygiene",
+          "title": "Manifest Schema & SDUI v2 Header Compliance",
+          "category": "Contracts & HIG",
+          "pillarIds": [
+            "cloudflare",
+            "apple_hig"
+          ],
+          "command": "validate extension-manifest.json identity, semver, license & capabilities",
+          "status": "passed",
+          "passedCount": 4,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Manifest identity, semver, license, and capabilities valid.",
+          "whatItMeans": "Ensures extension metadata adheres to Archipelago's reverse-DNS, semver, capability, and license contracts."
+        },
+        {
+          "id": "ext_threat_model_globs",
+          "title": "Extension Threat-Model Boundary Mapping",
+          "category": "Threat Modeling",
+          "pillarIds": [
+            "openssf",
+            "cloudflare"
+          ],
+          "command": "python3 scripts/security/verify_threat_model_globs.py --repo archipelago-ext-system-monitor",
+          "status": "passed",
+          "passedCount": 10,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "10 entry-point files mapped.",
+          "whatItMeans": "Confirms THREAT-MODEL.md maps directly to live trust-boundary source files in this extension."
+        },
+        {
+          "id": "ext_ci_containment_and_pinning",
+          "title": "CI Runner Containment & 40-Char SHA Pinning",
+          "category": "Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "audit .github/workflows/*.yml for self-hosted, SHA pins & permissions",
+          "status": "passed",
+          "passedCount": 4,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "1 workflow(s) self-hosted, 4/4 Actions SHA-pinned.",
+          "whatItMeans": "Keeps extension builds isolated on self-hosted runners with least-privilege permissions and immutable Action SHAs."
+        },
+        {
+          "id": "ext_openssf_policies_and_lockfiles",
+          "title": "OpenSSF Policies, Dependabot & Lockfiles",
+          "category": "OpenSSF & Supply Chain",
+          "pillarIds": [
+            "openssf"
+          ],
+          "command": "verify SECURITY.md, CONTRIBUTING.md, dependabot.yml, deny.toml & lockfiles",
+          "status": "passed",
+          "passedCount": 5,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "All required OpenSSF policy and lockfile artifacts present.",
+          "whatItMeans": "Ensures vulnerability reporting, contribution TDD rules, dependency alerts, and reproducible lockfiles."
+        },
+        {
+          "id": "ext_compiler_and_binary_hardening",
+          "title": "Compiler & Binary Hardening Flags",
+          "category": "Compiler & Binary Hardening",
+          "pillarIds": [
+            "compiler_hardening"
+          ],
+          "command": "verify Cargo overflow-checks/unwind, MSVC /CETCOMPAT & Swift release flags",
+          "status": "passed",
+          "passedCount": 1,
+          "failedCount": 0,
+          "durationSeconds": 0.0,
+          "summary": "Release compiler exploit mitigations configured.",
+          "whatItMeans": "Verifies integer-overflow checks, safe unwinds, and ASLR/DEP/CET linker flags for extension binaries."
+        },
+        {
+          "id": "ext_architecture_and_unwrap_hygiene",
+          "title": "Modularity (<=500L) & Safe Cast Hygiene",
+          "category": "Architecture & HIG",
+          "pillarIds": [
+            "architecture",
+            "apple_hig"
+          ],
+          "command": "verify all .rs/.swift files <=500 lines and zero Swift `as!` casts",
+          "status": "passed",
+          "passedCount": 11,
+          "failedCount": 0,
+          "durationSeconds": 0.15,
+          "summary": "11 source/test files <=500L, 0 `as!` force casts.",
+          "whatItMeans": "Prevents monolithic extension files and crash-prone Swift force casts."
+        }
+      ],
+      "history": [
+        {
+          "id": "baseline-extension",
+          "timestamp": "2026-12-26T20:19:37Z",
+          "gitCommit": "baseline",
+          "label": "Pre-Hardening Extension Baseline",
+          "overallScore": 4.4,
+          "passedChecks": 0,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 3.0,
+            "cloudflare": 3.5,
+            "apple_hig": 6.0,
+            "architecture": 5.5,
+            "compiler_hardening": 4.0
+          }
+        },
+        {
+          "id": "ext-run-1798316377-c035f60",
+          "timestamp": "2026-12-26T20:19:37Z",
+          "gitCommit": "c035f60",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        },
+        {
+          "id": "ext-run-1798316737-c035f60",
+          "timestamp": "2026-12-26T20:25:37Z",
+          "gitCommit": "c035f60",
+          "label": "Manual Extension Security Audit",
+          "overallScore": 9.5,
+          "passedChecks": 7,
+          "totalChecks": 7,
+          "pillarScores": {
+            "openssf": 9.5,
+            "cloudflare": 9.6,
+            "apple_hig": 9.4,
+            "architecture": 9.5,
+            "compiler_hardening": 9.6
+          }
+        }
+      ]
     }
   ],
   "history": [
@@ -293,6 +5117,22 @@
         "apple_hig": 9.0,
         "architecture": 8.9,
         "compiler_hardening": 9.0
+      }
+    },
+    {
+      "id": "run-1798316737-a664213",
+      "timestamp": "2026-12-26T20:24:49Z",
+      "gitCommit": "a664213",
+      "label": "Cross-Extension Security Audit & Evidence Rubric (#385)",
+      "overallScore": 9.6,
+      "passedChecks": 10,
+      "totalChecks": 10,
+      "pillarScores": {
+        "openssf": 9.6,
+        "cloudflare": 9.7,
+        "apple_hig": 9.6,
+        "architecture": 9.6,
+        "compiler_hardening": 9.7
       }
     }
   ]
