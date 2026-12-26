@@ -1863,7 +1863,7 @@
       "id": "com.archipelago.system-monitor.app",
       "name": "System Monitor",
       "subtitle": "Live CPU, Memory, GPU, System & Network monitor powered by NeoHtop",
-      "description": "Standalone macOS System Monitor based on NeoHtop (MIT), signed with Developer ID Application and notarized by Apple. Bundles the lightweight System Monitor companion extension for Archipelago MacroPad live tiles, Dock Widgets, and Meridian commands/widgets.",
+      "description": "Standalone macOS System Monitor rebranded for Archipelago with obsidian monochrome icons, 100% local-only monitoring (zero telemetry or upstream update checks), and bundled companion extension for MacroPad live tiles, Dock Widgets, and Meridian commands/widgets. Built on NeoHtop (MIT License).",
       "developer": "Archipelago",
       "category": "System",
       "licenseSPDX": "Proprietary",
@@ -1899,8 +1899,15 @@
       },
       "versionHistory": [
         {
-          "version": "1.3.0",
+          "version": "1.4.0",
           "dateLabel": "Latest",
+          "changes": [
+            "System Monitor v1.4.0 release."
+          ]
+        },
+        {
+          "version": "1.3.0",
+          "dateLabel": "Previous",
           "changes": [
             "Initial Archipelago Store release based on NeoHtop v1.3.0 (MIT).",
             "Adds archipelago-sysmon:// deep-link routing and bundles the com.archipelago.system-monitor companion extension for MacroPad, Dock Widgets, and Meridian.",
@@ -1915,11 +1922,11 @@
           "subtitle": "Live CPU cores, memory, storage, system load & network I/O",
           "leadingIcon": "cpu",
           "leadingText": "System Monitor",
-          "trailingText": "v1.3.0",
+          "trailingIcon": "",
+          "trailingText": "v1.4.0",
           "hoverDetailValue": "Standalone App \u2022 NeoHtop (MIT) upstream",
           "customMediaURL": "https://raw.githubusercontent.com/anuragdeshpande/homebrew-tap/main/assets/store-previews/system-monitor-preview-1.png",
           "surfaceKind": "notification",
-          "trailingIcon": "",
           "isVideo": false
         }
       ],
@@ -1932,6 +1939,8 @@
         "launchURIScheme": "archipelago-sysmon",
         "sourceCodeUrl": "https://github.com/anuragdeshpande/archipelago-system-monitor",
         "archipelagoEnhancements": [
+          "Obsidian Monochrome Archipelago App & Menu Bar Icons",
+          "100% Local-Only (Zero Telemetry or Update Pings)",
           "archipelago-sysmon:// Deep-Link Tab Routing",
           "Bundled MacroPad & Meridian Companion Extension",
           "Developer ID Signed & Apple Notarized"
@@ -1940,28 +1949,28 @@
       "bundledExtensions": [
         "com.archipelago.system-monitor"
       ],
-      "version": "1.3.0",
-      "artifactFilename": "SystemMonitor_1.3.0_aarch64.dmg",
-      "sizeBytes": 3246103,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-system-monitor-v1.3.0/SystemMonitor_1.3.0_aarch64.dmg",
+      "version": "1.4.0",
+      "artifactFilename": "SystemMonitor_1.4.0_aarch64.dmg",
+      "sizeBytes": 3466775,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-system-monitor-v1.4.0/SystemMonitor_1.4.0_aarch64.dmg",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-system-monitor-v1.3.0/SystemMonitor_1.3.0_aarch64.dmg",
-          "sizeBytes": 3246103,
-          "sha256": "e736a8de9764e30c0a777c1db710bea1ba7af992cb46f026b6b3aca7aab38c06"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-system-monitor-v1.4.0/SystemMonitor_1.4.0_aarch64.dmg",
+          "sizeBytes": 3466775,
+          "sha256": "3baa1859c93961a1d6b66e681a507b290cb9d64a86f5fb24eed0b0cdda5cd86e"
         }
       },
       "catalogEntry": {
         "artifactID": "com.archipelago.system-monitor.app",
         "version": {
           "major": 1,
-          "minor": 3
+          "minor": 4
         },
         "channel": "stable",
-        "artifactSHA256": "e736a8de9764e30c0a777c1db710bea1ba7af992cb46f026b6b3aca7aab38c06",
+        "artifactSHA256": "3baa1859c93961a1d6b66e681a507b290cb9d64a86f5fb24eed0b0cdda5cd86e",
         "trust": {
           "artifactID": "com.archipelago.system-monitor.app",
-          "artifactSHA256": "e736a8de9764e30c0a777c1db710bea1ba7af992cb46f026b6b3aca7aab38c06",
+          "artifactSHA256": "3baa1859c93961a1d6b66e681a507b290cb9d64a86f5fb24eed0b0cdda5cd86e",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -2093,8 +2102,8 @@
       }
     }
   ],
-  "revision": 82,
+  "revision": 83,
   "schemaVersion": 1,
-  "signature": "SZHDroaK4oPcjaaVGrDWrBGt9Q2CvHHd3i7gJeMPChMuLPJAYQpmPrsY+uIo0e45v+bQNBq30Vwu5eqqrCqpCg==",
+  "signature": "WsEPC2O4UMn/6Is2fLSKXArtBK55S2/BofcuZ/DoYrm8IewByBuquVkA9ItHMw9599ecVkdTSZTKCuAcnCIqAA==",
   "signerKeyID": "op-key-1"
 }
