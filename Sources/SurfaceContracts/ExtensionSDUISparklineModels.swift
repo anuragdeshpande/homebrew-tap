@@ -29,6 +29,41 @@ public struct ExtensionSDUISparklineSegment: Codable, Equatable, Hashable, Senda
     }
 }
 
+/// Legend column item displayed beneath a `metric_sparkline` chart (e.g. App / Ext / Wakeups).
+public struct ExtensionSDUISparklineLegendItem: Codable, Equatable, Hashable, Sendable {
+    public let colorHex: String
+    public let label: String
+    public let value: String
+
+    enum CodingKeys: String, CodingKey {
+        case colorHex = "color_hex", camelColorHex = "colorHex"
+        case label
+        case value
+    }
+
+    public init(colorHex: String, label: String, value: String) {
+        self.colorHex = colorHex
+        self.label = label
+        self.value = value
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        colorHex = try c.decodeIfPresent(String.self, forKey: .colorHex)
+            ?? c.decodeIfPresent(String.self, forKey: .camelColorHex)
+            ?? "#8E8E93"
+        label = try c.decodeIfPresent(String.self, forKey: .label) ?? ""
+        value = try c.decodeIfPresent(String.self, forKey: .value) ?? ""
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(colorHex, forKey: .colorHex)
+        try c.encode(label, forKey: .label)
+        try c.encode(value, forKey: .value)
+    }
+}
+
 /// Generic SDUI payload for Performance-Monitor-style sparkline charts and allocation bars.
 public struct ExtensionSDUIMetricSparklinePayload: Codable, Equatable, Hashable, Sendable {
     public let title: String
@@ -39,11 +74,29 @@ public struct ExtensionSDUIMetricSparklinePayload: Codable, Equatable, Hashable,
     public let segments: [ExtensionSDUISparklineSegment]
     public let compact: Bool
     public let height: Double?
+    public let iconName: String?
+    public let overlayMode: Bool
+    public let showEndDot: Bool
+    public let showGridlines: Bool
+    public let peakLabel: String?
+    public let lowLabel: String?
+    public let axisStartLabel: String?
+    public let axisEndLabel: String?
+    public let legendItems: [ExtensionSDUISparklineLegendItem]
 
     enum CodingKeys: String, CodingKey {
         case title, subtitle, points, segments, compact, height
         case valueText = "value_text", camelValueText = "valueText"
         case accentHex = "accent_hex", camelAccentHex = "accentHex"
+        case iconName = "icon_name", camelIconName = "iconName"
+        case overlayMode = "overlay_mode", camelOverlayMode = "overlayMode"
+        case showEndDot = "show_end_dot", camelShowEndDot = "showEndDot"
+        case showGridlines = "show_gridlines", camelShowGridlines = "showGridlines"
+        case peakLabel = "peak_label", camelPeakLabel = "peakLabel"
+        case lowLabel = "low_label", camelLowLabel = "lowLabel"
+        case axisStartLabel = "axis_start_label", camelAxisStartLabel = "axisStartLabel"
+        case axisEndLabel = "axis_end_label", camelAxisEndLabel = "axisEndLabel"
+        case legendItems = "legend_items", camelLegendItems = "legendItems"
     }
 
     public init(
@@ -54,7 +107,16 @@ public struct ExtensionSDUIMetricSparklinePayload: Codable, Equatable, Hashable,
         points: [Double] = [],
         segments: [ExtensionSDUISparklineSegment] = [],
         compact: Bool = false,
-        height: Double? = nil
+        height: Double? = nil,
+        iconName: String? = nil,
+        overlayMode: Bool = false,
+        showEndDot: Bool = false,
+        showGridlines: Bool = false,
+        peakLabel: String? = nil,
+        lowLabel: String? = nil,
+        axisStartLabel: String? = nil,
+        axisEndLabel: String? = nil,
+        legendItems: [ExtensionSDUISparklineLegendItem] = []
     ) {
         self.title = title
         self.valueText = valueText
@@ -64,6 +126,15 @@ public struct ExtensionSDUIMetricSparklinePayload: Codable, Equatable, Hashable,
         self.segments = segments
         self.compact = compact
         self.height = height
+        self.iconName = iconName
+        self.overlayMode = overlayMode
+        self.showEndDot = showEndDot
+        self.showGridlines = showGridlines
+        self.peakLabel = peakLabel
+        self.lowLabel = lowLabel
+        self.axisStartLabel = axisStartLabel
+        self.axisEndLabel = axisEndLabel
+        self.legendItems = legendItems
     }
 
     public init(from decoder: Decoder) throws {
@@ -80,6 +151,28 @@ public struct ExtensionSDUIMetricSparklinePayload: Codable, Equatable, Hashable,
         segments = try c.decodeIfPresent([ExtensionSDUISparklineSegment].self, forKey: .segments) ?? []
         compact = try c.decodeIfPresent(Bool.self, forKey: .compact) ?? false
         height = try c.decodeIfPresent(Double.self, forKey: .height)
+        iconName = try c.decodeIfPresent(String.self, forKey: .iconName)
+            ?? c.decodeIfPresent(String.self, forKey: .camelIconName)
+        overlayMode = try c.decodeIfPresent(Bool.self, forKey: .overlayMode)
+            ?? c.decodeIfPresent(Bool.self, forKey: .camelOverlayMode)
+            ?? false
+        showEndDot = try c.decodeIfPresent(Bool.self, forKey: .showEndDot)
+            ?? c.decodeIfPresent(Bool.self, forKey: .camelShowEndDot)
+            ?? false
+        showGridlines = try c.decodeIfPresent(Bool.self, forKey: .showGridlines)
+            ?? c.decodeIfPresent(Bool.self, forKey: .camelShowGridlines)
+            ?? false
+        peakLabel = try c.decodeIfPresent(String.self, forKey: .peakLabel)
+            ?? c.decodeIfPresent(String.self, forKey: .camelPeakLabel)
+        lowLabel = try c.decodeIfPresent(String.self, forKey: .lowLabel)
+            ?? c.decodeIfPresent(String.self, forKey: .camelLowLabel)
+        axisStartLabel = try c.decodeIfPresent(String.self, forKey: .axisStartLabel)
+            ?? c.decodeIfPresent(String.self, forKey: .camelAxisStartLabel)
+        axisEndLabel = try c.decodeIfPresent(String.self, forKey: .axisEndLabel)
+            ?? c.decodeIfPresent(String.self, forKey: .camelAxisEndLabel)
+        legendItems = try c.decodeIfPresent([ExtensionSDUISparklineLegendItem].self, forKey: .legendItems)
+            ?? c.decodeIfPresent([ExtensionSDUISparklineLegendItem].self, forKey: .camelLegendItems)
+            ?? []
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -92,5 +185,14 @@ public struct ExtensionSDUIMetricSparklinePayload: Codable, Equatable, Hashable,
         try c.encode(segments, forKey: .segments)
         try c.encode(compact, forKey: .compact)
         try c.encodeIfPresent(height, forKey: .height)
+        try c.encodeIfPresent(iconName, forKey: .iconName)
+        if overlayMode { try c.encode(overlayMode, forKey: .overlayMode) }
+        if showEndDot { try c.encode(showEndDot, forKey: .showEndDot) }
+        if showGridlines { try c.encode(showGridlines, forKey: .showGridlines) }
+        try c.encodeIfPresent(peakLabel, forKey: .peakLabel)
+        try c.encodeIfPresent(lowLabel, forKey: .lowLabel)
+        try c.encodeIfPresent(axisStartLabel, forKey: .axisStartLabel)
+        try c.encodeIfPresent(axisEndLabel, forKey: .axisEndLabel)
+        if !legendItems.isEmpty { try c.encode(legendItems, forKey: .legendItems) }
     }
 }
