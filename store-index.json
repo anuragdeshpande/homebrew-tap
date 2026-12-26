@@ -700,14 +700,14 @@
       ]
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.1/relay-0.9.1-macos-universal.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.2/relay-0.9.2-macos-universal.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.relay",
-        "artifactSHA256": "493c0c4ec0ec7f9847c511ab6140207b37f99423dfb0b7f5585866642d1418ff",
+        "artifactSHA256": "04fc1c43c9cd479b5f2e31214367aa273470ea2878a646b230c2bf2473b9ed77",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.relay",
-          "artifactSHA256": "493c0c4ec0ec7f9847c511ab6140207b37f99423dfb0b7f5585866642d1418ff",
+          "artifactSHA256": "04fc1c43c9cd479b5f2e31214367aa273470ea2878a646b230c2bf2473b9ed77",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -728,19 +728,19 @@
       "name": "Relay",
       "platformArtifacts": {
         "linux-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.1/relay-0.9.1-linux-x64.tar.gz",
-          "sizeBytes": 14215443,
-          "sha256": "afb93361c9467f9c5559fe0ccfa554602caf5e091934cd5da6c4ee04f172ef38"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.2/relay-0.9.2-linux-x64.tar.gz",
+          "sizeBytes": 14214813,
+          "sha256": "6ded764db3048eef1192001ea52044c378488a5c1e4f4b7544edbcff1437cca2"
         },
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.1/relay-0.9.1-macos-universal.tar.gz",
-          "sizeBytes": 27299788,
-          "sha256": "493c0c4ec0ec7f9847c511ab6140207b37f99423dfb0b7f5585866642d1418ff"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.2/relay-0.9.2-macos-universal.tar.gz",
+          "sizeBytes": 27302506,
+          "sha256": "04fc1c43c9cd479b5f2e31214367aa273470ea2878a646b230c2bf2473b9ed77"
         },
         "windows-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.1/relay-0.9.1-windows-x64.tar.gz",
-          "sizeBytes": 13666546,
-          "sha256": "24f63e35f8f0f52e51b3e23749b3a6c96a5a94143eca8580889369a077d50b5f"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.2/relay-0.9.2-windows-x64.tar.gz",
+          "sizeBytes": 13665552,
+          "sha256": "33c53da29564b5347a97136fe55db653213e38b83ccb7d51d26f24c83dd1d5c6"
         }
       },
       "platforms": [
@@ -823,7 +823,7 @@
           }
         ]
       },
-      "sizeBytes": 27299788,
+      "sizeBytes": 27302506,
       "subtitle": "Multi-device phone bridge for files, notifications, calls, clipboard & mirroring",
       "supportedSurfaces": [
         "Notch",
@@ -839,8 +839,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.9.1",
+          "version": "0.9.2",
           "dateLabel": "Latest",
+          "changes": [
+            "Android native Activity back stack (SubScreenActivity) for true OS-powered predictive back on Android 14+ and native fallback on API < 34 with zero custom animation code"
+          ]
+        },
+        {
+          "version": "0.9.1",
+          "dateLabel": "Previous",
           "changes": [
             "Android 14+ edge-aware sliding predictive back navigation across all screens and bottom tabs (with default fallback on API < 34) and opaque tab transitions"
           ]
@@ -942,8 +949,8 @@
           "version": "0.1.0"
         }
       ],
-      "version": "0.9.1",
-      "artifactFilename": "relay-0.9.1-macos-universal.tar.gz"
+      "version": "0.9.2",
+      "artifactFilename": "relay-0.9.2-macos-universal.tar.gz"
     },
     {
       "id": "com.archipelago.launcher-extensions",
@@ -2156,8 +2163,8 @@
       }
     }
   ],
-  "revision": 90,
+  "revision": 91,
   "schemaVersion": 1,
-  "signature": "tD6LFErmp4iB9MoZWejvKdhL4vl7fG+rr3k3zn+CIEoKPFWgD/oY+kT2XolXla0T50l4u5FZlEc7Cdb9UsJpCA==",
+  "signature": "MontWibnueC5NjuhCGQTJxh5mXcrZuOLeDMjaRkk/Df62pvoxrPF5n+U3d5t9AAfkbPpOVZToi/v3PhTiz0AAQ==",
   "signerKeyID": "op-key-1"
 }
