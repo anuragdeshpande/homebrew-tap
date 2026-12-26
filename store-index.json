@@ -700,14 +700,14 @@
       ]
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.8.1/relay-0.8.1-macos-universal.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.8.2/relay-0.8.2-macos-universal.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.relay",
-        "artifactSHA256": "bd0fc954b4bae6bc1b143cd91502278949bdc46817a3953885330e4923e637da",
+        "artifactSHA256": "36dba279de1ae93fa0629069c13bd7fdfbafa55d2f23b3d901b93cc7781aba9b",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.relay",
-          "artifactSHA256": "bd0fc954b4bae6bc1b143cd91502278949bdc46817a3953885330e4923e637da",
+          "artifactSHA256": "36dba279de1ae93fa0629069c13bd7fdfbafa55d2f23b3d901b93cc7781aba9b",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -728,19 +728,19 @@
       "name": "Relay",
       "platformArtifacts": {
         "linux-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.8.1/relay-0.8.1-linux-x64.tar.gz",
-          "sizeBytes": 14087672,
-          "sha256": "67469c98926e6ff07304f8532ebb69c7b1dcc2af0d94912a43e3de169733954b"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.8.2/relay-0.8.2-linux-x64.tar.gz",
+          "sizeBytes": 14163757,
+          "sha256": "6d0fcd28335364b75dedae836e854ee5b412a5f55c676bc0e2533fb38061b053"
         },
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.8.1/relay-0.8.1-macos-universal.tar.gz",
-          "sizeBytes": 27091471,
-          "sha256": "bd0fc954b4bae6bc1b143cd91502278949bdc46817a3953885330e4923e637da"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.8.2/relay-0.8.2-macos-universal.tar.gz",
+          "sizeBytes": 27208633,
+          "sha256": "36dba279de1ae93fa0629069c13bd7fdfbafa55d2f23b3d901b93cc7781aba9b"
         },
         "windows-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.8.1/relay-0.8.1-windows-x64.tar.gz",
-          "sizeBytes": 13559537,
-          "sha256": "f8de07141af8be90a87d4a2e0499a2787cd06588db3bf53782e2b0e057c06abd"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.8.2/relay-0.8.2-windows-x64.tar.gz",
+          "sizeBytes": 13613297,
+          "sha256": "493ec794ac923185d2d63fdf8720be43820ee5922eea8fca8298201087a1cfe3"
         }
       },
       "platforms": [
@@ -823,7 +823,7 @@
           }
         ]
       },
-      "sizeBytes": 27091471,
+      "sizeBytes": 27208633,
       "subtitle": "Multi-device phone bridge for files, notifications, calls, clipboard & mirroring",
       "supportedSurfaces": [
         "Notch",
@@ -839,8 +839,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.8.1",
+          "version": "0.8.2",
           "dateLabel": "Latest",
+          "changes": [
+            "Fix multi-host Android screen mirroring routing and sync whole-network device list under Network Devices (N) sub-panel."
+          ]
+        },
+        {
+          "version": "0.8.1",
+          "dateLabel": "Previous",
           "changes": [
             "Relay v0.8.1 release."
           ]
@@ -921,8 +928,8 @@
           "version": "0.1.0"
         }
       ],
-      "version": "0.8.1",
-      "artifactFilename": "relay-0.8.1-macos-universal.tar.gz"
+      "version": "0.8.2",
+      "artifactFilename": "relay-0.8.2-macos-universal.tar.gz"
     },
     {
       "id": "com.archipelago.launcher-extensions",
@@ -2102,8 +2109,8 @@
       }
     }
   ],
-  "revision": 83,
+  "revision": 84,
   "schemaVersion": 1,
-  "signature": "WsEPC2O4UMn/6Is2fLSKXArtBK55S2/BofcuZ/DoYrm8IewByBuquVkA9ItHMw9599ecVkdTSZTKCuAcnCIqAA==",
+  "signature": "W3MIdFM0/+sI97VZcrk6SlREsuGg+9pLRJFk3AZVWezC8gG0kFIIyArzeSR5uSgeXpyntCwN8P635SQgrLExAw==",
   "signerKeyID": "op-key-1"
 }
