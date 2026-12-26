@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-26T22:14:23Z",
+  "generatedAt": "2026-12-26T22:42:50Z",
   "latest": {
-    "version": "0.42.2",
-    "build": "828",
-    "tag": "v0.42.2-build.828",
+    "version": "0.42.3",
+    "build": "830",
+    "tag": "v0.42.3-build.830",
     "channel": "stable",
-    "commit": "4f9df7551b802196b2f0bf7561e83e6b9e9d5a57",
-    "shortCommit": "4f9df75",
-    "publishedAt": "2026-12-26T22:14:23Z",
+    "commit": "59aa587dbba408759c3a732807a992155e031146",
+    "shortCommit": "59aa587",
+    "publishedAt": "2026-12-26T22:42:50Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 12892887,
-    "sha256": "12c2dfd0ab55cb155d548c053419d9b99a1fb63b1cd566a7dd33a09205dd6e44",
+    "contentLength": 12906254,
+    "sha256": "6a45abbc778c41a0f3670c4db97a9231b7c21b03af3e28b3eba1d63f480aef62",
     "categories": [
       {
-        "key": "fix",
-        "title": "Bug Fixes",
+        "key": "feat",
+        "title": "Features",
         "entries": [
           {
-            "sha": "3c395094e8938223545db8b0473b61b3406d496a",
-            "short_sha": "3c39509",
-            "category": "fix",
-            "commit_type": "fix",
-            "scope": "settings",
-            "subject": "defer SwiftUI teardown on Settings window close (#395)",
-            "raw_subject": "fix(settings): defer SwiftUI teardown on Settings window close (#395)",
+            "sha": "a53446b1daadd223798c4dde18d8c7cb15f15ddd",
+            "short_sha": "a53446b",
+            "category": "feat",
+            "commit_type": "feat",
+            "scope": "sdui,dock",
+            "subject": "add preview_mode, scroll-morphing sparklines, and compact dock typography (SDK 0.2.12, #387)",
+            "raw_subject": "feat(sdui,dock): add preview_mode, scroll-morphing sparklines, and compact dock typography (SDK 0.2.12, #387)",
             "breaking": false,
-            "date": "2026-12-26T15:07:12-07:00",
+            "date": "2026-12-26T15:34:24-07:00",
             "description": "",
-            "preview_surface": null,
+            "preview_surface": "dockPreview",
             "bento_recipe": null,
             "bento_title": null
           }
@@ -41,15 +41,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "4f9df7551b802196b2f0bf7561e83e6b9e9d5a57",
-            "short_sha": "4f9df75",
+            "sha": "59aa587dbba408759c3a732807a992155e031146",
+            "short_sha": "59aa587",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.42.2",
-            "raw_subject": "chore(release): bump version to 0.42.2",
+            "subject": "bump version to 0.42.3",
+            "raw_subject": "chore(release): bump version to 0.42.3",
             "breaking": false,
-            "date": "2026-12-26T15:07:19-07:00",
+            "date": "2026-12-26T15:36:35-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -60,38 +60,127 @@
     ],
     "commits": [
       {
-        "sha": "4f9df7551b802196b2f0bf7561e83e6b9e9d5a57",
-        "short_sha": "4f9df75",
+        "sha": "59aa587dbba408759c3a732807a992155e031146",
+        "short_sha": "59aa587",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.42.2",
-        "raw_subject": "chore(release): bump version to 0.42.2",
+        "subject": "bump version to 0.42.3",
+        "raw_subject": "chore(release): bump version to 0.42.3",
         "breaking": false,
-        "date": "2026-12-26T15:07:19-07:00",
+        "date": "2026-12-26T15:36:35-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "3c395094e8938223545db8b0473b61b3406d496a",
-        "short_sha": "3c39509",
-        "category": "fix",
-        "commit_type": "fix",
-        "scope": "settings",
-        "subject": "defer SwiftUI teardown on Settings window close (#395)",
-        "raw_subject": "fix(settings): defer SwiftUI teardown on Settings window close (#395)",
+        "sha": "a53446b1daadd223798c4dde18d8c7cb15f15ddd",
+        "short_sha": "a53446b",
+        "category": "feat",
+        "commit_type": "feat",
+        "scope": "sdui,dock",
+        "subject": "add preview_mode, scroll-morphing sparklines, and compact dock typography (SDK 0.2.12, #387)",
+        "raw_subject": "feat(sdui,dock): add preview_mode, scroll-morphing sparklines, and compact dock typography (SDK 0.2.12, #387)",
         "breaking": false,
-        "date": "2026-12-26T15:07:12-07:00",
+        "date": "2026-12-26T15:34:24-07:00",
         "description": "",
-        "preview_surface": null,
+        "preview_surface": "dockPreview",
         "bento_recipe": null,
         "bento_title": null
       }
     ]
   },
   "releases": [
+    {
+      "version": "0.42.3",
+      "build": "830",
+      "tag": "v0.42.3-build.830",
+      "channel": "stable",
+      "commit": "59aa587dbba408759c3a732807a992155e031146",
+      "shortCommit": "59aa587",
+      "publishedAt": "2026-12-26T22:42:50Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 12906254,
+      "sha256": "6a45abbc778c41a0f3670c4db97a9231b7c21b03af3e28b3eba1d63f480aef62",
+      "categories": [
+        {
+          "key": "feat",
+          "title": "Features",
+          "entries": [
+            {
+              "sha": "a53446b1daadd223798c4dde18d8c7cb15f15ddd",
+              "short_sha": "a53446b",
+              "category": "feat",
+              "commit_type": "feat",
+              "scope": "sdui,dock",
+              "subject": "add preview_mode, scroll-morphing sparklines, and compact dock typography (SDK 0.2.12, #387)",
+              "raw_subject": "feat(sdui,dock): add preview_mode, scroll-morphing sparklines, and compact dock typography (SDK 0.2.12, #387)",
+              "breaking": false,
+              "date": "2026-12-26T15:34:24-07:00",
+              "description": "",
+              "preview_surface": "dockPreview",
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "59aa587dbba408759c3a732807a992155e031146",
+              "short_sha": "59aa587",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.42.3",
+              "raw_subject": "chore(release): bump version to 0.42.3",
+              "breaking": false,
+              "date": "2026-12-26T15:36:35-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "59aa587dbba408759c3a732807a992155e031146",
+          "short_sha": "59aa587",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.42.3",
+          "raw_subject": "chore(release): bump version to 0.42.3",
+          "breaking": false,
+          "date": "2026-12-26T15:36:35-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "a53446b1daadd223798c4dde18d8c7cb15f15ddd",
+          "short_sha": "a53446b",
+          "category": "feat",
+          "commit_type": "feat",
+          "scope": "sdui,dock",
+          "subject": "add preview_mode, scroll-morphing sparklines, and compact dock typography (SDK 0.2.12, #387)",
+          "raw_subject": "feat(sdui,dock): add preview_mode, scroll-morphing sparklines, and compact dock typography (SDK 0.2.12, #387)",
+          "breaking": false,
+          "date": "2026-12-26T15:34:24-07:00",
+          "description": "",
+          "preview_surface": "dockPreview",
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.42.2",
       "build": "828",

@@ -5,21 +5,21 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.42.2 (Build 828)</title>
-            <pubDate>Sat, 26 Dec 2026 22:14:24 +0000</pubDate>
-            <sparkle:version>828</sparkle:version>
-            <sparkle:shortVersionString>0.42.2</sparkle:shortVersionString>
+            <title>Archipelago 0.42.3 (Build 830)</title>
+            <pubDate>Sat, 26 Dec 2026 22:42:51 +0000</pubDate>
+            <sparkle:version>830</sparkle:version>
+            <sparkle:shortVersionString>0.42.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>12c2dfd0ab55cb155d548c053419d9b99a1fb63b1cd566a7dd33a09205dd6e44</sparkle:sha256>
-            <description><![CDATA[<h3>Bug Fixes</h3>
+            <sparkle:sha256>6a45abbc778c41a0f3670c4db97a9231b7c21b03af3e28b3eba1d63f480aef62</sparkle:sha256>
+            <description><![CDATA[<h3>Features</h3>
 <ul>
-<li><strong>settings:</strong> defer SwiftUI teardown on Settings window close (#395) <code>3c39509</code></li>
+<li><strong>sdui,dock:</strong> add preview_mode, scroll-morphing sparklines, and compact dock typography (SDK 0.2.12, #387) <code>a53446b</code></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.42.2 <code>4f9df75</code></li>
+<li><strong>release:</strong> bump version to 0.42.3 <code>59aa587</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="12892887" type="application/x-apple-diskimage" sparkle:edSignature="DSpDg18HpU2oX67WdrimEty49gNZnn5vg2qfZcLAT58OTez5f3K7bE76iM6wZfwg1P3c//0pIH+58fvg2h9RDg==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="12906254" type="application/x-apple-diskimage" sparkle:edSignature="mzy0ZZu8n8C6pblH1wGfRResqDafwAfZ8m89SVuV4rY1U5ruSF1Q+Sq4ipZpwxwOcaKJIQzRQz84apb+dki8AA==" />
         </item>
     </channel>
 </rss>
