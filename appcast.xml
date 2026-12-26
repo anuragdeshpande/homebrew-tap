@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <channel>
+        <title>Archipelago Releases</title>
+        <description>Sparkle update feed for Archipelago</description>
+        <language>en</language>
+        <item>
+            <title>Archipelago 0.41.2 (Build 819)</title>
+            <pubDate>Sat, 26 Dec 2026 19:25:36 +0000</pubDate>
+            <sparkle:version>819</sparkle:version>
+            <sparkle:shortVersionString>0.41.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:sha256>4c232d349f2a0844271195d160fb871572cfd122739d83a8d7639dd0c1cb98f0</sparkle:sha256>
+            <description><![CDATA[<h3>Features</h3>
+<ul>
+<li><strong>updates,store:</strong> unified App + Extension update scanning and hardened multi-mirror update resilience (#384) <code>e116701</code></li>
+</ul>
+<h3>Maintenance &amp; Tooling</h3>
+<ul>
+<li><strong>release:</strong> bump version to 0.41.2 <code>09261b6</code></li>
+</ul>]]></description>
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="12829884" type="application/x-apple-diskimage" sparkle:edSignature="yrrwUnnfWUbQ7yNUFuxAD2C/ptGDmr59MiLZSY05iUG+5FoYpo1ALUrkOIc2xP3NhzTaVGfWTOIhhtRlSuFRDQ==" />
+        </item>
+    </channel>
+</rss>
