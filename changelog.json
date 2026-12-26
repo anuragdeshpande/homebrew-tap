@@ -1,56 +1,35 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-26T19:57:32Z",
+  "generatedAt": "2026-12-26T20:43:42Z",
   "latest": {
-    "version": "0.41.3",
-    "build": "822",
-    "tag": "v0.41.3-build.822",
+    "version": "0.42.0",
+    "build": "824",
+    "tag": "v0.42.0-build.824",
     "channel": "stable",
-    "commit": "a66421322f6a2a318f3bb26953e41e2fb3848552",
-    "shortCommit": "a664213",
-    "publishedAt": "2026-12-26T19:57:32Z",
+    "commit": "2abb7a64696c99058978f7d871e477d699b25427",
+    "shortCommit": "2abb7a6",
+    "publishedAt": "2026-12-26T20:43:42Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 12832671,
-    "sha256": "778db9b14a30962a67cdefd17361e1b1066bdc46691c6768a016a833c53b26f7",
+    "contentLength": 12877978,
+    "sha256": "9af3244234435d6d655a934cbc07db3c74996d5c11e09bbc8e7e68e0d6f67154",
     "categories": [
       {
         "key": "feat",
         "title": "Features",
         "entries": [
           {
-            "sha": "018ff542a37425aeee011ed2b7283684eed78f31",
-            "short_sha": "018ff54",
+            "sha": "e6e96385ed7290f88e2961e58ecef01205ce02ad",
+            "short_sha": "e6e9638",
             "category": "feat",
             "commit_type": "feat",
-            "scope": "updates,settings",
-            "subject": "combined App & Extension Live Activity status and grouped About update sections (#384)",
-            "raw_subject": "feat(updates,settings): combined App & Extension Live Activity status and grouped About update sections (#384)",
+            "scope": "security",
+            "subject": "upgrade Security & Validations rubric and add per-extension security reports (#385)",
+            "raw_subject": "feat(security): upgrade Security & Validations rubric and add per-extension security reports (#385)",
             "breaking": false,
-            "date": "2026-12-26T12:43:19-07:00",
-            "description": "",
-            "preview_surface": null,
-            "bento_recipe": null,
-            "bento_title": null
-          }
-        ]
-      },
-      {
-        "key": "fix",
-        "title": "Bug Fixes",
-        "entries": [
-          {
-            "sha": "d0c9ae8b15e3f1f17f950166754018c9e0f5bb44",
-            "short_sha": "d0c9ae8",
-            "category": "fix",
-            "commit_type": "fix",
-            "scope": "windows",
-            "subject": "wrap Action in DispatcherQueueHandler lambda in AboutUpdatesSection (#384)",
-            "raw_subject": "fix(windows): wrap Action in DispatcherQueueHandler lambda in AboutUpdatesSection (#384)",
-            "breaking": false,
-            "date": "2026-12-26T12:27:14-07:00",
-            "description": "",
+            "date": "2026-12-26T13:37:39-07:00",
+            "description": "Security & Validations under Settings -> About now evaluates 10 evidence-backed verification suites across OpenSSF Scorecard, Cloudflare Security Audit, Apple Design HIG, Architecture & Coding, and Compiler & Binary Hardening (reaching 9.6/10 on the host), including live CycloneDX 1.5 SBOM and SLSA v1 provenance validation.\nInstalled extensions and Store listings on both macOS and Windows 11 now display scoped Security & Validations reports alongside an ecosystem roll-up across all 12 first-party extensions, backed by new CLI inspection commands (extension.security.inspect and extension.security.openSubpanel) with zero background CPU impact.",
             "preview_surface": null,
             "bento_recipe": null,
             "bento_title": null
@@ -62,15 +41,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "a66421322f6a2a318f3bb26953e41e2fb3848552",
-            "short_sha": "a664213",
+            "sha": "2abb7a64696c99058978f7d871e477d699b25427",
+            "short_sha": "2abb7a6",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.41.3",
-            "raw_subject": "chore(release): bump version to 0.41.3",
+            "subject": "bump version to 0.42.0",
+            "raw_subject": "chore(release): bump version to 0.42.0",
             "breaking": false,
-            "date": "2026-12-26T12:50:09-07:00",
+            "date": "2026-12-26T13:37:52-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -81,46 +60,31 @@
     ],
     "commits": [
       {
-        "sha": "a66421322f6a2a318f3bb26953e41e2fb3848552",
-        "short_sha": "a664213",
+        "sha": "2abb7a64696c99058978f7d871e477d699b25427",
+        "short_sha": "2abb7a6",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.41.3",
-        "raw_subject": "chore(release): bump version to 0.41.3",
+        "subject": "bump version to 0.42.0",
+        "raw_subject": "chore(release): bump version to 0.42.0",
         "breaking": false,
-        "date": "2026-12-26T12:50:09-07:00",
+        "date": "2026-12-26T13:37:52-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "018ff542a37425aeee011ed2b7283684eed78f31",
-        "short_sha": "018ff54",
+        "sha": "e6e96385ed7290f88e2961e58ecef01205ce02ad",
+        "short_sha": "e6e9638",
         "category": "feat",
         "commit_type": "feat",
-        "scope": "updates,settings",
-        "subject": "combined App & Extension Live Activity status and grouped About update sections (#384)",
-        "raw_subject": "feat(updates,settings): combined App & Extension Live Activity status and grouped About update sections (#384)",
+        "scope": "security",
+        "subject": "upgrade Security & Validations rubric and add per-extension security reports (#385)",
+        "raw_subject": "feat(security): upgrade Security & Validations rubric and add per-extension security reports (#385)",
         "breaking": false,
-        "date": "2026-12-26T12:43:19-07:00",
-        "description": "",
-        "preview_surface": null,
-        "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "d0c9ae8b15e3f1f17f950166754018c9e0f5bb44",
-        "short_sha": "d0c9ae8",
-        "category": "fix",
-        "commit_type": "fix",
-        "scope": "windows",
-        "subject": "wrap Action in DispatcherQueueHandler lambda in AboutUpdatesSection (#384)",
-        "raw_subject": "fix(windows): wrap Action in DispatcherQueueHandler lambda in AboutUpdatesSection (#384)",
-        "breaking": false,
-        "date": "2026-12-26T12:27:14-07:00",
-        "description": "",
+        "date": "2026-12-26T13:37:39-07:00",
+        "description": "Security & Validations under Settings -> About now evaluates 10 evidence-backed verification suites across OpenSSF Scorecard, Cloudflare Security Audit, Apple Design HIG, Architecture & Coding, and Compiler & Binary Hardening (reaching 9.6/10 on the host), including live CycloneDX 1.5 SBOM and SLSA v1 provenance validation.\nInstalled extensions and Store listings on both macOS and Windows 11 now display scoped Security & Validations reports alongside an ecosystem roll-up across all 12 first-party extensions, backed by new CLI inspection commands (extension.security.inspect and extension.security.openSubpanel) with zero background CPU impact.",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
@@ -128,6 +92,95 @@
     ]
   },
   "releases": [
+    {
+      "version": "0.42.0",
+      "build": "824",
+      "tag": "v0.42.0-build.824",
+      "channel": "stable",
+      "commit": "2abb7a64696c99058978f7d871e477d699b25427",
+      "shortCommit": "2abb7a6",
+      "publishedAt": "2026-12-26T20:43:42Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 12877978,
+      "sha256": "9af3244234435d6d655a934cbc07db3c74996d5c11e09bbc8e7e68e0d6f67154",
+      "categories": [
+        {
+          "key": "feat",
+          "title": "Features",
+          "entries": [
+            {
+              "sha": "e6e96385ed7290f88e2961e58ecef01205ce02ad",
+              "short_sha": "e6e9638",
+              "category": "feat",
+              "commit_type": "feat",
+              "scope": "security",
+              "subject": "upgrade Security & Validations rubric and add per-extension security reports (#385)",
+              "raw_subject": "feat(security): upgrade Security & Validations rubric and add per-extension security reports (#385)",
+              "breaking": false,
+              "date": "2026-12-26T13:37:39-07:00",
+              "description": "Security & Validations under Settings -> About now evaluates 10 evidence-backed verification suites across OpenSSF Scorecard, Cloudflare Security Audit, Apple Design HIG, Architecture & Coding, and Compiler & Binary Hardening (reaching 9.6/10 on the host), including live CycloneDX 1.5 SBOM and SLSA v1 provenance validation.\nInstalled extensions and Store listings on both macOS and Windows 11 now display scoped Security & Validations reports alongside an ecosystem roll-up across all 12 first-party extensions, backed by new CLI inspection commands (extension.security.inspect and extension.security.openSubpanel) with zero background CPU impact.",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "2abb7a64696c99058978f7d871e477d699b25427",
+              "short_sha": "2abb7a6",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.42.0",
+              "raw_subject": "chore(release): bump version to 0.42.0",
+              "breaking": false,
+              "date": "2026-12-26T13:37:52-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "2abb7a64696c99058978f7d871e477d699b25427",
+          "short_sha": "2abb7a6",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.42.0",
+          "raw_subject": "chore(release): bump version to 0.42.0",
+          "breaking": false,
+          "date": "2026-12-26T13:37:52-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "e6e96385ed7290f88e2961e58ecef01205ce02ad",
+          "short_sha": "e6e9638",
+          "category": "feat",
+          "commit_type": "feat",
+          "scope": "security",
+          "subject": "upgrade Security & Validations rubric and add per-extension security reports (#385)",
+          "raw_subject": "feat(security): upgrade Security & Validations rubric and add per-extension security reports (#385)",
+          "breaking": false,
+          "date": "2026-12-26T13:37:39-07:00",
+          "description": "Security & Validations under Settings -> About now evaluates 10 evidence-backed verification suites across OpenSSF Scorecard, Cloudflare Security Audit, Apple Design HIG, Architecture & Coding, and Compiler & Binary Hardening (reaching 9.6/10 on the host), including live CycloneDX 1.5 SBOM and SLSA v1 provenance validation.\nInstalled extensions and Store listings on both macOS and Windows 11 now display scoped Security & Validations reports alongside an ecosystem roll-up across all 12 first-party extensions, backed by new CLI inspection commands (extension.security.inspect and extension.security.openSubpanel) with zero background CPU impact.",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.41.3",
       "build": "822",

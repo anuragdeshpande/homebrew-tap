@@ -5,25 +5,22 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.41.3 (Build 822)</title>
-            <pubDate>Sat, 26 Dec 2026 19:57:32 +0000</pubDate>
-            <sparkle:version>822</sparkle:version>
-            <sparkle:shortVersionString>0.41.3</sparkle:shortVersionString>
+            <title>Archipelago 0.42.0 (Build 824)</title>
+            <pubDate>Sat, 26 Dec 2026 20:43:42 +0000</pubDate>
+            <sparkle:version>824</sparkle:version>
+            <sparkle:shortVersionString>0.42.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>778db9b14a30962a67cdefd17361e1b1066bdc46691c6768a016a833c53b26f7</sparkle:sha256>
+            <sparkle:sha256>9af3244234435d6d655a934cbc07db3c74996d5c11e09bbc8e7e68e0d6f67154</sparkle:sha256>
             <description><![CDATA[<h3>Features</h3>
 <ul>
-<li><strong>updates,settings:</strong> combined App &amp; Extension Live Activity status and grouped About update sections (#384) <code>018ff54</code></li>
-</ul>
-<h3>Bug Fixes</h3>
-<ul>
-<li><strong>windows:</strong> wrap Action in DispatcherQueueHandler lambda in AboutUpdatesSection (#384) <code>d0c9ae8</code></li>
+<li><strong>security:</strong> upgrade Security &amp; Validations rubric and add per-extension security reports (#385) <code>e6e9638</code><p class="commit-desc">Security &amp; Validations under Settings -&gt; About now evaluates 10 evidence-backed verification suites across OpenSSF Scorecard, Cloudflare Security Audit, Apple Design HIG, Architecture &amp; Coding, and Compiler &amp; Binary Hardening (reaching 9.6/10 on the host), including live CycloneDX 1.5 SBOM and SLSA v1 provenance validation.
+Installed extensions and Store listings on both macOS and Windows 11 now display scoped Security &amp; Validations reports alongside an ecosystem roll-up across all 12 first-party extensions, backed by new CLI inspection commands (extension.security.inspect and extension.security.openSubpanel) with zero background CPU impact.</p></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.41.3 <code>a664213</code></li>
+<li><strong>release:</strong> bump version to 0.42.0 <code>2abb7a6</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="12832671" type="application/x-apple-diskimage" sparkle:edSignature="gx0J12b0d4cI1j/UJ68wGC8p0ubee7zBKUD2Blr8qQizpoW3T2Y5cmnrfEf6PhwPiej/fuJahzU2C1M6eBb0CA==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="12877978" type="application/x-apple-diskimage" sparkle:edSignature="R8NLF6Wq4V1EMCo2c29vgud1Y6PudznMem7+H2E6TlDskUHoKbIFWtP5m7l2usiA1383MlaiJ3PJASqjy9a8AA==" />
         </item>
     </channel>
 </rss>
