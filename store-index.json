@@ -700,14 +700,14 @@
       ]
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.8.2/relay-0.8.2-macos-universal.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.0/relay-0.9.0-macos-universal.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.relay",
-        "artifactSHA256": "36dba279de1ae93fa0629069c13bd7fdfbafa55d2f23b3d901b93cc7781aba9b",
+        "artifactSHA256": "5a127afeb8e461f75cedbffb5857a9350ece08594f3d78299815dc0a3ae62f41",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.relay",
-          "artifactSHA256": "36dba279de1ae93fa0629069c13bd7fdfbafa55d2f23b3d901b93cc7781aba9b",
+          "artifactSHA256": "5a127afeb8e461f75cedbffb5857a9350ece08594f3d78299815dc0a3ae62f41",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -716,7 +716,7 @@
         },
         "version": {
           "major": 0,
-          "minor": 8
+          "minor": 9
         }
       },
       "category": "Utilities",
@@ -728,19 +728,19 @@
       "name": "Relay",
       "platformArtifacts": {
         "linux-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.8.2/relay-0.8.2-linux-x64.tar.gz",
-          "sizeBytes": 14163757,
-          "sha256": "6d0fcd28335364b75dedae836e854ee5b412a5f55c676bc0e2533fb38061b053"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.0/relay-0.9.0-linux-x64.tar.gz",
+          "sizeBytes": 14215413,
+          "sha256": "ea25a235022a0a1c512beedd8c2b9f8988d4627a9959050746e0eaf1668b82bf"
         },
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.8.2/relay-0.8.2-macos-universal.tar.gz",
-          "sizeBytes": 27208633,
-          "sha256": "36dba279de1ae93fa0629069c13bd7fdfbafa55d2f23b3d901b93cc7781aba9b"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.0/relay-0.9.0-macos-universal.tar.gz",
+          "sizeBytes": 27307428,
+          "sha256": "5a127afeb8e461f75cedbffb5857a9350ece08594f3d78299815dc0a3ae62f41"
         },
         "windows-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.8.2/relay-0.8.2-windows-x64.tar.gz",
-          "sizeBytes": 13613297,
-          "sha256": "493ec794ac923185d2d63fdf8720be43820ee5922eea8fca8298201087a1cfe3"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.0/relay-0.9.0-windows-x64.tar.gz",
+          "sizeBytes": 13668523,
+          "sha256": "64bbff48fe28efb4ae92135804c49d7114cc858e9716fad56340ad49a3e11f72"
         }
       },
       "platforms": [
@@ -823,7 +823,7 @@
           }
         ]
       },
-      "sizeBytes": 27208633,
+      "sizeBytes": 27307428,
       "subtitle": "Multi-device phone bridge for files, notifications, calls, clipboard & mirroring",
       "supportedSurfaces": [
         "Notch",
@@ -839,8 +839,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.8.2",
+          "version": "0.9.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Remote Android Stay Awake / screen-off timeout control from Dock Widget, Device Settings, and CLI; per-device Dock Home tab toggle; Android Modify system settings permission tracking"
+          ]
+        },
+        {
+          "version": "0.8.2",
+          "dateLabel": "Previous",
           "changes": [
             "Fix multi-host Android screen mirroring routing and sync whole-network device list under Network Devices (N) sub-panel."
           ]
@@ -928,8 +935,8 @@
           "version": "0.1.0"
         }
       ],
-      "version": "0.8.2",
-      "artifactFilename": "relay-0.8.2-macos-universal.tar.gz"
+      "version": "0.9.0",
+      "artifactFilename": "relay-0.9.0-macos-universal.tar.gz"
     },
     {
       "id": "com.archipelago.launcher-extensions",
@@ -2114,8 +2121,8 @@
       }
     }
   ],
-  "revision": 85,
+  "revision": 86,
   "schemaVersion": 1,
-  "signature": "GW5crIvXPyn34/sM1IcNhKw27hQuBqiKGwGPSH8Xw7mFunJjYq7NxgV1t+CXwyOvohexGRp05VtnTQ/mNfJLBw==",
+  "signature": "ObLkbHcRpZpSyEOResHmwKprkcEXofI+rwDsQoVIZQ8lRGG5Vkjq738wjHwO79b68LXnx4g6Uof2ndOxD8Z2Cg==",
   "signerKeyID": "op-key-1"
 }
