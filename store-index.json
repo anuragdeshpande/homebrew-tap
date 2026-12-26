@@ -1533,21 +1533,21 @@
         "macOS 13+"
       ],
       "supportedSurfaces": [],
-      "version": "0.4.0",
-      "artifactFilename": "Meridian_0.4.0_aarch64.dmg",
+      "version": "0.5.0",
+      "artifactFilename": "Meridian_0.5.0_aarch64.dmg",
       "platformKey": "macos-universal",
       "dependencies": [],
       "catalogEntry": {
         "artifactID": "com.archipelago.meridian",
         "version": {
           "major": 0,
-          "minor": 4
+          "minor": 5
         },
         "channel": "stable",
-        "artifactSHA256": "b91007a3500ac2ece0b9723273b4efd0d5d1c525457baf0c26984684fbdb4048",
+        "artifactSHA256": "ab70a156234790b1702f1d31f1afd5fff2f9c557deb6a641ec17563626f90a75",
         "trust": {
           "artifactID": "com.archipelago.meridian",
-          "artifactSHA256": "b91007a3500ac2ece0b9723273b4efd0d5d1c525457baf0c26984684fbdb4048",
+          "artifactSHA256": "ab70a156234790b1702f1d31f1afd5fff2f9c557deb6a641ec17563626f90a75",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1581,8 +1581,18 @@
       },
       "versionHistory": [
         {
-          "version": "0.4.0",
+          "version": "0.5.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Unified 123-icon Nucleo vector catalog across SDK, Launcher, Settings, and Web Components.",
+            "Strict zero-emoji icon policy with automatic Portal/Quicklink migration and CI design-check guard.",
+            "Ground-up uniform 5-stop HSV hue-arc + Nucleo Core squircle icon redesign for Meridian, all 16 built-in features, and all 10 bundled 1.1.0 default extensions.",
+            "Search results row optical sizing parity (22px Balanced), neutral glass-recessed glyph tiles, and 31+ semantic macOS System Settings icons."
+          ]
+        },
+        {
+          "version": "0.4.0",
+          "dateLabel": "Previous",
           "changes": [
             "Adds Archipelago Action Intents client, dynamic search commands (e.g. IP Address), and live SSE Root Search widgets (#375)."
           ]
@@ -1706,13 +1716,13 @@
           "Archipelago Store Direct Install"
         ]
       },
-      "sizeBytes": 24092175,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-meridian-v0.4.0/Meridian_0.4.0_aarch64.dmg",
+      "sizeBytes": 30887988,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-meridian-v0.5.0/Meridian_0.5.0_aarch64.dmg",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-meridian-v0.4.0/Meridian_0.4.0_aarch64.dmg",
-          "sizeBytes": 24092175,
-          "sha256": "b91007a3500ac2ece0b9723273b4efd0d5d1c525457baf0c26984684fbdb4048"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-meridian-v0.5.0/Meridian_0.5.0_aarch64.dmg",
+          "sizeBytes": 30887988,
+          "sha256": "ab70a156234790b1702f1d31f1afd5fff2f9c557deb6a641ec17563626f90a75"
         }
       },
       "bundledExtensions": [
@@ -2137,8 +2147,8 @@
       }
     }
   ],
-  "revision": 88,
+  "revision": 89,
   "schemaVersion": 1,
-  "signature": "mHpv6raCeD08Vq1g0wznVilW/4QWvReImJaPKs8k7ZP2tLv/+ovDD+kbS5Mc6BjO/EwGdFeqbkupkxUd2tJmAA==",
+  "signature": "PR6eQb65yQ1W9Y89vUJveSftN2FxTZUwtP29Z77OaUVSk+QFssEYG5SUu96nXuyywwN3odfF8jfxt6kv5FQbDA==",
   "signerKeyID": "op-key-1"
 }
