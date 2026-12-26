@@ -1,34 +1,55 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-26T19:25:36Z",
+  "generatedAt": "2026-12-26T19:57:32Z",
   "latest": {
-    "version": "0.41.2",
-    "build": "819",
-    "tag": "v0.41.2-build.819",
+    "version": "0.41.3",
+    "build": "822",
+    "tag": "v0.41.3-build.822",
     "channel": "stable",
-    "commit": "09261b6a1d87cee71276639c3eecc7fd96dd4522",
-    "shortCommit": "09261b6",
-    "publishedAt": "2026-12-26T19:25:36Z",
+    "commit": "a66421322f6a2a318f3bb26953e41e2fb3848552",
+    "shortCommit": "a664213",
+    "publishedAt": "2026-12-26T19:57:32Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 12829884,
-    "sha256": "4c232d349f2a0844271195d160fb871572cfd122739d83a8d7639dd0c1cb98f0",
+    "contentLength": 12832671,
+    "sha256": "778db9b14a30962a67cdefd17361e1b1066bdc46691c6768a016a833c53b26f7",
     "categories": [
       {
         "key": "feat",
         "title": "Features",
         "entries": [
           {
-            "sha": "e116701acc59dfdf7b0494c47df9db2eac206fd8",
-            "short_sha": "e116701",
+            "sha": "018ff542a37425aeee011ed2b7283684eed78f31",
+            "short_sha": "018ff54",
             "category": "feat",
             "commit_type": "feat",
-            "scope": "updates,store",
-            "subject": "unified App + Extension update scanning and hardened multi-mirror update resilience (#384)",
-            "raw_subject": "feat(updates,store): unified App + Extension update scanning and hardened multi-mirror update resilience (#384)",
+            "scope": "updates,settings",
+            "subject": "combined App & Extension Live Activity status and grouped About update sections (#384)",
+            "raw_subject": "feat(updates,settings): combined App & Extension Live Activity status and grouped About update sections (#384)",
             "breaking": false,
-            "date": "2026-12-26T11:37:00-07:00",
+            "date": "2026-12-26T12:43:19-07:00",
+            "description": "",
+            "preview_surface": null,
+            "bento_recipe": null,
+            "bento_title": null
+          }
+        ]
+      },
+      {
+        "key": "fix",
+        "title": "Bug Fixes",
+        "entries": [
+          {
+            "sha": "d0c9ae8b15e3f1f17f950166754018c9e0f5bb44",
+            "short_sha": "d0c9ae8",
+            "category": "fix",
+            "commit_type": "fix",
+            "scope": "windows",
+            "subject": "wrap Action in DispatcherQueueHandler lambda in AboutUpdatesSection (#384)",
+            "raw_subject": "fix(windows): wrap Action in DispatcherQueueHandler lambda in AboutUpdatesSection (#384)",
+            "breaking": false,
+            "date": "2026-12-26T12:27:14-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -41,15 +62,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "09261b6a1d87cee71276639c3eecc7fd96dd4522",
-            "short_sha": "09261b6",
+            "sha": "a66421322f6a2a318f3bb26953e41e2fb3848552",
+            "short_sha": "a664213",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.41.2",
-            "raw_subject": "chore(release): bump version to 0.41.2",
+            "subject": "bump version to 0.41.3",
+            "raw_subject": "chore(release): bump version to 0.41.3",
             "breaking": false,
-            "date": "2026-12-26T12:20:04-07:00",
+            "date": "2026-12-26T12:50:09-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -60,30 +81,45 @@
     ],
     "commits": [
       {
-        "sha": "09261b6a1d87cee71276639c3eecc7fd96dd4522",
-        "short_sha": "09261b6",
+        "sha": "a66421322f6a2a318f3bb26953e41e2fb3848552",
+        "short_sha": "a664213",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.41.2",
-        "raw_subject": "chore(release): bump version to 0.41.2",
+        "subject": "bump version to 0.41.3",
+        "raw_subject": "chore(release): bump version to 0.41.3",
         "breaking": false,
-        "date": "2026-12-26T12:20:04-07:00",
+        "date": "2026-12-26T12:50:09-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "e116701acc59dfdf7b0494c47df9db2eac206fd8",
-        "short_sha": "e116701",
+        "sha": "018ff542a37425aeee011ed2b7283684eed78f31",
+        "short_sha": "018ff54",
         "category": "feat",
         "commit_type": "feat",
-        "scope": "updates,store",
-        "subject": "unified App + Extension update scanning and hardened multi-mirror update resilience (#384)",
-        "raw_subject": "feat(updates,store): unified App + Extension update scanning and hardened multi-mirror update resilience (#384)",
+        "scope": "updates,settings",
+        "subject": "combined App & Extension Live Activity status and grouped About update sections (#384)",
+        "raw_subject": "feat(updates,settings): combined App & Extension Live Activity status and grouped About update sections (#384)",
         "breaking": false,
-        "date": "2026-12-26T11:37:00-07:00",
+        "date": "2026-12-26T12:43:19-07:00",
+        "description": "",
+        "preview_surface": null,
+        "bento_recipe": null,
+        "bento_title": null
+      },
+      {
+        "sha": "d0c9ae8b15e3f1f17f950166754018c9e0f5bb44",
+        "short_sha": "d0c9ae8",
+        "category": "fix",
+        "commit_type": "fix",
+        "scope": "windows",
+        "subject": "wrap Action in DispatcherQueueHandler lambda in AboutUpdatesSection (#384)",
+        "raw_subject": "fix(windows): wrap Action in DispatcherQueueHandler lambda in AboutUpdatesSection (#384)",
+        "breaking": false,
+        "date": "2026-12-26T12:27:14-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
@@ -92,6 +128,131 @@
     ]
   },
   "releases": [
+    {
+      "version": "0.41.3",
+      "build": "822",
+      "tag": "v0.41.3-build.822",
+      "channel": "stable",
+      "commit": "a66421322f6a2a318f3bb26953e41e2fb3848552",
+      "shortCommit": "a664213",
+      "publishedAt": "2026-12-26T19:57:32Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 12832671,
+      "sha256": "778db9b14a30962a67cdefd17361e1b1066bdc46691c6768a016a833c53b26f7",
+      "categories": [
+        {
+          "key": "feat",
+          "title": "Features",
+          "entries": [
+            {
+              "sha": "018ff542a37425aeee011ed2b7283684eed78f31",
+              "short_sha": "018ff54",
+              "category": "feat",
+              "commit_type": "feat",
+              "scope": "updates,settings",
+              "subject": "combined App & Extension Live Activity status and grouped About update sections (#384)",
+              "raw_subject": "feat(updates,settings): combined App & Extension Live Activity status and grouped About update sections (#384)",
+              "breaking": false,
+              "date": "2026-12-26T12:43:19-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "fix",
+          "title": "Bug Fixes",
+          "entries": [
+            {
+              "sha": "d0c9ae8b15e3f1f17f950166754018c9e0f5bb44",
+              "short_sha": "d0c9ae8",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "windows",
+              "subject": "wrap Action in DispatcherQueueHandler lambda in AboutUpdatesSection (#384)",
+              "raw_subject": "fix(windows): wrap Action in DispatcherQueueHandler lambda in AboutUpdatesSection (#384)",
+              "breaking": false,
+              "date": "2026-12-26T12:27:14-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "a66421322f6a2a318f3bb26953e41e2fb3848552",
+              "short_sha": "a664213",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.41.3",
+              "raw_subject": "chore(release): bump version to 0.41.3",
+              "breaking": false,
+              "date": "2026-12-26T12:50:09-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "a66421322f6a2a318f3bb26953e41e2fb3848552",
+          "short_sha": "a664213",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.41.3",
+          "raw_subject": "chore(release): bump version to 0.41.3",
+          "breaking": false,
+          "date": "2026-12-26T12:50:09-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "018ff542a37425aeee011ed2b7283684eed78f31",
+          "short_sha": "018ff54",
+          "category": "feat",
+          "commit_type": "feat",
+          "scope": "updates,settings",
+          "subject": "combined App & Extension Live Activity status and grouped About update sections (#384)",
+          "raw_subject": "feat(updates,settings): combined App & Extension Live Activity status and grouped About update sections (#384)",
+          "breaking": false,
+          "date": "2026-12-26T12:43:19-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "d0c9ae8b15e3f1f17f950166754018c9e0f5bb44",
+          "short_sha": "d0c9ae8",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "windows",
+          "subject": "wrap Action in DispatcherQueueHandler lambda in AboutUpdatesSection (#384)",
+          "raw_subject": "fix(windows): wrap Action in DispatcherQueueHandler lambda in AboutUpdatesSection (#384)",
+          "breaking": false,
+          "date": "2026-12-26T12:27:14-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.41.2",
       "build": "819",
