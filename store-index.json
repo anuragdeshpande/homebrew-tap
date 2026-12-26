@@ -1519,21 +1519,21 @@
         "macOS 13+"
       ],
       "supportedSurfaces": [],
-      "version": "0.3.2",
-      "artifactFilename": "Meridian_0.3.2_aarch64.dmg",
+      "version": "0.4.0",
+      "artifactFilename": "Meridian_0.4.0_aarch64.dmg",
       "platformKey": "macos-universal",
       "dependencies": [],
       "catalogEntry": {
         "artifactID": "com.archipelago.meridian",
         "version": {
           "major": 0,
-          "minor": 3
+          "minor": 4
         },
         "channel": "stable",
-        "artifactSHA256": "6cf1a7dda7746f8246d7f0bda1c6a3dcbc605f91d55bead565374eb816af6319",
+        "artifactSHA256": "b91007a3500ac2ece0b9723273b4efd0d5d1c525457baf0c26984684fbdb4048",
         "trust": {
           "artifactID": "com.archipelago.meridian",
-          "artifactSHA256": "6cf1a7dda7746f8246d7f0bda1c6a3dcbc605f91d55bead565374eb816af6319",
+          "artifactSHA256": "b91007a3500ac2ece0b9723273b4efd0d5d1c525457baf0c26984684fbdb4048",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1567,8 +1567,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.3.2",
+          "version": "0.4.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Adds Archipelago Action Intents client, dynamic search commands (e.g. IP Address), and live SSE Root Search widgets (#375)."
+          ]
+        },
+        {
+          "version": "0.3.2",
+          "dateLabel": "Previous",
           "changes": [
             "Remove outer icon border and residual blue assets for pure monochrome app and menu bar branding."
           ]
@@ -1648,25 +1655,23 @@
       "previewScenes": [
         {
           "id": "m1",
-          "title": "Root Search & Widgets",
-          "subtitle": "Live Clock, Media & Timers with monochrome UI",
+          "title": "Command+K App Controls",
+          "subtitle": "Quit or Force Quit running apps straight from search",
           "leadingIcon": "command.square.fill",
           "leadingText": "Meridian",
-          "trailingText": "\u2318K",
+          "trailingText": "Cmd+Shift+Q",
           "hoverDetailValue": "Standalone App \u2022 GPL-3.0-only",
-          "surfaceKind": "notification",
-          "customMediaURL": "https://raw.githubusercontent.com/anuragdeshpande/homebrew-tap/main/assets/store-previews/meridian-preview-1.png"
+          "surfaceKind": "selectionHUD"
         },
         {
           "id": "m2",
-          "title": "Settings & Hotkey",
-          "subtitle": "Clean preferences, extensions & placement controls",
+          "title": "Archipelago Monochrome",
+          "subtitle": "High-contrast obsidian launcher surfaces",
           "leadingIcon": "macwindow",
-          "leadingText": "Meridian",
+          "leadingText": "Launcher",
           "trailingText": "macOS 13+",
           "hoverDetailValue": "Runs directly from /Applications",
-          "surfaceKind": "notification",
-          "customMediaURL": "https://raw.githubusercontent.com/anuragdeshpande/homebrew-tap/main/assets/store-previews/meridian-preview-2.png"
+          "surfaceKind": "notification"
         }
       ],
       "packageKind": "standaloneApp",
@@ -1687,13 +1692,13 @@
           "Archipelago Store Direct Install"
         ]
       },
-      "sizeBytes": 24045071,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-meridian-v0.3.2/Meridian_0.3.2_aarch64.dmg",
+      "sizeBytes": 24092175,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-meridian-v0.4.0/Meridian_0.4.0_aarch64.dmg",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-meridian-v0.3.2/Meridian_0.3.2_aarch64.dmg",
-          "sizeBytes": 24045071,
-          "sha256": "6cf1a7dda7746f8246d7f0bda1c6a3dcbc605f91d55bead565374eb816af6319"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-meridian-v0.4.0/Meridian_0.4.0_aarch64.dmg",
+          "sizeBytes": 24092175,
+          "sha256": "b91007a3500ac2ece0b9723273b4efd0d5d1c525457baf0c26984684fbdb4048"
         }
       },
       "bundledExtensions": [
@@ -2109,8 +2114,8 @@
       }
     }
   ],
-  "revision": 84,
+  "revision": 85,
   "schemaVersion": 1,
-  "signature": "W3MIdFM0/+sI97VZcrk6SlREsuGg+9pLRJFk3AZVWezC8gG0kFIIyArzeSR5uSgeXpyntCwN8P635SQgrLExAw==",
+  "signature": "GW5crIvXPyn34/sM1IcNhKw27hQuBqiKGwGPSH8Xw7mFunJjYq7NxgV1t+CXwyOvohexGRp05VtnTQ/mNfJLBw==",
   "signerKeyID": "op-key-1"
 }
