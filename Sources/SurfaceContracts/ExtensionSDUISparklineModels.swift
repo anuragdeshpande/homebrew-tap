@@ -83,6 +83,11 @@ public struct ExtensionSDUIMetricSparklinePayload: Codable, Equatable, Hashable,
     public let axisStartLabel: String?
     public let axisEndLabel: String?
     public let legendItems: [ExtensionSDUISparklineLegendItem]
+    public let previewMode: Bool
+    public let badgeLabel: String?
+    public let subDetail: String?
+    public let headerUnit: String?
+    public let morphOnScroll: Bool
 
     enum CodingKeys: String, CodingKey {
         case title, subtitle, points, segments, compact, height
@@ -97,6 +102,11 @@ public struct ExtensionSDUIMetricSparklinePayload: Codable, Equatable, Hashable,
         case axisStartLabel = "axis_start_label", camelAxisStartLabel = "axisStartLabel"
         case axisEndLabel = "axis_end_label", camelAxisEndLabel = "axisEndLabel"
         case legendItems = "legend_items", camelLegendItems = "legendItems"
+        case previewMode = "preview_mode", camelPreviewMode = "previewMode"
+        case badgeLabel = "badge_label", camelBadgeLabel = "badgeLabel"
+        case subDetail = "sub_detail", camelSubDetail = "subDetail"
+        case headerUnit = "header_unit", camelHeaderUnit = "headerUnit"
+        case morphOnScroll = "morph_on_scroll", camelMorphOnScroll = "morphOnScroll"
     }
 
     public init(
@@ -116,7 +126,12 @@ public struct ExtensionSDUIMetricSparklinePayload: Codable, Equatable, Hashable,
         lowLabel: String? = nil,
         axisStartLabel: String? = nil,
         axisEndLabel: String? = nil,
-        legendItems: [ExtensionSDUISparklineLegendItem] = []
+        legendItems: [ExtensionSDUISparklineLegendItem] = [],
+        previewMode: Bool = false,
+        badgeLabel: String? = nil,
+        subDetail: String? = nil,
+        headerUnit: String? = nil,
+        morphOnScroll: Bool = false
     ) {
         self.title = title
         self.valueText = valueText
@@ -135,6 +150,11 @@ public struct ExtensionSDUIMetricSparklinePayload: Codable, Equatable, Hashable,
         self.axisStartLabel = axisStartLabel
         self.axisEndLabel = axisEndLabel
         self.legendItems = legendItems
+        self.previewMode = previewMode
+        self.badgeLabel = badgeLabel
+        self.subDetail = subDetail
+        self.headerUnit = headerUnit
+        self.morphOnScroll = morphOnScroll
     }
 
     public init(from decoder: Decoder) throws {
@@ -173,6 +193,18 @@ public struct ExtensionSDUIMetricSparklinePayload: Codable, Equatable, Hashable,
         legendItems = try c.decodeIfPresent([ExtensionSDUISparklineLegendItem].self, forKey: .legendItems)
             ?? c.decodeIfPresent([ExtensionSDUISparklineLegendItem].self, forKey: .camelLegendItems)
             ?? []
+        previewMode = try c.decodeIfPresent(Bool.self, forKey: .previewMode)
+            ?? c.decodeIfPresent(Bool.self, forKey: .camelPreviewMode)
+            ?? false
+        badgeLabel = try c.decodeIfPresent(String.self, forKey: .badgeLabel)
+            ?? c.decodeIfPresent(String.self, forKey: .camelBadgeLabel)
+        subDetail = try c.decodeIfPresent(String.self, forKey: .subDetail)
+            ?? c.decodeIfPresent(String.self, forKey: .camelSubDetail)
+        headerUnit = try c.decodeIfPresent(String.self, forKey: .headerUnit)
+            ?? c.decodeIfPresent(String.self, forKey: .camelHeaderUnit)
+        morphOnScroll = try c.decodeIfPresent(Bool.self, forKey: .morphOnScroll)
+            ?? c.decodeIfPresent(Bool.self, forKey: .camelMorphOnScroll)
+            ?? false
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -194,5 +226,10 @@ public struct ExtensionSDUIMetricSparklinePayload: Codable, Equatable, Hashable,
         try c.encodeIfPresent(axisStartLabel, forKey: .axisStartLabel)
         try c.encodeIfPresent(axisEndLabel, forKey: .axisEndLabel)
         if !legendItems.isEmpty { try c.encode(legendItems, forKey: .legendItems) }
+        if previewMode { try c.encode(previewMode, forKey: .previewMode) }
+        try c.encodeIfPresent(badgeLabel, forKey: .badgeLabel)
+        try c.encodeIfPresent(subDetail, forKey: .subDetail)
+        try c.encodeIfPresent(headerUnit, forKey: .headerUnit)
+        if morphOnScroll { try c.encode(morphOnScroll, forKey: .morphOnScroll) }
     }
 }
