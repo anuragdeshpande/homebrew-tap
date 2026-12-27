@@ -5,21 +5,21 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.42.3 (Build 830)</title>
-            <pubDate>Sat, 26 Dec 2026 22:42:51 +0000</pubDate>
-            <sparkle:version>830</sparkle:version>
-            <sparkle:shortVersionString>0.42.3</sparkle:shortVersionString>
+            <title>Archipelago 0.42.4 (Build 832)</title>
+            <pubDate>Sun, 27 Dec 2026 16:34:09 +0000</pubDate>
+            <sparkle:version>832</sparkle:version>
+            <sparkle:shortVersionString>0.42.4</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>6a45abbc778c41a0f3670c4db97a9231b7c21b03af3e28b3eba1d63f480aef62</sparkle:sha256>
-            <description><![CDATA[<h3>Features</h3>
+            <sparkle:sha256>46fbf54718df9d6787576f06992d3d0511aa172e37faf7951835c7b71bae9a5a</sparkle:sha256>
+            <description><![CDATA[<h3>Bug Fixes</h3>
 <ul>
-<li><strong>sdui,dock:</strong> add preview_mode, scroll-morphing sparklines, and compact dock typography (SDK 0.2.12, #387) <code>a53446b</code></li>
+<li><strong>store,ui:</strong> use standalone app icon in Store update Live Activity notifications (#389) <code>8c34ffa</code></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.42.3 <code>59aa587</code></li>
+<li><strong>release:</strong> bump version to 0.42.4 <code>746abe4</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="12906254" type="application/x-apple-diskimage" sparkle:edSignature="mzy0ZZu8n8C6pblH1wGfRResqDafwAfZ8m89SVuV4rY1U5ruSF1Q+Sq4ipZpwxwOcaKJIQzRQz84apb+dki8AA==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="12906562" type="application/x-apple-diskimage" sparkle:edSignature="vp2/9y59LD5CfkgCXvwv/OCIVg6yp4ql5raA/rBpgqwIyVrPkB3q9fk0He8BRfpPQUTDN1ctQ5Fxnios1jehBg==" />
         </item>
     </channel>
 </rss>

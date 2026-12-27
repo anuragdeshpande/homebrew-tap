@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-26T22:42:50Z",
+  "generatedAt": "2026-12-27T16:34:09Z",
   "latest": {
-    "version": "0.42.3",
-    "build": "830",
-    "tag": "v0.42.3-build.830",
+    "version": "0.42.4",
+    "build": "832",
+    "tag": "v0.42.4-build.832",
     "channel": "stable",
-    "commit": "59aa587dbba408759c3a732807a992155e031146",
-    "shortCommit": "59aa587",
-    "publishedAt": "2026-12-26T22:42:50Z",
+    "commit": "746abe4ee310471922f588ab96c26ad0b4534cf9",
+    "shortCommit": "746abe4",
+    "publishedAt": "2026-12-27T16:34:09Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 12906254,
-    "sha256": "6a45abbc778c41a0f3670c4db97a9231b7c21b03af3e28b3eba1d63f480aef62",
+    "contentLength": 12906562,
+    "sha256": "46fbf54718df9d6787576f06992d3d0511aa172e37faf7951835c7b71bae9a5a",
     "categories": [
       {
-        "key": "feat",
-        "title": "Features",
+        "key": "fix",
+        "title": "Bug Fixes",
         "entries": [
           {
-            "sha": "a53446b1daadd223798c4dde18d8c7cb15f15ddd",
-            "short_sha": "a53446b",
-            "category": "feat",
-            "commit_type": "feat",
-            "scope": "sdui,dock",
-            "subject": "add preview_mode, scroll-morphing sparklines, and compact dock typography (SDK 0.2.12, #387)",
-            "raw_subject": "feat(sdui,dock): add preview_mode, scroll-morphing sparklines, and compact dock typography (SDK 0.2.12, #387)",
+            "sha": "8c34ffaf836b231fca10dde953ac6063d36cf95d",
+            "short_sha": "8c34ffa",
+            "category": "fix",
+            "commit_type": "fix",
+            "scope": "store,ui",
+            "subject": "use standalone app icon in Store update Live Activity notifications (#389)",
+            "raw_subject": "fix(store,ui): use standalone app icon in Store update Live Activity notifications (#389)",
             "breaking": false,
-            "date": "2026-12-26T15:34:24-07:00",
+            "date": "2026-12-27T09:28:05-07:00",
             "description": "",
-            "preview_surface": "dockPreview",
+            "preview_surface": null,
             "bento_recipe": null,
             "bento_title": null
           }
@@ -41,15 +41,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "59aa587dbba408759c3a732807a992155e031146",
-            "short_sha": "59aa587",
+            "sha": "746abe4ee310471922f588ab96c26ad0b4534cf9",
+            "short_sha": "746abe4",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.42.3",
-            "raw_subject": "chore(release): bump version to 0.42.3",
+            "subject": "bump version to 0.42.4",
+            "raw_subject": "chore(release): bump version to 0.42.4",
             "breaking": false,
-            "date": "2026-12-26T15:36:35-07:00",
+            "date": "2026-12-27T09:28:25-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -60,32 +60,32 @@
     ],
     "commits": [
       {
-        "sha": "59aa587dbba408759c3a732807a992155e031146",
-        "short_sha": "59aa587",
+        "sha": "746abe4ee310471922f588ab96c26ad0b4534cf9",
+        "short_sha": "746abe4",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.42.3",
-        "raw_subject": "chore(release): bump version to 0.42.3",
+        "subject": "bump version to 0.42.4",
+        "raw_subject": "chore(release): bump version to 0.42.4",
         "breaking": false,
-        "date": "2026-12-26T15:36:35-07:00",
+        "date": "2026-12-27T09:28:25-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "a53446b1daadd223798c4dde18d8c7cb15f15ddd",
-        "short_sha": "a53446b",
-        "category": "feat",
-        "commit_type": "feat",
-        "scope": "sdui,dock",
-        "subject": "add preview_mode, scroll-morphing sparklines, and compact dock typography (SDK 0.2.12, #387)",
-        "raw_subject": "feat(sdui,dock): add preview_mode, scroll-morphing sparklines, and compact dock typography (SDK 0.2.12, #387)",
+        "sha": "8c34ffaf836b231fca10dde953ac6063d36cf95d",
+        "short_sha": "8c34ffa",
+        "category": "fix",
+        "commit_type": "fix",
+        "scope": "store,ui",
+        "subject": "use standalone app icon in Store update Live Activity notifications (#389)",
+        "raw_subject": "fix(store,ui): use standalone app icon in Store update Live Activity notifications (#389)",
         "breaking": false,
-        "date": "2026-12-26T15:34:24-07:00",
+        "date": "2026-12-27T09:28:05-07:00",
         "description": "",
-        "preview_surface": "dockPreview",
+        "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       }
@@ -93,121 +93,32 @@
   },
   "releases": [
     {
-      "version": "0.42.3",
-      "build": "830",
-      "tag": "v0.42.3-build.830",
+      "version": "0.42.4",
+      "build": "832",
+      "tag": "v0.42.4-build.832",
       "channel": "stable",
-      "commit": "59aa587dbba408759c3a732807a992155e031146",
-      "shortCommit": "59aa587",
-      "publishedAt": "2026-12-26T22:42:50Z",
+      "commit": "746abe4ee310471922f588ab96c26ad0b4534cf9",
+      "shortCommit": "746abe4",
+      "publishedAt": "2026-12-27T16:34:09Z",
       "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
       "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 12906254,
-      "sha256": "6a45abbc778c41a0f3670c4db97a9231b7c21b03af3e28b3eba1d63f480aef62",
-      "categories": [
-        {
-          "key": "feat",
-          "title": "Features",
-          "entries": [
-            {
-              "sha": "a53446b1daadd223798c4dde18d8c7cb15f15ddd",
-              "short_sha": "a53446b",
-              "category": "feat",
-              "commit_type": "feat",
-              "scope": "sdui,dock",
-              "subject": "add preview_mode, scroll-morphing sparklines, and compact dock typography (SDK 0.2.12, #387)",
-              "raw_subject": "feat(sdui,dock): add preview_mode, scroll-morphing sparklines, and compact dock typography (SDK 0.2.12, #387)",
-              "breaking": false,
-              "date": "2026-12-26T15:34:24-07:00",
-              "description": "",
-              "preview_surface": "dockPreview",
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        },
-        {
-          "key": "maintenance",
-          "title": "Maintenance & Tooling",
-          "entries": [
-            {
-              "sha": "59aa587dbba408759c3a732807a992155e031146",
-              "short_sha": "59aa587",
-              "category": "maintenance",
-              "commit_type": "chore",
-              "scope": "release",
-              "subject": "bump version to 0.42.3",
-              "raw_subject": "chore(release): bump version to 0.42.3",
-              "breaking": false,
-              "date": "2026-12-26T15:36:35-07:00",
-              "description": "",
-              "preview_surface": null,
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "59aa587dbba408759c3a732807a992155e031146",
-          "short_sha": "59aa587",
-          "category": "maintenance",
-          "commit_type": "chore",
-          "scope": "release",
-          "subject": "bump version to 0.42.3",
-          "raw_subject": "chore(release): bump version to 0.42.3",
-          "breaking": false,
-          "date": "2026-12-26T15:36:35-07:00",
-          "description": "",
-          "preview_surface": null,
-          "bento_recipe": null,
-          "bento_title": null
-        },
-        {
-          "sha": "a53446b1daadd223798c4dde18d8c7cb15f15ddd",
-          "short_sha": "a53446b",
-          "category": "feat",
-          "commit_type": "feat",
-          "scope": "sdui,dock",
-          "subject": "add preview_mode, scroll-morphing sparklines, and compact dock typography (SDK 0.2.12, #387)",
-          "raw_subject": "feat(sdui,dock): add preview_mode, scroll-morphing sparklines, and compact dock typography (SDK 0.2.12, #387)",
-          "breaking": false,
-          "date": "2026-12-26T15:34:24-07:00",
-          "description": "",
-          "preview_surface": "dockPreview",
-          "bento_recipe": null,
-          "bento_title": null
-        }
-      ]
-    },
-    {
-      "version": "0.42.2",
-      "build": "828",
-      "tag": "v0.42.2-build.828",
-      "channel": "stable",
-      "commit": "4f9df7551b802196b2f0bf7561e83e6b9e9d5a57",
-      "shortCommit": "4f9df75",
-      "publishedAt": "2026-12-26T22:14:23Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 12892887,
-      "sha256": "12c2dfd0ab55cb155d548c053419d9b99a1fb63b1cd566a7dd33a09205dd6e44",
+      "contentLength": 12906562,
+      "sha256": "46fbf54718df9d6787576f06992d3d0511aa172e37faf7951835c7b71bae9a5a",
       "categories": [
         {
           "key": "fix",
           "title": "Bug Fixes",
           "entries": [
             {
-              "sha": "3c395094e8938223545db8b0473b61b3406d496a",
-              "short_sha": "3c39509",
+              "sha": "8c34ffaf836b231fca10dde953ac6063d36cf95d",
+              "short_sha": "8c34ffa",
               "category": "fix",
               "commit_type": "fix",
-              "scope": "settings",
-              "subject": "defer SwiftUI teardown on Settings window close (#395)",
-              "raw_subject": "fix(settings): defer SwiftUI teardown on Settings window close (#395)",
+              "scope": "store,ui",
+              "subject": "use standalone app icon in Store update Live Activity notifications (#389)",
+              "raw_subject": "fix(store,ui): use standalone app icon in Store update Live Activity notifications (#389)",
               "breaking": false,
-              "date": "2026-12-26T15:07:12-07:00",
+              "date": "2026-12-27T09:28:05-07:00",
               "description": "",
               "preview_surface": null,
               "bento_recipe": null,
@@ -220,15 +131,15 @@
           "title": "Maintenance & Tooling",
           "entries": [
             {
-              "sha": "4f9df7551b802196b2f0bf7561e83e6b9e9d5a57",
-              "short_sha": "4f9df75",
+              "sha": "746abe4ee310471922f588ab96c26ad0b4534cf9",
+              "short_sha": "746abe4",
               "category": "maintenance",
               "commit_type": "chore",
               "scope": "release",
-              "subject": "bump version to 0.42.2",
-              "raw_subject": "chore(release): bump version to 0.42.2",
+              "subject": "bump version to 0.42.4",
+              "raw_subject": "chore(release): bump version to 0.42.4",
               "breaking": false,
-              "date": "2026-12-26T15:07:19-07:00",
+              "date": "2026-12-27T09:28:25-07:00",
               "description": "",
               "preview_surface": null,
               "bento_recipe": null,
@@ -239,422 +150,30 @@
       ],
       "commits": [
         {
-          "sha": "4f9df7551b802196b2f0bf7561e83e6b9e9d5a57",
-          "short_sha": "4f9df75",
+          "sha": "746abe4ee310471922f588ab96c26ad0b4534cf9",
+          "short_sha": "746abe4",
           "category": "maintenance",
           "commit_type": "chore",
           "scope": "release",
-          "subject": "bump version to 0.42.2",
-          "raw_subject": "chore(release): bump version to 0.42.2",
+          "subject": "bump version to 0.42.4",
+          "raw_subject": "chore(release): bump version to 0.42.4",
           "breaking": false,
-          "date": "2026-12-26T15:07:19-07:00",
+          "date": "2026-12-27T09:28:25-07:00",
           "description": "",
           "preview_surface": null,
           "bento_recipe": null,
           "bento_title": null
         },
         {
-          "sha": "3c395094e8938223545db8b0473b61b3406d496a",
-          "short_sha": "3c39509",
+          "sha": "8c34ffaf836b231fca10dde953ac6063d36cf95d",
+          "short_sha": "8c34ffa",
           "category": "fix",
           "commit_type": "fix",
-          "scope": "settings",
-          "subject": "defer SwiftUI teardown on Settings window close (#395)",
-          "raw_subject": "fix(settings): defer SwiftUI teardown on Settings window close (#395)",
+          "scope": "store,ui",
+          "subject": "use standalone app icon in Store update Live Activity notifications (#389)",
+          "raw_subject": "fix(store,ui): use standalone app icon in Store update Live Activity notifications (#389)",
           "breaking": false,
-          "date": "2026-12-26T15:07:12-07:00",
-          "description": "",
-          "preview_surface": null,
-          "bento_recipe": null,
-          "bento_title": null
-        }
-      ]
-    },
-    {
-      "version": "0.42.1",
-      "build": "826",
-      "tag": "v0.42.1-build.826",
-      "channel": "stable",
-      "commit": "356c9479338f808d190b8fb74819380a8f3bdcd7",
-      "shortCommit": "356c947",
-      "publishedAt": "2026-12-26T21:10:29Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 12893059,
-      "sha256": "2ba147313216e431c871f72c7e0db57a94847b5edb0396696da2dfc552b40c9a",
-      "categories": [
-        {
-          "key": "feat",
-          "title": "Features",
-          "entries": [
-            {
-              "sha": "a3050d5fc077778156d7c0f60a56a11294800ea4",
-              "short_sha": "a3050d5",
-              "category": "feat",
-              "commit_type": "feat",
-              "scope": "sdui,dock",
-              "subject": "extend metric_sparkline, add SDK dock_surface_layout (0.2.11), and emit surface_state_changed (#387)",
-              "raw_subject": "feat(sdui,dock): extend metric_sparkline, add SDK dock_surface_layout (0.2.11), and emit surface_state_changed (#387)",
-              "breaking": false,
-              "date": "2026-12-26T13:52:33-07:00",
-              "description": "",
-              "preview_surface": "dockPreview",
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        },
-        {
-          "key": "maintenance",
-          "title": "Maintenance & Tooling",
-          "entries": [
-            {
-              "sha": "356c9479338f808d190b8fb74819380a8f3bdcd7",
-              "short_sha": "356c947",
-              "category": "maintenance",
-              "commit_type": "chore",
-              "scope": "release",
-              "subject": "bump version to 0.42.1",
-              "raw_subject": "chore(release): bump version to 0.42.1",
-              "breaking": false,
-              "date": "2026-12-26T14:04:03-07:00",
-              "description": "",
-              "preview_surface": null,
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "356c9479338f808d190b8fb74819380a8f3bdcd7",
-          "short_sha": "356c947",
-          "category": "maintenance",
-          "commit_type": "chore",
-          "scope": "release",
-          "subject": "bump version to 0.42.1",
-          "raw_subject": "chore(release): bump version to 0.42.1",
-          "breaking": false,
-          "date": "2026-12-26T14:04:03-07:00",
-          "description": "",
-          "preview_surface": null,
-          "bento_recipe": null,
-          "bento_title": null
-        },
-        {
-          "sha": "a3050d5fc077778156d7c0f60a56a11294800ea4",
-          "short_sha": "a3050d5",
-          "category": "feat",
-          "commit_type": "feat",
-          "scope": "sdui,dock",
-          "subject": "extend metric_sparkline, add SDK dock_surface_layout (0.2.11), and emit surface_state_changed (#387)",
-          "raw_subject": "feat(sdui,dock): extend metric_sparkline, add SDK dock_surface_layout (0.2.11), and emit surface_state_changed (#387)",
-          "breaking": false,
-          "date": "2026-12-26T13:52:33-07:00",
-          "description": "",
-          "preview_surface": "dockPreview",
-          "bento_recipe": null,
-          "bento_title": null
-        }
-      ]
-    },
-    {
-      "version": "0.42.0",
-      "build": "824",
-      "tag": "v0.42.0-build.824",
-      "channel": "stable",
-      "commit": "2abb7a64696c99058978f7d871e477d699b25427",
-      "shortCommit": "2abb7a6",
-      "publishedAt": "2026-12-26T20:43:42Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 12877978,
-      "sha256": "9af3244234435d6d655a934cbc07db3c74996d5c11e09bbc8e7e68e0d6f67154",
-      "categories": [
-        {
-          "key": "feat",
-          "title": "Features",
-          "entries": [
-            {
-              "sha": "e6e96385ed7290f88e2961e58ecef01205ce02ad",
-              "short_sha": "e6e9638",
-              "category": "feat",
-              "commit_type": "feat",
-              "scope": "security",
-              "subject": "upgrade Security & Validations rubric and add per-extension security reports (#385)",
-              "raw_subject": "feat(security): upgrade Security & Validations rubric and add per-extension security reports (#385)",
-              "breaking": false,
-              "date": "2026-12-26T13:37:39-07:00",
-              "description": "Security & Validations under Settings -> About now evaluates 10 evidence-backed verification suites across OpenSSF Scorecard, Cloudflare Security Audit, Apple Design HIG, Architecture & Coding, and Compiler & Binary Hardening (reaching 9.6/10 on the host), including live CycloneDX 1.5 SBOM and SLSA v1 provenance validation.\nInstalled extensions and Store listings on both macOS and Windows 11 now display scoped Security & Validations reports alongside an ecosystem roll-up across all 12 first-party extensions, backed by new CLI inspection commands (extension.security.inspect and extension.security.openSubpanel) with zero background CPU impact.",
-              "preview_surface": null,
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        },
-        {
-          "key": "maintenance",
-          "title": "Maintenance & Tooling",
-          "entries": [
-            {
-              "sha": "2abb7a64696c99058978f7d871e477d699b25427",
-              "short_sha": "2abb7a6",
-              "category": "maintenance",
-              "commit_type": "chore",
-              "scope": "release",
-              "subject": "bump version to 0.42.0",
-              "raw_subject": "chore(release): bump version to 0.42.0",
-              "breaking": false,
-              "date": "2026-12-26T13:37:52-07:00",
-              "description": "",
-              "preview_surface": null,
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "2abb7a64696c99058978f7d871e477d699b25427",
-          "short_sha": "2abb7a6",
-          "category": "maintenance",
-          "commit_type": "chore",
-          "scope": "release",
-          "subject": "bump version to 0.42.0",
-          "raw_subject": "chore(release): bump version to 0.42.0",
-          "breaking": false,
-          "date": "2026-12-26T13:37:52-07:00",
-          "description": "",
-          "preview_surface": null,
-          "bento_recipe": null,
-          "bento_title": null
-        },
-        {
-          "sha": "e6e96385ed7290f88e2961e58ecef01205ce02ad",
-          "short_sha": "e6e9638",
-          "category": "feat",
-          "commit_type": "feat",
-          "scope": "security",
-          "subject": "upgrade Security & Validations rubric and add per-extension security reports (#385)",
-          "raw_subject": "feat(security): upgrade Security & Validations rubric and add per-extension security reports (#385)",
-          "breaking": false,
-          "date": "2026-12-26T13:37:39-07:00",
-          "description": "Security & Validations under Settings -> About now evaluates 10 evidence-backed verification suites across OpenSSF Scorecard, Cloudflare Security Audit, Apple Design HIG, Architecture & Coding, and Compiler & Binary Hardening (reaching 9.6/10 on the host), including live CycloneDX 1.5 SBOM and SLSA v1 provenance validation.\nInstalled extensions and Store listings on both macOS and Windows 11 now display scoped Security & Validations reports alongside an ecosystem roll-up across all 12 first-party extensions, backed by new CLI inspection commands (extension.security.inspect and extension.security.openSubpanel) with zero background CPU impact.",
-          "preview_surface": null,
-          "bento_recipe": null,
-          "bento_title": null
-        }
-      ]
-    },
-    {
-      "version": "0.41.3",
-      "build": "822",
-      "tag": "v0.41.3-build.822",
-      "channel": "stable",
-      "commit": "a66421322f6a2a318f3bb26953e41e2fb3848552",
-      "shortCommit": "a664213",
-      "publishedAt": "2026-12-26T19:57:32Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 12832671,
-      "sha256": "778db9b14a30962a67cdefd17361e1b1066bdc46691c6768a016a833c53b26f7",
-      "categories": [
-        {
-          "key": "feat",
-          "title": "Features",
-          "entries": [
-            {
-              "sha": "018ff542a37425aeee011ed2b7283684eed78f31",
-              "short_sha": "018ff54",
-              "category": "feat",
-              "commit_type": "feat",
-              "scope": "updates,settings",
-              "subject": "combined App & Extension Live Activity status and grouped About update sections (#384)",
-              "raw_subject": "feat(updates,settings): combined App & Extension Live Activity status and grouped About update sections (#384)",
-              "breaking": false,
-              "date": "2026-12-26T12:43:19-07:00",
-              "description": "",
-              "preview_surface": null,
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        },
-        {
-          "key": "fix",
-          "title": "Bug Fixes",
-          "entries": [
-            {
-              "sha": "d0c9ae8b15e3f1f17f950166754018c9e0f5bb44",
-              "short_sha": "d0c9ae8",
-              "category": "fix",
-              "commit_type": "fix",
-              "scope": "windows",
-              "subject": "wrap Action in DispatcherQueueHandler lambda in AboutUpdatesSection (#384)",
-              "raw_subject": "fix(windows): wrap Action in DispatcherQueueHandler lambda in AboutUpdatesSection (#384)",
-              "breaking": false,
-              "date": "2026-12-26T12:27:14-07:00",
-              "description": "",
-              "preview_surface": null,
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        },
-        {
-          "key": "maintenance",
-          "title": "Maintenance & Tooling",
-          "entries": [
-            {
-              "sha": "a66421322f6a2a318f3bb26953e41e2fb3848552",
-              "short_sha": "a664213",
-              "category": "maintenance",
-              "commit_type": "chore",
-              "scope": "release",
-              "subject": "bump version to 0.41.3",
-              "raw_subject": "chore(release): bump version to 0.41.3",
-              "breaking": false,
-              "date": "2026-12-26T12:50:09-07:00",
-              "description": "",
-              "preview_surface": null,
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "a66421322f6a2a318f3bb26953e41e2fb3848552",
-          "short_sha": "a664213",
-          "category": "maintenance",
-          "commit_type": "chore",
-          "scope": "release",
-          "subject": "bump version to 0.41.3",
-          "raw_subject": "chore(release): bump version to 0.41.3",
-          "breaking": false,
-          "date": "2026-12-26T12:50:09-07:00",
-          "description": "",
-          "preview_surface": null,
-          "bento_recipe": null,
-          "bento_title": null
-        },
-        {
-          "sha": "018ff542a37425aeee011ed2b7283684eed78f31",
-          "short_sha": "018ff54",
-          "category": "feat",
-          "commit_type": "feat",
-          "scope": "updates,settings",
-          "subject": "combined App & Extension Live Activity status and grouped About update sections (#384)",
-          "raw_subject": "feat(updates,settings): combined App & Extension Live Activity status and grouped About update sections (#384)",
-          "breaking": false,
-          "date": "2026-12-26T12:43:19-07:00",
-          "description": "",
-          "preview_surface": null,
-          "bento_recipe": null,
-          "bento_title": null
-        },
-        {
-          "sha": "d0c9ae8b15e3f1f17f950166754018c9e0f5bb44",
-          "short_sha": "d0c9ae8",
-          "category": "fix",
-          "commit_type": "fix",
-          "scope": "windows",
-          "subject": "wrap Action in DispatcherQueueHandler lambda in AboutUpdatesSection (#384)",
-          "raw_subject": "fix(windows): wrap Action in DispatcherQueueHandler lambda in AboutUpdatesSection (#384)",
-          "breaking": false,
-          "date": "2026-12-26T12:27:14-07:00",
-          "description": "",
-          "preview_surface": null,
-          "bento_recipe": null,
-          "bento_title": null
-        }
-      ]
-    },
-    {
-      "version": "0.41.2",
-      "build": "819",
-      "tag": "v0.41.2-build.819",
-      "channel": "stable",
-      "commit": "09261b6a1d87cee71276639c3eecc7fd96dd4522",
-      "shortCommit": "09261b6",
-      "publishedAt": "2026-12-26T19:25:36Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 12829884,
-      "sha256": "4c232d349f2a0844271195d160fb871572cfd122739d83a8d7639dd0c1cb98f0",
-      "categories": [
-        {
-          "key": "feat",
-          "title": "Features",
-          "entries": [
-            {
-              "sha": "e116701acc59dfdf7b0494c47df9db2eac206fd8",
-              "short_sha": "e116701",
-              "category": "feat",
-              "commit_type": "feat",
-              "scope": "updates,store",
-              "subject": "unified App + Extension update scanning and hardened multi-mirror update resilience (#384)",
-              "raw_subject": "feat(updates,store): unified App + Extension update scanning and hardened multi-mirror update resilience (#384)",
-              "breaking": false,
-              "date": "2026-12-26T11:37:00-07:00",
-              "description": "",
-              "preview_surface": null,
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        },
-        {
-          "key": "maintenance",
-          "title": "Maintenance & Tooling",
-          "entries": [
-            {
-              "sha": "09261b6a1d87cee71276639c3eecc7fd96dd4522",
-              "short_sha": "09261b6",
-              "category": "maintenance",
-              "commit_type": "chore",
-              "scope": "release",
-              "subject": "bump version to 0.41.2",
-              "raw_subject": "chore(release): bump version to 0.41.2",
-              "breaking": false,
-              "date": "2026-12-26T12:20:04-07:00",
-              "description": "",
-              "preview_surface": null,
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "09261b6a1d87cee71276639c3eecc7fd96dd4522",
-          "short_sha": "09261b6",
-          "category": "maintenance",
-          "commit_type": "chore",
-          "scope": "release",
-          "subject": "bump version to 0.41.2",
-          "raw_subject": "chore(release): bump version to 0.41.2",
-          "breaking": false,
-          "date": "2026-12-26T12:20:04-07:00",
-          "description": "",
-          "preview_surface": null,
-          "bento_recipe": null,
-          "bento_title": null
-        },
-        {
-          "sha": "e116701acc59dfdf7b0494c47df9db2eac206fd8",
-          "short_sha": "e116701",
-          "category": "feat",
-          "commit_type": "feat",
-          "scope": "updates,store",
-          "subject": "unified App + Extension update scanning and hardened multi-mirror update resilience (#384)",
-          "raw_subject": "feat(updates,store): unified App + Extension update scanning and hardened multi-mirror update resilience (#384)",
-          "breaking": false,
-          "date": "2026-12-26T11:37:00-07:00",
+          "date": "2026-12-27T09:28:05-07:00",
           "description": "",
           "preview_surface": null,
           "bento_recipe": null,
