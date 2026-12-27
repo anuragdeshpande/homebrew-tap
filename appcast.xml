@@ -5,21 +5,21 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.42.4 (Build 832)</title>
-            <pubDate>Sun, 27 Dec 2026 16:34:09 +0000</pubDate>
-            <sparkle:version>832</sparkle:version>
-            <sparkle:shortVersionString>0.42.4</sparkle:shortVersionString>
+            <title>Archipelago 0.42.5 (Build 834)</title>
+            <pubDate>Sun, 27 Dec 2026 16:52:07 +0000</pubDate>
+            <sparkle:version>834</sparkle:version>
+            <sparkle:shortVersionString>0.42.5</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>46fbf54718df9d6787576f06992d3d0511aa172e37faf7951835c7b71bae9a5a</sparkle:sha256>
+            <sparkle:sha256>7ede9daa3c05b126325928a59d4233bd24f010d28a9b296cf768c97d2b8d302e</sparkle:sha256>
             <description><![CDATA[<h3>Bug Fixes</h3>
 <ul>
-<li><strong>store,ui:</strong> use standalone app icon in Store update Live Activity notifications (#389) <code>8c34ffa</code></li>
+<li><strong>store:</strong> make Installed pill non-interactive and disallow uninstalling from the Store (#398) <code>f2640ff</code><p class="commit-desc">Clicking the Installed status tag on an app or extension in the Store no longer uninstalls it or flips it back to Get. Apps and extensions can now only be removed intentionally through their dedicated Uninstall card in Settings, while Get and Update actions in the Store remain clickable.</p></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.42.4 <code>746abe4</code></li>
+<li><strong>release:</strong> bump version to 0.42.5 <code>76ea2e8</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="12906562" type="application/x-apple-diskimage" sparkle:edSignature="vp2/9y59LD5CfkgCXvwv/OCIVg6yp4ql5raA/rBpgqwIyVrPkB3q9fk0He8BRfpPQUTDN1ctQ5Fxnios1jehBg==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="12907879" type="application/x-apple-diskimage" sparkle:edSignature="AAnTnHW+5Y6YCow8+4AKfHepDonpZ+k36aFNIstdJCmJo4DG2zFj3V9FPufL3oS11Iq9tD8DD7b63Tjnp9XTDA==" />
         </item>
     </channel>
 </rss>
