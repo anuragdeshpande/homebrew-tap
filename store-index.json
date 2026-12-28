@@ -1286,13 +1286,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 3204372,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.6.0/immurok-0.6.0.tar.gz",
+      "sizeBytes": 3196391,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.6.1/immurok-0.6.1.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.6.0/immurok-0.6.0.tar.gz",
-          "sizeBytes": 3204372,
-          "sha256": "f24956abb11bcba0f634731b4becc3c572df499428cc0d7d57f17f2b58bff215"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.6.1/immurok-0.6.1.tar.gz",
+          "sizeBytes": 3196391,
+          "sha256": "361199fbc6be2211baf44c1e9d0ab1c87496718b8ed4fdceb3f564c979310c0e"
         }
       },
       "dependencies": [],
@@ -1303,10 +1303,10 @@
           "minor": 6
         },
         "channel": "stable",
-        "artifactSHA256": "f24956abb11bcba0f634731b4becc3c572df499428cc0d7d57f17f2b58bff215",
+        "artifactSHA256": "361199fbc6be2211baf44c1e9d0ab1c87496718b8ed4fdceb3f564c979310c0e",
         "trust": {
           "artifactID": "com.archipelago.immurok",
-          "artifactSHA256": "f24956abb11bcba0f634731b4becc3c572df499428cc0d7d57f17f2b58bff215",
+          "artifactSHA256": "361199fbc6be2211baf44c1e9d0ab1c87496718b8ed4fdceb3f564c979310c0e",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1352,8 +1352,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.6.0",
+          "version": "0.6.1",
           "dateLabel": "Latest",
+          "changes": [
+            "Replace nonstop 80ms log tail polling with event-driven macOS kqueue vnode notifications and cap Tokio workers to 2 to cut idle wakeups."
+          ]
+        },
+        {
+          "version": "0.6.0",
+          "dateLabel": "Previous",
           "changes": [
             "Add preemptable Active Sensor Gate mode (cancels 1s long-press timer on match), live retry & 3-mode LED status Live Activities, monochrome LED Color Guide, and fork-safe app + official firmware update notifications"
           ]
@@ -1531,8 +1538,8 @@
           "isVideo": false
         }
       ],
-      "version": "0.6.0",
-      "artifactFilename": "immurok-0.6.0.tar.gz"
+      "version": "0.6.1",
+      "artifactFilename": "immurok-0.6.1.tar.gz"
     },
     {
       "id": "com.archipelago.meridian",
@@ -2262,8 +2269,8 @@
       }
     }
   ],
-  "revision": 93,
+  "revision": 94,
   "schemaVersion": 1,
-  "signature": "3bNIMVyssjEsgM7MkrRyzZW9BP+CMF2T/tWJRltP7YXKRGJRkFYabuobpQ/X5iE0KIjCfSgPGTv1O1vxPzipCw==",
+  "signature": "eAjObiw56DnmmvlSjsX0UHLGtO3YgHJegtn1ZPopDN8SCwRc6MKZMXOF4vbBJMfGaBnaFhdNDiVfqV1rf18nAQ==",
   "signerKeyID": "op-key-1"
 }
