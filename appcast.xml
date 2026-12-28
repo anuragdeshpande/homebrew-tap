@@ -5,21 +5,21 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.42.7 (Build 839)</title>
-            <pubDate>Mon, 28 Dec 2026 00:07:16 +0000</pubDate>
-            <sparkle:version>839</sparkle:version>
-            <sparkle:shortVersionString>0.42.7</sparkle:shortVersionString>
+            <title>Archipelago 0.43.0 (Build 841)</title>
+            <pubDate>Mon, 28 Dec 2026 00:56:11 +0000</pubDate>
+            <sparkle:version>841</sparkle:version>
+            <sparkle:shortVersionString>0.43.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>aaf9fcce84284c7a38c04d736d8d5df9f3f5db74c5b22a490fb32a5ae1607cdc</sparkle:sha256>
-            <description><![CDATA[<h3>Bug Fixes</h3>
+            <sparkle:sha256>8cd2a12e30b31a159d6e52f3f7a36c68b1dc6f66df6f3c1c5030e9b4b897c319</sparkle:sha256>
+            <description><![CDATA[<h3>Features</h3>
 <ul>
-<li><strong>menubar:</strong> restrict Dynamic Menu Bar &amp; rounded corner wings to fully maximized windows (#403) <code>b7f463e</code></li>
+<li><strong>dock-widgets:</strong> neighbor slide-down horizontal expansion and detachable pinnable widget windows (#401, #402) <code>429f0d4</code></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.42.7 <code>f2eb964</code></li>
+<li><strong>release:</strong> bump version to 0.43.0 <code>77b1b4a</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="12974019" type="application/x-apple-diskimage" sparkle:edSignature="pSVRaJDdrGCs+5WgoLJQKQtRBSQabJlSTEDJPeSU5QDUtti3jLl+Ab3uk5PRTl7lrRYfLwqejdMhn+ooaSy8CA==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13009222" type="application/x-apple-diskimage" sparkle:edSignature="HarJ0fW3D+HaD7GZr1pWqlQGc853C2PnsvFpJt1ukdntvcPCOB82MkLcdixpNvgwmHJe5nW61WcRng2tCZuNDA==" />
         </item>
     </channel>
 </rss>
