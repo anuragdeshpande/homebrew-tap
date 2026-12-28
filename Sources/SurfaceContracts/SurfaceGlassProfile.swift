@@ -4,6 +4,21 @@ import Foundation
 /// independently by each surface (`primary`, `radialRing`, `selectionHUD`, `dockWidget`, `dockPreview`)
 /// or inherited and overridden on a per-Dock-Widget basis by built-in and third-party extensions.
 public struct SurfaceGlassProfile: Codable, Equatable, Sendable {
+    public static let defaultTheme: ArchipelagoTheme = .dynamicGlass
+    public static let defaultFrostMode: ArchipelagoFrostMode = .custom
+    public static let defaultFrostLevel: Double = 0.0
+    public static let defaultDynamicGlassLevel: Double = 0.53
+    public static let defaultDynamicGlassTintDepth: Double = 0.38
+    public static let defaultGlassBlackTintAmount: Double = 0.18
+    public static let defaultGlassColorTintPreset: ArchipelagoGlassColorTintPreset = .none
+    public static let defaultGlassColorTintHex: String = ""
+    public static let defaultLiquidGlassWallpaperBleed: Bool = false
+    public static let defaultLiquidGlassTintMode: ArchipelagoLiquidGlassTintMode = .custom
+    public static let defaultLiquidGlassCustomTintAmount: Double = 0.65
+    public static let defaultLiquidGlassActiveTintEnabled: Bool = true
+    public static let defaultLiquidGlassAtRestTintAmount: Double = 0.22
+    public static let defaultIslandDisableBlackMelt: Bool = false
+
     public var theme: ArchipelagoTheme
     public var frostMode: ArchipelagoFrostMode
     public var frostLevel: Double
@@ -24,20 +39,20 @@ public struct SurfaceGlassProfile: Codable, Equatable, Sendable {
     public var islandDisableBlackMelt: Bool
 
     public init(
-        theme: ArchipelagoTheme = .dynamicGlass,
-        frostMode: ArchipelagoFrostMode = .systemDefault,
-        frostLevel: Double = 0.0,
-        dynamicGlassLevel: Double = 0.5,
-        dynamicGlassTintDepth: Double = 0.22,
-        glassBlackTintAmount: Double = 0.0,
-        glassColorTintPreset: ArchipelagoGlassColorTintPreset = .none,
-        glassColorTintHex: String = "",
-        liquidGlassWallpaperBleed: Bool = true,
-        liquidGlassTintMode: ArchipelagoLiquidGlassTintMode = .systemDefault,
-        liquidGlassCustomTintAmount: Double = 0.65,
-        liquidGlassActiveTintEnabled: Bool = false,
-        liquidGlassAtRestTintAmount: Double = 0.40,
-        islandDisableBlackMelt: Bool = false
+        theme: ArchipelagoTheme = Self.defaultTheme,
+        frostMode: ArchipelagoFrostMode = Self.defaultFrostMode,
+        frostLevel: Double = Self.defaultFrostLevel,
+        dynamicGlassLevel: Double = Self.defaultDynamicGlassLevel,
+        dynamicGlassTintDepth: Double = Self.defaultDynamicGlassTintDepth,
+        glassBlackTintAmount: Double = Self.defaultGlassBlackTintAmount,
+        glassColorTintPreset: ArchipelagoGlassColorTintPreset = Self.defaultGlassColorTintPreset,
+        glassColorTintHex: String = Self.defaultGlassColorTintHex,
+        liquidGlassWallpaperBleed: Bool = Self.defaultLiquidGlassWallpaperBleed,
+        liquidGlassTintMode: ArchipelagoLiquidGlassTintMode = Self.defaultLiquidGlassTintMode,
+        liquidGlassCustomTintAmount: Double = Self.defaultLiquidGlassCustomTintAmount,
+        liquidGlassActiveTintEnabled: Bool = Self.defaultLiquidGlassActiveTintEnabled,
+        liquidGlassAtRestTintAmount: Double = Self.defaultLiquidGlassAtRestTintAmount,
+        islandDisableBlackMelt: Bool = Self.defaultIslandDisableBlackMelt
     ) {
         self.theme = theme
         self.frostMode = frostMode
@@ -57,20 +72,20 @@ public struct SurfaceGlassProfile: Codable, Equatable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        self.theme = try c.decodeIfPresent(ArchipelagoTheme.self, forKey: .theme) ?? .dynamicGlass
-        self.frostMode = try c.decodeIfPresent(ArchipelagoFrostMode.self, forKey: .frostMode) ?? .systemDefault
-        self.frostLevel = min(1.0, max(0.0, try c.decodeIfPresent(Double.self, forKey: .frostLevel) ?? 0.0))
-        self.dynamicGlassLevel = min(1.0, max(0.0, try c.decodeIfPresent(Double.self, forKey: .dynamicGlassLevel) ?? 0.5))
-        self.dynamicGlassTintDepth = min(1.0, max(0.0, try c.decodeIfPresent(Double.self, forKey: .dynamicGlassTintDepth) ?? 0.22))
-        self.glassBlackTintAmount = min(1.0, max(0.0, try c.decodeIfPresent(Double.self, forKey: .glassBlackTintAmount) ?? 0.0))
-        self.glassColorTintPreset = try c.decodeIfPresent(ArchipelagoGlassColorTintPreset.self, forKey: .glassColorTintPreset) ?? .none
-        self.glassColorTintHex = try c.decodeIfPresent(String.self, forKey: .glassColorTintHex) ?? ""
-        self.liquidGlassWallpaperBleed = try c.decodeIfPresent(Bool.self, forKey: .liquidGlassWallpaperBleed) ?? true
-        self.liquidGlassTintMode = try c.decodeIfPresent(ArchipelagoLiquidGlassTintMode.self, forKey: .liquidGlassTintMode) ?? .systemDefault
-        self.liquidGlassCustomTintAmount = min(1.0, max(0.0, try c.decodeIfPresent(Double.self, forKey: .liquidGlassCustomTintAmount) ?? 0.65))
-        self.liquidGlassActiveTintEnabled = try c.decodeIfPresent(Bool.self, forKey: .liquidGlassActiveTintEnabled) ?? false
-        self.liquidGlassAtRestTintAmount = min(1.0, max(0.0, try c.decodeIfPresent(Double.self, forKey: .liquidGlassAtRestTintAmount) ?? 0.40))
-        self.islandDisableBlackMelt = try c.decodeIfPresent(Bool.self, forKey: .islandDisableBlackMelt) ?? false
+        self.theme = try c.decodeIfPresent(ArchipelagoTheme.self, forKey: .theme) ?? Self.defaultTheme
+        self.frostMode = try c.decodeIfPresent(ArchipelagoFrostMode.self, forKey: .frostMode) ?? Self.defaultFrostMode
+        self.frostLevel = min(1.0, max(0.0, try c.decodeIfPresent(Double.self, forKey: .frostLevel) ?? Self.defaultFrostLevel))
+        self.dynamicGlassLevel = min(1.0, max(0.0, try c.decodeIfPresent(Double.self, forKey: .dynamicGlassLevel) ?? Self.defaultDynamicGlassLevel))
+        self.dynamicGlassTintDepth = min(1.0, max(0.0, try c.decodeIfPresent(Double.self, forKey: .dynamicGlassTintDepth) ?? Self.defaultDynamicGlassTintDepth))
+        self.glassBlackTintAmount = min(1.0, max(0.0, try c.decodeIfPresent(Double.self, forKey: .glassBlackTintAmount) ?? Self.defaultGlassBlackTintAmount))
+        self.glassColorTintPreset = try c.decodeIfPresent(ArchipelagoGlassColorTintPreset.self, forKey: .glassColorTintPreset) ?? Self.defaultGlassColorTintPreset
+        self.glassColorTintHex = try c.decodeIfPresent(String.self, forKey: .glassColorTintHex) ?? Self.defaultGlassColorTintHex
+        self.liquidGlassWallpaperBleed = try c.decodeIfPresent(Bool.self, forKey: .liquidGlassWallpaperBleed) ?? Self.defaultLiquidGlassWallpaperBleed
+        self.liquidGlassTintMode = try c.decodeIfPresent(ArchipelagoLiquidGlassTintMode.self, forKey: .liquidGlassTintMode) ?? Self.defaultLiquidGlassTintMode
+        self.liquidGlassCustomTintAmount = min(1.0, max(0.0, try c.decodeIfPresent(Double.self, forKey: .liquidGlassCustomTintAmount) ?? Self.defaultLiquidGlassCustomTintAmount))
+        self.liquidGlassActiveTintEnabled = try c.decodeIfPresent(Bool.self, forKey: .liquidGlassActiveTintEnabled) ?? Self.defaultLiquidGlassActiveTintEnabled
+        self.liquidGlassAtRestTintAmount = min(1.0, max(0.0, try c.decodeIfPresent(Double.self, forKey: .liquidGlassAtRestTintAmount) ?? Self.defaultLiquidGlassAtRestTintAmount))
+        self.islandDisableBlackMelt = try c.decodeIfPresent(Bool.self, forKey: .islandDisableBlackMelt) ?? Self.defaultIslandDisableBlackMelt
     }
 
     public func enforcingNotchRestriction(

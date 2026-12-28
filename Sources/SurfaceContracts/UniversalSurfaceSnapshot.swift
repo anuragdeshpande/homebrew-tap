@@ -35,22 +35,22 @@ public struct UniversalSurfaceSnapshot: Codable, Equatable, Sendable {
     public var revision: UInt64
 
     public init(
-        theme: ArchipelagoTheme = .dynamicGlass,
+        theme: ArchipelagoTheme = SurfaceGlassProfile.defaultTheme,
         globalGlassProfile: SurfaceGlassProfile? = nil,
         surfaceThemeOverrides: [String: ArchipelagoTheme] = [:],
         surfaceGlassProfiles: [String: SurfaceGlassProfile] = [:],
         dockWidgetGlassOverrides: [String: SurfaceGlassProfile] = [:],
-        frostMode: ArchipelagoFrostMode = .systemDefault,
-        frostLevel: Double = 0.0,
-        dynamicGlassLevel: Double = 0.5,
-        dynamicGlassTintDepth: Double = 0.22,
-        glassColorTintPreset: ArchipelagoGlassColorTintPreset = .none,
-        glassColorTintHex: String = "",
-        liquidGlassWallpaperBleed: Bool = true,
-        liquidGlassTintMode: ArchipelagoLiquidGlassTintMode = .systemDefault,
-        liquidGlassCustomTintAmount: Double = 0.65,
-        liquidGlassActiveTintEnabled: Bool = false,
-        liquidGlassAtRestTintAmount: Double = 0.40,
+        frostMode: ArchipelagoFrostMode = SurfaceGlassProfile.defaultFrostMode,
+        frostLevel: Double = SurfaceGlassProfile.defaultFrostLevel,
+        dynamicGlassLevel: Double = SurfaceGlassProfile.defaultDynamicGlassLevel,
+        dynamicGlassTintDepth: Double = SurfaceGlassProfile.defaultDynamicGlassTintDepth,
+        glassColorTintPreset: ArchipelagoGlassColorTintPreset = SurfaceGlassProfile.defaultGlassColorTintPreset,
+        glassColorTintHex: String = SurfaceGlassProfile.defaultGlassColorTintHex,
+        liquidGlassWallpaperBleed: Bool = SurfaceGlassProfile.defaultLiquidGlassWallpaperBleed,
+        liquidGlassTintMode: ArchipelagoLiquidGlassTintMode = SurfaceGlassProfile.defaultLiquidGlassTintMode,
+        liquidGlassCustomTintAmount: Double = SurfaceGlassProfile.defaultLiquidGlassCustomTintAmount,
+        liquidGlassActiveTintEnabled: Bool = SurfaceGlassProfile.defaultLiquidGlassActiveTintEnabled,
+        liquidGlassAtRestTintAmount: Double = SurfaceGlassProfile.defaultLiquidGlassAtRestTintAmount,
         hideWhenInactive: Bool = false,
         inactiveHideMode: SurfaceInactiveHideMode = .minimal,
         inactiveDismissDelay: Double = 1.0,
@@ -123,21 +123,21 @@ public struct UniversalSurfaceSnapshot: Codable, Equatable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        let decodedTheme = try container.decodeIfPresent(ArchipelagoTheme.self, forKey: .theme) ?? .dynamicGlass
+        let decodedTheme = try container.decodeIfPresent(ArchipelagoTheme.self, forKey: .theme) ?? SurfaceGlassProfile.defaultTheme
         self.surfaceThemeOverrides = try container.decodeIfPresent([String: ArchipelagoTheme].self, forKey: .surfaceThemeOverrides) ?? [:]
         self.surfaceGlassProfiles = try container.decodeIfPresent([String: SurfaceGlassProfile].self, forKey: .surfaceGlassProfiles) ?? [:]
         self.dockWidgetGlassOverrides = try container.decodeIfPresent([String: SurfaceGlassProfile].self, forKey: .dockWidgetGlassOverrides) ?? [:]
-        let decodedFrostMode = try container.decodeIfPresent(ArchipelagoFrostMode.self, forKey: .frostMode) ?? .systemDefault
-        let decodedFrostLevel = try container.decodeIfPresent(Double.self, forKey: .frostLevel) ?? 0.0
-        let decodedDynamicGlassLevel = try container.decodeIfPresent(Double.self, forKey: .dynamicGlassLevel) ?? 0.5
-        let decodedDynamicGlassTintDepth = try container.decodeIfPresent(Double.self, forKey: .dynamicGlassTintDepth) ?? 0.22
-        let decodedGlassColorTintPreset = try container.decodeIfPresent(ArchipelagoGlassColorTintPreset.self, forKey: .glassColorTintPreset) ?? .none
-        let decodedGlassColorTintHex = try container.decodeIfPresent(String.self, forKey: .glassColorTintHex) ?? ""
-        let decodedLiquidGlassWallpaperBleed = try container.decodeIfPresent(Bool.self, forKey: .liquidGlassWallpaperBleed) ?? true
-        let decodedLiquidGlassTintMode = try container.decodeIfPresent(ArchipelagoLiquidGlassTintMode.self, forKey: .liquidGlassTintMode) ?? .systemDefault
-        let decodedLiquidGlassCustomTintAmount = try container.decodeIfPresent(Double.self, forKey: .liquidGlassCustomTintAmount) ?? 0.65
-        let decodedLiquidGlassActiveTintEnabled = try container.decodeIfPresent(Bool.self, forKey: .liquidGlassActiveTintEnabled) ?? false
-        let decodedLiquidGlassAtRestTintAmount = try container.decodeIfPresent(Double.self, forKey: .liquidGlassAtRestTintAmount) ?? 0.40
+        let decodedFrostMode = try container.decodeIfPresent(ArchipelagoFrostMode.self, forKey: .frostMode) ?? SurfaceGlassProfile.defaultFrostMode
+        let decodedFrostLevel = try container.decodeIfPresent(Double.self, forKey: .frostLevel) ?? SurfaceGlassProfile.defaultFrostLevel
+        let decodedDynamicGlassLevel = try container.decodeIfPresent(Double.self, forKey: .dynamicGlassLevel) ?? SurfaceGlassProfile.defaultDynamicGlassLevel
+        let decodedDynamicGlassTintDepth = try container.decodeIfPresent(Double.self, forKey: .dynamicGlassTintDepth) ?? SurfaceGlassProfile.defaultDynamicGlassTintDepth
+        let decodedGlassColorTintPreset = try container.decodeIfPresent(ArchipelagoGlassColorTintPreset.self, forKey: .glassColorTintPreset) ?? SurfaceGlassProfile.defaultGlassColorTintPreset
+        let decodedGlassColorTintHex = try container.decodeIfPresent(String.self, forKey: .glassColorTintHex) ?? SurfaceGlassProfile.defaultGlassColorTintHex
+        let decodedLiquidGlassWallpaperBleed = try container.decodeIfPresent(Bool.self, forKey: .liquidGlassWallpaperBleed) ?? SurfaceGlassProfile.defaultLiquidGlassWallpaperBleed
+        let decodedLiquidGlassTintMode = try container.decodeIfPresent(ArchipelagoLiquidGlassTintMode.self, forKey: .liquidGlassTintMode) ?? SurfaceGlassProfile.defaultLiquidGlassTintMode
+        let decodedLiquidGlassCustomTintAmount = try container.decodeIfPresent(Double.self, forKey: .liquidGlassCustomTintAmount) ?? SurfaceGlassProfile.defaultLiquidGlassCustomTintAmount
+        let decodedLiquidGlassActiveTintEnabled = try container.decodeIfPresent(Bool.self, forKey: .liquidGlassActiveTintEnabled) ?? SurfaceGlassProfile.defaultLiquidGlassActiveTintEnabled
+        let decodedLiquidGlassAtRestTintAmount = try container.decodeIfPresent(Double.self, forKey: .liquidGlassAtRestTintAmount) ?? SurfaceGlassProfile.defaultLiquidGlassAtRestTintAmount
 
         let resolvedGlobal = try container.decodeIfPresent(SurfaceGlassProfile.self, forKey: .globalGlassProfile) ?? SurfaceGlassProfile(
             theme: decodedTheme,
