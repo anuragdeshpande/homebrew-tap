@@ -1,35 +1,35 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-28T03:01:35Z",
+  "generatedAt": "2026-12-28T04:20:08Z",
   "latest": {
-    "version": "0.43.2",
-    "build": "846",
-    "tag": "v0.43.2-build.846",
+    "version": "0.43.3",
+    "build": "848",
+    "tag": "v0.43.3-build.848",
     "channel": "stable",
-    "commit": "a7dccebc15aa56a0e233f5cacabe4bbb6306857d",
-    "shortCommit": "a7dcceb",
-    "publishedAt": "2026-12-28T03:01:35Z",
+    "commit": "0fa549979a5af1622054736cac6d7dd044c0d919",
+    "shortCommit": "0fa5499",
+    "publishedAt": "2026-12-28T04:20:08Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 13019631,
-    "sha256": "5964d108d3824bc487ff5ebf70b508c71864ccd8b16ec58abefbe2853a1d90f7",
+    "contentLength": 13033490,
+    "sha256": "6c8afe87250c1d0126fe4ebb3ef90623734951bbc5307b6ff35e306e945492df",
     "categories": [
       {
-        "key": "fix",
-        "title": "Bug Fixes",
+        "key": "feat",
+        "title": "Features",
         "entries": [
           {
-            "sha": "5ab9990c2e117890a543ae3f7c1c8743c954a6b1",
-            "short_sha": "5ab9990",
-            "category": "fix",
-            "commit_type": "fix",
+            "sha": "2c921361a12941ebe0f527acb30d4eb84f331de3",
+            "short_sha": "2c92136",
+            "category": "feat",
+            "commit_type": "feat",
             "scope": "dock-widgets",
-            "subject": "remove expanded close X, expand detached top edge upward, and add Cove-style pop-out/redock flight animation (#402)",
-            "raw_subject": "fix(dock-widgets): remove expanded close X, expand detached top edge upward, and add Cove-style pop-out/redock flight animation (#402)",
+            "subject": "add GPU Metal Genie pop-out/redock animation, staged horizontal redock, and center-facing pop-out arrow (#402)",
+            "raw_subject": "feat(dock-widgets): add GPU Metal Genie pop-out/redock animation, staged horizontal redock, and center-facing pop-out arrow (#402)",
             "breaking": false,
-            "date": "2026-12-27T19:55:51-07:00",
-            "description": "Removes the redundant X close button from expanded dock widgets on macOS and Windows while keeping Escape, outside-click dismissal, and context-menu collapse intact.\nScrolling to resize a popped-out widget now pins the bottom edge and expands the top edge upward, clamping cleanly inside the visible screen bounds.\nAdds a Cove-inspired 60Hz in-place flight animation (340ms glide curve, subtle size settle, rising-then-fading shadow, and seamless alpha handoff) when popping a widget out of the Dock or minimizing it back into its Dock slot, with drag-out handoff from the ghost card, Reduce Motion snap fallback, and Windows 11 TaskbarWidgetWindow parity.",
+            "date": "2026-12-27T21:14:17-07:00",
+            "description": "The hover-revealed Pop-Out button arrow now points toward the center of the screen (up-left when right of center, up-right when left of center) with a subtle directional hover nudge on macOS and Windows.\nMinimizing a detached widget back to the Dock now stages through its horizontal preview expansion at the original Dock slot (sliding right-hand neighbors out of the way to make room), pauses briefly, and then runs the native collapse animation back into the compact tile so neighbors return smoothly into place.\nAdds a user-selectable Pop-Out & Dock Animation setting (Glide vs. Genie) in Dock Settings, CLI (dockWidget.setDetachAnimation and dockWidget.status), shared Rust core, and Windows 11 Taskbar Settings. Genie mode uses a lazy, clean-room GPU Metal 2-phase curved-funnel vertex warp with pixel-exact corner alignment, rounded-rect SDF clipping, and automatic VRAM release on teardown.",
             "preview_surface": "dockPreview",
             "bento_recipe": null,
             "bento_title": null
@@ -41,15 +41,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "a7dccebc15aa56a0e233f5cacabe4bbb6306857d",
-            "short_sha": "a7dcceb",
+            "sha": "0fa549979a5af1622054736cac6d7dd044c0d919",
+            "short_sha": "0fa5499",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.43.2",
-            "raw_subject": "chore(release): bump version to 0.43.2",
+            "subject": "bump version to 0.43.3",
+            "raw_subject": "chore(release): bump version to 0.43.3",
             "breaking": false,
-            "date": "2026-12-27T19:55:53-07:00",
+            "date": "2026-12-27T21:14:18-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -60,31 +60,31 @@
     ],
     "commits": [
       {
-        "sha": "a7dccebc15aa56a0e233f5cacabe4bbb6306857d",
-        "short_sha": "a7dcceb",
+        "sha": "0fa549979a5af1622054736cac6d7dd044c0d919",
+        "short_sha": "0fa5499",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.43.2",
-        "raw_subject": "chore(release): bump version to 0.43.2",
+        "subject": "bump version to 0.43.3",
+        "raw_subject": "chore(release): bump version to 0.43.3",
         "breaking": false,
-        "date": "2026-12-27T19:55:53-07:00",
+        "date": "2026-12-27T21:14:18-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "5ab9990c2e117890a543ae3f7c1c8743c954a6b1",
-        "short_sha": "5ab9990",
-        "category": "fix",
-        "commit_type": "fix",
+        "sha": "2c921361a12941ebe0f527acb30d4eb84f331de3",
+        "short_sha": "2c92136",
+        "category": "feat",
+        "commit_type": "feat",
         "scope": "dock-widgets",
-        "subject": "remove expanded close X, expand detached top edge upward, and add Cove-style pop-out/redock flight animation (#402)",
-        "raw_subject": "fix(dock-widgets): remove expanded close X, expand detached top edge upward, and add Cove-style pop-out/redock flight animation (#402)",
+        "subject": "add GPU Metal Genie pop-out/redock animation, staged horizontal redock, and center-facing pop-out arrow (#402)",
+        "raw_subject": "feat(dock-widgets): add GPU Metal Genie pop-out/redock animation, staged horizontal redock, and center-facing pop-out arrow (#402)",
         "breaking": false,
-        "date": "2026-12-27T19:55:51-07:00",
-        "description": "Removes the redundant X close button from expanded dock widgets on macOS and Windows while keeping Escape, outside-click dismissal, and context-menu collapse intact.\nScrolling to resize a popped-out widget now pins the bottom edge and expands the top edge upward, clamping cleanly inside the visible screen bounds.\nAdds a Cove-inspired 60Hz in-place flight animation (340ms glide curve, subtle size settle, rising-then-fading shadow, and seamless alpha handoff) when popping a widget out of the Dock or minimizing it back into its Dock slot, with drag-out handoff from the ghost card, Reduce Motion snap fallback, and Windows 11 TaskbarWidgetWindow parity.",
+        "date": "2026-12-27T21:14:17-07:00",
+        "description": "The hover-revealed Pop-Out button arrow now points toward the center of the screen (up-left when right of center, up-right when left of center) with a subtle directional hover nudge on macOS and Windows.\nMinimizing a detached widget back to the Dock now stages through its horizontal preview expansion at the original Dock slot (sliding right-hand neighbors out of the way to make room), pauses briefly, and then runs the native collapse animation back into the compact tile so neighbors return smoothly into place.\nAdds a user-selectable Pop-Out & Dock Animation setting (Glide vs. Genie) in Dock Settings, CLI (dockWidget.setDetachAnimation and dockWidget.status), shared Rust core, and Windows 11 Taskbar Settings. Genie mode uses a lazy, clean-room GPU Metal 2-phase curved-funnel vertex warp with pixel-exact corner alignment, rounded-rect SDF clipping, and automatic VRAM release on teardown.",
         "preview_surface": "dockPreview",
         "bento_recipe": null,
         "bento_title": null
@@ -92,6 +92,95 @@
     ]
   },
   "releases": [
+    {
+      "version": "0.43.3",
+      "build": "848",
+      "tag": "v0.43.3-build.848",
+      "channel": "stable",
+      "commit": "0fa549979a5af1622054736cac6d7dd044c0d919",
+      "shortCommit": "0fa5499",
+      "publishedAt": "2026-12-28T04:20:08Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 13033490,
+      "sha256": "6c8afe87250c1d0126fe4ebb3ef90623734951bbc5307b6ff35e306e945492df",
+      "categories": [
+        {
+          "key": "feat",
+          "title": "Features",
+          "entries": [
+            {
+              "sha": "2c921361a12941ebe0f527acb30d4eb84f331de3",
+              "short_sha": "2c92136",
+              "category": "feat",
+              "commit_type": "feat",
+              "scope": "dock-widgets",
+              "subject": "add GPU Metal Genie pop-out/redock animation, staged horizontal redock, and center-facing pop-out arrow (#402)",
+              "raw_subject": "feat(dock-widgets): add GPU Metal Genie pop-out/redock animation, staged horizontal redock, and center-facing pop-out arrow (#402)",
+              "breaking": false,
+              "date": "2026-12-27T21:14:17-07:00",
+              "description": "The hover-revealed Pop-Out button arrow now points toward the center of the screen (up-left when right of center, up-right when left of center) with a subtle directional hover nudge on macOS and Windows.\nMinimizing a detached widget back to the Dock now stages through its horizontal preview expansion at the original Dock slot (sliding right-hand neighbors out of the way to make room), pauses briefly, and then runs the native collapse animation back into the compact tile so neighbors return smoothly into place.\nAdds a user-selectable Pop-Out & Dock Animation setting (Glide vs. Genie) in Dock Settings, CLI (dockWidget.setDetachAnimation and dockWidget.status), shared Rust core, and Windows 11 Taskbar Settings. Genie mode uses a lazy, clean-room GPU Metal 2-phase curved-funnel vertex warp with pixel-exact corner alignment, rounded-rect SDF clipping, and automatic VRAM release on teardown.",
+              "preview_surface": "dockPreview",
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "0fa549979a5af1622054736cac6d7dd044c0d919",
+              "short_sha": "0fa5499",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.43.3",
+              "raw_subject": "chore(release): bump version to 0.43.3",
+              "breaking": false,
+              "date": "2026-12-27T21:14:18-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "0fa549979a5af1622054736cac6d7dd044c0d919",
+          "short_sha": "0fa5499",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.43.3",
+          "raw_subject": "chore(release): bump version to 0.43.3",
+          "breaking": false,
+          "date": "2026-12-27T21:14:18-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "2c921361a12941ebe0f527acb30d4eb84f331de3",
+          "short_sha": "2c92136",
+          "category": "feat",
+          "commit_type": "feat",
+          "scope": "dock-widgets",
+          "subject": "add GPU Metal Genie pop-out/redock animation, staged horizontal redock, and center-facing pop-out arrow (#402)",
+          "raw_subject": "feat(dock-widgets): add GPU Metal Genie pop-out/redock animation, staged horizontal redock, and center-facing pop-out arrow (#402)",
+          "breaking": false,
+          "date": "2026-12-27T21:14:17-07:00",
+          "description": "The hover-revealed Pop-Out button arrow now points toward the center of the screen (up-left when right of center, up-right when left of center) with a subtle directional hover nudge on macOS and Windows.\nMinimizing a detached widget back to the Dock now stages through its horizontal preview expansion at the original Dock slot (sliding right-hand neighbors out of the way to make room), pauses briefly, and then runs the native collapse animation back into the compact tile so neighbors return smoothly into place.\nAdds a user-selectable Pop-Out & Dock Animation setting (Glide vs. Genie) in Dock Settings, CLI (dockWidget.setDetachAnimation and dockWidget.status), shared Rust core, and Windows 11 Taskbar Settings. Genie mode uses a lazy, clean-room GPU Metal 2-phase curved-funnel vertex warp with pixel-exact corner alignment, rounded-rect SDF clipping, and automatic VRAM release on teardown.",
+          "preview_surface": "dockPreview",
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.43.2",
       "build": "846",
