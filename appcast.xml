@@ -5,22 +5,21 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.42.6 (Build 837)</title>
-            <pubDate>Sun, 27 Dec 2026 17:15:43 +0000</pubDate>
-            <sparkle:version>837</sparkle:version>
-            <sparkle:shortVersionString>0.42.6</sparkle:shortVersionString>
+            <title>Archipelago 0.42.7 (Build 839)</title>
+            <pubDate>Mon, 28 Dec 2026 00:07:16 +0000</pubDate>
+            <sparkle:version>839</sparkle:version>
+            <sparkle:shortVersionString>0.42.7</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>f6753bea9996002087aea264897bb1e2b0dfbea2deaedb23fcdce95cd1b13a0d</sparkle:sha256>
+            <sparkle:sha256>aaf9fcce84284c7a38c04d736d8d5df9f3f5db74c5b22a490fb32a5ae1607cdc</sparkle:sha256>
             <description><![CDATA[<h3>Bug Fixes</h3>
 <ul>
-<li><strong>permissions:</strong> fix Calendar widget IPC race, accurate total counts, and categorized Permissions UX (#400) <code>453c292</code><p class="commit-desc">Fixed a startup timing race that could leave Calendar widgets showing &quot;Calendar access needed&quot; even when Calendar permission was already granted, and ensured deferred calendar and media subscriptions activate immediately when granted. The Permissions screen now counts both system and custom extension permissions accurately, surfaces all ungranted permissions at the top under Action Required, and collapses granted permissions cleanly by category.</p></li>
-<li><strong>perf-monitor,live-activity,diagnostics:</strong> restore spike source attribution, monochrome app icons, and stack forensics (#399) <code>4e34c41</code><p class="commit-desc">- Attribute CPU/RAM spikes to the offending process, hot Mach thread, and top operation with safe zero-idle-overhead on-spike stack capture (mach_vm_read_overwrite + dladdr, proc_pidinfo for subprocesses, cached Info.plist metadata, and backwards-compatible metadata_json column in monitor.sqlite). - Unify perf_spike and sysmon_spike_* Live Activities onto one Archipelago design with app-mono:// monochrome source app icons (true alpha template glyphs for first-party apps, desaturated 2x CoreImage bitmaps for opaque third-party squircles), source name in the compact bar, metric glyph in trailing wing, progress-bar suppression for sysmon_spike_*, and PID/thread/frame details on hover. - Add cross-platform DiagnosticIncidentKind.performanceSpike and PerformanceSpikeDetails across Swift (SurfaceCore/SurfaceUI), shared Rust core (crates/archipelago-core/src/diagnostics/), canonical fixture, Windows 11 (WindowsCrashDiagnosticsService.cs), and CLI (crashDiagnostics.simulateSpike), with smart eviction that never displaces real crash, subprocess, or hang reports.</p></li>
+<li><strong>menubar:</strong> restrict Dynamic Menu Bar &amp; rounded corner wings to fully maximized windows (#403) <code>b7f463e</code></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.42.6 <code>63ed05f</code></li>
+<li><strong>release:</strong> bump version to 0.42.7 <code>f2eb964</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="12969146" type="application/x-apple-diskimage" sparkle:edSignature="PW5EA1f8r3YhMIqnJMxKc9lAOWPHfd9UqSMZJ5Tp0qn8OUdNh7NombaSSDn118WfoJHR8OIBt3Wj3v1gvSLwDA==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="12974019" type="application/x-apple-diskimage" sparkle:edSignature="pSVRaJDdrGCs+5WgoLJQKQtRBSQabJlSTEDJPeSU5QDUtti3jLl+Ab3uk5PRTl7lrRYfLwqejdMhn+ooaSy8CA==" />
         </item>
     </channel>
 </rss>
