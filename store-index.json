@@ -700,14 +700,14 @@
       ]
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.2/relay-0.9.2-macos-universal.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.3/relay-0.9.3-macos-universal.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.relay",
-        "artifactSHA256": "04fc1c43c9cd479b5f2e31214367aa273470ea2878a646b230c2bf2473b9ed77",
+        "artifactSHA256": "0ef243a9db8863c03ef9ca67b9c423d8d09d59177e454904c6c2193c11f446d3",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.relay",
-          "artifactSHA256": "04fc1c43c9cd479b5f2e31214367aa273470ea2878a646b230c2bf2473b9ed77",
+          "artifactSHA256": "0ef243a9db8863c03ef9ca67b9c423d8d09d59177e454904c6c2193c11f446d3",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -728,19 +728,19 @@
       "name": "Relay",
       "platformArtifacts": {
         "linux-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.2/relay-0.9.2-linux-x64.tar.gz",
-          "sizeBytes": 14214813,
-          "sha256": "6ded764db3048eef1192001ea52044c378488a5c1e4f4b7544edbcff1437cca2"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.3/relay-0.9.3-linux-x64.tar.gz",
+          "sizeBytes": 14201205,
+          "sha256": "fdcde82f0b3a6e94f64adae77c3985494fc78e6930b1a24cda4e6a4a80ebb69c"
         },
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.2/relay-0.9.2-macos-universal.tar.gz",
-          "sizeBytes": 27302506,
-          "sha256": "04fc1c43c9cd479b5f2e31214367aa273470ea2878a646b230c2bf2473b9ed77"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.3/relay-0.9.3-macos-universal.tar.gz",
+          "sizeBytes": 27310583,
+          "sha256": "0ef243a9db8863c03ef9ca67b9c423d8d09d59177e454904c6c2193c11f446d3"
         },
         "windows-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.2/relay-0.9.2-windows-x64.tar.gz",
-          "sizeBytes": 13665552,
-          "sha256": "33c53da29564b5347a97136fe55db653213e38b83ccb7d51d26f24c83dd1d5c6"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.3/relay-0.9.3-windows-x64.tar.gz",
+          "sizeBytes": 13685095,
+          "sha256": "444dcbc53dc7d813370fed700d373c6d6a3696ae15003df05ff854425e19fe40"
         }
       },
       "platforms": [
@@ -823,7 +823,7 @@
           }
         ]
       },
-      "sizeBytes": 27302506,
+      "sizeBytes": 27310583,
       "subtitle": "Multi-device phone bridge for files, notifications, calls, clipboard & mirroring",
       "supportedSurfaces": [
         "Notch",
@@ -839,8 +839,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.9.2",
+          "version": "0.9.3",
           "dateLabel": "Latest",
+          "changes": [
+            "Persist phone battery status across restarts, recover from broadcast lag, and sync battery updates to all connected hosts so the dock widget displays the real battery percentage instead of Live."
+          ]
+        },
+        {
+          "version": "0.9.2",
+          "dateLabel": "Previous",
           "changes": [
             "Android native Activity back stack (SubScreenActivity) for true OS-powered predictive back on Android 14+ and native fallback on API < 34 with zero custom animation code"
           ]
@@ -949,8 +956,8 @@
           "version": "0.1.0"
         }
       ],
-      "version": "0.9.2",
-      "artifactFilename": "relay-0.9.2-macos-universal.tar.gz"
+      "version": "0.9.3",
+      "artifactFilename": "relay-0.9.3-macos-universal.tar.gz"
     },
     {
       "id": "com.archipelago.launcher-extensions",
@@ -2255,8 +2262,8 @@
       }
     }
   ],
-  "revision": 92,
+  "revision": 93,
   "schemaVersion": 1,
-  "signature": "4TDcG4LAzvccxJKcrKZDDdw7AeculZ0GrfqZWCfHBOYfr2uaFkNst9PQFu0B4nS6/xmfF22VYR0bQnra8mbCBQ==",
+  "signature": "3bNIMVyssjEsgM7MkrRyzZW9BP+CMF2T/tWJRltP7YXKRGJRkFYabuobpQ/X5iE0KIjCfSgPGTv1O1vxPzipCw==",
   "signerKeyID": "op-key-1"
 }
