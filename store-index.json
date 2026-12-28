@@ -587,14 +587,14 @@
       "artifactFilename": "music-1.4.0.tar.gz"
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-build-tracker-v0.2.1/build-tracker-0.2.1.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-build-tracker-v0.2.3/build-tracker-0.2.3.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.build-tracker",
-        "artifactSHA256": "199a83587766e3a090bb9599eb093c3703ac1f63b990a4fc277f9715f460f9cd",
+        "artifactSHA256": "982217972c2e2372a74cbbde2f367e4337d56d93e2825e4d76183e3ac15b61e7",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.build-tracker",
-          "artifactSHA256": "199a83587766e3a090bb9599eb093c3703ac1f63b990a4fc277f9715f460f9cd",
+          "artifactSHA256": "982217972c2e2372a74cbbde2f367e4337d56d93e2825e4d76183e3ac15b61e7",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -615,9 +615,9 @@
       "name": "Build Tracker",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-build-tracker-v0.2.1/build-tracker-0.2.1.tar.gz",
-          "sizeBytes": 6067037,
-          "sha256": "199a83587766e3a090bb9599eb093c3703ac1f63b990a4fc277f9715f460f9cd"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-build-tracker-v0.2.3/build-tracker-0.2.3.tar.gz",
+          "sizeBytes": 5985779,
+          "sha256": "982217972c2e2372a74cbbde2f367e4337d56d93e2825e4d76183e3ac15b61e7"
         }
       },
       "platforms": [
@@ -660,7 +660,7 @@
           }
         ]
       },
-      "sizeBytes": 6067037,
+      "sizeBytes": 5985779,
       "subtitle": "Local IDE/Docker builds & GitHub/GitLab CI pipelines",
       "supportedSurfaces": [
         "Notch",
@@ -676,8 +676,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.2.1",
+          "version": "0.2.3",
           "dateLabel": "Latest",
+          "changes": [
+            "Disable sysinfo Rayon thread bursts, cap Tokio workers to 2, and offload local process scans to spawn_blocking to eliminate periodic CPU spikes."
+          ]
+        },
+        {
+          "version": "0.2.1",
+          "dateLabel": "Previous",
           "changes": [
             "Build Tracker v0.2.1 release."
           ]
@@ -697,7 +704,9 @@
           "dateLabel": "Previous",
           "version": "0.1.0"
         }
-      ]
+      ],
+      "version": "0.2.3",
+      "artifactFilename": "build-tracker-0.2.3.tar.gz"
     },
     {
       "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.3/relay-0.9.3-macos-universal.tar.gz",
@@ -2269,8 +2278,8 @@
       }
     }
   ],
-  "revision": 94,
+  "revision": 95,
   "schemaVersion": 1,
-  "signature": "eAjObiw56DnmmvlSjsX0UHLGtO3YgHJegtn1ZPopDN8SCwRc6MKZMXOF4vbBJMfGaBnaFhdNDiVfqV1rf18nAQ==",
+  "signature": "Tbofuj2o3iv+QDIWqJeBZ8TO9vMs9SfTZVUihieQytN9pr/0omtH5XJGC7h4U9M8Xt1b1fyPwWt7F4isl0FZCg==",
   "signerKeyID": "op-key-1"
 }
