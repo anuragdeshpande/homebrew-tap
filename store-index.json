@@ -2161,10 +2161,102 @@
           "revoked": false
         }
       }
+    },
+    {
+      "id": "com.archipelago.dock-folders",
+      "name": "Dock Folders",
+      "subtitle": "iOS-style Liquid Glass app and file folders in your Dock",
+      "description": "Create iOS-style Liquid Glass folder widgets in your Archipelago Dock. Drop apps, files, and real or virtual folders directly onto a widget, hover for a horizontal preview showing the folder title and item breakdown, and click to open a nested visual folder grid.",
+      "developer": "Archipelago",
+      "category": "Productivity",
+      "licenseSPDX": "Proprietary",
+      "pricingTier": "free",
+      "platforms": [
+        "macOS 26+"
+      ],
+      "supportedSurfaces": [
+        "Dock Widget"
+      ],
+      "dependencies": [],
+      "usageFacts": {
+        "cpu": "Low",
+        "ram": "Low",
+        "gpu": "Insignificant",
+        "externalDownloads": []
+      },
+      "privacyAndAttributions": {
+        "hostCapabilities": [
+          {
+            "id": "df-cap-1",
+            "iconName": "folder",
+            "title": "Files & Folders (Scoped)",
+            "detail": "Browse and open only the files, apps, and folders you drop or select inside Dock Folders."
+          }
+        ],
+        "attributions": [
+          {
+            "id": "df-attr-1",
+            "iconName": "shippingbox",
+            "title": "SurfaceSDK",
+            "detail": "Archipelago Contributors \u00b7 MIT"
+          }
+        ]
+      },
+      "versionHistory": [
+        {
+          "version": "0.1.1",
+          "dateLabel": "Latest",
+          "changes": [
+            "Initial Store release with horizontal hover preview showing folder name and item breakdown (folders, apps, files) before vertical click expansion."
+          ]
+        }
+      ],
+      "previewScenes": [
+        {
+          "id": "dock-folders-dock",
+          "title": "Dock Folders",
+          "subtitle": "Hover for item breakdown, click for nested grid",
+          "leadingIcon": "folder.fill",
+          "leadingText": "Dock Folders",
+          "trailingText": "4 items",
+          "hoverDetailValue": "2 folders, 1 app, 1 file",
+          "surfaceKind": "dockWidget",
+          "widgetKey": "dock-folders"
+        }
+      ],
+      "version": "0.1.1",
+      "artifactFilename": "dock-folders-0.1.1.tar.gz",
+      "sizeBytes": 1187284,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-dock-folders-v0.1.1/dock-folders-0.1.1.tar.gz",
+      "platformArtifacts": {
+        "macos-universal": {
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-dock-folders-v0.1.1/dock-folders-0.1.1.tar.gz",
+          "sizeBytes": 1187284,
+          "sha256": "b183fca43df192f635ade697e02b4c1b4b53e860787d470c87e7fce99dfb8349"
+        }
+      },
+      "catalogEntry": {
+        "artifactID": "com.archipelago.dock-folders",
+        "version": {
+          "major": 0,
+          "minor": 1
+        },
+        "channel": "stable",
+        "artifactSHA256": "b183fca43df192f635ade697e02b4c1b4b53e860787d470c87e7fce99dfb8349",
+        "trust": {
+          "artifactID": "com.archipelago.dock-folders",
+          "artifactSHA256": "b183fca43df192f635ade697e02b4c1b4b53e860787d470c87e7fce99dfb8349",
+          "publisherID": "pub.archipelago",
+          "operatorKeyID": "op-key-1",
+          "trustAnchorID": "archipelago-operator-root",
+          "tier": "approved",
+          "revoked": false
+        }
+      }
     }
   ],
-  "revision": 91,
+  "revision": 92,
   "schemaVersion": 1,
-  "signature": "MontWibnueC5NjuhCGQTJxh5mXcrZuOLeDMjaRkk/Df62pvoxrPF5n+U3d5t9AAfkbPpOVZToi/v3PhTiz0AAQ==",
+  "signature": "4TDcG4LAzvccxJKcrKZDDdw7AeculZ0GrfqZWCfHBOYfr2uaFkNst9PQFu0B4nS6/xmfF22VYR0bQnra8mbCBQ==",
   "signerKeyID": "op-key-1"
 }
