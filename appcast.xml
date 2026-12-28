@@ -5,23 +5,21 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.43.3 (Build 848)</title>
-            <pubDate>Mon, 28 Dec 2026 04:20:08 +0000</pubDate>
-            <sparkle:version>848</sparkle:version>
-            <sparkle:shortVersionString>0.43.3</sparkle:shortVersionString>
+            <title>Archipelago 0.43.4 (Build 850)</title>
+            <pubDate>Mon, 28 Dec 2026 05:39:40 +0000</pubDate>
+            <sparkle:version>850</sparkle:version>
+            <sparkle:shortVersionString>0.43.4</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>6c8afe87250c1d0126fe4ebb3ef90623734951bbc5307b6ff35e306e945492df</sparkle:sha256>
-            <description><![CDATA[<h3>Features</h3>
+            <sparkle:sha256>25f1ca8bc684edb6f0d09a6938e8f67790e505609076166d819d41e7f681420c</sparkle:sha256>
+            <description><![CDATA[<h3>Bug Fixes</h3>
 <ul>
-<li><strong>dock-widgets:</strong> add GPU Metal Genie pop-out/redock animation, staged horizontal redock, and center-facing pop-out arrow (#402) <code>2c92136</code><p class="commit-desc">The hover-revealed Pop-Out button arrow now points toward the center of the screen (up-left when right of center, up-right when left of center) with a subtle directional hover nudge on macOS and Windows.
-Minimizing a detached widget back to the Dock now stages through its horizontal preview expansion at the original Dock slot (sliding right-hand neighbors out of the way to make room), pauses briefly, and then runs the native collapse animation back into the compact tile so neighbors return smoothly into place.
-Adds a user-selectable Pop-Out &amp; Dock Animation setting (Glide vs. Genie) in Dock Settings, CLI (dockWidget.setDetachAnimation and dockWidget.status), shared Rust core, and Windows 11 Taskbar Settings. Genie mode uses a lazy, clean-room GPU Metal 2-phase curved-funnel vertex warp with pixel-exact corner alignment, rounded-rect SDF clipping, and automatic VRAM release on teardown.</p></li>
+<li><strong>dock-widgets:</strong> fix expanded bottom gap, rounded pop-out blur, full-window Genie warp, UI minimize routing, and per-widget edge-to-edge (#402) <code>9c5cc65</code></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.43.3 <code>0fa5499</code></li>
+<li><strong>release:</strong> bump version to 0.43.4 <code>c048258</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13033490" type="application/x-apple-diskimage" sparkle:edSignature="t8qhnZoRqEIR7FxtVXF1yThPEPxbbOttS62xK+77MkJCWHqW7SlLVE+wxM8513ichQHRVnXQXgxTQejnWU1vBg==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13034579" type="application/x-apple-diskimage" sparkle:edSignature="/u1twrPE0lXbbXxPccc9Qb+VuFD/YDCYwWiJqiZdufmYrWhPuCmp2pzMcIpHAWOWayDvtWqzqu1H5cFTKTZFDQ==" />
         </item>
     </channel>
 </rss>

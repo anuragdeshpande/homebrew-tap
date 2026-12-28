@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-28T04:20:08Z",
+  "generatedAt": "2026-12-28T05:39:40Z",
   "latest": {
-    "version": "0.43.3",
-    "build": "848",
-    "tag": "v0.43.3-build.848",
+    "version": "0.43.4",
+    "build": "850",
+    "tag": "v0.43.4-build.850",
     "channel": "stable",
-    "commit": "0fa549979a5af1622054736cac6d7dd044c0d919",
-    "shortCommit": "0fa5499",
-    "publishedAt": "2026-12-28T04:20:08Z",
+    "commit": "c04825836d807db2a8b93b62ea56e0d0bc58eba6",
+    "shortCommit": "c048258",
+    "publishedAt": "2026-12-28T05:39:40Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 13033490,
-    "sha256": "6c8afe87250c1d0126fe4ebb3ef90623734951bbc5307b6ff35e306e945492df",
+    "contentLength": 13034579,
+    "sha256": "25f1ca8bc684edb6f0d09a6938e8f67790e505609076166d819d41e7f681420c",
     "categories": [
       {
-        "key": "feat",
-        "title": "Features",
+        "key": "fix",
+        "title": "Bug Fixes",
         "entries": [
           {
-            "sha": "2c921361a12941ebe0f527acb30d4eb84f331de3",
-            "short_sha": "2c92136",
-            "category": "feat",
-            "commit_type": "feat",
+            "sha": "9c5cc65742cbf629cfacb0e400458c5ba9a9469f",
+            "short_sha": "9c5cc65",
+            "category": "fix",
+            "commit_type": "fix",
             "scope": "dock-widgets",
-            "subject": "add GPU Metal Genie pop-out/redock animation, staged horizontal redock, and center-facing pop-out arrow (#402)",
-            "raw_subject": "feat(dock-widgets): add GPU Metal Genie pop-out/redock animation, staged horizontal redock, and center-facing pop-out arrow (#402)",
+            "subject": "fix expanded bottom gap, rounded pop-out blur, full-window Genie warp, UI minimize routing, and per-widget edge-to-edge (#402)",
+            "raw_subject": "fix(dock-widgets): fix expanded bottom gap, rounded pop-out blur, full-window Genie warp, UI minimize routing, and per-widget edge-to-edge (#402)",
             "breaking": false,
-            "date": "2026-12-27T21:14:17-07:00",
-            "description": "The hover-revealed Pop-Out button arrow now points toward the center of the screen (up-left when right of center, up-right when left of center) with a subtle directional hover nudge on macOS and Windows.\nMinimizing a detached widget back to the Dock now stages through its horizontal preview expansion at the original Dock slot (sliding right-hand neighbors out of the way to make room), pauses briefly, and then runs the native collapse animation back into the compact tile so neighbors return smoothly into place.\nAdds a user-selectable Pop-Out & Dock Animation setting (Glide vs. Genie) in Dock Settings, CLI (dockWidget.setDetachAnimation and dockWidget.status), shared Rust core, and Windows 11 Taskbar Settings. Genie mode uses a lazy, clean-room GPU Metal 2-phase curved-funnel vertex warp with pixel-exact corner alignment, rounded-rect SDF clipping, and automatic VRAM release on teardown.",
-            "preview_surface": "dockPreview",
+            "date": "2026-12-27T22:28:46-07:00",
+            "description": "",
+            "preview_surface": null,
             "bento_recipe": null,
             "bento_title": null
           }
@@ -41,15 +41,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "0fa549979a5af1622054736cac6d7dd044c0d919",
-            "short_sha": "0fa5499",
+            "sha": "c04825836d807db2a8b93b62ea56e0d0bc58eba6",
+            "short_sha": "c048258",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.43.3",
-            "raw_subject": "chore(release): bump version to 0.43.3",
+            "subject": "bump version to 0.43.4",
+            "raw_subject": "chore(release): bump version to 0.43.4",
             "breaking": false,
-            "date": "2026-12-27T21:14:18-07:00",
+            "date": "2026-12-27T22:28:58-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -60,38 +60,127 @@
     ],
     "commits": [
       {
-        "sha": "0fa549979a5af1622054736cac6d7dd044c0d919",
-        "short_sha": "0fa5499",
+        "sha": "c04825836d807db2a8b93b62ea56e0d0bc58eba6",
+        "short_sha": "c048258",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.43.3",
-        "raw_subject": "chore(release): bump version to 0.43.3",
+        "subject": "bump version to 0.43.4",
+        "raw_subject": "chore(release): bump version to 0.43.4",
         "breaking": false,
-        "date": "2026-12-27T21:14:18-07:00",
+        "date": "2026-12-27T22:28:58-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "2c921361a12941ebe0f527acb30d4eb84f331de3",
-        "short_sha": "2c92136",
-        "category": "feat",
-        "commit_type": "feat",
+        "sha": "9c5cc65742cbf629cfacb0e400458c5ba9a9469f",
+        "short_sha": "9c5cc65",
+        "category": "fix",
+        "commit_type": "fix",
         "scope": "dock-widgets",
-        "subject": "add GPU Metal Genie pop-out/redock animation, staged horizontal redock, and center-facing pop-out arrow (#402)",
-        "raw_subject": "feat(dock-widgets): add GPU Metal Genie pop-out/redock animation, staged horizontal redock, and center-facing pop-out arrow (#402)",
+        "subject": "fix expanded bottom gap, rounded pop-out blur, full-window Genie warp, UI minimize routing, and per-widget edge-to-edge (#402)",
+        "raw_subject": "fix(dock-widgets): fix expanded bottom gap, rounded pop-out blur, full-window Genie warp, UI minimize routing, and per-widget edge-to-edge (#402)",
         "breaking": false,
-        "date": "2026-12-27T21:14:17-07:00",
-        "description": "The hover-revealed Pop-Out button arrow now points toward the center of the screen (up-left when right of center, up-right when left of center) with a subtle directional hover nudge on macOS and Windows.\nMinimizing a detached widget back to the Dock now stages through its horizontal preview expansion at the original Dock slot (sliding right-hand neighbors out of the way to make room), pauses briefly, and then runs the native collapse animation back into the compact tile so neighbors return smoothly into place.\nAdds a user-selectable Pop-Out & Dock Animation setting (Glide vs. Genie) in Dock Settings, CLI (dockWidget.setDetachAnimation and dockWidget.status), shared Rust core, and Windows 11 Taskbar Settings. Genie mode uses a lazy, clean-room GPU Metal 2-phase curved-funnel vertex warp with pixel-exact corner alignment, rounded-rect SDF clipping, and automatic VRAM release on teardown.",
-        "preview_surface": "dockPreview",
+        "date": "2026-12-27T22:28:46-07:00",
+        "description": "",
+        "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       }
     ]
   },
   "releases": [
+    {
+      "version": "0.43.4",
+      "build": "850",
+      "tag": "v0.43.4-build.850",
+      "channel": "stable",
+      "commit": "c04825836d807db2a8b93b62ea56e0d0bc58eba6",
+      "shortCommit": "c048258",
+      "publishedAt": "2026-12-28T05:39:40Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 13034579,
+      "sha256": "25f1ca8bc684edb6f0d09a6938e8f67790e505609076166d819d41e7f681420c",
+      "categories": [
+        {
+          "key": "fix",
+          "title": "Bug Fixes",
+          "entries": [
+            {
+              "sha": "9c5cc65742cbf629cfacb0e400458c5ba9a9469f",
+              "short_sha": "9c5cc65",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "dock-widgets",
+              "subject": "fix expanded bottom gap, rounded pop-out blur, full-window Genie warp, UI minimize routing, and per-widget edge-to-edge (#402)",
+              "raw_subject": "fix(dock-widgets): fix expanded bottom gap, rounded pop-out blur, full-window Genie warp, UI minimize routing, and per-widget edge-to-edge (#402)",
+              "breaking": false,
+              "date": "2026-12-27T22:28:46-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "c04825836d807db2a8b93b62ea56e0d0bc58eba6",
+              "short_sha": "c048258",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.43.4",
+              "raw_subject": "chore(release): bump version to 0.43.4",
+              "breaking": false,
+              "date": "2026-12-27T22:28:58-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "c04825836d807db2a8b93b62ea56e0d0bc58eba6",
+          "short_sha": "c048258",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.43.4",
+          "raw_subject": "chore(release): bump version to 0.43.4",
+          "breaking": false,
+          "date": "2026-12-27T22:28:58-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "9c5cc65742cbf629cfacb0e400458c5ba9a9469f",
+          "short_sha": "9c5cc65",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "dock-widgets",
+          "subject": "fix expanded bottom gap, rounded pop-out blur, full-window Genie warp, UI minimize routing, and per-widget edge-to-edge (#402)",
+          "raw_subject": "fix(dock-widgets): fix expanded bottom gap, rounded pop-out blur, full-window Genie warp, UI minimize routing, and per-widget edge-to-edge (#402)",
+          "breaking": false,
+          "date": "2026-12-27T22:28:46-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.43.3",
       "build": "848",
