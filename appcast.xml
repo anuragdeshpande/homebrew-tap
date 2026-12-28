@@ -5,21 +5,23 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.43.0 (Build 841)</title>
-            <pubDate>Mon, 28 Dec 2026 00:56:11 +0000</pubDate>
-            <sparkle:version>841</sparkle:version>
-            <sparkle:shortVersionString>0.43.0</sparkle:shortVersionString>
+            <title>Archipelago 0.43.1 (Build 844)</title>
+            <pubDate>Mon, 28 Dec 2026 01:40:27 +0000</pubDate>
+            <sparkle:version>844</sparkle:version>
+            <sparkle:shortVersionString>0.43.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>8cd2a12e30b31a159d6e52f3f7a36c68b1dc6f66df6f3c1c5030e9b4b897c319</sparkle:sha256>
-            <description><![CDATA[<h3>Features</h3>
+            <sparkle:sha256>1bbd08676d9510a25fb02c6f0cb6c22c2ee3c1550e0e2274c7d5fdd867dab774</sparkle:sha256>
+            <description><![CDATA[<h3>Bug Fixes</h3>
 <ul>
-<li><strong>dock-widgets:</strong> neighbor slide-down horizontal expansion and detachable pinnable widget windows (#401, #402) <code>429f0d4</code></li>
+<li><strong>dock-widgets:</strong> polish detached widget Liquid Glass chrome, hover pop-out blur, and scroll-to-resize (#402) <code>5e0e6a9</code><p class="commit-desc">Detached dock widgets now use active Liquid Glass styling and theming matching docked widgets, replace the hard header divider with a seamless progressive-blur hover overlay, and support scroll-to-resize vertical expansion (1.0x to 1.5x) pinned to the top edge without auto-dismissing.
+The hover-revealed Pop-Out button now anchors to the top-right corner with a soft radial-masked blur backdrop, mirrored on Windows 11 TaskbarWidgetWindow. Adds a distinct hue-arc Store icon gradient for Dock Folders, extends extension.dockWidget.inspect with hover badge/text metadata, and updates structural/animation E2E tests.</p></li>
+<li><strong>windows:</strong> import Archipelago.Host.Interop in TaskbarWidgetWindow.Detached <code>b79347e</code></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.43.0 <code>77b1b4a</code></li>
+<li><strong>release:</strong> bump version to 0.43.1 <code>f1bb178</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13009222" type="application/x-apple-diskimage" sparkle:edSignature="HarJ0fW3D+HaD7GZr1pWqlQGc853C2PnsvFpJt1ukdntvcPCOB82MkLcdixpNvgwmHJe5nW61WcRng2tCZuNDA==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13023324" type="application/x-apple-diskimage" sparkle:edSignature="vEShTjv2HSRULwcz0huC+PBa6c1V5M/fLUWRecoKAfMTc/nPb2H3UVzB5BgMPK45RW/CC0HrIfE+pab48kpaAw==" />
         </item>
     </channel>
 </rss>
