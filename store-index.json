@@ -1343,13 +1343,13 @@
         "Island",
         "Pill"
       ],
-      "sizeBytes": 3196391,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.6.1/immurok-0.6.1.tar.gz",
+      "sizeBytes": 3200436,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.6.2/immurok-0.6.2.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.6.1/immurok-0.6.1.tar.gz",
-          "sizeBytes": 3196391,
-          "sha256": "361199fbc6be2211baf44c1e9d0ab1c87496718b8ed4fdceb3f564c979310c0e"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-immurok-v0.6.2/immurok-0.6.2.tar.gz",
+          "sizeBytes": 3200436,
+          "sha256": "9e411a1847f7d5af27f10c427f4110e8c62b5aae662440deebe1b9632c16e51d"
         }
       },
       "dependencies": [],
@@ -1360,10 +1360,10 @@
           "minor": 6
         },
         "channel": "stable",
-        "artifactSHA256": "361199fbc6be2211baf44c1e9d0ab1c87496718b8ed4fdceb3f564c979310c0e",
+        "artifactSHA256": "9e411a1847f7d5af27f10c427f4110e8c62b5aae662440deebe1b9632c16e51d",
         "trust": {
           "artifactID": "com.archipelago.immurok",
-          "artifactSHA256": "361199fbc6be2211baf44c1e9d0ab1c87496718b8ed4fdceb3f564c979310c0e",
+          "artifactSHA256": "9e411a1847f7d5af27f10c427f4110e8c62b5aae662440deebe1b9632c16e51d",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1409,8 +1409,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.6.1",
+          "version": "0.6.2",
           "dateLabel": "Latest",
+          "changes": [
+            "Bundle live security-validation-report.json"
+          ]
+        },
+        {
+          "version": "0.6.1",
+          "dateLabel": "Previous",
           "changes": [
             "Replace nonstop 80ms log tail polling with event-driven macOS kqueue vnode notifications and cap Tokio workers to 2 to cut idle wakeups."
           ]
@@ -1595,8 +1602,8 @@
           "isVideo": false
         }
       ],
-      "version": "0.6.1",
-      "artifactFilename": "immurok-0.6.1.tar.gz"
+      "version": "0.6.2",
+      "artifactFilename": "immurok-0.6.2.tar.gz"
     },
     {
       "id": "com.archipelago.meridian",
@@ -2340,8 +2347,8 @@
       }
     }
   ],
-  "revision": 103,
+  "revision": 104,
   "schemaVersion": 1,
-  "signature": "UsJj19KsKS8MJkGPOhY6bR+5/4THXomc75pBc+3saFi4hf2Uvv4AW3DWXKRVUs0YS1UUlMR3v6Z9xPv8weIdCA==",
+  "signature": "SBTRy1olY5l4SMOdPjM4ATbP8vSQXFDwfdqvB5BbSBs5Yq4YCjntRHIGsFCqaDlfQzDUlcIMnLFd5LvF/fIiDw==",
   "signerKeyID": "op-key-1"
 }
