@@ -250,14 +250,14 @@
       "artifactFilename": "quill-1.13.2.tar.gz"
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-calendar-v0.1.1/calendar-0.1.1.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-calendar-v0.1.2/calendar-0.1.2.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.calendar",
-        "artifactSHA256": "50ad181a5fedd02d089fe7626e76f5abac91fa064e9364d4493b2888e7b3919b",
+        "artifactSHA256": "ee118ddd41b7600c176b169ed516af1d9b1b00297eb070fd3917531e4461c177",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.calendar",
-          "artifactSHA256": "50ad181a5fedd02d089fe7626e76f5abac91fa064e9364d4493b2888e7b3919b",
+          "artifactSHA256": "ee118ddd41b7600c176b169ed516af1d9b1b00297eb070fd3917531e4461c177",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -278,9 +278,9 @@
       "name": "Calendar",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-calendar-v0.1.1/calendar-0.1.1.tar.gz",
-          "sizeBytes": 1759716,
-          "sha256": "50ad181a5fedd02d089fe7626e76f5abac91fa064e9364d4493b2888e7b3919b"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-calendar-v0.1.2/calendar-0.1.2.tar.gz",
+          "sizeBytes": 1763260,
+          "sha256": "ee118ddd41b7600c176b169ed516af1d9b1b00297eb070fd3917531e4461c177"
         }
       },
       "platforms": [
@@ -323,7 +323,7 @@
           }
         ]
       },
-      "sizeBytes": 1759716,
+      "sizeBytes": 1763260,
       "subtitle": "Apple Calendar Dock Widget & upcoming event Live Activities",
       "supportedSurfaces": [
         "Notch",
@@ -339,8 +339,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.1.1",
+          "version": "0.1.2",
           "dateLabel": "Latest",
+          "changes": [
+            "Bundle live security-validation-report.json"
+          ]
+        },
+        {
+          "version": "0.1.1",
+          "dateLabel": "Previous",
           "changes": [
             "Calendar v0.1.1 release."
           ]
@@ -352,7 +359,9 @@
           "dateLabel": "Previous",
           "version": "0.1.0"
         }
-      ]
+      ],
+      "version": "0.1.2",
+      "artifactFilename": "calendar-0.1.2.tar.gz"
     },
     {
       "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-meetings-v1.1.0/meetings-1.1.0.tar.gz",
@@ -2308,8 +2317,8 @@
       }
     }
   ],
-  "revision": 99,
+  "revision": 100,
   "schemaVersion": 1,
-  "signature": "1pUXCQgwkF6AF5DB5bOgT7L7nLb57+pp4iKNmJLJxxM9F4GMPcAkTWdR3wOeHRMz3jK8fi7m4dRU+CdzNjhgDg==",
+  "signature": "saYcicHre2eMLILZmtQQlkhCLysdCpMYucTnnyBBGcVIOvSLCqYAo9YAvfDrSsriWbwPXOF+t4PBgSgzIW4PCQ==",
   "signerKeyID": "op-key-1"
 }
