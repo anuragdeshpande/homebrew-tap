@@ -261,3 +261,31 @@ public enum DownloadTrackerFormatting: Sendable {
         )
     }
 }
+
+/// User-configured directory watched by `DownloadTrackerMonitor` for active and completed downloads.
+public struct DownloadWatchedFolder: Codable, Equatable, Identifiable, Sendable {
+    public let id: String
+    public let path: String
+    public let displayName: String
+    public let isDefault: Bool
+    public let isAccessible: Bool
+
+    public init(
+        id: String? = nil,
+        path: String,
+        displayName: String? = nil,
+        isDefault: Bool,
+        isAccessible: Bool
+    ) {
+        self.id = id ?? path
+        self.path = path
+        if let displayName, !displayName.isEmpty {
+            self.displayName = displayName
+        } else {
+            let last = URL(fileURLWithPath: path).lastPathComponent
+            self.displayName = last.isEmpty || last == "/" ? path : last
+        }
+        self.isDefault = isDefault
+        self.isAccessible = isAccessible
+    }
+}
