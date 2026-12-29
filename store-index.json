@@ -3,14 +3,14 @@
   "channel": "stable",
   "entries": [
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.13.1/quill-1.13.1.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.13.2/quill-1.13.2.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.quill",
-        "artifactSHA256": "dea4fc7447fb329f4f355a69afdf17cbfae4496ca379ff2318a1c56b9351dbd3",
+        "artifactSHA256": "f0b70cd2b62443da4823a40c1020526a0f3a1fdf3cfc37ad3e8e7762405db139",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.quill",
-          "artifactSHA256": "dea4fc7447fb329f4f355a69afdf17cbfae4496ca379ff2318a1c56b9351dbd3",
+          "artifactSHA256": "f0b70cd2b62443da4823a40c1020526a0f3a1fdf3cfc37ad3e8e7762405db139",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -38,9 +38,9 @@
       "name": "Quill",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.13.1/quill-1.13.1.tar.gz",
-          "sizeBytes": 2355950,
-          "sha256": "dea4fc7447fb329f4f355a69afdf17cbfae4496ca379ff2318a1c56b9351dbd3"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.13.2/quill-1.13.2.tar.gz",
+          "sizeBytes": 2364466,
+          "sha256": "f0b70cd2b62443da4823a40c1020526a0f3a1fdf3cfc37ad3e8e7762405db139"
         }
       },
       "platforms": [
@@ -120,7 +120,7 @@
           }
         ]
       },
-      "sizeBytes": 2355950,
+      "sizeBytes": 2364466,
       "subtitle": "Writing assistant & voice transcription",
       "supportedSurfaces": [
         "Notch",
@@ -162,8 +162,15 @@
       },
       "versionHistory": [
         {
-          "version": "1.13.1",
+          "version": "1.13.2",
           "dateLabel": "Latest",
+          "changes": [
+            "Bundle live security-validation-report.json and latest updates"
+          ]
+        },
+        {
+          "version": "1.13.1",
+          "dateLabel": "Previous",
           "changes": [
             "Quill v1.13.1 release."
           ]
@@ -238,7 +245,9 @@
           "dateLabel": "Previous",
           "version": "1.5.0"
         }
-      ]
+      ],
+      "version": "1.13.2",
+      "artifactFilename": "quill-1.13.2.tar.gz"
     },
     {
       "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-calendar-v0.1.1/calendar-0.1.1.tar.gz",
@@ -2285,8 +2294,8 @@
       }
     }
   ],
-  "revision": 96,
+  "revision": 97,
   "schemaVersion": 1,
-  "signature": "ZqaYcCzMj4neB25MBoUc8q8yIoZlVTzKKO/DPbDhPrBzWbmi4Hav/haW9+2RDKSQYuK7HaxcGQm84myzu7FSDg==",
+  "signature": "1sshKIA6sA8xVBI7juKX2aywFFUuZcbNH3xaseqoUZBiC92JbmGpLujbtYvw9KPt1FZQ2msKtXiy1WhObrssCA==",
   "signerKeyID": "op-key-1"
 }
