@@ -1011,13 +1011,13 @@
         "Notch",
         "Island"
       ],
-      "sizeBytes": 6077102,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-launcher-extensions-v0.2.2/launcher-extensions-0.2.2.tar.gz",
+      "sizeBytes": 6097871,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-launcher-extensions-v0.2.3/launcher-extensions-0.2.3.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-launcher-extensions-v0.2.2/launcher-extensions-0.2.2.tar.gz",
-          "sizeBytes": 6077102,
-          "sha256": "63c2eb5e071205fa6cfc237e06f4e1bf0376abd4d9eea60400c33ec59862cc06"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-launcher-extensions-v0.2.3/launcher-extensions-0.2.3.tar.gz",
+          "sizeBytes": 6097871,
+          "sha256": "0598334c7ed46dfdfb2fb5cd21de3cf13e5acacd3747ca5c87e1d26af2c8e9e6"
         }
       },
       "dependencies": [],
@@ -1028,10 +1028,10 @@
           "minor": 2
         },
         "channel": "stable",
-        "artifactSHA256": "63c2eb5e071205fa6cfc237e06f4e1bf0376abd4d9eea60400c33ec59862cc06",
+        "artifactSHA256": "0598334c7ed46dfdfb2fb5cd21de3cf13e5acacd3747ca5c87e1d26af2c8e9e6",
         "trust": {
           "artifactID": "com.archipelago.launcher-extensions",
-          "artifactSHA256": "63c2eb5e071205fa6cfc237e06f4e1bf0376abd4d9eea60400c33ec59862cc06",
+          "artifactSHA256": "0598334c7ed46dfdfb2fb5cd21de3cf13e5acacd3747ca5c87e1d26af2c8e9e6",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -1090,8 +1090,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.2.2",
+          "version": "0.2.3",
           "dateLabel": "Latest",
+          "changes": [
+            "Fix Bun 1.4.5 CJS module hook & bundle live security-validation-report.json"
+          ]
+        },
+        {
+          "version": "0.2.2",
+          "dateLabel": "Previous",
           "changes": [
             "Renamed extension repository to archipelago-ext-launcher-extensions and updated published archipelago-sdk v0.2.8."
           ]
@@ -1123,7 +1130,9 @@
           "hoverDetailValue": "Meridian & Asyar Bridge \u2022 Bun \u2022 MIT Catalog",
           "isVideo": false
         }
-      ]
+      ],
+      "version": "0.2.3",
+      "artifactFilename": "launcher-extensions-0.2.3.tar.gz"
     },
     {
       "id": "com.archipelago.macropad",
@@ -2317,8 +2326,8 @@
       }
     }
   ],
-  "revision": 100,
+  "revision": 101,
   "schemaVersion": 1,
-  "signature": "saYcicHre2eMLILZmtQQlkhCLysdCpMYucTnnyBBGcVIOvSLCqYAo9YAvfDrSsriWbwPXOF+t4PBgSgzIW4PCQ==",
+  "signature": "m221ate/cZ4xqDTd5s4H3n7k45kb6ORlDDrKrpy8l3UqcbsiedjrTJZrZLkSOR5faBy0gzq9M3mPKlEZApecAg==",
   "signerKeyID": "op-key-1"
 }
