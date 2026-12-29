@@ -2124,8 +2124,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.2.1",
+          "version": "0.2.2",
           "dateLabel": "Latest",
+          "changes": [
+            "Bundle live security-validation-report.json and #399 extension identity updates"
+          ]
+        },
+        {
+          "version": "0.2.1",
+          "dateLabel": "Previous",
           "changes": [
             "Matched Archipelago Performance Monitor horizontal preview badge, typography, and 112x24 peak/Now sparkline with dynamic normalization",
             "Added scroll-morphing expanded chart, compact Dock Widget row/disclosure typography, and native GPU tab glyph",
@@ -2164,15 +2171,15 @@
           "isVideo": false
         }
       ],
-      "version": "0.2.1",
-      "artifactFilename": "system-monitor-0.2.1.tar.gz",
-      "sizeBytes": 1479204,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-system-monitor-v0.2.1/system-monitor-0.2.1.tar.gz",
+      "version": "0.2.2",
+      "artifactFilename": "system-monitor-0.2.2.tar.gz",
+      "sizeBytes": 1488067,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-system-monitor-v0.2.2/system-monitor-0.2.2.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-system-monitor-v0.2.1/system-monitor-0.2.1.tar.gz",
-          "sizeBytes": 1479204,
-          "sha256": "d5189b457a7e7d3be3cbb27411fab8c19cfbe64ea4fd91a4ab4371c17a5783b0"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-system-monitor-v0.2.2/system-monitor-0.2.2.tar.gz",
+          "sizeBytes": 1488067,
+          "sha256": "d1f287ff6cffe30be0d2830f2c3c35dd597fbdc4706f94f2c6fae1e472c7d71c"
         }
       },
       "catalogEntry": {
@@ -2182,10 +2189,10 @@
           "minor": 2
         },
         "channel": "stable",
-        "artifactSHA256": "d5189b457a7e7d3be3cbb27411fab8c19cfbe64ea4fd91a4ab4371c17a5783b0",
+        "artifactSHA256": "d1f287ff6cffe30be0d2830f2c3c35dd597fbdc4706f94f2c6fae1e472c7d71c",
         "trust": {
           "artifactID": "com.archipelago.system-monitor",
-          "artifactSHA256": "d5189b457a7e7d3be3cbb27411fab8c19cfbe64ea4fd91a4ab4371c17a5783b0",
+          "artifactSHA256": "d1f287ff6cffe30be0d2830f2c3c35dd597fbdc4706f94f2c6fae1e472c7d71c",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -2294,8 +2301,8 @@
       }
     }
   ],
-  "revision": 97,
+  "revision": 98,
   "schemaVersion": 1,
-  "signature": "1sshKIA6sA8xVBI7juKX2aywFFUuZcbNH3xaseqoUZBiC92JbmGpLujbtYvw9KPt1FZQ2msKtXiy1WhObrssCA==",
+  "signature": "crhUTeyVIKn2Gd1306h0oGD6D3Pztmyq7bfy7XAcC5thc2QO8LcJ1kWoWfJmkADNcM1mcCgbz2h6cWUwKI8+Ag==",
   "signerKeyID": "op-key-1"
 }
