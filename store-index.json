@@ -2227,8 +2227,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.1.1",
+          "version": "0.1.2",
           "dateLabel": "Latest",
+          "changes": [
+            "Bundle live security-validation-report.json"
+          ]
+        },
+        {
+          "version": "0.1.1",
+          "dateLabel": "Previous",
           "changes": [
             "Initial Store release with horizontal hover preview showing folder name and item breakdown (folders, apps, files) before vertical click expansion."
           ]
@@ -2247,15 +2254,15 @@
           "widgetKey": "dock-folders"
         }
       ],
-      "version": "0.1.1",
-      "artifactFilename": "dock-folders-0.1.1.tar.gz",
-      "sizeBytes": 1187284,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-dock-folders-v0.1.1/dock-folders-0.1.1.tar.gz",
+      "version": "0.1.2",
+      "artifactFilename": "dock-folders-0.1.2.tar.gz",
+      "sizeBytes": 1190613,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-dock-folders-v0.1.2/dock-folders-0.1.2.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-dock-folders-v0.1.1/dock-folders-0.1.1.tar.gz",
-          "sizeBytes": 1187284,
-          "sha256": "b183fca43df192f635ade697e02b4c1b4b53e860787d470c87e7fce99dfb8349"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-dock-folders-v0.1.2/dock-folders-0.1.2.tar.gz",
+          "sizeBytes": 1190613,
+          "sha256": "e1b6ab97422743e70ecd3b8f2d41ac311fc333d3113df4f14a54ba8d72bf76a5"
         }
       },
       "catalogEntry": {
@@ -2265,10 +2272,10 @@
           "minor": 1
         },
         "channel": "stable",
-        "artifactSHA256": "b183fca43df192f635ade697e02b4c1b4b53e860787d470c87e7fce99dfb8349",
+        "artifactSHA256": "e1b6ab97422743e70ecd3b8f2d41ac311fc333d3113df4f14a54ba8d72bf76a5",
         "trust": {
           "artifactID": "com.archipelago.dock-folders",
-          "artifactSHA256": "b183fca43df192f635ade697e02b4c1b4b53e860787d470c87e7fce99dfb8349",
+          "artifactSHA256": "e1b6ab97422743e70ecd3b8f2d41ac311fc333d3113df4f14a54ba8d72bf76a5",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -2278,8 +2285,8 @@
       }
     }
   ],
-  "revision": 95,
+  "revision": 96,
   "schemaVersion": 1,
-  "signature": "Tbofuj2o3iv+QDIWqJeBZ8TO9vMs9SfTZVUihieQytN9pr/0omtH5XJGC7h4U9M8Xt1b1fyPwWt7F4isl0FZCg==",
+  "signature": "ZqaYcCzMj4neB25MBoUc8q8yIoZlVTzKKO/DPbDhPrBzWbmi4Hav/haW9+2RDKSQYuK7HaxcGQm84myzu7FSDg==",
   "signerKeyID": "op-key-1"
 }
