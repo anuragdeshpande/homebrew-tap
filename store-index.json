@@ -481,14 +481,14 @@
       "artifactFilename": "meetings-1.1.0.tar.gz"
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-music-v1.4.0/music-1.4.0.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-music-v1.4.1/music-1.4.1.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.music",
-        "artifactSHA256": "2d4c2312387854c56bf5a66f0b5422e73b7226d605dca73a3e8f9375e858862a",
+        "artifactSHA256": "6af65644ba972142818f545720fb680f052275abc98eb1682f67a808c9df2a84",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.music",
-          "artifactSHA256": "2d4c2312387854c56bf5a66f0b5422e73b7226d605dca73a3e8f9375e858862a",
+          "artifactSHA256": "6af65644ba972142818f545720fb680f052275abc98eb1682f67a808c9df2a84",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -509,9 +509,9 @@
       "name": "Music",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-music-v1.4.0/music-1.4.0.tar.gz",
-          "sizeBytes": 1393944,
-          "sha256": "2d4c2312387854c56bf5a66f0b5422e73b7226d605dca73a3e8f9375e858862a"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-music-v1.4.1/music-1.4.1.tar.gz",
+          "sizeBytes": 1397235,
+          "sha256": "6af65644ba972142818f545720fb680f052275abc98eb1682f67a808c9df2a84"
         }
       },
       "platforms": [
@@ -555,7 +555,7 @@
           }
         ]
       },
-      "sizeBytes": 1393944,
+      "sizeBytes": 1397235,
       "subtitle": "Unified player across Apple Music, Spotify, YouTube Music & Custom Apps",
       "supportedSurfaces": [
         "Notch",
@@ -571,8 +571,15 @@
       },
       "versionHistory": [
         {
-          "version": "1.4.0",
+          "version": "1.4.1",
           "dateLabel": "Latest",
+          "changes": [
+            "Bundle live security-validation-report.json across macOS & Windows"
+          ]
+        },
+        {
+          "version": "1.4.0",
+          "dateLabel": "Previous",
           "changes": [
             "Music v1.4.0 release."
           ]
@@ -601,8 +608,8 @@
           "version": "1.0.0"
         }
       ],
-      "version": "1.4.0",
-      "artifactFilename": "music-1.4.0.tar.gz"
+      "version": "1.4.1",
+      "artifactFilename": "music-1.4.1.tar.gz"
     },
     {
       "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-build-tracker-v0.2.4/build-tracker-0.2.4.tar.gz",
@@ -2326,8 +2333,8 @@
       }
     }
   ],
-  "revision": 101,
+  "revision": 102,
   "schemaVersion": 1,
-  "signature": "m221ate/cZ4xqDTd5s4H3n7k45kb6ORlDDrKrpy8l3UqcbsiedjrTJZrZLkSOR5faBy0gzq9M3mPKlEZApecAg==",
+  "signature": "o9uLwJMCI9XPM9vUjpkSM+QgGfqwp++UgRxlV49yJuW3K2zxLRx9lG5ghUnZK/92DXW/f4cz0I8AWy8szIkCCQ==",
   "signerKeyID": "op-key-1"
 }
