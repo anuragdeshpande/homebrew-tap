@@ -5,29 +5,29 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.43.6 (Build 859)</title>
-            <pubDate>Mon, 28 Dec 2026 08:55:08 +0000</pubDate>
-            <sparkle:version>859</sparkle:version>
-            <sparkle:shortVersionString>0.43.6</sparkle:shortVersionString>
+            <title>Archipelago 0.44.0 (Build 864)</title>
+            <pubDate>Tue, 29 Dec 2026 18:15:45 +0000</pubDate>
+            <sparkle:version>864</sparkle:version>
+            <sparkle:shortVersionString>0.44.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>05056803df9991c1cb7dbd0161257454dfdcb304dfb6391dd7b4327ac0f152d3</sparkle:sha256>
+            <sparkle:sha256>bb11d4e60cbc3a3e5d65abe92ecdaa5512e84f51e38e312fe95e71e193618101</sparkle:sha256>
             <description><![CDATA[<h3>Features</h3>
 <ul>
-<li><strong>motion,sdk:</strong> checkpoint cross-platform Liquid Emergence primitive &amp; surface wiring (#406) <code>4fa4839</code></li>
-<li><strong>dock-widgets,appearance:</strong> adopt tweaked animation &amp; Liquid Glass defaults and raise Genie duration cap to 500ms (#402) <code>174dc81</code></li>
+<li><strong>downloads,permissions:</strong> replace Full Disk Access with scoped Downloads Folder permission and customizable watched folders (#334) <code>79a6113</code><p class="commit-desc">Download Tracker no longer asks for Full Disk Access. On macOS it now uses the scoped Downloads Folder permission (Files &amp; Folders), automatically checks access once onboarding is complete, and remembers denied browser metadata probes so macOS does not repeatedly prompt for access to other apps&#x27; data.
+You can also add, remove, and reset up to 16 custom watched download folders from System Events settings or the CLI on both macOS and Windows 11, with security-scoped bookmarks on macOS and path-keyed tracking so identically named downloads in different folders never collide.</p></li>
 </ul>
 <h3>Bug Fixes</h3>
 <ul>
-<li><strong>tests:</strong> isolate clipboard tests from NSPasteboard.general <code>037b434</code><p class="commit-desc">Running macOS security and secure-field tests previously wrote untagged test sentinels to and cleared the live system clipboard, causing clipboard history managers like Meridian to capture test strings. Clipboard delivery tests now run against an isolated temporary pasteboard via HostSecureClipboardDelivery.withIsolatedPasteboard and verify NSPasteboard.general.changeCount remains unchanged.</p></li>
-<li><strong>dock-widgets:</strong> eliminate restingInset ratchet spike poisoning and preserve bottom gap on vertical expansion (#402) <code>4d34e34</code></li>
+<li><strong>windows,security:</strong> use ThemeBrushes.SemanticSafe and SemanticElevated on Store Security Matrix badge (#385) <code>1f75b64</code></li>
+<li><strong>store,settings,security:</strong> deduplicate System Monitor listings and refine Security &amp; Validations matrix (#399, #385) <code>4aef0d5</code><p class="commit-desc">System Monitor now appears once in the Store and once in Settings Installed Extensions when the standalone app and its same-name companion extension are both present. Selecting System Monitor combines standalone controls, live companion settings, credits, security, and uninstall in one pane, and uninstalling removes both cleanly. The built-in host widget is now labeled Performance Monitor to avoid confusion.
+Security &amp; Validations now uses a clean 2-column matrix without redundant per-metric progress bars on both macOS and Windows. The duplicated extensions roll-up was removed from About -&gt; Security &amp; Validations; instead, each extension shows its full security matrix at the bottom of its Store listing and a matching clickable Security &amp; Validations row directly above Uninstall in Extension Settings.</p></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.43.6 <code>27a89b7</code></li>
-<li>Revert &quot;feat(motion,sdk): checkpoint cross-platform Liquid Emergence primitive &amp; surface wiring (#406)&quot; <code>3292bc7</code><p class="commit-desc">This reverts commit 4fa483943aee1d9aa52a39cff479002714748b14.</p></li>
-<li><strong>dock-widgets:</strong> update DockAutoHideSyncTests for 30Hz burst and 2.5s idle policy (#404) <code>22472b7</code></li>
+<li><strong>release:</strong> bump version to 0.44.0 <code>1f54840</code></li>
+<li><strong>security:</strong> refresh 10/10 host &amp; 12/12 ext (9.5/10) report for v0.44.0 <code>fb9d027</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13049472" type="application/x-apple-diskimage" sparkle:edSignature="l3cBIfnxkiDwmPJqf7/kMSvaF0JNdW88AI74X2XE6zpajH7fAB+ehkmVAKYcqqb6iXontZeeD2KkiCsHsLvADg==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="12945688" type="application/x-apple-diskimage" sparkle:edSignature="HOEMftifMWWttx+ZEXNclOGeCYiogVJWtSRp9UibrSQ39E9lTs2+7VKQn94O8lgrrD07XXN1WFtMCogWwxZCBg==" />
         </item>
     </channel>
 </rss>
