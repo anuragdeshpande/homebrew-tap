@@ -5,29 +5,27 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.44.0 (Build 864)</title>
-            <pubDate>Tue, 29 Dec 2026 18:15:45 +0000</pubDate>
-            <sparkle:version>864</sparkle:version>
-            <sparkle:shortVersionString>0.44.0</sparkle:shortVersionString>
+            <title>Archipelago 0.45.0 (Build 870)</title>
+            <pubDate>Wed, 30 Dec 2026 00:27:24 +0000</pubDate>
+            <sparkle:version>870</sparkle:version>
+            <sparkle:shortVersionString>0.45.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>bb11d4e60cbc3a3e5d65abe92ecdaa5512e84f51e38e312fe95e71e193618101</sparkle:sha256>
+            <sparkle:sha256>f292de52858c36e4d36021c5c173297aa454554888513e63c1adf45c9b2197fb</sparkle:sha256>
             <description><![CDATA[<h3>Features</h3>
 <ul>
-<li><strong>downloads,permissions:</strong> replace Full Disk Access with scoped Downloads Folder permission and customizable watched folders (#334) <code>79a6113</code><p class="commit-desc">Download Tracker no longer asks for Full Disk Access. On macOS it now uses the scoped Downloads Folder permission (Files &amp; Folders), automatically checks access once onboarding is complete, and remembers denied browser metadata probes so macOS does not repeatedly prompt for access to other apps&#x27; data.
-You can also add, remove, and reset up to 16 custom watched download folders from System Events settings or the CLI on both macOS and Windows 11, with security-scoped bookmarks on macOS and path-keyed tracking so identically named downloads in different folders never collide.</p></li>
-</ul>
-<h3>Bug Fixes</h3>
-<ul>
-<li><strong>windows,security:</strong> use ThemeBrushes.SemanticSafe and SemanticElevated on Store Security Matrix badge (#385) <code>1f75b64</code></li>
-<li><strong>store,settings,security:</strong> deduplicate System Monitor listings and refine Security &amp; Validations matrix (#399, #385) <code>4aef0d5</code><p class="commit-desc">System Monitor now appears once in the Store and once in Settings Installed Extensions when the standalone app and its same-name companion extension are both present. Selecting System Monitor combines standalone controls, live companion settings, credits, security, and uninstall in one pane, and uninstalling removes both cleanly. The built-in host widget is now labeled Performance Monitor to avoid confusion.
-Security &amp; Validations now uses a clean 2-column matrix without redundant per-metric progress bars on both macOS and Windows. The duplicated extensions roll-up was removed from About -&gt; Security &amp; Validations; instead, each extension shows its full security matrix at the bottom of its Store listing and a matching clickable Security &amp; Validations row directly above Uninstall in Extension Settings.</p></li>
+<li><strong>surface:</strong> live activity coexistence, attached secondary HUDs, always-on OSD suppression &amp; visual test reports (#414, #415, #416, #417, #418) <code>1eb98d7</code><p class="commit-desc">- #414: Fix Open Test Reports launcher in release builds, add /api/rerun_multinotif, and wire Shadcn Space Multi-Notification &amp; Coexistence tab - #415: Always-on dual-tap (.cghidEventTap + .cgSessionEventTap) volume/brightness/backlight OSD suppression with keyUp suppression, event-driven CoreAudio SystemAudioVolumeMonitor, honest osd.suppression.get telemetry, and Rust default-true settings - #416: SDK/Host Live Activity coexistence (coexistence_policy, compact_icon, bubble_accent_hex), borderless Notch mini-notches and Island/Pill secondary bubble rail, swipe/CLI rotation, independent system-events source keys, Music hover sourceAppName, and liveActivity.dismiss --reason reset - #417: Attached secondary HUD strip (48pt = 12/24/12, centered 1pt seam divider, strict 4px spatial scale, Notch ear clearance), LiquidGlassBackgroundModifier knownHeight crash fix for macOS 27.3 island, and scripts/tests/e2e_multi_notification_visuals.py - Enforce Developer ID signing by default in scripts/package_app.sh for /Applications installs to preserve macOS TCC grants</p></li>
+<li><strong>surface:</strong> refine Meetings bar layout, fixed buttons, and Island hover parity <code>0747495</code><p class="commit-desc">Active Meetings bars now minimize to a balanced Music-like pill with the meeting app icon on the left and a compact 6-bar waveform on the right across Notch, Dynamic Island, and Pill, revealing controls only on hover. Meeting control buttons stay a constant 36×36pt instead of morphing width and redrawing the entire bar; hovering a button smoothly cross-fades its action label into the meeting subtitle slot beneath the buttons, trimming 60pt of overdraw (280pt down to 220pt for four buttons). Vertical spacing around the meeting name text is now strictly symmetrical at 12pt above and below.
+Also fixed Dynamic Island hover partial-expansion parity (`isIslandPartialExpansionActive` now respects `engine.isNotchHovered`), flattened `leftWingIconView` to avoid a SwiftUICore `_ConditionalContent` crash, preserved optional `presentation_mode` on `LiveActivityWire` for cross-platform contract parity, added toolbar geometry probes and the generic `extension.liveActivity.dispatch` CLI command, and expanded `MeetingToolBarLayoutTests` plus `scripts/tests/e2e_meetings_extension.py` across all three surface styles.
+Refs #413</p></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.44.0 <code>1f54840</code></li>
-<li><strong>security:</strong> refresh 10/10 host &amp; 12/12 ext (9.5/10) report for v0.44.0 <code>fb9d027</code></li>
+<li><strong>release:</strong> bump version to 0.45.0 <code>f4e17cd</code></li>
+<li><strong>wayfinder:</strong> mark #385, #399, and #412 closed <code>a6aca7a</code></li>
+<li><strong>maintenance:</strong> CACHEDIR.TAG discovery &amp; 5-pass local target cap (#412) <code>c9714d7</code></li>
+<li>dynamic artifact pruning, bump-oldest retry, cache trim &amp; workspace cleanup (#412) <code>c3ac09f</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="12945688" type="application/x-apple-diskimage" sparkle:edSignature="HOEMftifMWWttx+ZEXNclOGeCYiogVJWtSRp9UibrSQ39E9lTs2+7VKQn94O8lgrrD07XXN1WFtMCogWwxZCBg==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13153032" type="application/x-apple-diskimage" sparkle:edSignature="np9TVHwgmP9brdgj5C8Ri06e1laS5e3MoXaG5UjMBwzqgBWRcYvTNQvKwux1P2mtLIJSrFFtrQdy5UCSgyzHAQ==" />
         </item>
     </channel>
 </rss>
