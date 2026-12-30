@@ -184,6 +184,25 @@ public enum ArchipelagoLiquidGlassTintMode: String, Codable, CaseIterable, Senda
     }
 }
 
+public enum ArchipelagoGlassStyle: String, Codable, CaseIterable, Sendable {
+    case clear
+    case regular
+
+    public var title: String {
+        switch self {
+        case .clear: return "Clear"
+        case .regular: return "Regular"
+        }
+    }
+
+    public var subtitle: String {
+        switch self {
+        case .clear: return "Maximum transparency, full luminance, and vivid specular highlights matching the macOS Dock."
+        case .regular: return "Adaptive frosted darkening optimized for text-dense popovers over busy wallpapers."
+        }
+    }
+}
+
 public enum ArchipelagoGlassColorTintPreset: String, Codable, CaseIterable, Sendable {
     case none
     case accent
@@ -233,6 +252,32 @@ public enum SurfaceInactiveHideMode: String, Codable, CaseIterable, Sendable {
         switch self {
         case .minimal: return "Minimal Bar"
         case .complete: return "Complete Hide"
+        }
+    }
+}
+
+/// Visual layout style for concurrent multi-notification coexistence when Notch mode is active.
+public enum NotchMultiNotificationStyle: String, Codable, CaseIterable, Sendable {
+    case floatingPill
+    case seamlessWingDock
+    case underNotchQueue
+
+    public var title: String {
+        switch self {
+        case .floatingPill: return "Floating Pill"
+        case .seamlessWingDock: return "Seamless Wing Dock"
+        case .underNotchQueue: return "Under-Notch Queue"
+        }
+    }
+
+    public var subtitle: String {
+        switch self {
+        case .floatingPill:
+            return "Tight floating circle or collapsed capsule beside the notch with a downward hover queue."
+        case .seamlessWingDock:
+            return "Continuous notch contour with balanced notification docks on both wings."
+        case .underNotchQueue:
+            return "Slim bottom strip beneath the notch chin with zero menu bar footprint."
         }
     }
 }

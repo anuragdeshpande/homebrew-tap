@@ -18,6 +18,7 @@ public struct SurfaceGlassProfile: Codable, Equatable, Sendable {
     public static let defaultLiquidGlassActiveTintEnabled: Bool = true
     public static let defaultLiquidGlassAtRestTintAmount: Double = 0.22
     public static let defaultIslandDisableBlackMelt: Bool = false
+    public static let defaultGlassStyle: ArchipelagoGlassStyle = .clear
 
     public var theme: ArchipelagoTheme
     public var frostMode: ArchipelagoFrostMode
@@ -37,6 +38,8 @@ public struct SurfaceGlassProfile: Codable, Equatable, Sendable {
     /// When true on Island (notchless primary surface), bypasses the top black melt overlay
     /// so Liquid Glass renders across the entire surface in every state.
     public var islandDisableBlackMelt: Bool
+    /// Native macOS 26 Liquid Glass material style (`clear` matches macOS Dock optical clarity; `regular` adds adaptive legibility darkening).
+    public var glassStyle: ArchipelagoGlassStyle
 
     public init(
         theme: ArchipelagoTheme = Self.defaultTheme,
@@ -52,7 +55,8 @@ public struct SurfaceGlassProfile: Codable, Equatable, Sendable {
         liquidGlassCustomTintAmount: Double = Self.defaultLiquidGlassCustomTintAmount,
         liquidGlassActiveTintEnabled: Bool = Self.defaultLiquidGlassActiveTintEnabled,
         liquidGlassAtRestTintAmount: Double = Self.defaultLiquidGlassAtRestTintAmount,
-        islandDisableBlackMelt: Bool = Self.defaultIslandDisableBlackMelt
+        islandDisableBlackMelt: Bool = Self.defaultIslandDisableBlackMelt,
+        glassStyle: ArchipelagoGlassStyle = Self.defaultGlassStyle
     ) {
         self.theme = theme
         self.frostMode = frostMode
@@ -68,6 +72,7 @@ public struct SurfaceGlassProfile: Codable, Equatable, Sendable {
         self.liquidGlassActiveTintEnabled = liquidGlassActiveTintEnabled
         self.liquidGlassAtRestTintAmount = min(1.0, max(0.0, liquidGlassAtRestTintAmount))
         self.islandDisableBlackMelt = islandDisableBlackMelt
+        self.glassStyle = glassStyle
     }
 
     public init(from decoder: Decoder) throws {
@@ -86,6 +91,7 @@ public struct SurfaceGlassProfile: Codable, Equatable, Sendable {
         self.liquidGlassActiveTintEnabled = try c.decodeIfPresent(Bool.self, forKey: .liquidGlassActiveTintEnabled) ?? Self.defaultLiquidGlassActiveTintEnabled
         self.liquidGlassAtRestTintAmount = min(1.0, max(0.0, try c.decodeIfPresent(Double.self, forKey: .liquidGlassAtRestTintAmount) ?? Self.defaultLiquidGlassAtRestTintAmount))
         self.islandDisableBlackMelt = try c.decodeIfPresent(Bool.self, forKey: .islandDisableBlackMelt) ?? Self.defaultIslandDisableBlackMelt
+        self.glassStyle = try c.decodeIfPresent(ArchipelagoGlassStyle.self, forKey: .glassStyle) ?? Self.defaultGlassStyle
     }
 
     public func enforcingNotchRestriction(
