@@ -5,21 +5,32 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.45.1 (Build 872)</title>
-            <pubDate>Wed, 30 Dec 2026 01:22:30 +0000</pubDate>
-            <sparkle:version>872</sparkle:version>
-            <sparkle:shortVersionString>0.45.1</sparkle:shortVersionString>
+            <title>Archipelago 0.46.0 (Build 880)</title>
+            <pubDate>Wed, 30 Dec 2026 05:57:32 +0000</pubDate>
+            <sparkle:version>880</sparkle:version>
+            <sparkle:shortVersionString>0.46.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>6a408895cc53cb95860b9fb7c415371e938b5804610d644834a1661d26a586cd</sparkle:sha256>
+            <sparkle:sha256>b72313c75d62cfafd5698ecc053c0e72ba7af3ed35a80fa9be3f56c73b88efe5</sparkle:sha256>
             <description><![CDATA[<h3>Features</h3>
 <ul>
-<li><strong>reports:</strong> auto-start Test Reports server on demand and shut down cleanly on tab close (#419) <code>27bd85e</code><p class="commit-desc">- reports/server.py: add --port, --auto-shutdown, --idle-grace, --startup-grace, --client-ttl, ClientLifecycleTracker, do_HEAD, /api/health, and POST /api/client/{connect,heartbeat,disconnect} while guarding active /api/rerun* jobs - reports/dashboard/index.html: register per-tab client_id with 10s heartbeat and pagehide/beforeunload sendBeacon disconnect, update End to end tests badge 3 Active -&gt; 4 Active, and add file:// warning banner - macOS TestReportsLauncher.swift &amp; Windows PreviewKitWorkbenchWindow.cs: launch reports/server.py --auto-shutdown --idle-grace 10 on demand with readiness polling and static HTML fallback - Add scripts/tests/test_report_server_lifecycle.py (5/5) and TestReportsLauncherTests.testServerLaunchArgumentsIncludeAutoShutdownAndIdleGrace (5/5)</p></li>
+<li><strong>notch,coexistence:</strong> implement 3 choosable multi-notification styles, metadata preservation &amp; peek-to-dock (#421, #422, #423, #424, #425) <code>e449bd0b</code><p class="commit-desc">- Add persisted NotchMultiNotificationStyle (floatingPill default, seamlessWingDock, underNotchQueue) across SurfaceContracts, SurfaceCore, shared Rust core, macOS AppearanceSettingsPane, Windows SurfaceSettingsPages.cs (Rule 15 conditional visibility), and CLI commands (surface.notchMultiNotificationStyle.{get,set}, surface.secondaryQueue.hover) - Fix sparkles metadata wipe by preserving leadingIcon, leadingText, trailingText, trailingIcon, and leadingImageSource before clearing wing fields for .eventPresentation - Add transient Peek-to-Dock lifecycle and unified queue hover timer suspension in UniversalSurfaceEngine+CoexistenceQueue.swift with peek promote and dismiss actions in SurfaceAttachedSecondaryView - Create shared 4px-scale NotchSecondaryIconStackView and downward NotchSecondaryQueueDrawerView - Implement Option A (NotchSeamlessWingDockView, balanced across both wings), Option B (LiveSecondaryBubbleRailView tight 28pt floating pill with 8pt wall gap, zero mini-notch ears, and 4pt hover bridge), and Option C (NotchUnderQueueStripView 36pt bottom strip yielding to hardware sliders) - Wire NotchCoexistenceMetrics, bridged hit geometry, trigger-zone guards in NativeSurfaceHost+PointerHover.swift, panel sizing, telemetry, unit tests, and E2E notch_multi_styles_matrix coverage</p></li>
+<li><strong>diagnostics:</strong> add multi-thread IPS forensics, ready-to-run atos symbolication, persisted launch context, and pre-crash telemetry (#426) <code>aad75b79</code></li>
+<li><strong>perf-monitor,diagnostics:</strong> raise default spike thresholds and add startup performance spike review toggle (#409) <code>7446e9dc</code></li>
+</ul>
+<h3>Bug Fixes</h3>
+<ul>
+<li><strong>liquid-glass,dock-widgets:</strong> restore clear macOS Dock glass clarity, chromatic specular highlights, and real Wallpaper Color Bleed (#407) <code>18644835</code></li>
+<li><strong>host,perf:</strong> guard AX coordinate crash, prevent termination RunLoop spin, and reduce idle CPU churn (#411, #408) <code>0160f93f</code><p class="commit-desc">Prevents a main-thread crash when Accessibility returns invalid or out-of-range window or caret coordinates by validating finite bounds before building signatures or dispatching focus events (#411).
+Fixes a high-CPU loop that could keep Archipelago spinning during shutdown when a termination signal arrived before diagnostics finished starting. Termination signals and AppKit quit requests now coordinate cleanly and always send a reply, and SIGHUP is ignored.
+Reduces background CPU usage and false performance spike alerts by caching looked-up app bundle icons on the main thread, moving high-memory breakdowns off the main thread on a 60-second cooldown, attributing sustained spikes against the pre-spike baseline instead of blaming idle extensions, excluding idle local AI memory from compute spike causes, tightening the GPU spike gate, and skipping GPU telemetry records for no-op menu bar refreshes. Also ports the Dock Preview and Performance Monitor widget churn optimizations onto main (#408).</p></li>
+<li><strong>menuBar:</strong> preserve Menu Bar Organization hiding state across updates, concurrent writes, and live drift (#420) <code>818c61cc</code></li>
+<li><strong>reports:</strong> track open dashboard tabs via SSE and surface Multi-Notification load/rerun errors (#419) <code>b4bd42b9</code><p class="commit-desc">- reports/server.py: add GET /api/client/events SSE tab-presence stream with immediate select/MSG_PEEK peer-close detection, daemon_threads + shutdown_event, and raise fallback --client-ttl to 180s so background-tab throttling cannot shut down the server prematurely - reports/dashboard/index.html: add inline #mn-status-banner with explicit load/rerun status and error messages (no more silent failures on file:// or unreachable server), open EventSource for live tab tracking with 30s fallback + visibilitychange heartbeats - scripts/tests/test_report_server_lifecycle.py: add SSE lifetime/disconnect test and close subprocess pipes cleanly (6/6 passing, 0 warnings)</p></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.45.1 <code>0029bc4</code></li>
+<li><strong>release:</strong> bump version to 0.46.0 <code>01dc1f93</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13159496" type="application/x-apple-diskimage" sparkle:edSignature="iwt4weZdkSJ/Ff8LE9nJvuIoEEwBVnN/rJQn2mBuTMa8TmnVlV+SN5Ze1PrSGvUncpYOVfnZI+D1hcvWfq4zDw==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13281365" type="application/x-apple-diskimage" sparkle:edSignature="m4FNMcLYuSd4bIyUk7AGgdCUW2tm9taDUrXhzkzB2sYFxlNeNeNmQJO35to88hBFi9VXt+VSLdEfCurRxOzABQ==" />
         </item>
     </channel>
 </rss>
