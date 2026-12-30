@@ -5,27 +5,21 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.45.0 (Build 870)</title>
-            <pubDate>Wed, 30 Dec 2026 00:27:24 +0000</pubDate>
-            <sparkle:version>870</sparkle:version>
-            <sparkle:shortVersionString>0.45.0</sparkle:shortVersionString>
+            <title>Archipelago 0.45.1 (Build 872)</title>
+            <pubDate>Wed, 30 Dec 2026 01:22:30 +0000</pubDate>
+            <sparkle:version>872</sparkle:version>
+            <sparkle:shortVersionString>0.45.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>f292de52858c36e4d36021c5c173297aa454554888513e63c1adf45c9b2197fb</sparkle:sha256>
+            <sparkle:sha256>6a408895cc53cb95860b9fb7c415371e938b5804610d644834a1661d26a586cd</sparkle:sha256>
             <description><![CDATA[<h3>Features</h3>
 <ul>
-<li><strong>surface:</strong> live activity coexistence, attached secondary HUDs, always-on OSD suppression &amp; visual test reports (#414, #415, #416, #417, #418) <code>1eb98d7</code><p class="commit-desc">- #414: Fix Open Test Reports launcher in release builds, add /api/rerun_multinotif, and wire Shadcn Space Multi-Notification &amp; Coexistence tab - #415: Always-on dual-tap (.cghidEventTap + .cgSessionEventTap) volume/brightness/backlight OSD suppression with keyUp suppression, event-driven CoreAudio SystemAudioVolumeMonitor, honest osd.suppression.get telemetry, and Rust default-true settings - #416: SDK/Host Live Activity coexistence (coexistence_policy, compact_icon, bubble_accent_hex), borderless Notch mini-notches and Island/Pill secondary bubble rail, swipe/CLI rotation, independent system-events source keys, Music hover sourceAppName, and liveActivity.dismiss --reason reset - #417: Attached secondary HUD strip (48pt = 12/24/12, centered 1pt seam divider, strict 4px spatial scale, Notch ear clearance), LiquidGlassBackgroundModifier knownHeight crash fix for macOS 27.3 island, and scripts/tests/e2e_multi_notification_visuals.py - Enforce Developer ID signing by default in scripts/package_app.sh for /Applications installs to preserve macOS TCC grants</p></li>
-<li><strong>surface:</strong> refine Meetings bar layout, fixed buttons, and Island hover parity <code>0747495</code><p class="commit-desc">Active Meetings bars now minimize to a balanced Music-like pill with the meeting app icon on the left and a compact 6-bar waveform on the right across Notch, Dynamic Island, and Pill, revealing controls only on hover. Meeting control buttons stay a constant 36×36pt instead of morphing width and redrawing the entire bar; hovering a button smoothly cross-fades its action label into the meeting subtitle slot beneath the buttons, trimming 60pt of overdraw (280pt down to 220pt for four buttons). Vertical spacing around the meeting name text is now strictly symmetrical at 12pt above and below.
-Also fixed Dynamic Island hover partial-expansion parity (`isIslandPartialExpansionActive` now respects `engine.isNotchHovered`), flattened `leftWingIconView` to avoid a SwiftUICore `_ConditionalContent` crash, preserved optional `presentation_mode` on `LiveActivityWire` for cross-platform contract parity, added toolbar geometry probes and the generic `extension.liveActivity.dispatch` CLI command, and expanded `MeetingToolBarLayoutTests` plus `scripts/tests/e2e_meetings_extension.py` across all three surface styles.
-Refs #413</p></li>
+<li><strong>reports:</strong> auto-start Test Reports server on demand and shut down cleanly on tab close (#419) <code>27bd85e</code><p class="commit-desc">- reports/server.py: add --port, --auto-shutdown, --idle-grace, --startup-grace, --client-ttl, ClientLifecycleTracker, do_HEAD, /api/health, and POST /api/client/{connect,heartbeat,disconnect} while guarding active /api/rerun* jobs - reports/dashboard/index.html: register per-tab client_id with 10s heartbeat and pagehide/beforeunload sendBeacon disconnect, update End to end tests badge 3 Active -&gt; 4 Active, and add file:// warning banner - macOS TestReportsLauncher.swift &amp; Windows PreviewKitWorkbenchWindow.cs: launch reports/server.py --auto-shutdown --idle-grace 10 on demand with readiness polling and static HTML fallback - Add scripts/tests/test_report_server_lifecycle.py (5/5) and TestReportsLauncherTests.testServerLaunchArgumentsIncludeAutoShutdownAndIdleGrace (5/5)</p></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.45.0 <code>f4e17cd</code></li>
-<li><strong>wayfinder:</strong> mark #385, #399, and #412 closed <code>a6aca7a</code></li>
-<li><strong>maintenance:</strong> CACHEDIR.TAG discovery &amp; 5-pass local target cap (#412) <code>c9714d7</code></li>
-<li>dynamic artifact pruning, bump-oldest retry, cache trim &amp; workspace cleanup (#412) <code>c3ac09f</code></li>
+<li><strong>release:</strong> bump version to 0.45.1 <code>0029bc4</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13153032" type="application/x-apple-diskimage" sparkle:edSignature="np9TVHwgmP9brdgj5C8Ri06e1laS5e3MoXaG5UjMBwzqgBWRcYvTNQvKwux1P2mtLIJSrFFtrQdy5UCSgyzHAQ==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13159496" type="application/x-apple-diskimage" sparkle:edSignature="iwt4weZdkSJ/Ff8LE9nJvuIoEEwBVnN/rJQn2mBuTMa8TmnVlV+SN5Ze1PrSGvUncpYOVfnZI+D1hcvWfq4zDw==" />
         </item>
     </channel>
 </rss>
