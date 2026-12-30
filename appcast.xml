@@ -5,24 +5,22 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.47.0 (Build 885)</title>
-            <pubDate>Wed, 30 Dec 2026 17:52:16 +0000</pubDate>
-            <sparkle:version>885</sparkle:version>
-            <sparkle:shortVersionString>0.47.0</sparkle:shortVersionString>
+            <title>Archipelago 0.48.0 (Build 887)</title>
+            <pubDate>Wed, 30 Dec 2026 21:50:22 +0000</pubDate>
+            <sparkle:version>887</sparkle:version>
+            <sparkle:shortVersionString>0.48.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>2beba0cfc82a14352685c02cb5d5fdfb08701b64759ef4b3795653b08d0f9f62</sparkle:sha256>
+            <sparkle:sha256>6f03f884a292fe9bdde1762bcab3adb5dd1f294e585c5044bd641f850ccf8e18</sparkle:sha256>
             <description><![CDATA[<h3>Features</h3>
 <ul>
-<li><strong>visualizer,perf-monitor,sdk:</strong> full-res hue-arc wave engine, configurable 24/30/60/90/Monitor FPS &amp; user-approved resource allowances (#427) <code>c54d367f</code></li>
-<li><strong>store,enterprise:</strong> implement custom &amp; enterprise extension store, EnterpriseAPIKit, CLI authoring &amp; pixel tests (#189, #190) <code>df13d6f4</code></li>
-<li><strong>notch,perf:</strong> refine multi-notification layouts, sub-panel UX &amp; release deploy default (#421, #422, #423, #424, #425) <code>51445839</code></li>
+<li><strong>liquid-glass,surface:</strong> bring Dock-style specular highlights, per-display Wallpaper Color Bleed, and strict glass-band Dynamic Glass to Island, Notch, and Pill (#428) <code>0d367d8d</code><p class="commit-desc">Brings the clear macOS Dock-style Liquid Glass refraction, chromatic specular highlights, and real Wallpaper Color Bleed introduced in #407 to Island, Notch, Pill, and secondary live-activity bubbles. In Dynamic Glass mode, both the ambient wallpaper wash and chromatic specular rim are rendered above smoke and black melt overlays and strictly masked to the revealed glass band so zero highlight lines appear on the black core or top bezel.
+Adds 4-bucket top-edge horizontal wallpaper sampling with event-driven per-display caching (zero polling) so multi-monitor setups reflect their own desktop hues, removes the flat 0.75pt white wing stroke on macOS 26+, and updates Island/Pill secondary bubbles to match the primary surface glass material. Disable Black Melt and At-Rest Melt controls now apply uniformly to Island, Pill, and external-monitor Notch surfaces, while physical MacBook Notch compact wings remain solid black to blend cleanly with the camera cutout.</p></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.47.0 <code>e7cb1e5e</code></li>
-<li><strong>wayfinder:</strong> mark notch multi-notification tickets closed (#421-#425) <code>01359983</code></li>
+<li><strong>release:</strong> bump version to 0.48.0 <code>2c38881c</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13480826" type="application/x-apple-diskimage" sparkle:edSignature="wrycWrCSzvcOBjp93cRRRybYrKDyZQN5uTfpm3zhzN2VXm4B9TMzQNHcsFOeq1IITmw0QTOVB5pOEHwiVvA3Bw==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="14270057" type="application/x-apple-diskimage" sparkle:edSignature="9wKuws2oPabu19ASPgbdw69jyTRTKp5BcPIB5w0t4S1UjzM1jfHO/Xl3OJQk2TzXYhsokkLVD999Pasql0HnBQ==" />
         </item>
     </channel>
 </rss>
