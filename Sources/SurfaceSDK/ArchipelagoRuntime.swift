@@ -112,6 +112,31 @@ public struct ArchipelagoExtensionContext: Sendable {
         try writer.sendEvent(method: "set_selection_actions", payload: array)
     }
 
+    public func setLiveActivity(
+        id: String,
+        leading: Any? = nil,
+        trailing: Any? = nil,
+        expanded: Any? = nil,
+        durationSeconds: Double? = nil,
+        isPersistent: Bool? = nil,
+        presentationMode: ExtensionLiveActivityPresentationMode? = nil,
+        coexistencePolicy: LiveActivityCoexistencePolicy? = nil,
+        compactIcon: String? = nil,
+        bubbleAccentHex: String? = nil
+    ) throws {
+        var payload: [String: Any] = ["id": id]
+        if let leading { payload["leading"] = leading }
+        if let trailing { payload["trailing"] = trailing }
+        if let expanded { payload["expanded"] = expanded }
+        if let durationSeconds { payload["duration_seconds"] = durationSeconds }
+        if let isPersistent { payload["is_persistent"] = isPersistent }
+        if let presentationMode { payload["presentation_mode"] = presentationMode.rawValue }
+        if let coexistencePolicy { payload["coexistence_policy"] = coexistencePolicy.rawValue }
+        if let compactIcon, !compactIcon.isEmpty { payload["compact_icon"] = compactIcon }
+        if let bubbleAccentHex, !bubbleAccentHex.isEmpty { payload["bubble_accent_hex"] = bubbleAccentHex }
+        try writer.sendEvent(method: "set_live_activity", payload: payload)
+    }
+
     public func clearLiveActivity(id: String? = nil) throws {
         var payload: [String: Any] = [:]
         if let id, !id.isEmpty {

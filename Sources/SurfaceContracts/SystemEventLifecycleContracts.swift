@@ -1,5 +1,28 @@
 import Foundation
 
+/// Declares how a live activity should coexist when another activity is already primary.
+public enum LiveActivityCoexistencePolicy: String, Codable, Equatable, Hashable, Sendable {
+    /// Default: park in the secondary bubble rail beside the primary surface.
+    case secondaryBubble = "secondary_bubble"
+    /// Opt-in: attach directly beneath an active persistent primary surface
+    /// (falling back automatically to `secondaryBubble` when no persistent primary is active).
+    case attached = "attached"
+
+    public init(from decoder: Decoder) throws {
+        let raw = try decoder.singleValueContainer().decode(String.self)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .lowercased()
+        switch raw {
+        case "attached":
+            self = .attached
+        case "secondary_bubble", "secondarybubble", "bubble", "secondary":
+            self = .secondaryBubble
+        default:
+            self = .secondaryBubble
+        }
+    }
+}
+
 /// Defines whether an activity auto-dismisses after a duration or persists until explicitly cleared.
 public enum SurfaceActivityPersistence: Codable, Equatable, Sendable {
     case transient(duration: TimeInterval)
