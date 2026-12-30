@@ -76,6 +76,102 @@ public enum VisualizerScreenEdge: String, Codable, CaseIterable, Hashable, Senda
     }
 }
 
+/// User-selectable target frame rate for the screen-edge visualizer.
+/// Defaults to `.fps60`; `.monitor` adapts dynamically to the display's native refresh rate
+/// (e.g. 60 Hz external or 120 Hz ProMotion).
+public enum MenuBarVisualizerFrameRate: String, Codable, CaseIterable, Identifiable, Equatable, Sendable {
+    case fps24 = "24"
+    case fps30 = "30"
+    case fps60 = "60"
+    case fps90 = "90"
+    case monitor = "monitor"
+
+    public var id: String { rawValue }
+
+    public var displayName: String {
+        switch self {
+        case .fps24: return "24 fps"
+        case .fps30: return "30 fps"
+        case .fps60: return "60 fps"
+        case .fps90: return "90 fps"
+        case .monitor: return "Monitor"
+        }
+    }
+
+    public var shortBadge: String {
+        switch self {
+        case .fps24: return "24"
+        case .fps30: return "30"
+        case .fps60: return "60"
+        case .fps90: return "90"
+        case .monitor: return "Monitor"
+        }
+    }
+
+    public func resolvedHz(monitorRefreshHz: Double = 60.0) -> Double {
+        let clampedMonitor = min(120.0, max(24.0, monitorRefreshHz.isFinite ? monitorRefreshHz : 60.0))
+        switch self {
+        case .fps24: return 24.0
+        case .fps30: return 30.0
+        case .fps60: return 60.0
+        case .fps90: return 90.0
+        case .monitor: return clampedMonitor
+        }
+    }
+
+    /// Approximate CPU% and Power buffer added to Performance Monitor thresholds when this
+    /// frame rate is actively rendering, so user-approved smoothness is not flagged as a spike.
+    public func approvedResourceBuffer(
+        activeEdgeCount: Int,
+        monitorRefreshHz: Double = 60.0
+    ) -> (cpuPercent: Double, batteryScore: Double) {
+        let base: Double
+        switch self {
+        case .fps24, .fps30:
+            base = 0.0
+        case .fps60:
+            base = 4.0
+        case .fps90:
+            base = 8.0
+        case .monitor:
+            let hz = resolvedHz(monitorRefreshHz: monitorRefreshHz)
+            if hz <= 35.0 {
+                base = 0.0
+            } else if hz <= 65.0 {
+                base = 4.0
+            } else if hz <= 95.0 {
+                base = 8.0
+            } else {
+                base = 12.0
+            }
+        }
+        guard base > 0 else { return (0.0, 0.0) }
+        let edgeScale = 1.0 + 0.25 * Double(max(0, activeEdgeCount - 1))
+        let buffered = min(24.0, (base * edgeScale).rounded())
+        return (cpuPercent: buffered, batteryScore: buffered)
+    }
+
+    public func resourceDisclosure(monitorRefreshHz: Double = 60.0) -> String {
+        let hz = Int(resolvedHz(monitorRefreshHz: monitorRefreshHz).rounded())
+        let buf = approvedResourceBuffer(activeEdgeCount: 1, monitorRefreshHz: monitorRefreshHz)
+        let suffix = buf.cpuPercent > 0
+            ? String(format: " Adds ~+%.0f%% CPU / Power buffer in Performance Monitor while active.", buf.cpuPercent)
+            : " Uses minimal CPU & battery (no extra spike buffer needed)."
+        switch self {
+        case .fps24:
+            return "Eco cinematic motion (24 Hz).\(suffix)"
+        case .fps30:
+            return "Balanced low-power motion (30 Hz).\(suffix)"
+        case .fps60:
+            return "Smooth default motion (60 Hz).\(suffix)"
+        case .fps90:
+            return "High-refresh motion (90 Hz). Consumes more CPU & battery.\(suffix)"
+        case .monitor:
+            return "Matches your display refresh rate (\(hz) Hz). Higher refresh displays consume more CPU & battery.\(suffix)"
+        }
+    }
+}
+
 /// Persistent configuration for the Menu Bar Music Visualizer feature nested under
 /// the Music & Media (`music`) system event.
 public struct MenuBarVisualizerConfig: Codable, Equatable, Sendable {
@@ -121,8 +217,9 @@ public struct MenuBarVisualizerConfig: Codable, Equatable, Sendable {
     public var glowIntensity: Double
     public var glowRadiusPt: Double
 
-    // Display placement
+    // Display placement & frame rate
     public var showOnAllDisplays: Bool
+    public var frameRate: MenuBarVisualizerFrameRate
 
     public static let defaultEnabledEdges: Set<VisualizerScreenEdge> = [.top]
     public static let defaultEdgeDepthPt: Double = 32.0
@@ -140,6 +237,7 @@ public struct MenuBarVisualizerConfig: Codable, Equatable, Sendable {
     public static let defaultTrailLengthSeconds: Double = 0.18
     public static let defaultGlowIntensity: Double = 2.0
     public static let defaultGlowRadiusPt: Double = 24.0
+    public static let defaultFrameRate: MenuBarVisualizerFrameRate = .fps60
 
     public static let referencePaletteHexStops: [String] = [
         "#FF6F62",
@@ -184,7 +282,8 @@ public struct MenuBarVisualizerConfig: Codable, Equatable, Sendable {
         glowEnabled: Bool = true,
         glowIntensity: Double = MenuBarVisualizerConfig.defaultGlowIntensity,
         glowRadiusPt: Double = MenuBarVisualizerConfig.defaultGlowRadiusPt,
-        showOnAllDisplays: Bool = true
+        showOnAllDisplays: Bool = true,
+        frameRate: MenuBarVisualizerFrameRate = MenuBarVisualizerConfig.defaultFrameRate
     ) {
         self.isEnabled = isEnabled
         self.style = style
@@ -216,6 +315,7 @@ public struct MenuBarVisualizerConfig: Codable, Equatable, Sendable {
         self.glowIntensity = min(2.5, max(0.2, glowIntensity))
         self.glowRadiusPt = min(32.0, max(4.0, glowRadiusPt))
         self.showOnAllDisplays = showOnAllDisplays
+        self.frameRate = frameRate
     }
 
     // Backward-compatible decoding for configs saved prior to granular properties.
@@ -251,7 +351,8 @@ public struct MenuBarVisualizerConfig: Codable, Equatable, Sendable {
             glowEnabled: try c.decodeIfPresent(Bool.self, forKey: .glowEnabled) ?? true,
             glowIntensity: try c.decodeIfPresent(Double.self, forKey: .glowIntensity) ?? Self.defaultGlowIntensity,
             glowRadiusPt: try c.decodeIfPresent(Double.self, forKey: .glowRadiusPt) ?? Self.defaultGlowRadiusPt,
-            showOnAllDisplays: try c.decodeIfPresent(Bool.self, forKey: .showOnAllDisplays) ?? true
+            showOnAllDisplays: try c.decodeIfPresent(Bool.self, forKey: .showOnAllDisplays) ?? true,
+            frameRate: try c.decodeIfPresent(MenuBarVisualizerFrameRate.self, forKey: .frameRate) ?? Self.defaultFrameRate
         )
     }
 
@@ -286,7 +387,8 @@ public struct MenuBarVisualizerConfig: Codable, Equatable, Sendable {
             glowEnabled: glowEnabled,
             glowIntensity: glowIntensity,
             glowRadiusPt: glowRadiusPt,
-            showOnAllDisplays: showOnAllDisplays
+            showOnAllDisplays: showOnAllDisplays,
+            frameRate: frameRate
         )
     }
 

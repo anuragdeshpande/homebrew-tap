@@ -57,7 +57,7 @@ public struct UniversalSurfaceSnapshot: Codable, Equatable, Sendable {
         inactiveDismissDelay: Double = 1.0,
         appIconLocation: ArchipelagoAppIconLocation = .menuBar,
         surfaceStyle: ArchipelagoSurfaceStyle = .island,
-        notchMultiNotificationStyle: NotchMultiNotificationStyle = .floatingPill,
+        notchMultiNotificationStyle: NotchMultiNotificationStyle = .seamlessWingDock,
         displayTargetMode: SurfaceDisplayTargetMode = .followPointer,
         wingGlassFinish: WingGlassFinish = .horizontalGradient,
         notchWings: NotchWingsContent = NotchWingsContent(isVisible: false),
@@ -174,7 +174,7 @@ public struct UniversalSurfaceSnapshot: Codable, Equatable, Sendable {
         self.inactiveDismissDelay = try container.decodeIfPresent(Double.self, forKey: .inactiveDismissDelay) ?? 1.0
         self.appIconLocation = try container.decodeIfPresent(ArchipelagoAppIconLocation.self, forKey: .appIconLocation) ?? .menuBar
         self.surfaceStyle = try container.decodeIfPresent(ArchipelagoSurfaceStyle.self, forKey: .surfaceStyle) ?? .island
-        self.notchMultiNotificationStyle = try container.decodeIfPresent(NotchMultiNotificationStyle.self, forKey: .notchMultiNotificationStyle) ?? .floatingPill
+        self.notchMultiNotificationStyle = try container.decodeIfPresent(NotchMultiNotificationStyle.self, forKey: .notchMultiNotificationStyle) ?? .seamlessWingDock
         self.displayTargetMode = try container.decodeIfPresent(SurfaceDisplayTargetMode.self, forKey: .displayTargetMode) ?? .followPointer
         self.wingGlassFinish = try container.decodeIfPresent(WingGlassFinish.self, forKey: .wingGlassFinish) ?? .horizontalGradient
         self.notchWings = try container.decodeIfPresent(NotchWingsContent.self, forKey: .notchWings) ?? NotchWingsContent(isVisible: false)

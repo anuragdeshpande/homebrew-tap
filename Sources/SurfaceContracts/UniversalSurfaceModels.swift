@@ -258,13 +258,23 @@ public enum SurfaceInactiveHideMode: String, Codable, CaseIterable, Sendable {
 
 /// Visual layout style for concurrent multi-notification coexistence when Notch mode is active.
 public enum NotchMultiNotificationStyle: String, Codable, CaseIterable, Sendable {
-    case floatingPill
     case seamlessWingDock
     case underNotchQueue
 
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let raw = try container.decode(String.self)
+        switch raw {
+        case Self.underNotchQueue.rawValue:
+            self = .underNotchQueue
+        default:
+            // Legacy "floatingPill" and unknown values migrate cleanly to seamlessWingDock.
+            self = .seamlessWingDock
+        }
+    }
+
     public var title: String {
         switch self {
-        case .floatingPill: return "Floating Pill"
         case .seamlessWingDock: return "Seamless Wing Dock"
         case .underNotchQueue: return "Under-Notch Queue"
         }
@@ -272,8 +282,6 @@ public enum NotchMultiNotificationStyle: String, Codable, CaseIterable, Sendable
 
     public var subtitle: String {
         switch self {
-        case .floatingPill:
-            return "Tight floating circle or collapsed capsule beside the notch with a downward hover queue."
         case .seamlessWingDock:
             return "Continuous notch contour with balanced notification docks on both wings."
         case .underNotchQueue:
