@@ -5,18 +5,22 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.50.0 (Build 904)</title>
-            <pubDate>Thu, 31 Dec 2026 18:47:32 +0000</pubDate>
-            <sparkle:version>904</sparkle:version>
-            <sparkle:shortVersionString>0.50.0</sparkle:shortVersionString>
+            <title>Archipelago 0.50.1 (Build 907)</title>
+            <pubDate>Thu, 31 Dec 2026 18:58:39 +0000</pubDate>
+            <sparkle:version>907</sparkle:version>
+            <sparkle:shortVersionString>0.50.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>13e456e9ae40e6d95e97f62a9e34451af2594983fb52651356c4858701254f9e</sparkle:sha256>
-            <description><![CDATA[<h3>Features</h3>
+            <sparkle:sha256>be2b9c427e30bb61ea242fcd4ec297c56a6520d39b4949e701c6550101be63be</sparkle:sha256>
+            <description><![CDATA[<h3>Bug Fixes</h3>
 <ul>
-<li><strong>host,input:</strong> add tap/hold shortcut phase events &amp; submit-enter text insertion (#448) <code>c8733bc9</code><p class="commit-desc">Bump host version to 0.50.0 for Relay Remote Input support.</p></li>
-<li><strong>ai,speech:</strong> add pluggable ASR benchmark suite, ffmpeg-free Parakeet WAV loader &amp; TinyASR attributions (#410) <code>779055e1</code></li>
+<li><strong>dock-widgets:</strong> add shared phase-driven scroll axis lock and overlay pagination dots <code>8e60b137</code></li>
+</ul>
+<h3>Maintenance &amp; Tooling</h3>
+<ul>
+<li><strong>release:</strong> bump version to 0.50.1 <code>5a9bc732</code></li>
+<li><strong>release:</strong> bump version to 0.49.2 <code>63ed9af9</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13681569" type="application/x-apple-diskimage" sparkle:edSignature="d3/Y4PknuFIYqOTZBSiDDO+Sejr49KaSgoFgTQKtF1qXOxPKUryAcJ8GdQ/rlNCO+e1pM9rrdval5b7AFB6fCA==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="14450214" type="application/x-apple-diskimage" sparkle:edSignature="USscYh7WPiJHZsv/nmfHN4hYB0K/4AnLoVBrsMMcARBGY5BGjxUSzIziTVEBiaMoiUHeNq05taCL3JkO/DnPAg==" />
         </item>
     </channel>
 </rss>
