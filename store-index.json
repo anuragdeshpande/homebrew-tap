@@ -755,14 +755,14 @@
       "artifactFilename": "build-tracker-0.2.4.tar.gz"
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.4/relay-0.9.4-macos-universal.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.10.0/relay-0.10.0-macos-universal.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.relay",
-        "artifactSHA256": "dc782f5d7870acecaa34c27d1e7c4f748836eeae5e76555cc4379a86787caef9",
+        "artifactSHA256": "8df0f6f4455583de133b1c84e7485b4f7445f80eaf1d1adfe3764e4824c91038",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.relay",
-          "artifactSHA256": "dc782f5d7870acecaa34c27d1e7c4f748836eeae5e76555cc4379a86787caef9",
+          "artifactSHA256": "8df0f6f4455583de133b1c84e7485b4f7445f80eaf1d1adfe3764e4824c91038",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -771,7 +771,7 @@
         },
         "version": {
           "major": 0,
-          "minor": 9
+          "minor": 10
         }
       },
       "category": "Utilities",
@@ -783,19 +783,19 @@
       "name": "Relay",
       "platformArtifacts": {
         "linux-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.4/relay-0.9.4-linux-x64.tar.gz",
-          "sizeBytes": 14215522,
-          "sha256": "922367a9ea5ad1f518fcf3c9e3c6e0fdd73928183afa200a7a4f3a77a376ef6f"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.10.0/relay-0.10.0-linux-x64.tar.gz",
+          "sizeBytes": 14421172,
+          "sha256": "88d6aacac56716cccdaa1d93d1d17f6e86307cd36fbec692c8a663ca42b98d4c"
         },
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.4/relay-0.9.4-macos-universal.tar.gz",
-          "sizeBytes": 27323195,
-          "sha256": "dc782f5d7870acecaa34c27d1e7c4f748836eeae5e76555cc4379a86787caef9"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.10.0/relay-0.10.0-macos-universal.tar.gz",
+          "sizeBytes": 28133968,
+          "sha256": "8df0f6f4455583de133b1c84e7485b4f7445f80eaf1d1adfe3764e4824c91038"
         },
         "windows-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.9.4/relay-0.9.4-windows-x64.tar.gz",
-          "sizeBytes": 13690489,
-          "sha256": "f4605e27c3ca2f2a86e9739756936c3f573e1f11b568fb15760799ca2164b550"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.10.0/relay-0.10.0-windows-x64.tar.gz",
+          "sizeBytes": 13861010,
+          "sha256": "55b55f23317be0eef94bda7bdfd7ec0e8bde907148ceca9ddae23012cd7203b3"
         }
       },
       "platforms": [
@@ -878,7 +878,7 @@
           }
         ]
       },
-      "sizeBytes": 27323195,
+      "sizeBytes": 28133968,
       "subtitle": "Multi-device phone bridge for files, notifications, calls, clipboard & mirroring",
       "supportedSurfaces": [
         "Notch",
@@ -894,8 +894,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.9.4",
+          "version": "0.10.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Relay v0.10.0 release."
+          ]
+        },
+        {
+          "version": "0.9.4",
+          "dateLabel": "Previous",
           "changes": [
             "7/7 security audit (CONTRIBUTING, MSVC hardening, conformance tests) & bundle live security-validation-report.json across macOS/Windows/Linux"
           ]
@@ -1018,8 +1025,8 @@
           "version": "0.1.0"
         }
       ],
-      "version": "0.9.4",
-      "artifactFilename": "relay-0.9.4-macos-universal.tar.gz"
+      "version": "0.10.0",
+      "artifactFilename": "relay-0.10.0-macos-universal.tar.gz"
     },
     {
       "id": "com.archipelago.launcher-extensions",
@@ -2368,8 +2375,8 @@
       }
     }
   ],
-  "revision": 107,
+  "revision": 108,
   "schemaVersion": 1,
-  "signature": "AVxnfxwM89ifgdq26ocLDSKF7GvuN8SbpnCg0rl9cBaTm4JbT56HTcF655tqikhIwOaXly3T9GAQJrkJntDzCw==",
+  "signature": "ZMnhp7t5kbPuTXtUw0RjhxZ4n8vp4hLePXv0vTBHkTGMEz5O+WGsiQVBCN5wEbVaIvu1Rjbg5BKjkTvJgURMDA==",
   "signerKeyID": "op-key-1"
 }
