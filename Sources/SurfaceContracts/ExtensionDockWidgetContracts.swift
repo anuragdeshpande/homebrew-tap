@@ -41,6 +41,7 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
     public let acceptsFileDrops: Bool
     public let tintHex: String?
     public let defaultEnabled: Bool
+    public let multiView: DockWidgetMultiViewSpec?
 
     enum CodingKeys: String, CodingKey {
         case id
@@ -77,6 +78,8 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         case camelTintHex = "tintHex"
         case defaultEnabled = "default_enabled"
         case camelDefaultEnabled = "defaultEnabled"
+        case multiView = "multi_view"
+        case camelMultiView = "multiView"
     }
 
     public init(
@@ -96,7 +99,8 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         hoverLabel: String? = nil,
         acceptsFileDrops: Bool = false,
         tintHex: String? = nil,
-        defaultEnabled: Bool = false
+        defaultEnabled: Bool = false,
+        multiView: DockWidgetMultiViewSpec? = nil
     ) {
         self.id = id
         self.title = title
@@ -115,6 +119,7 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         self.acceptsFileDrops = acceptsFileDrops
         self.tintHex = tintHex
         self.defaultEnabled = defaultEnabled
+        self.multiView = multiView
     }
 
     public init(from decoder: Decoder) throws {
@@ -174,6 +179,8 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         self.defaultEnabled = try c.decodeIfPresent(Bool.self, forKey: .defaultEnabled)
             ?? c.decodeIfPresent(Bool.self, forKey: .camelDefaultEnabled)
             ?? false
+        self.multiView = try c.decodeIfPresent(DockWidgetMultiViewSpec.self, forKey: .multiView)
+            ?? c.decodeIfPresent(DockWidgetMultiViewSpec.self, forKey: .camelMultiView)
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -205,5 +212,6 @@ public struct ExtensionDockWidgetSpec: Codable, Equatable, Identifiable, Sendabl
         if defaultEnabled {
             try c.encode(defaultEnabled, forKey: .defaultEnabled)
         }
+        try c.encodeIfPresent(multiView, forKey: .multiView)
     }
 }
