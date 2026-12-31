@@ -5,22 +5,22 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.49.0 (Build 900)</title>
-            <pubDate>Thu, 31 Dec 2026 16:14:29 +0000</pubDate>
-            <sparkle:version>900</sparkle:version>
-            <sparkle:shortVersionString>0.49.0</sparkle:shortVersionString>
+            <title>Archipelago 0.49.1 (Build 902)</title>
+            <pubDate>Thu, 31 Dec 2026 18:04:45 +0000</pubDate>
+            <sparkle:version>902</sparkle:version>
+            <sparkle:shortVersionString>0.49.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>887f1a19e15a966c13a74b0359f57c08a4623b9cccbe71d8cb47a90cbd1a99d2</sparkle:sha256>
-            <description><![CDATA[<h3>Features</h3>
+            <sparkle:sha256>1701642d1f5391deca371597736ac8dd40385a347f32b3157505f768336a0696</sparkle:sha256>
+            <description><![CDATA[<h3>Bug Fixes</h3>
 <ul>
-<li><strong>dock-widgets,sdk:</strong> add iPhone-like Widget Stacks, extracted Segmented multi-view SDK &amp; Hover Warm-Up standard (#439) <code>1fa94771</code><p class="commit-desc">Introduces declarative multi-view Dock Widgets supporting both scrollable Widget Stacks (horizontal default, optional vertical, &gt;3 horizontal recommendation, &gt;2 dotted navigation with active page icon, and inside-widget warmed-up name overlays) and an extracted host-native Segmented mode, automatically falling back to single view when &lt;=1 page is available.
-Also adds a shared HoverWarmupCoordinator (350ms cold delay, 0ms warm sibling reveal, 450ms cooldown, zero idle timers) adopted by SDUI hover tooltips and documented as the default standard in AGENTS.md and bestpractices.md, plus a per-extension Views &amp; Stack customization sub-panel, CLI parity commands, conformance fixtures, and live E2E verification.</p></li>
+<li><strong>dock-widgets,updates:</strong> make Widget Stack transitions direction-aware and prevent Check for Updates from stalling <code>a7d2ab69</code><p class="commit-desc">Replaces the stale .id()/.transition() stack swap with a continuous directional paged deck driven by DockWidgetStackCardTransform and synchronous direction tracking, and fixes discrete scroll-wheel gesture latching so scrubbing forward and backward animates along the exact gesture direction.
+Also prevents Check for Updates from getting stuck in Checking state by settling already-known Sparkle updates and cancellations cleanly, adding a 12s Sparkle watchdog failover to multi-mirror appcast fetch, and skipping the 60s gh subprocess fallback for public JSON store-index mirror fetches.</p></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.49.0 <code>1cfb8eb1</code></li>
+<li><strong>release:</strong> bump version to 0.49.1 <code>4905d2fb</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="14141208" type="application/x-apple-diskimage" sparkle:edSignature="cV9KG2E78vmUaCC9QwKPX7TOgSdsdGhpJm8a+RqIh9yJvga7LXj4w8CQBV9EgveUZtxngG5n0zMDHk/mucWmBw==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="14444233" type="application/x-apple-diskimage" sparkle:edSignature="pLUqPlufwunvUSCK440rtVaE+uXav3pEt5iIJzM+88LfJFLIBku0zFApdYOkAspt6P3SUx1A+5Fd2rmPIXHiDA==" />
         </item>
     </channel>
 </rss>

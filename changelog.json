@@ -1,35 +1,35 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-31T16:14:29Z",
+  "generatedAt": "2026-12-31T18:04:44Z",
   "latest": {
-    "version": "0.49.0",
-    "build": "900",
-    "tag": "v0.49.0-build.900",
+    "version": "0.49.1",
+    "build": "902",
+    "tag": "v0.49.1-build.902",
     "channel": "stable",
-    "commit": "1cfb8eb128878839f96de9560553c25931dda721",
-    "shortCommit": "1cfb8eb1",
-    "publishedAt": "2026-12-31T16:14:29Z",
+    "commit": "4905d2fb2062cc5472dd4141182c617dc01ba7c0",
+    "shortCommit": "4905d2fb",
+    "publishedAt": "2026-12-31T18:04:44Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 14141208,
-    "sha256": "887f1a19e15a966c13a74b0359f57c08a4623b9cccbe71d8cb47a90cbd1a99d2",
+    "contentLength": 14444233,
+    "sha256": "1701642d1f5391deca371597736ac8dd40385a347f32b3157505f768336a0696",
     "categories": [
       {
-        "key": "feat",
-        "title": "Features",
+        "key": "fix",
+        "title": "Bug Fixes",
         "entries": [
           {
-            "sha": "1fa947711e3d1c45831d0a53262855c641a1651e",
-            "short_sha": "1fa94771",
-            "category": "feat",
-            "commit_type": "feat",
-            "scope": "dock-widgets,sdk",
-            "subject": "add iPhone-like Widget Stacks, extracted Segmented multi-view SDK & Hover Warm-Up standard (#439)",
-            "raw_subject": "feat(dock-widgets,sdk): add iPhone-like Widget Stacks, extracted Segmented multi-view SDK & Hover Warm-Up standard (#439)",
+            "sha": "a7d2ab69b515c2e53ff47c7c8a734a8b17692048",
+            "short_sha": "a7d2ab69",
+            "category": "fix",
+            "commit_type": "fix",
+            "scope": "dock-widgets,updates",
+            "subject": "make Widget Stack transitions direction-aware and prevent Check for Updates from stalling",
+            "raw_subject": "fix(dock-widgets,updates): make Widget Stack transitions direction-aware and prevent Check for Updates from stalling",
             "breaking": false,
-            "date": "2026-12-31T09:03:57-07:00",
-            "description": "Introduces declarative multi-view Dock Widgets supporting both scrollable Widget Stacks (horizontal default, optional vertical, >3 horizontal recommendation, >2 dotted navigation with active page icon, and inside-widget warmed-up name overlays) and an extracted host-native Segmented mode, automatically falling back to single view when <=1 page is available.\nAlso adds a shared HoverWarmupCoordinator (350ms cold delay, 0ms warm sibling reveal, 450ms cooldown, zero idle timers) adopted by SDUI hover tooltips and documented as the default standard in AGENTS.md and bestpractices.md, plus a per-extension Views & Stack customization sub-panel, CLI parity commands, conformance fixtures, and live E2E verification.",
+            "date": "2026-12-31T10:53:51-07:00",
+            "description": "Replaces the stale .id()/.transition() stack swap with a continuous directional paged deck driven by DockWidgetStackCardTransform and synchronous direction tracking, and fixes discrete scroll-wheel gesture latching so scrubbing forward and backward animates along the exact gesture direction.\nAlso prevents Check for Updates from getting stuck in Checking state by settling already-known Sparkle updates and cancellations cleanly, adding a 12s Sparkle watchdog failover to multi-mirror appcast fetch, and skipping the 60s gh subprocess fallback for public JSON store-index mirror fetches.",
             "preview_surface": "dockPreview",
             "bento_recipe": null,
             "bento_title": null
@@ -41,15 +41,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "1cfb8eb128878839f96de9560553c25931dda721",
-            "short_sha": "1cfb8eb1",
+            "sha": "4905d2fb2062cc5472dd4141182c617dc01ba7c0",
+            "short_sha": "4905d2fb",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.49.0",
-            "raw_subject": "chore(release): bump version to 0.49.0",
+            "subject": "bump version to 0.49.1",
+            "raw_subject": "chore(release): bump version to 0.49.1",
             "breaking": false,
-            "date": "2026-12-31T09:03:58-07:00",
+            "date": "2026-12-31T10:53:52-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -60,31 +60,31 @@
     ],
     "commits": [
       {
-        "sha": "1cfb8eb128878839f96de9560553c25931dda721",
-        "short_sha": "1cfb8eb1",
+        "sha": "4905d2fb2062cc5472dd4141182c617dc01ba7c0",
+        "short_sha": "4905d2fb",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.49.0",
-        "raw_subject": "chore(release): bump version to 0.49.0",
+        "subject": "bump version to 0.49.1",
+        "raw_subject": "chore(release): bump version to 0.49.1",
         "breaking": false,
-        "date": "2026-12-31T09:03:58-07:00",
+        "date": "2026-12-31T10:53:52-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "1fa947711e3d1c45831d0a53262855c641a1651e",
-        "short_sha": "1fa94771",
-        "category": "feat",
-        "commit_type": "feat",
-        "scope": "dock-widgets,sdk",
-        "subject": "add iPhone-like Widget Stacks, extracted Segmented multi-view SDK & Hover Warm-Up standard (#439)",
-        "raw_subject": "feat(dock-widgets,sdk): add iPhone-like Widget Stacks, extracted Segmented multi-view SDK & Hover Warm-Up standard (#439)",
+        "sha": "a7d2ab69b515c2e53ff47c7c8a734a8b17692048",
+        "short_sha": "a7d2ab69",
+        "category": "fix",
+        "commit_type": "fix",
+        "scope": "dock-widgets,updates",
+        "subject": "make Widget Stack transitions direction-aware and prevent Check for Updates from stalling",
+        "raw_subject": "fix(dock-widgets,updates): make Widget Stack transitions direction-aware and prevent Check for Updates from stalling",
         "breaking": false,
-        "date": "2026-12-31T09:03:57-07:00",
-        "description": "Introduces declarative multi-view Dock Widgets supporting both scrollable Widget Stacks (horizontal default, optional vertical, >3 horizontal recommendation, >2 dotted navigation with active page icon, and inside-widget warmed-up name overlays) and an extracted host-native Segmented mode, automatically falling back to single view when <=1 page is available.\nAlso adds a shared HoverWarmupCoordinator (350ms cold delay, 0ms warm sibling reveal, 450ms cooldown, zero idle timers) adopted by SDUI hover tooltips and documented as the default standard in AGENTS.md and bestpractices.md, plus a per-extension Views & Stack customization sub-panel, CLI parity commands, conformance fixtures, and live E2E verification.",
+        "date": "2026-12-31T10:53:51-07:00",
+        "description": "Replaces the stale .id()/.transition() stack swap with a continuous directional paged deck driven by DockWidgetStackCardTransform and synchronous direction tracking, and fixes discrete scroll-wheel gesture latching so scrubbing forward and backward animates along the exact gesture direction.\nAlso prevents Check for Updates from getting stuck in Checking state by settling already-known Sparkle updates and cancellations cleanly, adding a 12s Sparkle watchdog failover to multi-mirror appcast fetch, and skipping the 60s gh subprocess fallback for public JSON store-index mirror fetches.",
         "preview_surface": "dockPreview",
         "bento_recipe": null,
         "bento_title": null
@@ -92,6 +92,95 @@
     ]
   },
   "releases": [
+    {
+      "version": "0.49.1",
+      "build": "902",
+      "tag": "v0.49.1-build.902",
+      "channel": "stable",
+      "commit": "4905d2fb2062cc5472dd4141182c617dc01ba7c0",
+      "shortCommit": "4905d2fb",
+      "publishedAt": "2026-12-31T18:04:44Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 14444233,
+      "sha256": "1701642d1f5391deca371597736ac8dd40385a347f32b3157505f768336a0696",
+      "categories": [
+        {
+          "key": "fix",
+          "title": "Bug Fixes",
+          "entries": [
+            {
+              "sha": "a7d2ab69b515c2e53ff47c7c8a734a8b17692048",
+              "short_sha": "a7d2ab69",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "dock-widgets,updates",
+              "subject": "make Widget Stack transitions direction-aware and prevent Check for Updates from stalling",
+              "raw_subject": "fix(dock-widgets,updates): make Widget Stack transitions direction-aware and prevent Check for Updates from stalling",
+              "breaking": false,
+              "date": "2026-12-31T10:53:51-07:00",
+              "description": "Replaces the stale .id()/.transition() stack swap with a continuous directional paged deck driven by DockWidgetStackCardTransform and synchronous direction tracking, and fixes discrete scroll-wheel gesture latching so scrubbing forward and backward animates along the exact gesture direction.\nAlso prevents Check for Updates from getting stuck in Checking state by settling already-known Sparkle updates and cancellations cleanly, adding a 12s Sparkle watchdog failover to multi-mirror appcast fetch, and skipping the 60s gh subprocess fallback for public JSON store-index mirror fetches.",
+              "preview_surface": "dockPreview",
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "4905d2fb2062cc5472dd4141182c617dc01ba7c0",
+              "short_sha": "4905d2fb",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.49.1",
+              "raw_subject": "chore(release): bump version to 0.49.1",
+              "breaking": false,
+              "date": "2026-12-31T10:53:52-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "4905d2fb2062cc5472dd4141182c617dc01ba7c0",
+          "short_sha": "4905d2fb",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.49.1",
+          "raw_subject": "chore(release): bump version to 0.49.1",
+          "breaking": false,
+          "date": "2026-12-31T10:53:52-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "a7d2ab69b515c2e53ff47c7c8a734a8b17692048",
+          "short_sha": "a7d2ab69",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "dock-widgets,updates",
+          "subject": "make Widget Stack transitions direction-aware and prevent Check for Updates from stalling",
+          "raw_subject": "fix(dock-widgets,updates): make Widget Stack transitions direction-aware and prevent Check for Updates from stalling",
+          "breaking": false,
+          "date": "2026-12-31T10:53:51-07:00",
+          "description": "Replaces the stale .id()/.transition() stack swap with a continuous directional paged deck driven by DockWidgetStackCardTransform and synchronous direction tracking, and fixes discrete scroll-wheel gesture latching so scrubbing forward and backward animates along the exact gesture direction.\nAlso prevents Check for Updates from getting stuck in Checking state by settling already-known Sparkle updates and cancellations cleanly, adding a 12s Sparkle watchdog failover to multi-mirror appcast fetch, and skipping the 60s gh subprocess fallback for public JSON store-index mirror fetches.",
+          "preview_surface": "dockPreview",
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.49.0",
       "build": "900",
