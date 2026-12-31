@@ -755,14 +755,14 @@
       "artifactFilename": "build-tracker-0.2.4.tar.gz"
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.10.0/relay-0.10.0-macos-universal.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.10.1/relay-0.10.1-macos-universal.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.relay",
-        "artifactSHA256": "8df0f6f4455583de133b1c84e7485b4f7445f80eaf1d1adfe3764e4824c91038",
+        "artifactSHA256": "4736dd5c6cee8a0cd8d506c6f8568d546c5119499e4e53fe645f953ce4cea27d",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.relay",
-          "artifactSHA256": "8df0f6f4455583de133b1c84e7485b4f7445f80eaf1d1adfe3764e4824c91038",
+          "artifactSHA256": "4736dd5c6cee8a0cd8d506c6f8568d546c5119499e4e53fe645f953ce4cea27d",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -783,19 +783,19 @@
       "name": "Relay",
       "platformArtifacts": {
         "linux-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.10.0/relay-0.10.0-linux-x64.tar.gz",
-          "sizeBytes": 14421172,
-          "sha256": "88d6aacac56716cccdaa1d93d1d17f6e86307cd36fbec692c8a663ca42b98d4c"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.10.1/relay-0.10.1-linux-x64.tar.gz",
+          "sizeBytes": 14439400,
+          "sha256": "6495825a3b6f7650beb244694f7da9357c0371639fb1ff7352f8df285b2fbd67"
         },
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.10.0/relay-0.10.0-macos-universal.tar.gz",
-          "sizeBytes": 28133968,
-          "sha256": "8df0f6f4455583de133b1c84e7485b4f7445f80eaf1d1adfe3764e4824c91038"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.10.1/relay-0.10.1-macos-universal.tar.gz",
+          "sizeBytes": 28136737,
+          "sha256": "4736dd5c6cee8a0cd8d506c6f8568d546c5119499e4e53fe645f953ce4cea27d"
         },
         "windows-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.10.0/relay-0.10.0-windows-x64.tar.gz",
-          "sizeBytes": 13861010,
-          "sha256": "55b55f23317be0eef94bda7bdfd7ec0e8bde907148ceca9ddae23012cd7203b3"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.10.1/relay-0.10.1-windows-x64.tar.gz",
+          "sizeBytes": 13872052,
+          "sha256": "bdbbd31e95612414578de7afdb9c3bcab66bfa86e8a0db112dd2632f01399b02"
         }
       },
       "platforms": [
@@ -878,7 +878,7 @@
           }
         ]
       },
-      "sizeBytes": 28133968,
+      "sizeBytes": 28136737,
       "subtitle": "Multi-device phone bridge for files, notifications, calls, clipboard & mirroring",
       "supportedSurfaces": [
         "Notch",
@@ -894,8 +894,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.10.0",
+          "version": "0.10.1",
           "dateLabel": "Latest",
+          "changes": [
+            "Add per-device 15/30/60 FPS Stream Frame Rate selector and neutral CPU/GPU/battery disclosure under desktop Screen Streaming settings",
+            "Add matching 15 FPS option and CPU impact disclosure to host Remote Screen Sharing settings",
+            "Clamp mirror_fps to 10..=60 and add CLI flags (--mirror-fps, desktop-mirror fps)"
+          ]
+        },
+        {
+          "version": "0.10.0",
+          "dateLabel": "Previous",
           "changes": [
             "Relay v0.10.0 release."
           ]
@@ -1025,8 +1034,8 @@
           "version": "0.1.0"
         }
       ],
-      "version": "0.10.0",
-      "artifactFilename": "relay-0.10.0-macos-universal.tar.gz"
+      "version": "0.10.1",
+      "artifactFilename": "relay-0.10.1-macos-universal.tar.gz"
     },
     {
       "id": "com.archipelago.launcher-extensions",
@@ -2375,8 +2384,8 @@
       }
     }
   ],
-  "revision": 108,
+  "revision": 109,
   "schemaVersion": 1,
-  "signature": "ZMnhp7t5kbPuTXtUw0RjhxZ4n8vp4hLePXv0vTBHkTGMEz5O+WGsiQVBCN5wEbVaIvu1Rjbg5BKjkTvJgURMDA==",
+  "signature": "Mq3yo3itDFIxus9iYqI236OZgE79UP3gKwghSD5/YzdRePDjUBqi/WEPm7Lf3VEAynDPk8K38TLHf9QrQeJNBA==",
   "signerKeyID": "op-key-1"
 }
