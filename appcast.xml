@@ -5,33 +5,22 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.48.1 (Build 898)</title>
-            <pubDate>Thu, 31 Dec 2026 06:44:42 +0000</pubDate>
-            <sparkle:version>898</sparkle:version>
-            <sparkle:shortVersionString>0.48.1</sparkle:shortVersionString>
+            <title>Archipelago 0.49.0 (Build 900)</title>
+            <pubDate>Thu, 31 Dec 2026 16:14:29 +0000</pubDate>
+            <sparkle:version>900</sparkle:version>
+            <sparkle:shortVersionString>0.49.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>3f73a68164a2a49628ae8355e7e8d0e6df1ebe17be5d672fc0976e1388b80bd7</sparkle:sha256>
+            <sparkle:sha256>887f1a19e15a966c13a74b0359f57c08a4623b9cccbe71d8cb47a90cbd1a99d2</sparkle:sha256>
             <description><![CDATA[<h3>Features</h3>
 <ul>
-<li><strong>bridge:</strong> support AX-gated open_settings and settings_tab_title in launch_app (#431) <code>db032794</code></li>
-<li><strong>sdui:</strong> add 250ms/50ms/5s hover preview delay for credential picker (#431) <code>920c6e48</code></li>
-<li><strong>store:</strong> show Sign In Required prompt banner for unauthenticated enterprise stores <code>cf7f7829</code></li>
-<li><strong>store:</strong> route OIDC PKCE exchange through enterprise bridge and fix Store Sources layout clipping <code>2fcc9630</code></li>
-<li><strong>store:</strong> implement enterprise OIDC PKCE (S256) browser sign-in and loopback callback <code>a7b5076a</code></li>
-</ul>
-<h3>Bug Fixes</h3>
-<ul>
-<li><strong>bridge:</strong> raise matched Settings window to front in HostAppSettingsNavigator (#431) <code>61a781dd</code></li>
-<li><strong>biometrics:</strong> bind dual frontmost+owner PID with 30s TTL and drop SecurityAgent from transient auth wait (#429) <code>98a2639c</code></li>
-<li><strong>immurok,host:</strong> restore biometric delivery, right_arrow submit, and Chromium browser support (#429) <code>6d002597</code></li>
-<li><strong>store:</strong> make storefront top bar and filter panel fit default Settings width without clipping sidebar <code>148717c3</code></li>
-<li><strong>store:</strong> prevent MainActor isolation trap in ASWebAuthenticationSession callback <code>ced5fa49</code></li>
+<li><strong>dock-widgets,sdk:</strong> add iPhone-like Widget Stacks, extracted Segmented multi-view SDK &amp; Hover Warm-Up standard (#439) <code>1fa94771</code><p class="commit-desc">Introduces declarative multi-view Dock Widgets supporting both scrollable Widget Stacks (horizontal default, optional vertical, &gt;3 horizontal recommendation, &gt;2 dotted navigation with active page icon, and inside-widget warmed-up name overlays) and an extracted host-native Segmented mode, automatically falling back to single view when &lt;=1 page is available.
+Also adds a shared HoverWarmupCoordinator (350ms cold delay, 0ms warm sibling reveal, 450ms cooldown, zero idle timers) adopted by SDUI hover tooltips and documented as the default standard in AGENTS.md and bestpractices.md, plus a per-extension Views &amp; Stack customization sub-panel, CLI parity commands, conformance fixtures, and live E2E verification.</p></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.48.1 <code>7c6a6994</code></li>
+<li><strong>release:</strong> bump version to 0.49.0 <code>1cfb8eb1</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="14328117" type="application/x-apple-diskimage" sparkle:edSignature="M8M8zFdTrKeJgui537qUSVblk49o3pzxbom7WJI7hzj7UO2t63gFrHb47kcZoogEmSHY/OBarhwk22a6tqKKAQ==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="14141208" type="application/x-apple-diskimage" sparkle:edSignature="cV9KG2E78vmUaCC9QwKPX7TOgSdsdGhpJm8a+RqIh9yJvga7LXj4w8CQBV9EgveUZtxngG5n0zMDHk/mucWmBw==" />
         </item>
     </channel>
 </rss>
