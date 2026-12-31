@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2026-12-31T19:22:20Z",
+  "generatedAt": "2026-12-31T19:34:11Z",
   "latest": {
-    "version": "0.50.2",
-    "build": "909",
-    "tag": "v0.50.2-build.909",
+    "version": "0.50.3",
+    "build": "911",
+    "tag": "v0.50.3-build.911",
     "channel": "stable",
-    "commit": "5bbbb0bb43799773b3974bb248c0391aa076f280",
-    "shortCommit": "5bbbb0bb",
-    "publishedAt": "2026-12-31T19:22:20Z",
+    "commit": "2f24a59d6fd1adfa1e54573fa4b7c29139bdbaa6",
+    "shortCommit": "2f24a59d",
+    "publishedAt": "2026-12-31T19:34:11Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 14463685,
-    "sha256": "8fbe8346339a98548ad73beeac82dee6097fcfaadae7b9eb77f3ef0561497c83",
+    "contentLength": 14465182,
+    "sha256": "887c69532512d28d2a288ef858faff4e42ab10c49547878c1fa88e3c86b4afa5",
     "categories": [
       {
         "key": "fix",
         "title": "Bug Fixes",
         "entries": [
           {
-            "sha": "ef9e5aa58bee4f3e5017733f4d98623cf344a3a3",
-            "short_sha": "ef9e5aa5",
+            "sha": "eaaf5a965964c80f033501ef4f577021f5f4b69d",
+            "short_sha": "eaaf5a96",
             "category": "fix",
             "commit_type": "fix",
-            "scope": "surface",
-            "subject": "detect MacBook Pro PROLED punch-hole cutout and unlock Pill mode (#452)",
-            "raw_subject": "fix(surface): detect MacBook Pro PROLED punch-hole cutout and unlock Pill mode (#452)",
+            "scope": "dock-widgets",
+            "subject": "render non-SF-Symbol page icons at rest and auto-collapse minimal pagination",
+            "raw_subject": "fix(dock-widgets): render non-SF-Symbol page icons at rest and auto-collapse minimal pagination",
             "breaking": false,
-            "date": "2026-12-31T12:09:47-07:00",
-            "description": "MacBook Pro PROLED laptops with a punch-hole display are now properly distinguished from classic notched MacBooks, unlocking Pill mode in Settings and Onboarding instead of locking those displays to Notch mode.\nNotched MacBooks remain Notch-only, PROLED punch-hole MacBooks are Pill-only (automatically migrating any stale Notch preference to Pill on launch), and cutout-free built-in displays and external monitors support Dynamic Island, Notch, and Pill. Added the display.cutoutInfo CLI query and matching screen cutout telemetry fields across macOS, Rust core, and Windows.",
-            "preview_surface": "notification",
+            "date": "2026-12-31T12:12:54-07:00",
+            "description": "",
+            "preview_surface": null,
             "bento_recipe": null,
             "bento_title": null
           }
@@ -41,15 +41,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "5bbbb0bb43799773b3974bb248c0391aa076f280",
-            "short_sha": "5bbbb0bb",
+            "sha": "2f24a59d6fd1adfa1e54573fa4b7c29139bdbaa6",
+            "short_sha": "2f24a59d",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.50.2",
-            "raw_subject": "chore(release): bump version to 0.50.2",
+            "subject": "bump version to 0.50.3",
+            "raw_subject": "chore(release): bump version to 0.50.3",
             "breaking": false,
-            "date": "2026-12-31T12:09:51-07:00",
+            "date": "2026-12-31T12:12:54-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -60,38 +60,127 @@
     ],
     "commits": [
       {
-        "sha": "5bbbb0bb43799773b3974bb248c0391aa076f280",
-        "short_sha": "5bbbb0bb",
+        "sha": "2f24a59d6fd1adfa1e54573fa4b7c29139bdbaa6",
+        "short_sha": "2f24a59d",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.50.2",
-        "raw_subject": "chore(release): bump version to 0.50.2",
+        "subject": "bump version to 0.50.3",
+        "raw_subject": "chore(release): bump version to 0.50.3",
         "breaking": false,
-        "date": "2026-12-31T12:09:51-07:00",
+        "date": "2026-12-31T12:12:54-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "ef9e5aa58bee4f3e5017733f4d98623cf344a3a3",
-        "short_sha": "ef9e5aa5",
+        "sha": "eaaf5a965964c80f033501ef4f577021f5f4b69d",
+        "short_sha": "eaaf5a96",
         "category": "fix",
         "commit_type": "fix",
-        "scope": "surface",
-        "subject": "detect MacBook Pro PROLED punch-hole cutout and unlock Pill mode (#452)",
-        "raw_subject": "fix(surface): detect MacBook Pro PROLED punch-hole cutout and unlock Pill mode (#452)",
+        "scope": "dock-widgets",
+        "subject": "render non-SF-Symbol page icons at rest and auto-collapse minimal pagination",
+        "raw_subject": "fix(dock-widgets): render non-SF-Symbol page icons at rest and auto-collapse minimal pagination",
         "breaking": false,
-        "date": "2026-12-31T12:09:47-07:00",
-        "description": "MacBook Pro PROLED laptops with a punch-hole display are now properly distinguished from classic notched MacBooks, unlocking Pill mode in Settings and Onboarding instead of locking those displays to Notch mode.\nNotched MacBooks remain Notch-only, PROLED punch-hole MacBooks are Pill-only (automatically migrating any stale Notch preference to Pill on launch), and cutout-free built-in displays and external monitors support Dynamic Island, Notch, and Pill. Added the display.cutoutInfo CLI query and matching screen cutout telemetry fields across macOS, Rust core, and Windows.",
-        "preview_surface": "notification",
+        "date": "2026-12-31T12:12:54-07:00",
+        "description": "",
+        "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       }
     ]
   },
   "releases": [
+    {
+      "version": "0.50.3",
+      "build": "911",
+      "tag": "v0.50.3-build.911",
+      "channel": "stable",
+      "commit": "2f24a59d6fd1adfa1e54573fa4b7c29139bdbaa6",
+      "shortCommit": "2f24a59d",
+      "publishedAt": "2026-12-31T19:34:11Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 14465182,
+      "sha256": "887c69532512d28d2a288ef858faff4e42ab10c49547878c1fa88e3c86b4afa5",
+      "categories": [
+        {
+          "key": "fix",
+          "title": "Bug Fixes",
+          "entries": [
+            {
+              "sha": "eaaf5a965964c80f033501ef4f577021f5f4b69d",
+              "short_sha": "eaaf5a96",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "dock-widgets",
+              "subject": "render non-SF-Symbol page icons at rest and auto-collapse minimal pagination",
+              "raw_subject": "fix(dock-widgets): render non-SF-Symbol page icons at rest and auto-collapse minimal pagination",
+              "breaking": false,
+              "date": "2026-12-31T12:12:54-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "2f24a59d6fd1adfa1e54573fa4b7c29139bdbaa6",
+              "short_sha": "2f24a59d",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.50.3",
+              "raw_subject": "chore(release): bump version to 0.50.3",
+              "breaking": false,
+              "date": "2026-12-31T12:12:54-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "2f24a59d6fd1adfa1e54573fa4b7c29139bdbaa6",
+          "short_sha": "2f24a59d",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.50.3",
+          "raw_subject": "chore(release): bump version to 0.50.3",
+          "breaking": false,
+          "date": "2026-12-31T12:12:54-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "eaaf5a965964c80f033501ef4f577021f5f4b69d",
+          "short_sha": "eaaf5a96",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "dock-widgets",
+          "subject": "render non-SF-Symbol page icons at rest and auto-collapse minimal pagination",
+          "raw_subject": "fix(dock-widgets): render non-SF-Symbol page icons at rest and auto-collapse minimal pagination",
+          "breaking": false,
+          "date": "2026-12-31T12:12:54-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.50.2",
       "build": "909",

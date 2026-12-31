@@ -5,22 +5,21 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.50.2 (Build 909)</title>
-            <pubDate>Thu, 31 Dec 2026 19:22:20 +0000</pubDate>
-            <sparkle:version>909</sparkle:version>
-            <sparkle:shortVersionString>0.50.2</sparkle:shortVersionString>
+            <title>Archipelago 0.50.3 (Build 911)</title>
+            <pubDate>Thu, 31 Dec 2026 19:34:11 +0000</pubDate>
+            <sparkle:version>911</sparkle:version>
+            <sparkle:shortVersionString>0.50.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>8fbe8346339a98548ad73beeac82dee6097fcfaadae7b9eb77f3ef0561497c83</sparkle:sha256>
+            <sparkle:sha256>887c69532512d28d2a288ef858faff4e42ab10c49547878c1fa88e3c86b4afa5</sparkle:sha256>
             <description><![CDATA[<h3>Bug Fixes</h3>
 <ul>
-<li><strong>surface:</strong> detect MacBook Pro PROLED punch-hole cutout and unlock Pill mode (#452) <code>ef9e5aa5</code><p class="commit-desc">MacBook Pro PROLED laptops with a punch-hole display are now properly distinguished from classic notched MacBooks, unlocking Pill mode in Settings and Onboarding instead of locking those displays to Notch mode.
-Notched MacBooks remain Notch-only, PROLED punch-hole MacBooks are Pill-only (automatically migrating any stale Notch preference to Pill on launch), and cutout-free built-in displays and external monitors support Dynamic Island, Notch, and Pill. Added the display.cutoutInfo CLI query and matching screen cutout telemetry fields across macOS, Rust core, and Windows.</p></li>
+<li><strong>dock-widgets:</strong> render non-SF-Symbol page icons at rest and auto-collapse minimal pagination <code>eaaf5a96</code></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.50.2 <code>5bbbb0bb</code></li>
+<li><strong>release:</strong> bump version to 0.50.3 <code>2f24a59d</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="14463685" type="application/x-apple-diskimage" sparkle:edSignature="S11bMZia4P4eyEaH0CAhLYfpF6X1TLvOg0WDlDsocT7POxeui1ySEK1GW0PnRQ/1Ww8BRioNzR5iERGJXR4mCQ==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="14465182" type="application/x-apple-diskimage" sparkle:edSignature="ojpE06XFXpEkRVrqnKADgDvho82tzNouXQqn7wAsBwuiT0Ze4cZRk2AJ4tg0oHtjfbjMacSgGBf/+sUqXEtSBQ==" />
         </item>
     </channel>
 </rss>
