@@ -5,22 +5,33 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.48.0 (Build 887)</title>
-            <pubDate>Wed, 30 Dec 2026 21:50:22 +0000</pubDate>
-            <sparkle:version>887</sparkle:version>
-            <sparkle:shortVersionString>0.48.0</sparkle:shortVersionString>
+            <title>Archipelago 0.48.1 (Build 898)</title>
+            <pubDate>Thu, 31 Dec 2026 06:44:42 +0000</pubDate>
+            <sparkle:version>898</sparkle:version>
+            <sparkle:shortVersionString>0.48.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>6f03f884a292fe9bdde1762bcab3adb5dd1f294e585c5044bd641f850ccf8e18</sparkle:sha256>
+            <sparkle:sha256>3f73a68164a2a49628ae8355e7e8d0e6df1ebe17be5d672fc0976e1388b80bd7</sparkle:sha256>
             <description><![CDATA[<h3>Features</h3>
 <ul>
-<li><strong>liquid-glass,surface:</strong> bring Dock-style specular highlights, per-display Wallpaper Color Bleed, and strict glass-band Dynamic Glass to Island, Notch, and Pill (#428) <code>0d367d8d</code><p class="commit-desc">Brings the clear macOS Dock-style Liquid Glass refraction, chromatic specular highlights, and real Wallpaper Color Bleed introduced in #407 to Island, Notch, Pill, and secondary live-activity bubbles. In Dynamic Glass mode, both the ambient wallpaper wash and chromatic specular rim are rendered above smoke and black melt overlays and strictly masked to the revealed glass band so zero highlight lines appear on the black core or top bezel.
-Adds 4-bucket top-edge horizontal wallpaper sampling with event-driven per-display caching (zero polling) so multi-monitor setups reflect their own desktop hues, removes the flat 0.75pt white wing stroke on macOS 26+, and updates Island/Pill secondary bubbles to match the primary surface glass material. Disable Black Melt and At-Rest Melt controls now apply uniformly to Island, Pill, and external-monitor Notch surfaces, while physical MacBook Notch compact wings remain solid black to blend cleanly with the camera cutout.</p></li>
+<li><strong>bridge:</strong> support AX-gated open_settings and settings_tab_title in launch_app (#431) <code>db032794</code></li>
+<li><strong>sdui:</strong> add 250ms/50ms/5s hover preview delay for credential picker (#431) <code>920c6e48</code></li>
+<li><strong>store:</strong> show Sign In Required prompt banner for unauthenticated enterprise stores <code>cf7f7829</code></li>
+<li><strong>store:</strong> route OIDC PKCE exchange through enterprise bridge and fix Store Sources layout clipping <code>2fcc9630</code></li>
+<li><strong>store:</strong> implement enterprise OIDC PKCE (S256) browser sign-in and loopback callback <code>a7b5076a</code></li>
+</ul>
+<h3>Bug Fixes</h3>
+<ul>
+<li><strong>bridge:</strong> raise matched Settings window to front in HostAppSettingsNavigator (#431) <code>61a781dd</code></li>
+<li><strong>biometrics:</strong> bind dual frontmost+owner PID with 30s TTL and drop SecurityAgent from transient auth wait (#429) <code>98a2639c</code></li>
+<li><strong>immurok,host:</strong> restore biometric delivery, right_arrow submit, and Chromium browser support (#429) <code>6d002597</code></li>
+<li><strong>store:</strong> make storefront top bar and filter panel fit default Settings width without clipping sidebar <code>148717c3</code></li>
+<li><strong>store:</strong> prevent MainActor isolation trap in ASWebAuthenticationSession callback <code>ced5fa49</code></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.48.0 <code>2c38881c</code></li>
+<li><strong>release:</strong> bump version to 0.48.1 <code>7c6a6994</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="14270057" type="application/x-apple-diskimage" sparkle:edSignature="9wKuws2oPabu19ASPgbdw69jyTRTKp5BcPIB5w0t4S1UjzM1jfHO/Xl3OJQk2TzXYhsokkLVD999Pasql0HnBQ==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="14328117" type="application/x-apple-diskimage" sparkle:edSignature="M8M8zFdTrKeJgui537qUSVblk49o3pzxbom7WJI7hzj7UO2t63gFrHb47kcZoogEmSHY/OBarhwk22a6tqKKAQ==" />
         </item>
     </channel>
 </rss>
