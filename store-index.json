@@ -626,14 +626,14 @@
       "artifactFilename": "music-1.4.1.tar.gz"
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-build-tracker-v0.2.4/build-tracker-0.2.4.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-build-tracker-v0.3.0/build-tracker-0.3.0.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.build-tracker",
-        "artifactSHA256": "ff0dbd1c496a1518fcec80eb74ac38ebbcc18217c0943be2281c522d59bf1623",
+        "artifactSHA256": "87bff950c10987f5b1a498109f369ee32027176dc38d26f02ae5803aca056016",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.build-tracker",
-          "artifactSHA256": "ff0dbd1c496a1518fcec80eb74ac38ebbcc18217c0943be2281c522d59bf1623",
+          "artifactSHA256": "87bff950c10987f5b1a498109f369ee32027176dc38d26f02ae5803aca056016",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -642,7 +642,7 @@
         },
         "version": {
           "major": 0,
-          "minor": 2
+          "minor": 3
         }
       },
       "category": "Developer Tools",
@@ -654,9 +654,9 @@
       "name": "Build Tracker",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-build-tracker-v0.2.4/build-tracker-0.2.4.tar.gz",
-          "sizeBytes": 5989395,
-          "sha256": "ff0dbd1c496a1518fcec80eb74ac38ebbcc18217c0943be2281c522d59bf1623"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-build-tracker-v0.3.0/build-tracker-0.3.0.tar.gz",
+          "sizeBytes": 6094716,
+          "sha256": "87bff950c10987f5b1a498109f369ee32027176dc38d26f02ae5803aca056016"
         }
       },
       "platforms": [
@@ -699,7 +699,7 @@
           }
         ]
       },
-      "sizeBytes": 5989395,
+      "sizeBytes": 6094716,
       "subtitle": "Local IDE/Docker builds & GitHub/GitLab CI pipelines",
       "supportedSurfaces": [
         "Notch",
@@ -715,8 +715,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.2.4",
+          "version": "0.3.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Build Tracker v0.3.0 release."
+          ]
+        },
+        {
+          "version": "0.2.4",
+          "dateLabel": "Previous",
           "changes": [
             "Bundle live security-validation-report.json"
           ]
@@ -751,8 +758,8 @@
           "version": "0.1.0"
         }
       ],
-      "version": "0.2.4",
-      "artifactFilename": "build-tracker-0.2.4.tar.gz"
+      "version": "0.3.0",
+      "artifactFilename": "build-tracker-0.3.0.tar.gz"
     },
     {
       "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.10.1/relay-0.10.1-macos-universal.tar.gz",
@@ -2384,8 +2391,8 @@
       }
     }
   ],
-  "revision": 109,
+  "revision": 110,
   "schemaVersion": 1,
-  "signature": "Mq3yo3itDFIxus9iYqI236OZgE79UP3gKwghSD5/YzdRePDjUBqi/WEPm7Lf3VEAynDPk8K38TLHf9QrQeJNBA==",
+  "signature": "SS7KEt9OhMl6Y7NOYJcbQPDD48XEaOOq/V8d+IBRwc3KKr9z0bGJwdDwrxpNCC9Wpgzp3ZahSy99mvX721ZJAQ==",
   "signerKeyID": "op-key-1"
 }
