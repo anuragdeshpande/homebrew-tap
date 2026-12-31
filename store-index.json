@@ -3,14 +3,14 @@
   "channel": "stable",
   "entries": [
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.13.2/quill-1.13.2.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.14.0/quill-1.14.0.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.quill",
-        "artifactSHA256": "f0b70cd2b62443da4823a40c1020526a0f3a1fdf3cfc37ad3e8e7762405db139",
+        "artifactSHA256": "0f5ab12d99295a767fbc5cd40c4ac21a58791909eddea82e9ad0d88f39f856a5",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.quill",
-          "artifactSHA256": "f0b70cd2b62443da4823a40c1020526a0f3a1fdf3cfc37ad3e8e7762405db139",
+          "artifactSHA256": "0f5ab12d99295a767fbc5cd40c4ac21a58791909eddea82e9ad0d88f39f856a5",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -19,7 +19,7 @@
         },
         "version": {
           "major": 1,
-          "minor": 13
+          "minor": 14
         }
       },
       "category": "AI & Writing",
@@ -38,9 +38,9 @@
       "name": "Quill",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.13.2/quill-1.13.2.tar.gz",
-          "sizeBytes": 2364466,
-          "sha256": "f0b70cd2b62443da4823a40c1020526a0f3a1fdf3cfc37ad3e8e7762405db139"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.14.0/quill-1.14.0.tar.gz",
+          "sizeBytes": 10556697,
+          "sha256": "0f5ab12d99295a767fbc5cd40c4ac21a58791909eddea82e9ad0d88f39f856a5"
         }
       },
       "platforms": [
@@ -120,7 +120,7 @@
           }
         ]
       },
-      "sizeBytes": 2364466,
+      "sizeBytes": 10556697,
       "subtitle": "Writing assistant & voice transcription",
       "supportedSurfaces": [
         "Notch",
@@ -162,8 +162,19 @@
       },
       "versionHistory": [
         {
-          "version": "1.13.2",
+          "version": "1.14.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Default Voice Transcription to OS Native speech (Apple SpeechAnalyzer on macOS, WinRT on Windows) with zero idle RAM",
+            "Add 4-way speech engine picker with Phase 1 benchmark metrics and hover popovers",
+            "Add Multilingual Support auto-switch to TinyASR (Apache-2.0) with 20 downloadable language packs (75 languages)",
+            "Add interactive Read-Aloud Voice Self-Benchmark (Harvard Sentences, Arthur the Rat, Technical Dictation)",
+            "Bundle Apache-2.0 / MIT NOTICE and scoped Credits & Attributions"
+          ]
+        },
+        {
+          "version": "1.13.2",
+          "dateLabel": "Previous",
           "changes": [
             "Bundle live security-validation-report.json and latest updates"
           ]
@@ -246,8 +257,8 @@
           "version": "1.5.0"
         }
       ],
-      "version": "1.13.2",
-      "artifactFilename": "quill-1.13.2.tar.gz"
+      "version": "1.14.0",
+      "artifactFilename": "quill-1.14.0.tar.gz"
     },
     {
       "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-calendar-v0.1.2/calendar-0.1.2.tar.gz",
@@ -2391,8 +2402,8 @@
       }
     }
   ],
-  "revision": 110,
+  "revision": 111,
   "schemaVersion": 1,
-  "signature": "SS7KEt9OhMl6Y7NOYJcbQPDD48XEaOOq/V8d+IBRwc3KKr9z0bGJwdDwrxpNCC9Wpgzp3ZahSy99mvX721ZJAQ==",
+  "signature": "kEbPa5QxNtUxvFjVQhpk7HG3SjYlSLhVFonmnsGjXT+cD6csEDZahps7QGXj0I35PpQE3CTXDodEKWKsd6fFDw==",
   "signerKeyID": "op-key-1"
 }
