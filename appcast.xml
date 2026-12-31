@@ -5,22 +5,22 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.50.1 (Build 907)</title>
-            <pubDate>Thu, 31 Dec 2026 18:58:39 +0000</pubDate>
-            <sparkle:version>907</sparkle:version>
-            <sparkle:shortVersionString>0.50.1</sparkle:shortVersionString>
+            <title>Archipelago 0.50.2 (Build 909)</title>
+            <pubDate>Thu, 31 Dec 2026 19:22:20 +0000</pubDate>
+            <sparkle:version>909</sparkle:version>
+            <sparkle:shortVersionString>0.50.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>be2b9c427e30bb61ea242fcd4ec297c56a6520d39b4949e701c6550101be63be</sparkle:sha256>
+            <sparkle:sha256>8fbe8346339a98548ad73beeac82dee6097fcfaadae7b9eb77f3ef0561497c83</sparkle:sha256>
             <description><![CDATA[<h3>Bug Fixes</h3>
 <ul>
-<li><strong>dock-widgets:</strong> add shared phase-driven scroll axis lock and overlay pagination dots <code>8e60b137</code></li>
+<li><strong>surface:</strong> detect MacBook Pro PROLED punch-hole cutout and unlock Pill mode (#452) <code>ef9e5aa5</code><p class="commit-desc">MacBook Pro PROLED laptops with a punch-hole display are now properly distinguished from classic notched MacBooks, unlocking Pill mode in Settings and Onboarding instead of locking those displays to Notch mode.
+Notched MacBooks remain Notch-only, PROLED punch-hole MacBooks are Pill-only (automatically migrating any stale Notch preference to Pill on launch), and cutout-free built-in displays and external monitors support Dynamic Island, Notch, and Pill. Added the display.cutoutInfo CLI query and matching screen cutout telemetry fields across macOS, Rust core, and Windows.</p></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.50.1 <code>5a9bc732</code></li>
-<li><strong>release:</strong> bump version to 0.49.2 <code>63ed9af9</code></li>
+<li><strong>release:</strong> bump version to 0.50.2 <code>5bbbb0bb</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="14450214" type="application/x-apple-diskimage" sparkle:edSignature="USscYh7WPiJHZsv/nmfHN4hYB0K/4AnLoVBrsMMcARBGY5BGjxUSzIziTVEBiaMoiUHeNq05taCL3JkO/DnPAg==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="14463685" type="application/x-apple-diskimage" sparkle:edSignature="S11bMZia4P4eyEaH0CAhLYfpF6X1TLvOg0WDlDsocT7POxeui1ySEK1GW0PnRQ/1Ww8BRioNzR5iERGJXR4mCQ==" />
         </item>
     </channel>
 </rss>
