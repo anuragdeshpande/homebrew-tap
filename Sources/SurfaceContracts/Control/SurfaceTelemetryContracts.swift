@@ -78,6 +78,9 @@ public struct TelemetryScreen: Codable, Equatable, Sendable {
     public let pixelHeight: Int
     public let hasPhysicalNotch: Bool
     public let isMain: Bool
+    public let displayCutoutKind: DisplayCutoutKind
+    public let hasPhysicalPunchHole: Bool
+    public let cutoutSpanWidth: Double?
 
     public init(
         id: String,
@@ -88,8 +91,13 @@ public struct TelemetryScreen: Codable, Equatable, Sendable {
         pixelWidth: Int,
         pixelHeight: Int,
         hasPhysicalNotch: Bool,
-        isMain: Bool
+        isMain: Bool,
+        displayCutoutKind: DisplayCutoutKind? = nil,
+        hasPhysicalPunchHole: Bool? = nil,
+        cutoutSpanWidth: Double? = nil
     ) {
+        let resolvedKind = displayCutoutKind ?? (hasPhysicalNotch ? .physicalNotch : .none)
+        let resolvedPunchHole = hasPhysicalPunchHole ?? (resolvedKind == .punchHole)
         self.id = id
         self.name = name
         self.frame = frame
@@ -99,6 +107,27 @@ public struct TelemetryScreen: Codable, Equatable, Sendable {
         self.pixelHeight = pixelHeight
         self.hasPhysicalNotch = hasPhysicalNotch
         self.isMain = isMain
+        self.displayCutoutKind = resolvedKind
+        self.hasPhysicalPunchHole = resolvedPunchHole
+        self.cutoutSpanWidth = cutoutSpanWidth
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        name = try container.decode(String.self, forKey: .name)
+        frame = try container.decode(TelemetryRect.self, forKey: .frame)
+        visibleFrame = try container.decode(TelemetryRect.self, forKey: .visibleFrame)
+        backingScale = try container.decode(Double.self, forKey: .backingScale)
+        pixelWidth = try container.decode(Int.self, forKey: .pixelWidth)
+        pixelHeight = try container.decode(Int.self, forKey: .pixelHeight)
+        hasPhysicalNotch = try container.decode(Bool.self, forKey: .hasPhysicalNotch)
+        isMain = try container.decode(Bool.self, forKey: .isMain)
+        let decodedKind = try container.decodeIfPresent(DisplayCutoutKind.self, forKey: .displayCutoutKind)
+        displayCutoutKind = decodedKind ?? (hasPhysicalNotch ? .physicalNotch : .none)
+        hasPhysicalPunchHole = try container.decodeIfPresent(Bool.self, forKey: .hasPhysicalPunchHole)
+            ?? (displayCutoutKind == .punchHole)
+        cutoutSpanWidth = try container.decodeIfPresent(Double.self, forKey: .cutoutSpanWidth)
     }
 }
 
