@@ -773,14 +773,14 @@
       "artifactFilename": "build-tracker-0.3.0.tar.gz"
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.10.1/relay-0.10.1-macos-universal.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.11.0/relay-0.11.0-macos-universal.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.relay",
-        "artifactSHA256": "4736dd5c6cee8a0cd8d506c6f8568d546c5119499e4e53fe645f953ce4cea27d",
+        "artifactSHA256": "6b9791c9cbe46ba0030f38919741989bbc98086b8a4468106a5b02d613a96ce2",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.relay",
-          "artifactSHA256": "4736dd5c6cee8a0cd8d506c6f8568d546c5119499e4e53fe645f953ce4cea27d",
+          "artifactSHA256": "6b9791c9cbe46ba0030f38919741989bbc98086b8a4468106a5b02d613a96ce2",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -789,7 +789,7 @@
         },
         "version": {
           "major": 0,
-          "minor": 10
+          "minor": 11
         }
       },
       "category": "Utilities",
@@ -801,19 +801,19 @@
       "name": "Relay",
       "platformArtifacts": {
         "linux-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.10.1/relay-0.10.1-linux-x64.tar.gz",
-          "sizeBytes": 14439400,
-          "sha256": "6495825a3b6f7650beb244694f7da9357c0371639fb1ff7352f8df285b2fbd67"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.11.0/relay-0.11.0-linux-x64.tar.gz",
+          "sizeBytes": 14605513,
+          "sha256": "aadbc80049ea4ee6d593f6cbb09997def9fe8f7f53919aefdce1b69d8675e594"
         },
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.10.1/relay-0.10.1-macos-universal.tar.gz",
-          "sizeBytes": 28136737,
-          "sha256": "4736dd5c6cee8a0cd8d506c6f8568d546c5119499e4e53fe645f953ce4cea27d"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.11.0/relay-0.11.0-macos-universal.tar.gz",
+          "sizeBytes": 28456352,
+          "sha256": "6b9791c9cbe46ba0030f38919741989bbc98086b8a4468106a5b02d613a96ce2"
         },
         "windows-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.10.1/relay-0.10.1-windows-x64.tar.gz",
-          "sizeBytes": 13872052,
-          "sha256": "bdbbd31e95612414578de7afdb9c3bcab66bfa86e8a0db112dd2632f01399b02"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.11.0/relay-0.11.0-windows-x64.tar.gz",
+          "sizeBytes": 14018711,
+          "sha256": "58c782a16835f7d6254ab9b148d1287397fbcc1c235146ef2d118fc98b9b2d55"
         }
       },
       "platforms": [
@@ -896,7 +896,7 @@
           }
         ]
       },
-      "sizeBytes": 28136737,
+      "sizeBytes": 28456352,
       "subtitle": "Multi-device phone bridge for files, notifications, calls, clipboard & mirroring",
       "supportedSurfaces": [
         "Notch",
@@ -912,8 +912,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.10.1",
+          "version": "0.11.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Add Relay Remote Input: tap/hold desktop shortcut for mobile keyboard and push-to-talk voice dictation into active text boxes",
+            "Add dynamic no-focus Live Activity with Copy to Clipboard (primary) and live Insert Here on focus gain",
+            "Add Desktop-to-Desktop input form, Android Remote Input composer (0.6.0), and relay remote-input CLI"
+          ]
+        },
+        {
+          "version": "0.10.1",
+          "dateLabel": "Previous",
           "changes": [
             "Add per-device 15/30/60 FPS Stream Frame Rate selector and neutral CPU/GPU/battery disclosure under desktop Screen Streaming settings",
             "Add matching 15 FPS option and CPU impact disclosure to host Remote Screen Sharing settings",
@@ -1052,8 +1061,8 @@
           "version": "0.1.0"
         }
       ],
-      "version": "0.10.1",
-      "artifactFilename": "relay-0.10.1-macos-universal.tar.gz"
+      "version": "0.11.0",
+      "artifactFilename": "relay-0.11.0-macos-universal.tar.gz"
     },
     {
       "id": "com.archipelago.launcher-extensions",
@@ -2402,8 +2411,8 @@
       }
     }
   ],
-  "revision": 111,
+  "revision": 112,
   "schemaVersion": 1,
-  "signature": "kEbPa5QxNtUxvFjVQhpk7HG3SjYlSLhVFonmnsGjXT+cD6csEDZahps7QGXj0I35PpQE3CTXDodEKWKsd6fFDw==",
+  "signature": "F/Ap/fUJHgOTRzWyGCoKM7rlDcniGL3nrn97qwjNAKe5CRtszsRWETQHZ1X76qGXXuFkKHCHVKs2zBFu9Q+cDw==",
   "signerKeyID": "op-key-1"
 }
