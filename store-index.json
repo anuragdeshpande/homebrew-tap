@@ -137,22 +137,26 @@
           {
             "id": "tinyasr",
             "title": "TinyASR Language Packs",
-            "detail": "~30\u201338 MB/pack (Apache-2.0)"
+            "detail": "~30\u201338 MB/pack (Apache-2.0)",
+            "iconName": "shippingbox"
           },
           {
             "id": "parakeet",
             "title": "Parakeet-TDT-0.6B",
-            "detail": "~2.4 GB optional English model"
+            "detail": "~2.4 GB optional English model",
+            "iconName": "shippingbox"
           },
           {
             "id": "qwen",
             "title": "Qwen-2.5-0.5B",
-            "detail": "~420 MB AI model"
+            "detail": "~420 MB AI model",
+            "iconName": "shippingbox"
           },
           {
             "id": "omlx",
             "title": "omlx-runtime",
-            "detail": "Apache-2.0"
+            "detail": "Apache-2.0",
+            "iconName": "shippingbox"
           }
         ]
       },
@@ -2453,7 +2457,8 @@
       "usageFacts": {
         "cpu": "Low",
         "ram": "Low",
-        "gpu": "Insignificant"
+        "gpu": "Insignificant",
+        "externalDownloads": []
       },
       "privacyAndAttributions": {
         "hostCapabilities": [
@@ -2689,7 +2694,7 @@
           "trailingIcon": "",
           "hoverDetailValue": "Add to LinkedIn Profile",
           "isVideo": false,
-          "surfaceKind": "liveActivity"
+          "surfaceKind": "notification"
         }
       ],
       "version": "0.1.1",
@@ -2723,8 +2728,8 @@
       }
     }
   ],
-  "revision": 120,
+  "revision": 121,
   "schemaVersion": 1,
-  "signature": "8xq0tL2tHpnkVAglmxgjYB/LXY9ZQWVJlKHHNd6hv8OnGa9H33LnNYy6upSqZPyYpu5fbeZ86r0feyjv5kVQDA==",
+  "signature": "TTE499XRlYcvj4qtUSl0XpYh9LN5iaHEEm1h+JDjGDRpQMfbv+iDxcFNwVGAFi0EookLnkbNYaEBesOCGetADQ==",
   "signerKeyID": "op-key-1"
 }
