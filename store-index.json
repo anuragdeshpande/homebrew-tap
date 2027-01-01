@@ -3,14 +3,14 @@
   "channel": "stable",
   "entries": [
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.14.0/quill-1.14.0.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.14.1/quill-1.14.1.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.quill",
-        "artifactSHA256": "0f5ab12d99295a767fbc5cd40c4ac21a58791909eddea82e9ad0d88f39f856a5",
+        "artifactSHA256": "72da9c9e1d7f9209de3ab5e0c1c32fb4f6797ca641c721b674d0c272797c568c",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.quill",
-          "artifactSHA256": "0f5ab12d99295a767fbc5cd40c4ac21a58791909eddea82e9ad0d88f39f856a5",
+          "artifactSHA256": "72da9c9e1d7f9209de3ab5e0c1c32fb4f6797ca641c721b674d0c272797c568c",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -38,9 +38,9 @@
       "name": "Quill",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.14.0/quill-1.14.0.tar.gz",
-          "sizeBytes": 10556697,
-          "sha256": "0f5ab12d99295a767fbc5cd40c4ac21a58791909eddea82e9ad0d88f39f856a5"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.14.1/quill-1.14.1.tar.gz",
+          "sizeBytes": 10562493,
+          "sha256": "72da9c9e1d7f9209de3ab5e0c1c32fb4f6797ca641c721b674d0c272797c568c"
         }
       },
       "platforms": [
@@ -120,7 +120,7 @@
           }
         ]
       },
-      "sizeBytes": 10556697,
+      "sizeBytes": 10562493,
       "subtitle": "Writing assistant & voice transcription",
       "supportedSurfaces": [
         "Notch",
@@ -162,8 +162,18 @@
       },
       "versionHistory": [
         {
-          "version": "1.14.0",
+          "version": "1.14.1",
           "dateLabel": "Latest",
+          "changes": [
+            "Stop loading Parakeet when Default (built-in) or Basic speech is selected",
+            "Simplify speech options to Default, Basic, Advanced, and Expert with model details shown below",
+            "Show the Multilingual toggle only when Basic speech is selected",
+            "Reorganize Voice Transcription settings with cleaner sections, native disclosure footers, and plain-English voice comparison results"
+          ]
+        },
+        {
+          "version": "1.14.0",
+          "dateLabel": "Previous",
           "changes": [
             "Default Voice Transcription to OS Native speech (Apple SpeechAnalyzer on macOS, WinRT on Windows) with zero idle RAM",
             "Add 4-way speech engine picker with Phase 1 benchmark metrics and hover popovers",
@@ -257,8 +267,8 @@
           "version": "1.5.0"
         }
       ],
-      "version": "1.14.0",
-      "artifactFilename": "quill-1.14.0.tar.gz"
+      "version": "1.14.1",
+      "artifactFilename": "quill-1.14.1.tar.gz"
     },
     {
       "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-calendar-v0.1.2/calendar-0.1.2.tar.gz",
@@ -2621,8 +2631,8 @@
       }
     }
   ],
-  "revision": 116,
+  "revision": 117,
   "schemaVersion": 1,
-  "signature": "opPBFhzRwO7BWWqvLT7WVS5KnhcS0JW73RMe1DctWRKrzvgW0KGwTOlwm+G/D8/0LOStsg5YaD92pWC96yY8DA==",
+  "signature": "erD1qgOuGWIJeuvJ5qFsorM8QtxLOg39QKxCvAonfcLdZoceZex0ogdDoEXewMmXX07ea6XA7ChhxQvwHLt6Bg==",
   "signerKeyID": "op-key-1"
 }
