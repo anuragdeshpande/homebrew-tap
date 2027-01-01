@@ -2568,17 +2568,21 @@
     {
       "id": "com.archipelago.badges",
       "name": "Badges",
-      "subtitle": "",
-      "description": "",
+      "subtitle": "OpenBadges 3.0 & LinkedIn badges from your Host Accounts Vault",
+      "description": "Generate verifiable OpenBadges 3.0 contribution badges and one-click LinkedIn Add-to-Profile links from your GitHub and GitLab accounts. All API requests execute host-side through the zero-token Archipelago Host Accounts Vault, with private and enterprise repository names, internal hostnames, commit SHAs, and PR titles strictly redacted by default.",
       "developer": "Archipelago",
-      "category": "Utilities",
+      "category": "Developer Tools",
       "licenseSPDX": "Proprietary",
       "pricingTier": "free",
       "platforms": [
         "macos-universal",
         "windows-x64"
       ],
-      "supportedSurfaces": [],
+      "supportedSurfaces": [
+        "Notch",
+        "Island",
+        "Dock Widget"
+      ],
       "dependencies": [],
       "usageFacts": {
         "cpu": "Low",
@@ -2587,28 +2591,104 @@
         "externalDownloads": []
       },
       "privacyAndAttributions": {
-        "hostCapabilities": [],
-        "attributions": []
+        "hostCapabilities": [
+          {
+            "id": "bp1",
+            "iconName": "lock.shield",
+            "title": "Zero-Token Accounts Vault",
+            "detail": "Reads contribution counts via host-brokered API calls after explicit consent; never sees raw tokens."
+          },
+          {
+            "id": "bp2",
+            "iconName": "eye.slash.fill",
+            "title": "Enterprise Privacy Redaction",
+            "detail": "Strips private repo names, internal hostnames, SHAs, and PR titles from exported SVGs, PNGs, and LinkedIn links by default."
+          },
+          {
+            "id": "bp3",
+            "iconName": "seal.fill",
+            "title": "OpenBadges 3.0 & LinkedIn Export",
+            "detail": "Emits W3C DataIntegrityProof (eddsa-jcs-2022) JSON-LD, baked PNG/SVG badges, and zero-OAuth LinkedIn profile links."
+          }
+        ],
+        "attributions": [
+          {
+            "id": "ba1",
+            "iconName": "heart.text.square",
+            "title": "Open Pass (MIT)",
+            "detail": "Inspired by sjsreehari/open-pass OpenBadges 3.0 and LinkedIn badge workflows."
+          }
+        ],
+        "basedOn": {
+          "name": "open-pass",
+          "repository_url": "https://github.com/sjsreehari/open-pass",
+          "author": "sjsreehari & Open Pass contributors",
+          "license": "MIT",
+          "notes": "Badges-only OpenBadges 3.0 and LinkedIn Add-to-Profile integration."
+        },
+        "upstreamContributions": [
+          {
+            "id": "open-pass-linkedin-obv3",
+            "number": 1,
+            "title": "Add LinkedIn Add-to-Profile and W3C DataIntegrityProof (eddsa-jcs-2022) + OBv3 baking",
+            "url": "https://github.com/sjsreehari/open-pass/pulls",
+            "repository_url": "https://github.com/sjsreehari/open-pass",
+            "status": "draft",
+            "summary": "Adds zero-OAuth LinkedIn Licenses & Certifications deep links, did:web Multikey resolution, eddsa-jcs-2022 signing, and PNG/SVG openbadges baking."
+          }
+        ]
       },
       "versionHistory": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "dateLabel": "Latest",
+          "changes": [
+            "Add complete Store listing description, subtitle, host capabilities, Open Pass attribution, and representative preview scenes"
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "dateLabel": "Previous",
           "changes": [
             "Initial release with OpenBadges 3.0 signing, LinkedIn Add-to-Profile links, and zero-token Host Accounts Vault"
           ]
         }
       ],
-      "previewScenes": [],
-      "version": "0.1.0",
-      "artifactFilename": "badges-0.1.0.tar.gz",
-      "sizeBytes": 1244940,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-badges-v0.1.0/badges-0.1.0.tar.gz",
+      "previewScenes": [
+        {
+          "id": "bg1",
+          "title": "Verified Contribution Badges",
+          "subtitle": "Public & redacted enterprise OpenBadges 3.0",
+          "leadingIcon": "seal.fill",
+          "leadingText": "4 Badges",
+          "trailingText": "OBv3",
+          "trailingIcon": "",
+          "hoverDetailValue": "Zero-Token Vault \u2022 LinkedIn Ready",
+          "isVideo": false,
+          "surfaceKind": "dockWidget"
+        },
+        {
+          "id": "bg2",
+          "title": "Enterprise Redacted Proof",
+          "subtitle": "Private repos & titles stay hidden",
+          "leadingIcon": "lock.shield",
+          "leadingText": "Redacted",
+          "trailingText": "12 merges",
+          "trailingIcon": "",
+          "hoverDetailValue": "Add to LinkedIn Profile",
+          "isVideo": false,
+          "surfaceKind": "liveActivity"
+        }
+      ],
+      "version": "0.1.1",
+      "artifactFilename": "badges-0.1.1.tar.gz",
+      "sizeBytes": 1245737,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-badges-v0.1.1/badges-0.1.1.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-badges-v0.1.0/badges-0.1.0.tar.gz",
-          "sizeBytes": 1244940,
-          "sha256": "70d02b19056a4294bd2b6ddf0a56e4bfd44ea118eed359285cd6342f4ec614c6"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-badges-v0.1.1/badges-0.1.1.tar.gz",
+          "sizeBytes": 1245737,
+          "sha256": "54e5708da12895a44873751d347d2b409f7d7f139bd29027e06839f94a267c2b"
         }
       },
       "catalogEntry": {
@@ -2618,10 +2698,10 @@
           "minor": 1
         },
         "channel": "stable",
-        "artifactSHA256": "70d02b19056a4294bd2b6ddf0a56e4bfd44ea118eed359285cd6342f4ec614c6",
+        "artifactSHA256": "54e5708da12895a44873751d347d2b409f7d7f139bd29027e06839f94a267c2b",
         "trust": {
           "artifactID": "com.archipelago.badges",
-          "artifactSHA256": "70d02b19056a4294bd2b6ddf0a56e4bfd44ea118eed359285cd6342f4ec614c6",
+          "artifactSHA256": "54e5708da12895a44873751d347d2b409f7d7f139bd29027e06839f94a267c2b",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -2631,8 +2711,8 @@
       }
     }
   ],
-  "revision": 117,
+  "revision": 118,
   "schemaVersion": 1,
-  "signature": "erD1qgOuGWIJeuvJ5qFsorM8QtxLOg39QKxCvAonfcLdZoceZex0ogdDoEXewMmXX07ea6XA7ChhxQvwHLt6Bg==",
+  "signature": "hPyrDDsbp6NY9S7Xq7htP3Fl/f/4aILZNt7lUnbqIgy3uAUNtKuyzzX956ORA68BC0kGyz8KBXmwKOIQfk8gDA==",
   "signerKeyID": "op-key-1"
 }
