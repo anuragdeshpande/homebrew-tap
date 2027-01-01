@@ -2554,10 +2554,75 @@
           "revoked": false
         }
       }
+    },
+    {
+      "id": "com.archipelago.badges",
+      "name": "Badges",
+      "subtitle": "",
+      "description": "",
+      "developer": "Archipelago",
+      "category": "Utilities",
+      "licenseSPDX": "Proprietary",
+      "pricingTier": "free",
+      "platforms": [
+        "macos-universal",
+        "windows-x64"
+      ],
+      "supportedSurfaces": [],
+      "dependencies": [],
+      "usageFacts": {
+        "cpu": "Low",
+        "ram": "Low",
+        "gpu": "Insignificant",
+        "externalDownloads": []
+      },
+      "privacyAndAttributions": {
+        "hostCapabilities": [],
+        "attributions": []
+      },
+      "versionHistory": [
+        {
+          "version": "0.1.0",
+          "dateLabel": "Latest",
+          "changes": [
+            "Initial release with OpenBadges 3.0 signing, LinkedIn Add-to-Profile links, and zero-token Host Accounts Vault"
+          ]
+        }
+      ],
+      "previewScenes": [],
+      "version": "0.1.0",
+      "artifactFilename": "badges-0.1.0.tar.gz",
+      "sizeBytes": 1244940,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-badges-v0.1.0/badges-0.1.0.tar.gz",
+      "platformArtifacts": {
+        "macos-universal": {
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-badges-v0.1.0/badges-0.1.0.tar.gz",
+          "sizeBytes": 1244940,
+          "sha256": "70d02b19056a4294bd2b6ddf0a56e4bfd44ea118eed359285cd6342f4ec614c6"
+        }
+      },
+      "catalogEntry": {
+        "artifactID": "com.archipelago.badges",
+        "version": {
+          "major": 0,
+          "minor": 1
+        },
+        "channel": "stable",
+        "artifactSHA256": "70d02b19056a4294bd2b6ddf0a56e4bfd44ea118eed359285cd6342f4ec614c6",
+        "trust": {
+          "artifactID": "com.archipelago.badges",
+          "artifactSHA256": "70d02b19056a4294bd2b6ddf0a56e4bfd44ea118eed359285cd6342f4ec614c6",
+          "publisherID": "pub.archipelago",
+          "operatorKeyID": "op-key-1",
+          "trustAnchorID": "archipelago-operator-root",
+          "tier": "approved",
+          "revoked": false
+        }
+      }
     }
   ],
-  "revision": 115,
+  "revision": 116,
   "schemaVersion": 1,
-  "signature": "6dTdHN55v5lsmOu/N/hnxk5ULNdGhyI4lS7pywgBQGNqJp3BXJEyoLqI8cznXhqcE6uvSyu1q0Fc0dzn31tpCA==",
+  "signature": "opPBFhzRwO7BWWqvLT7WVS5KnhcS0JW73RMe1DctWRKrzvgW0KGwTOlwm+G/D8/0LOStsg5YaD92pWC96yY8DA==",
   "signerKeyID": "op-key-1"
 }
