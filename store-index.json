@@ -49,7 +49,7 @@
       ],
       "previewScenes": [
         {
-          "hoverDetailValue": "Friendly \u2022 4.2/5",
+          "hoverDetailValue": "Friendly • 4.2/5",
           "id": "q1",
           "isVideo": false,
           "leadingIcon": "pencil.and.outline",
@@ -206,7 +206,7 @@
           "dateLabel": "Previous",
           "changes": [
             "Moves Text Selection settings, smart detectors, and editable Detection Rules under Quill -> Features -> Text Selection.",
-            "Adds direct OS-default-browser URL opening, local file/folder Open & Reveal actions, compact structured result cards, and tighter 2010\u20132035 Unix timestamp bounds with Possible Timestamp notices."
+            "Adds direct OS-default-browser URL opening, local file/folder Open & Reveal actions, compact structured result cards, and tighter 2010–2035 Unix timestamp bounds with Possible Timestamp notices."
           ]
         },
         {
@@ -299,7 +299,7 @@
       ],
       "previewScenes": [
         {
-          "hoverDetailValue": "10:00 AM \u2022 Work",
+          "hoverDetailValue": "10:00 AM • Work",
           "id": "c1",
           "isVideo": false,
           "leadingIcon": "calendar",
@@ -414,7 +414,7 @@
       ],
       "previewScenes": [
         {
-          "hoverDetailValue": "Mute \u2022 Camera \u2022 Share \u2022 End Call",
+          "hoverDetailValue": "Mute • Camera • Share • End Call",
           "id": "m1",
           "isVideo": false,
           "leadingIcon": "video.fill",
@@ -545,7 +545,7 @@
       ],
       "previewScenes": [
         {
-          "hoverDetailValue": "Play \u2022 Queue \u2022 Playlists \u2022 Audio Output",
+          "hoverDetailValue": "Play • Queue • Playlists • Audio Output",
           "id": "mu1",
           "isVideo": false,
           "leadingIcon": "music.note",
@@ -675,7 +675,7 @@
       ],
       "previewScenes": [
         {
-          "hoverDetailValue": "GitHub \u2022 GitLab \u2022 Local \u2022 Docker",
+          "hoverDetailValue": "GitHub • GitLab • Local • Docker",
           "id": "bt1",
           "isVideo": false,
           "leadingIcon": "hammer.fill",
@@ -823,7 +823,7 @@
       ],
       "previewScenes": [
         {
-          "hoverDetailValue": "Multi-Device \u2022 Files \u2022 Notifications \u2022 Mirror",
+          "hoverDetailValue": "Multi-Device • Files • Notifications • Mirror",
           "id": "relp1",
           "isVideo": false,
           "leadingIcon": "iphone.and.arrow.left.and.arrow.right",
@@ -838,31 +838,31 @@
       "privacyAndAttributions": {
         "attributions": [
           {
-            "detail": "Venu005 \u00b7 MIT \u00b7 https://github.com/Venu005/unison",
+            "detail": "Venu005 · MIT · https://github.com/Venu005/unison",
             "iconName": "iphone.and.arrow.left.and.arrow.right",
             "id": "rel-attr-1",
             "title": "Unison (MacDroid)"
           },
           {
-            "detail": "Hummingbird Project \u00b7 Apache-2.0 \u00b7 https://github.com/hummingbird-project/hummingbird",
+            "detail": "Hummingbird Project · Apache-2.0 · https://github.com/hummingbird-project/hummingbird",
             "iconName": "server.rack",
             "id": "rel-attr-2",
             "title": "Hummingbird 2"
           },
           {
-            "detail": "Apple Inc. \u00b7 Apache-2.0 \u00b7 https://github.com/apple/swift-nio",
+            "detail": "Apple Inc. · Apache-2.0 · https://github.com/apple/swift-nio",
             "iconName": "lock.shield",
             "id": "rel-attr-3",
             "title": "SwiftNIO & SwiftNIO SSL"
           },
           {
-            "detail": "Apple Inc. \u00b7 Apache-2.0 \u00b7 https://github.com/apple/swift-crypto",
+            "detail": "Apple Inc. · Apache-2.0 · https://github.com/apple/swift-crypto",
             "iconName": "key.fill",
             "id": "rel-attr-4",
             "title": "Swift Crypto & Certificates"
           },
           {
-            "detail": "jamesjingyi \u00b7 Open Source \u00b7 https://github.com/jamesjingyi/mockup-device-frames",
+            "detail": "jamesjingyi · Open Source · https://github.com/jamesjingyi/mockup-device-frames",
             "iconName": "iphone",
             "id": "rel-attr-5",
             "title": "jamesjingyi/mockup-device-frames"
@@ -1119,13 +1119,13 @@
             "id": "leed1",
             "iconName": "arrow.down.circle",
             "title": "Bun JS Runtime (optional, on-demand)",
-            "detail": "https://github.com/oven-sh/bun/releases \u2014 Executes user-selected open-source MIT launcher extensions"
+            "detail": "https://github.com/oven-sh/bun/releases — Executes user-selected open-source MIT launcher extensions"
           },
           {
             "id": "leed2",
             "iconName": "square.stack.3d.down.right",
             "title": "MIT Community Extensions Catalog",
-            "detail": "https://github.com/raycast/extensions \u2014 Downloads and builds user-selected open-source MIT extensions"
+            "detail": "https://github.com/raycast/extensions — Downloads and builds user-selected open-source MIT extensions"
           }
         ]
       },
@@ -1198,7 +1198,7 @@
           "leadingText": "Launcher Extensions",
           "trailingIcon": "",
           "trailingText": "Ready",
-          "hoverDetailValue": "Meridian & Asyar Bridge \u2022 Bun \u2022 MIT Catalog",
+          "hoverDetailValue": "Meridian & Asyar Bridge • Bun • MIT Catalog",
           "isVideo": false
         }
       ],
@@ -1283,7 +1283,7 @@
             "id": "mp-attr-1",
             "iconName": "shippingbox",
             "title": "archipelago-sdk",
-            "detail": "Archipelago Contributors \u00b7 MIT"
+            "detail": "Archipelago Contributors · MIT"
           },
           {
             "id": "mp-attr-2",
@@ -1381,8 +1381,8 @@
           "leadingIcon": "dial.medium.fill",
           "leadingText": "MacroPad",
           "trailingIcon": "",
-          "trailingText": "G1 \u00b7 Zoom",
-          "hoverDetailValue": "XP-Pen ACK05 \u2022 Stream Deck \u2022 Learn Mode",
+          "trailingText": "G1 · Zoom",
+          "hoverDetailValue": "XP-Pen ACK05 • Stream Deck • Learn Mode",
           "isVideo": false
         }
       ],
@@ -1393,7 +1393,7 @@
       "id": "com.archipelago.immurok",
       "name": "Immurok",
       "subtitle": "Fingerprint password autofill HUD, shortcut window capture & 1Password sync",
-      "description": "Companion bridge for Immurok BLE fingerprint authentication on macOS and Windows. Shows Live Activity prompts when a configured or eligible password field is focused, provides a shortcut-triggered (\u2318\u21e7I) Accessibility window capture overlay for one-click rule setup, and syncs 1Password (op://) credentials into Immurok Keychain without persisting raw secrets.",
+      "description": "Companion bridge for Immurok BLE fingerprint authentication on macOS and Windows. Shows Live Activity prompts when a configured or eligible password field is focused, provides a shortcut-triggered (⌘⇧I) Accessibility window capture overlay for one-click rule setup, and syncs 1Password (op://) credentials into Immurok Keychain without persisting raw secrets.",
       "developer": "Archipelago",
       "category": "Utilities",
       "licenseSPDX": "Proprietary",
@@ -1455,19 +1455,19 @@
             "id": "imk-attr-1",
             "iconName": "laptopcomputer",
             "title": "immurok/app-macos",
-            "detail": "immurok \u00b7 Apache-2.0"
+            "detail": "immurok · Apache-2.0"
           },
           {
             "id": "imk-attr-2",
             "iconName": "pc",
             "title": "immurok/app-win",
-            "detail": "immurok \u00b7 Apache-2.0"
+            "detail": "immurok · Apache-2.0"
           },
           {
             "id": "imk-attr-3",
             "iconName": "shippingbox",
             "title": "archipelago-sdk",
-            "detail": "Archipelago Contributors \u00b7 MIT"
+            "detail": "Archipelago Contributors · MIT"
           }
         ]
       },
@@ -1532,7 +1532,7 @@
           "dateLabel": "Previous",
           "changes": [
             "Added per-rule and Terminal Integration Test & Diagnostics cards with 5-second non-persistent Simulate Live Activity previews and real OS/Terminal test triggers.",
-            "Added MacBook and Magic Keyboard Touch ID precedence guidance, Use Password\u2026 fallback clarity, and explanations for password-only prompts (Keychain Access and Software Update).",
+            "Added MacBook and Magic Keyboard Touch ID precedence guidance, Use Password… fallback clarity, and explanations for password-only prompts (Keychain Access and Software Update).",
             "Added Terminal readiness diagnostics (Immurok.app status, stock vs. extended IPC, imk CLI) and one-click recovery buttons (Open Immurok.app, Clear App Snooze)."
           ]
         },
@@ -1649,7 +1649,7 @@
           "version": "0.1.0",
           "dateLabel": "2026-12-09",
           "changes": [
-            "Initial Store release with secure-field Live Activity prompts, \u2318\u21e7I Accessibility window capture overlay, 1Password (op://) sync, and Immurok local IPC bridge."
+            "Initial Store release with secure-field Live Activity prompts, ⌘⇧I Accessibility window capture overlay, 1Password (op://) sync, and Immurok local IPC bridge."
           ]
         }
       ],
@@ -1657,12 +1657,12 @@
         {
           "id": "imk1",
           "title": "Fingerprint Prompt & Capture",
-          "subtitle": "Live secure-field HUD, \u2318\u21e7I overlay & 1Password sync",
+          "subtitle": "Live secure-field HUD, ⌘⇧I overlay & 1Password sync",
           "leadingIcon": "touchid",
           "leadingText": "Immurok",
           "trailingIcon": "",
           "trailingText": "Ready",
-          "hoverDetailValue": "Fingerprint Prompt \u2022 \u2318\u21e7I Capture \u2022 1Password Sync",
+          "hoverDetailValue": "Fingerprint Prompt • ⌘⇧I Capture • 1Password Sync",
           "isVideo": false
         }
       ],
@@ -1757,7 +1757,7 @@
           "version": "0.3.1",
           "dateLabel": "Previous",
           "changes": [
-            "Fixes widget \u2318K action icons rendering as overlapping text labels (#342).",
+            "Fixes widget ⌘K action icons rendering as overlapping text labels (#342).",
             "Hardens AI HTTP client timeouts & error diagnostics, normalizes Anthropic requests, registers Archipelago AI in Agents, and adds inline chat error banners (#343).",
             "Signed with Developer ID Application and notarized by Apple."
           ]
@@ -1828,23 +1828,25 @@
       "previewScenes": [
         {
           "id": "m1",
-          "title": "Command+K App Controls",
-          "subtitle": "Quit or Force Quit running apps straight from search",
+          "title": "Root Search & Widgets",
+          "subtitle": "Live Clock, Media & Timers with monochrome UI",
           "leadingIcon": "command.square.fill",
           "leadingText": "Meridian",
-          "trailingText": "Cmd+Shift+Q",
-          "hoverDetailValue": "Standalone App \u2022 GPL-3.0-only",
-          "surfaceKind": "selectionHUD"
+          "trailingText": "⌘K",
+          "hoverDetailValue": "Standalone App • GPL-3.0-only",
+          "surfaceKind": "notification",
+          "customMediaURL": "https://raw.githubusercontent.com/anuragdeshpande/homebrew-tap/main/assets/store-previews/meridian-preview-1.png"
         },
         {
           "id": "m2",
-          "title": "Archipelago Monochrome",
-          "subtitle": "High-contrast obsidian launcher surfaces",
+          "title": "Settings & Hotkey",
+          "subtitle": "Clean preferences, extensions & placement controls",
           "leadingIcon": "macwindow",
-          "leadingText": "Launcher",
+          "leadingText": "Meridian",
           "trailingText": "macOS 13+",
           "hoverDetailValue": "Runs directly from /Applications",
-          "surfaceKind": "notification"
+          "surfaceKind": "notification",
+          "customMediaURL": "https://raw.githubusercontent.com/anuragdeshpande/homebrew-tap/main/assets/store-previews/meridian-preview-2.png"
         }
       ],
       "packageKind": "standaloneApp",
@@ -2003,7 +2005,7 @@
           "leadingIcon": "viewfinder",
           "leadingText": "Cove",
           "trailingText": "macOS 14+",
-          "hoverDetailValue": "Standalone App \u2022 GPL-3.0-or-later",
+          "hoverDetailValue": "Standalone App • GPL-3.0-or-later",
           "surfaceKind": "notification",
           "customMediaURL": "https://raw.githubusercontent.com/anuragdeshpande/homebrew-tap/main/assets/store-previews/cove-preview-1.png"
         },
@@ -2109,7 +2111,7 @@
           "leadingText": "System Monitor",
           "trailingIcon": "",
           "trailingText": "v1.4.0",
-          "hoverDetailValue": "Standalone App \u2022 NeoHtop (MIT) upstream",
+          "hoverDetailValue": "Standalone App • NeoHtop (MIT) upstream",
           "customMediaURL": "https://raw.githubusercontent.com/anuragdeshpande/homebrew-tap/main/assets/store-previews/system-monitor-preview-1.png",
           "surfaceKind": "notification",
           "isVideo": false
@@ -2168,7 +2170,7 @@
       "id": "com.archipelago.system-monitor",
       "name": "System Monitor",
       "subtitle": "Live CPU, Memory, GPU, System & Network telemetry for MacroPad, Dock Widgets & Meridian",
-      "description": "Lightweight Rust companion extension for System Monitor. Streams CPU, Memory, GPU, System, and Network metrics with raw NeoHtop process & subprocess trees into Archipelago Dock Widgets, MacroPad live tiles, and Meridian commands/widgets\u2014with zero idle polling when unsubscribed.",
+      "description": "Lightweight Rust companion extension for System Monitor. Streams CPU, Memory, GPU, System, and Network metrics with raw NeoHtop process & subprocess trees into Archipelago Dock Widgets, MacroPad live tiles, and Meridian commands/widgets—with zero idle polling when unsubscribed.",
       "developer": "Archipelago",
       "category": "System",
       "licenseSPDX": "Proprietary",
@@ -2215,7 +2217,7 @@
             "id": "smca1",
             "iconName": "doc.text",
             "title": "NeoHtop",
-            "detail": "MIT License \u2022 https://github.com/Abdenasser/neohtop"
+            "detail": "MIT License • https://github.com/Abdenasser/neohtop"
           },
           {
             "id": "smca2",
@@ -2275,7 +2277,7 @@
           "leadingText": "System Monitor",
           "trailingIcon": "",
           "trailingText": "Live",
-          "hoverDetailValue": "CPU \u2022 Memory \u2022 GPU \u2022 System \u2022 Network",
+          "hoverDetailValue": "CPU • Memory • GPU • System • Network",
           "surfaceKind": "dockWidget",
           "widgetKey": "system-monitor",
           "isVideo": false
@@ -2347,7 +2349,7 @@
             "id": "df-attr-1",
             "iconName": "shippingbox",
             "title": "SurfaceSDK",
-            "detail": "Archipelago Contributors \u00b7 MIT"
+            "detail": "Archipelago Contributors · MIT"
           }
         ]
       },
@@ -2413,8 +2415,8 @@
     {
       "id": "com.archipelago.trackpad-tools",
       "name": "Trackpad Tools",
-      "subtitle": "",
-      "description": "",
+      "subtitle": "Multi-touch gestures, smart palm rejection, Tactile OS haptics & surface textures",
+      "description": "Upgrade built-in MacBook Force Touch trackpads and external Magic Trackpad 2/3 surfaces with four clean-room, macOS-only tools:\n\n• Multi-Touch Gestures & Custom Triggers: Map 2-, 3-, 4-, and 5-finger taps, swipes, pinches, force clicks, and edge slides to keyboard shortcuts, macOS Shortcuts, or Archipelago actions — complete with per-app rules, palm-mask filtering, and macOS system-gesture conflict hints.\n• Smart-Learning Palm Rejection & Heatmap Calibration: Type naturally inside the interactive calibration box while Trackpad Tools records a 32×20 contact heatmap weighted by touch size and keystroke recency, then generates a personalized edge-margin and cell-mask palm rejection map you can refine by dragging directly on the grid. Supports separate profiles for built-in and external trackpads.\n• Tactile OS Button Haptics: Feel subtle haptic ticks as your cursor moves across buttons, links, checkboxes, tabs, menus, and Dock items. Uses a 3-gate skip-region cache for 0% idle CPU and drives both Apple Force Touch trackpads and Logitech MX Master 4 mice natively over HID++ 2.0 feature 0x19B0 (no Logi Options+ required).\n• Surface Textures: Synthesize six spatial millimeter haptic textures — Linen, Corduroy, Sand, Wood, Gravel, and Knurl — underneath your finger as you glide. Off by default, automatically ducked by Tactile button ticks, and auto-paused in Low Power Mode or excluded apps.",
       "developer": "Archipelago",
       "category": "Utilities",
       "licenseSPDX": "Proprietary",
@@ -2422,7 +2424,10 @@
       "platforms": [
         "macOS 26+"
       ],
-      "supportedSurfaces": [],
+      "supportedSurfaces": [
+        "Settings",
+        "Live Activity"
+      ],
       "dependencies": [],
       "usageFacts": {
         "cpu": "Low",
@@ -2431,8 +2436,46 @@
         "externalDownloads": []
       },
       "privacyAndAttributions": {
-        "hostCapabilities": [],
-        "attributions": []
+        "hostCapabilities": [
+          {
+            "id": "tp-cap-1",
+            "iconName": "hand.raised",
+            "title": "Accessibility",
+            "detail": "Resolves interactive OS buttons for Tactile haptics and dispatches configured shortcut triggers"
+          },
+          {
+            "id": "tp-cap-2",
+            "iconName": "rectangle.and.hand.point.up.left",
+            "title": "Input Monitoring",
+            "detail": "Reads raw multi-touch trackpad contacts for custom gestures, palm rejection maps, and surface textures"
+          },
+          {
+            "id": "tp-cap-3",
+            "iconName": "computermouse",
+            "title": "Bluetooth & HID",
+            "detail": "Sends HID++ 2.0 feature 0x19B0 haptic waveforms directly to Logitech MX Master 4 mice"
+          }
+        ],
+        "attributions": [
+          {
+            "id": "tp-attr-1",
+            "iconName": "hand.tap",
+            "title": "Mason363/Tactile",
+            "detail": "Mason363 · MIT — 3-gate AX lookup pipeline & HID++ haptic pacing"
+          },
+          {
+            "id": "tp-attr-2",
+            "iconName": "square.grid.3x3.fill",
+            "title": "adrbn/textur",
+            "detail": "adrbn · MIT — spatial millimeter haptic surface textures"
+          },
+          {
+            "id": "tp-attr-3",
+            "iconName": "computermouse",
+            "title": "AprilNEA/OpenLogi",
+            "detail": "AprilNEA · Protocol Reference — MX Master 4 HID++ 0x19B0 waveforms"
+          }
+        ]
       },
       "versionHistory": [
         {
@@ -2443,7 +2486,38 @@
           ]
         }
       ],
-      "previewScenes": [],
+      "previewScenes": [
+        {
+          "id": "tp-gestures",
+          "title": "Multi-Touch Gestures",
+          "subtitle": "Map 2–5 finger taps, swipes, pinches & edge slides to shortcuts",
+          "leadingIcon": "hand.draw",
+          "leadingText": "3-Finger Swipe",
+          "trailingIcon": "sparkles",
+          "trailingText": "⌘⇧]",
+          "hoverDetailValue": "Keyboard Shortcuts • macOS Shortcuts • Archipelago Actions"
+        },
+        {
+          "id": "tp-palm",
+          "title": "Smart Palm Rejection Heatmap",
+          "subtitle": "Type a sample paragraph to build your custom 32×20 palm mask",
+          "leadingIcon": "hand.raised.slash",
+          "leadingText": "Palm Map",
+          "trailingIcon": "checkmark.circle",
+          "trailingText": "Active",
+          "hoverDetailValue": "Edge Margins • Editable Zone Grid • Per-Device Profiles"
+        },
+        {
+          "id": "tp-haptics",
+          "title": "Tactile Haptics & Surface Textures",
+          "subtitle": "Feel OS buttons on Force Touch or MX Master 4, plus 6 textures",
+          "leadingIcon": "hand.tap",
+          "leadingText": "Tactile",
+          "trailingIcon": "computermouse",
+          "trailingText": "MX Master 4",
+          "hoverDetailValue": "Linen • Corduroy • Sand • Wood • Gravel • Knurl"
+        }
+      ],
       "version": "0.1.0",
       "artifactFilename": "trackpad-tools-0.1.0.tar.gz",
       "sizeBytes": 1315495,
@@ -2475,8 +2549,8 @@
       }
     }
   ],
-  "revision": 113,
+  "revision": 114,
   "schemaVersion": 1,
-  "signature": "F/p/uuBaiuT8WbupLFj4bgc78cvxuPelpoZDnGG54donB6PO6L786LD7LfIS6ooEt8/WdcTHkpp8Q/1eH+W1Bw==",
+  "signature": "jfOhrF1rZqPG84DJHF9om40h9+IwzyjXw1NyIqOf/6suHUOHD/yzGKhz9xZfazuGPmT3B6xkOG33DvyHkQ92Bw==",
   "signerKeyID": "op-key-1"
 }
