@@ -3,14 +3,14 @@
   "channel": "stable",
   "entries": [
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.14.1/quill-1.14.1.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.14.2/quill-1.14.2.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.quill",
-        "artifactSHA256": "72da9c9e1d7f9209de3ab5e0c1c32fb4f6797ca641c721b674d0c272797c568c",
+        "artifactSHA256": "8ba7db9c6249f129222adcd1d2439f2f09aa091250a304b10897d327243ab27d",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.quill",
-          "artifactSHA256": "72da9c9e1d7f9209de3ab5e0c1c32fb4f6797ca641c721b674d0c272797c568c",
+          "artifactSHA256": "8ba7db9c6249f129222adcd1d2439f2f09aa091250a304b10897d327243ab27d",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -38,9 +38,9 @@
       "name": "Quill",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.14.1/quill-1.14.1.tar.gz",
-          "sizeBytes": 10562493,
-          "sha256": "72da9c9e1d7f9209de3ab5e0c1c32fb4f6797ca641c721b674d0c272797c568c"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-quill-v1.14.2/quill-1.14.2.tar.gz",
+          "sizeBytes": 10562638,
+          "sha256": "8ba7db9c6249f129222adcd1d2439f2f09aa091250a304b10897d327243ab27d"
         }
       },
       "platforms": [
@@ -120,7 +120,7 @@
           }
         ]
       },
-      "sizeBytes": 10562493,
+      "sizeBytes": 10562638,
       "subtitle": "Writing assistant & voice transcription",
       "supportedSurfaces": [
         "Notch",
@@ -130,40 +130,44 @@
         "Overlay"
       ],
       "usageFacts": {
-        "cpu": "Medium",
+        "cpu": "Low",
+        "ram": "Low",
+        "gpu": "Low",
         "externalDownloads": [
           {
-            "detail": "~640 MB AI model",
-            "iconName": "waveform",
-            "id": "qf1",
-            "title": "Parakeet-TDT-0.6B"
+            "id": "tinyasr",
+            "title": "TinyASR Language Packs",
+            "detail": "~30\u201338 MB/pack (Apache-2.0)"
           },
           {
-            "detail": "~980 MB AI model",
-            "iconName": "brain",
-            "id": "qf2",
-            "title": "Qwen-2.5-1.5B"
+            "id": "parakeet",
+            "title": "Parakeet-TDT-0.6B",
+            "detail": "~2.4 GB optional English model"
           },
           {
-            "detail": "Apache-2.0",
-            "iconName": "shippingbox",
-            "id": "qf3",
-            "title": "omlx-runtime"
+            "id": "qwen",
+            "title": "Qwen-2.5-0.5B",
+            "detail": "~420 MB AI model"
           },
           {
-            "detail": "Apache-2.0",
-            "iconName": "shippingbox",
-            "id": "qf4",
-            "title": "sherpa-onnx"
+            "id": "omlx",
+            "title": "omlx-runtime",
+            "detail": "Apache-2.0"
           }
-        ],
-        "gpu": "Medium",
-        "ram": "High"
+        ]
       },
       "versionHistory": [
         {
-          "version": "1.14.1",
+          "version": "1.14.2",
           "dateLabel": "Latest",
+          "changes": [
+            "Fix Quill Settings failing to load after updating Voice Transcription settings",
+            "Validate full settings layout against the host schema on every test run"
+          ]
+        },
+        {
+          "version": "1.14.1",
+          "dateLabel": "Previous",
           "changes": [
             "Stop loading Parakeet when Default (built-in) or Basic speech is selected",
             "Simplify speech options to Default, Basic, Advanced, and Expert with model details shown below",
@@ -267,8 +271,8 @@
           "version": "1.5.0"
         }
       ],
-      "version": "1.14.1",
-      "artifactFilename": "quill-1.14.1.tar.gz"
+      "version": "1.14.2",
+      "artifactFilename": "quill-1.14.2.tar.gz"
     },
     {
       "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-calendar-v0.1.2/calendar-0.1.2.tar.gz",
@@ -2711,8 +2715,8 @@
       }
     }
   ],
-  "revision": 118,
+  "revision": 119,
   "schemaVersion": 1,
-  "signature": "hPyrDDsbp6NY9S7Xq7htP3Fl/f/4aILZNt7lUnbqIgy3uAUNtKuyzzX956ORA68BC0kGyz8KBXmwKOIQfk8gDA==",
+  "signature": "Yto/sHSucKOIK4oHyCuhJTg88HFL1iD6nq0u07BiX9R2M6rCmFRzZxGsn6F0Tgo1PYigYHneUtinLSz5w4CsDg==",
   "signerKeyID": "op-key-1"
 }
