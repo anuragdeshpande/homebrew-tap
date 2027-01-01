@@ -5,22 +5,33 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.52.1 (Build 927)</title>
-            <pubDate>Fri, 01 Jan 2027 04:14:12 +0000</pubDate>
-            <sparkle:version>927</sparkle:version>
-            <sparkle:shortVersionString>0.52.1</sparkle:shortVersionString>
+            <title>Archipelago 0.52.2 (Build 933)</title>
+            <pubDate>Fri, 01 Jan 2027 05:02:16 +0000</pubDate>
+            <sparkle:version>933</sparkle:version>
+            <sparkle:shortVersionString>0.52.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>d1c056916342e8c3bb964c2ac0a5373aa68cc68ce402f0be91a06b4b1369cf0f</sparkle:sha256>
-            <description><![CDATA[<h3>Bug Fixes</h3>
+            <sparkle:sha256>7cccbcd6916b17738d71489ab998cc0f506bf9856e76f891aeed060c5fc9cd15</sparkle:sha256>
+            <description><![CDATA[<h3>Features</h3>
 <ul>
-<li><strong>voice:</strong> avoid loading Parakeet when extensions use built-in or compact speech engines <code>54656aec</code><p class="commit-desc">Voice dictation using built-in OS speech or compact on-device models no longer triggers loading the heavy Parakeet model in the background.
-- Remove stale `extensionId` entries from `AIModelManager.modelOwners` when an extension re-announces its required models without previously announced IDs (`Sources/AIModelKit/AIModelManager.swift`). - Pass `payloadDict` from `ExtensionHostManager+SurfaceBridge.swift` to `handleStartAudioCapture(for:payloadDict:)` (`ExtensionHostManager+SelectionAndAIBridge.swift`) so calls with `requires_host_model == false` skip Parakeet loading and `markRuntimeUsed`, while respecting explicit `model_id` and preserving legacy fallback when omitted. - Add `testAnnounceModelsReplacesExtensionOwnership` and `testStartAudioCaptureSkipsParakeetWhenRequiresHostModelIsFalse` in `Tests/AIModelKitTests/AIModelKitTests+Part2.swift` (29/29 `AIModelKitTests` passing). - Refs #410.</p></li>
+<li><strong>store:</strong> populate Trackpad Tools description, capabilities, attributions, and preview scenes <code>4f32ada5</code></li>
+<li><strong>trackpad:</strong> add macOS Trackpad Tools host bridges and Store catalog listing <code>6c7a1678</code><p class="commit-desc">Adds clean-room macOS host bridges (CMultitouchShim, HostTrackpadBridge, HostTrackpadPalmFilter, HostHapticActuatorBridge, HostLogitechHapticMouseLink HID++ 2.0 feature 0x19B0, and HostCursorElementBridge), native SDUI zone_grid editor, TrackpadExtensionSDK, CLI commands, Rust/Swift conformance fixtures, and the live-verified Store catalog seed for Trackpad Tools v0.1.0.
+Verified live release: - Tag: ext-trackpad-tools-v0.1.0 (anuragdeshpande/homebrew-tap, non-latest) - Archive: trackpad-tools-0.1.0.tar.gz (1315495 bytes) - SHA-256: 56233f8381719cc03411d63fafbc94827266d21369b9f2f4fd8777c55549d538 - Signed store-index.json revision: 113 (op-key-1) - Swift SDK published to homebrew-tap swift-sdk: 664309a9cb9476bfd02fb2cc84d59b70893d419f
+Refs #465 #466 #467 #468 #469 #470 #471 #472 (window snapping deferred to #473).</p></li>
+</ul>
+<h3>Bug Fixes</h3>
+<ul>
+<li><strong>accounts:</strong> import existing Build Tracker accounts and streamline account sign-in <code>fb69de3c</code><p class="commit-desc">Existing Build Tracker accounts now appear automatically in Settings -&gt; Accounts, and adding a GitHub or GitLab account is streamlined with CLI sign-in, guided browser token creation, clearly labeled fields, and advanced settings tucked away by default.
+Technical changes: - Added idempotent host-side migration in HostAccountVaultManager+LegacyMigration.swift reading Build Tracker config.json and legacy Keychain service com.archipelago.extension.build-tracker, preserving unknown JSON keys, auto-granting com.archipelago.build-tracker, writing host_account_id atomically, and leaving legacy secrets intact for Build Tracker v0.3.0 compatibility. - Wired auto-migration on HostAccountVaultManager.shared init (isolated in temp-dir unit tests) and ConnectedAccountsSectionView.onAppear, plus resolveAuthenticatedUsername and hydratePlaceholderUsernames. - Updated GitLab auth header injection to use Authorization: Bearer for gloas- OAuth tokens while keeping PRIVATE-TOKEN for PATs. - Extended AccountCLILoginCoordinator with detectSession, importToken (gh and glab config/keychain discovery), installCLI via Homebrew, host-validated launchInteractiveBrowserLogin, tokenCreationURL, tokenGuidance, and defaultBaseURL. - Replaced inline Add Account form with AddAccountCardView (CLI / Access Token / 1Password modes, labeled .roundedBorder inputs, collapsed Advanced disclosure for GitHub/GitLab, auto-expanded for Custom). - Added CLI/cross-platform parity: accounts.migrateLegacy and tokenCreationUrl in Swift and Rust SurfaceCommandRegistry, token_creation_url in archipelago-core, and Quick Connect &amp; Guided Token Setup rows in Windows 11 AccountsSettingsPage.
+Verification: - swift test --filter &quot;HostAccount|TracksABCIntegrationE2ETests&quot;: 10/10 passed. - cargo check --manifest-path crates/archipelago-cli/Cargo.toml: passed. - cargo test --workspace --locked: unit tests passed (1 unrelated pre-existing failure in store_and_broker_tests::canonical_json_catalog_fixtures_round_trip from commit 2916518f).
+Refs #460, #461</p></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.52.1 <code>4a2b69ea</code></li>
+<li><strong>release:</strong> bump version to 0.52.2 <code>5bf1f960</code></li>
+<li><strong>store:</strong> require complete extension metadata in skill, CI template, and publisher <code>817025ed</code><p class="commit-desc">Expand extension-creation SKILL.md with mandatory Storefront listing fields and Gate #5 live completeness audit, enforce metadata validation and top-level hoisting in templates/github-actions-package.yml, and fail-close scripts/publish_first_party_extension.py with manifest/credits fallback plus TDD tests.</p></li>
+<li><strong>attributions:</strong> credit Tactile, textur, OpenLogi, and OpenGestures references <code>2916518f</code><p class="commit-desc">Documents why each external repository was referred to during the clean-room Trackpad Tools implementation across attributions.md and both byte-identical app-attributions.json fixtures (including explicit note that zero GPL-3.0 code was copied or linked from OpenGestures).</p></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13836019" type="application/x-apple-diskimage" sparkle:edSignature="jZidC5jAMgDtU2BiKj7GUbCt+OUfgBFmdxznHQ6xdy/YolAKWvNIBUUnpEGwqHZAxNi2NetUsMNQIkDieS4bDw==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13828852" type="application/x-apple-diskimage" sparkle:edSignature="FDYKTNdWwCoD+yYCoQF7J/k/L5rBiS4JfFf5KWXL40/f+CzNkjQlUgTQJci+vQ6cdLOT3rIw/MvfmC5cqTEvAQ==" />
         </item>
     </channel>
 </rss>
