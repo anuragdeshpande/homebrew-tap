@@ -5,24 +5,23 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.52.4 (Build 937)</title>
-            <pubDate>Fri, 01 Jan 2027 05:56:17 +0000</pubDate>
-            <sparkle:version>937</sparkle:version>
-            <sparkle:shortVersionString>0.52.4</sparkle:shortVersionString>
+            <title>Archipelago 0.52.5 (Build 939)</title>
+            <pubDate>Fri, 01 Jan 2027 06:33:25 +0000</pubDate>
+            <sparkle:version>939</sparkle:version>
+            <sparkle:shortVersionString>0.52.5</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>d16a629ceaf0cbadfdf4e8bc85ba4147768a6dba62eb140590572fc415aa9c06</sparkle:sha256>
+            <sparkle:sha256>fafd5c1d4b2c3ffb3115877418a3e5be41b441addb3c7ce2c18834031b410b47</sparkle:sha256>
             <description><![CDATA[<h3>Bug Fixes</h3>
 <ul>
-<li><strong>stability:</strong> prevent crashes when hovering over Archipelago windows and unblock Keychain migration <code>85520053</code><p class="commit-desc">Fixes the v0.52.3 SIGTRAP crash (and underlying v0.52.2 _MovableLock freeze) when hovering over Archipelago&#x27;s own windows, and prevents non-interactive legacy Build Tracker Keychain checks from blocking on login.keychain-db ACL prompts.
-Technical changes: - From Archipelago-2026-12-31-224529.ips (thread 19, com.archipelago.host.cursor-ax): AXUIElementCopyElementAtPosition(AXUIElementCreateSystemWide(), ...) short-circuited in-process into NSHostingView.accessibilityHitTest -&gt; ViewRendererHost.updateViewGraph on a background thread, tripping _swift_task_checkIsolatedSwift (SIGTRAP). - Added HostCursorElementBridge.targetApplicationPID(at:windows:ownPID:) scanning front-to-back visible windows via CGWindowListCopyWindowInfo; returns nil for own PID (skipping transparent overlays with alpha &lt;= 0.01), switched to AXUIElementCreateApplication(targetPID), and verifies AXUIElementGetPid(element) != ownPID before reading attributes. - Updated KeychainAccountSecretBackend.readSecret to use attribute-only lookup (kSecReturnAttributes without kSecReturnData) when allowUserInteraction == false so CSSM login.keychain-db never enters SecurityServer::ClientSession::decrypt; throws HostAccountSecretError.interactionRequired when the item exists. Removed unused LocalAuthentication import. - Added testCursorElementBridgeNeverTargetsOwnProcessPID regression test.
-Verification: - swift test --filter &quot;HostAccount|TracksABCIntegrationE2ETests|TrackpadBridgeTests&quot;: 18/18 passed.
-Refs #460, #461, #466</p></li>
+<li><strong>trackpad:</strong> add multi-touch gesture icons and reliable button hover haptics <code>2c0dbe53</code><p class="commit-desc">Trackpad Tools now displays dedicated monochrome gesture icons instead of generic placeholders, and hovering over interactive buttons inside macOS apps and Archipelago Settings reliably produces subtle haptic feedback.
+Technical summary: - Added 25 gesture.* monochrome Nucleo core outline icon mappings to assets/Icons/icon-catalog.json and scripts/sync_nucleo_icons.py (23 new SVGs) plus the touchid fingerprint hint. - Updated HapticPulseStrength.actuationID in ExtensionTrackpadContracts.swift to match Force Touch tpad_act_plist IDs (1, 3, 4, 5, 6). - Updated HostCursorElementBridge with a 4-hop kAXParentAttribute walk, AXPress action detection, shared topmostWindowOwnerPID/dispatchHoverSnapshot helpers, and safe @MainActor AppKit NSView.hitTest fallback for Archipelago&#x27;s own windows. - Verified with TrackpadBridgeTests (8/8) and IconLibraryNucleoTests (10/10).
+Refs #466, #468, #470</p></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.52.4 <code>ef1c9b83</code></li>
+<li><strong>release:</strong> bump version to 0.52.5 <code>2d6ff24b</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13815028" type="application/x-apple-diskimage" sparkle:edSignature="mN8wXq+7RQfHfnfKD2Q/7nlCTs/FAqppc1cG13ni5Mj41Gya6zoE4jpnelVA6iGaIx3Gx0ALq8IF1k54BgXOAQ==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13806835" type="application/x-apple-diskimage" sparkle:edSignature="881C8fttAIvZ1Y5mNJSUj8g5JqsI36OKhuAE1UTUDkzykQlxFm3m8y2TdmN/kyDUcKyNQpclvwHrfsj5s/YOAQ==" />
         </item>
     </channel>
 </rss>

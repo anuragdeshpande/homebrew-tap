@@ -1,35 +1,35 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2027-01-01T05:56:16Z",
+  "generatedAt": "2027-01-01T06:33:25Z",
   "latest": {
-    "version": "0.52.4",
-    "build": "937",
-    "tag": "v0.52.4-build.937",
+    "version": "0.52.5",
+    "build": "939",
+    "tag": "v0.52.5-build.939",
     "channel": "stable",
-    "commit": "ef1c9b83cabefe76c170cb4084682046a4ca1ec3",
-    "shortCommit": "ef1c9b83",
-    "publishedAt": "2027-01-01T05:56:16Z",
+    "commit": "2d6ff24b2845568903af87e30f99bfbd73ee5f82",
+    "shortCommit": "2d6ff24b",
+    "publishedAt": "2027-01-01T06:33:25Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 13815028,
-    "sha256": "d16a629ceaf0cbadfdf4e8bc85ba4147768a6dba62eb140590572fc415aa9c06",
+    "contentLength": 13806835,
+    "sha256": "fafd5c1d4b2c3ffb3115877418a3e5be41b441addb3c7ce2c18834031b410b47",
     "categories": [
       {
         "key": "fix",
         "title": "Bug Fixes",
         "entries": [
           {
-            "sha": "855200534134c46a6e236ec27568ee29b29b3bfa",
-            "short_sha": "85520053",
+            "sha": "2c0dbe53e07b6ec9a0db49238a29b2ce1290f2f5",
+            "short_sha": "2c0dbe53",
             "category": "fix",
             "commit_type": "fix",
-            "scope": "stability",
-            "subject": "prevent crashes when hovering over Archipelago windows and unblock Keychain migration",
-            "raw_subject": "fix(stability): prevent crashes when hovering over Archipelago windows and unblock Keychain migration",
+            "scope": "trackpad",
+            "subject": "add multi-touch gesture icons and reliable button hover haptics",
+            "raw_subject": "fix(trackpad): add multi-touch gesture icons and reliable button hover haptics",
             "breaking": false,
-            "date": "2026-12-31T22:50:05-07:00",
-            "description": "Fixes the v0.52.3 SIGTRAP crash (and underlying v0.52.2 _MovableLock freeze) when hovering over Archipelago's own windows, and prevents non-interactive legacy Build Tracker Keychain checks from blocking on login.keychain-db ACL prompts.\nTechnical changes: - From Archipelago-2026-12-31-224529.ips (thread 19, com.archipelago.host.cursor-ax): AXUIElementCopyElementAtPosition(AXUIElementCreateSystemWide(), ...) short-circuited in-process into NSHostingView.accessibilityHitTest -> ViewRendererHost.updateViewGraph on a background thread, tripping _swift_task_checkIsolatedSwift (SIGTRAP). - Added HostCursorElementBridge.targetApplicationPID(at:windows:ownPID:) scanning front-to-back visible windows via CGWindowListCopyWindowInfo; returns nil for own PID (skipping transparent overlays with alpha <= 0.01), switched to AXUIElementCreateApplication(targetPID), and verifies AXUIElementGetPid(element) != ownPID before reading attributes. - Updated KeychainAccountSecretBackend.readSecret to use attribute-only lookup (kSecReturnAttributes without kSecReturnData) when allowUserInteraction == false so CSSM login.keychain-db never enters SecurityServer::ClientSession::decrypt; throws HostAccountSecretError.interactionRequired when the item exists. Removed unused LocalAuthentication import. - Added testCursorElementBridgeNeverTargetsOwnProcessPID regression test.\nVerification: - swift test --filter \"HostAccount|TracksABCIntegrationE2ETests|TrackpadBridgeTests\": 18/18 passed.\nRefs #460, #461, #466",
+            "date": "2026-12-31T23:24:35-07:00",
+            "description": "Trackpad Tools now displays dedicated monochrome gesture icons instead of generic placeholders, and hovering over interactive buttons inside macOS apps and Archipelago Settings reliably produces subtle haptic feedback.\nTechnical summary: - Added 25 gesture.* monochrome Nucleo core outline icon mappings to assets/Icons/icon-catalog.json and scripts/sync_nucleo_icons.py (23 new SVGs) plus the touchid fingerprint hint. - Updated HapticPulseStrength.actuationID in ExtensionTrackpadContracts.swift to match Force Touch tpad_act_plist IDs (1, 3, 4, 5, 6). - Updated HostCursorElementBridge with a 4-hop kAXParentAttribute walk, AXPress action detection, shared topmostWindowOwnerPID/dispatchHoverSnapshot helpers, and safe @MainActor AppKit NSView.hitTest fallback for Archipelago's own windows. - Verified with TrackpadBridgeTests (8/8) and IconLibraryNucleoTests (10/10).\nRefs #466, #468, #470",
             "preview_surface": null,
             "bento_recipe": null,
             "bento_title": null
@@ -41,15 +41,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "ef1c9b83cabefe76c170cb4084682046a4ca1ec3",
-            "short_sha": "ef1c9b83",
+            "sha": "2d6ff24b2845568903af87e30f99bfbd73ee5f82",
+            "short_sha": "2d6ff24b",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.52.4",
-            "raw_subject": "chore(release): bump version to 0.52.4",
+            "subject": "bump version to 0.52.5",
+            "raw_subject": "chore(release): bump version to 0.52.5",
             "breaking": false,
-            "date": "2026-12-31T22:50:06-07:00",
+            "date": "2026-12-31T23:24:36-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -60,31 +60,31 @@
     ],
     "commits": [
       {
-        "sha": "ef1c9b83cabefe76c170cb4084682046a4ca1ec3",
-        "short_sha": "ef1c9b83",
+        "sha": "2d6ff24b2845568903af87e30f99bfbd73ee5f82",
+        "short_sha": "2d6ff24b",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.52.4",
-        "raw_subject": "chore(release): bump version to 0.52.4",
+        "subject": "bump version to 0.52.5",
+        "raw_subject": "chore(release): bump version to 0.52.5",
         "breaking": false,
-        "date": "2026-12-31T22:50:06-07:00",
+        "date": "2026-12-31T23:24:36-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "855200534134c46a6e236ec27568ee29b29b3bfa",
-        "short_sha": "85520053",
+        "sha": "2c0dbe53e07b6ec9a0db49238a29b2ce1290f2f5",
+        "short_sha": "2c0dbe53",
         "category": "fix",
         "commit_type": "fix",
-        "scope": "stability",
-        "subject": "prevent crashes when hovering over Archipelago windows and unblock Keychain migration",
-        "raw_subject": "fix(stability): prevent crashes when hovering over Archipelago windows and unblock Keychain migration",
+        "scope": "trackpad",
+        "subject": "add multi-touch gesture icons and reliable button hover haptics",
+        "raw_subject": "fix(trackpad): add multi-touch gesture icons and reliable button hover haptics",
         "breaking": false,
-        "date": "2026-12-31T22:50:05-07:00",
-        "description": "Fixes the v0.52.3 SIGTRAP crash (and underlying v0.52.2 _MovableLock freeze) when hovering over Archipelago's own windows, and prevents non-interactive legacy Build Tracker Keychain checks from blocking on login.keychain-db ACL prompts.\nTechnical changes: - From Archipelago-2026-12-31-224529.ips (thread 19, com.archipelago.host.cursor-ax): AXUIElementCopyElementAtPosition(AXUIElementCreateSystemWide(), ...) short-circuited in-process into NSHostingView.accessibilityHitTest -> ViewRendererHost.updateViewGraph on a background thread, tripping _swift_task_checkIsolatedSwift (SIGTRAP). - Added HostCursorElementBridge.targetApplicationPID(at:windows:ownPID:) scanning front-to-back visible windows via CGWindowListCopyWindowInfo; returns nil for own PID (skipping transparent overlays with alpha <= 0.01), switched to AXUIElementCreateApplication(targetPID), and verifies AXUIElementGetPid(element) != ownPID before reading attributes. - Updated KeychainAccountSecretBackend.readSecret to use attribute-only lookup (kSecReturnAttributes without kSecReturnData) when allowUserInteraction == false so CSSM login.keychain-db never enters SecurityServer::ClientSession::decrypt; throws HostAccountSecretError.interactionRequired when the item exists. Removed unused LocalAuthentication import. - Added testCursorElementBridgeNeverTargetsOwnProcessPID regression test.\nVerification: - swift test --filter \"HostAccount|TracksABCIntegrationE2ETests|TrackpadBridgeTests\": 18/18 passed.\nRefs #460, #461, #466",
+        "date": "2026-12-31T23:24:35-07:00",
+        "description": "Trackpad Tools now displays dedicated monochrome gesture icons instead of generic placeholders, and hovering over interactive buttons inside macOS apps and Archipelago Settings reliably produces subtle haptic feedback.\nTechnical summary: - Added 25 gesture.* monochrome Nucleo core outline icon mappings to assets/Icons/icon-catalog.json and scripts/sync_nucleo_icons.py (23 new SVGs) plus the touchid fingerprint hint. - Updated HapticPulseStrength.actuationID in ExtensionTrackpadContracts.swift to match Force Touch tpad_act_plist IDs (1, 3, 4, 5, 6). - Updated HostCursorElementBridge with a 4-hop kAXParentAttribute walk, AXPress action detection, shared topmostWindowOwnerPID/dispatchHoverSnapshot helpers, and safe @MainActor AppKit NSView.hitTest fallback for Archipelago's own windows. - Verified with TrackpadBridgeTests (8/8) and IconLibraryNucleoTests (10/10).\nRefs #466, #468, #470",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
@@ -92,6 +92,95 @@
     ]
   },
   "releases": [
+    {
+      "version": "0.52.5",
+      "build": "939",
+      "tag": "v0.52.5-build.939",
+      "channel": "stable",
+      "commit": "2d6ff24b2845568903af87e30f99bfbd73ee5f82",
+      "shortCommit": "2d6ff24b",
+      "publishedAt": "2027-01-01T06:33:25Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 13806835,
+      "sha256": "fafd5c1d4b2c3ffb3115877418a3e5be41b441addb3c7ce2c18834031b410b47",
+      "categories": [
+        {
+          "key": "fix",
+          "title": "Bug Fixes",
+          "entries": [
+            {
+              "sha": "2c0dbe53e07b6ec9a0db49238a29b2ce1290f2f5",
+              "short_sha": "2c0dbe53",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "trackpad",
+              "subject": "add multi-touch gesture icons and reliable button hover haptics",
+              "raw_subject": "fix(trackpad): add multi-touch gesture icons and reliable button hover haptics",
+              "breaking": false,
+              "date": "2026-12-31T23:24:35-07:00",
+              "description": "Trackpad Tools now displays dedicated monochrome gesture icons instead of generic placeholders, and hovering over interactive buttons inside macOS apps and Archipelago Settings reliably produces subtle haptic feedback.\nTechnical summary: - Added 25 gesture.* monochrome Nucleo core outline icon mappings to assets/Icons/icon-catalog.json and scripts/sync_nucleo_icons.py (23 new SVGs) plus the touchid fingerprint hint. - Updated HapticPulseStrength.actuationID in ExtensionTrackpadContracts.swift to match Force Touch tpad_act_plist IDs (1, 3, 4, 5, 6). - Updated HostCursorElementBridge with a 4-hop kAXParentAttribute walk, AXPress action detection, shared topmostWindowOwnerPID/dispatchHoverSnapshot helpers, and safe @MainActor AppKit NSView.hitTest fallback for Archipelago's own windows. - Verified with TrackpadBridgeTests (8/8) and IconLibraryNucleoTests (10/10).\nRefs #466, #468, #470",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "2d6ff24b2845568903af87e30f99bfbd73ee5f82",
+              "short_sha": "2d6ff24b",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.52.5",
+              "raw_subject": "chore(release): bump version to 0.52.5",
+              "breaking": false,
+              "date": "2026-12-31T23:24:36-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "2d6ff24b2845568903af87e30f99bfbd73ee5f82",
+          "short_sha": "2d6ff24b",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.52.5",
+          "raw_subject": "chore(release): bump version to 0.52.5",
+          "breaking": false,
+          "date": "2026-12-31T23:24:36-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "2c0dbe53e07b6ec9a0db49238a29b2ce1290f2f5",
+          "short_sha": "2c0dbe53",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "trackpad",
+          "subject": "add multi-touch gesture icons and reliable button hover haptics",
+          "raw_subject": "fix(trackpad): add multi-touch gesture icons and reliable button hover haptics",
+          "breaking": false,
+          "date": "2026-12-31T23:24:35-07:00",
+          "description": "Trackpad Tools now displays dedicated monochrome gesture icons instead of generic placeholders, and hovering over interactive buttons inside macOS apps and Archipelago Settings reliably produces subtle haptic feedback.\nTechnical summary: - Added 25 gesture.* monochrome Nucleo core outline icon mappings to assets/Icons/icon-catalog.json and scripts/sync_nucleo_icons.py (23 new SVGs) plus the touchid fingerprint hint. - Updated HapticPulseStrength.actuationID in ExtensionTrackpadContracts.swift to match Force Touch tpad_act_plist IDs (1, 3, 4, 5, 6). - Updated HostCursorElementBridge with a 4-hop kAXParentAttribute walk, AXPress action detection, shared topmostWindowOwnerPID/dispatchHoverSnapshot helpers, and safe @MainActor AppKit NSView.hitTest fallback for Archipelago's own windows. - Verified with TrackpadBridgeTests (8/8) and IconLibraryNucleoTests (10/10).\nRefs #466, #468, #470",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.52.4",
       "build": "937",
