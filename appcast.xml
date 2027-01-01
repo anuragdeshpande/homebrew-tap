@@ -5,24 +5,24 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.52.3 (Build 935)</title>
-            <pubDate>Fri, 01 Jan 2027 05:38:14 +0000</pubDate>
-            <sparkle:version>935</sparkle:version>
-            <sparkle:shortVersionString>0.52.3</sparkle:shortVersionString>
+            <title>Archipelago 0.52.4 (Build 937)</title>
+            <pubDate>Fri, 01 Jan 2027 05:56:17 +0000</pubDate>
+            <sparkle:version>937</sparkle:version>
+            <sparkle:shortVersionString>0.52.4</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>38616b9bbb20efdef0098f2701d1908f3af6df9ffa26812f7eae51ff8cbe8b0f</sparkle:sha256>
+            <sparkle:sha256>d16a629ceaf0cbadfdf4e8bc85ba4147768a6dba62eb140590572fc415aa9c06</sparkle:sha256>
             <description><![CDATA[<h3>Bug Fixes</h3>
 <ul>
-<li><strong>stability:</strong> prevent app freezes during trackpad haptics and account migration <code>7772cdd4</code><p class="commit-desc">Fixes UI hangs and system-wide pointer delays introduced in v0.52.2 when Trackpad Tools haptics or Settings -&gt; Accounts migration ran, and ensures existing pre-SDK Build Tracker accounts are detected safely in the background.
-Technical changes (from macOS .hang PID 44770 and 1Password .spin HID-stall reports): - Moved CGEventTaps in HostTrackpadPalmFilter (.defaultTap) and HostCursorElementBridge (.listenOnly) off CFRunLoopGetMain() onto dedicated background runloop threads with timeout re-enable and off-main teardown. - Moved HostHapticActuatorBridge device resolution onto its background haptics queue with a 15s TTL device cache. - Moved HostLogitechHapticMouseLink IOHIDManager scheduling onto its dispatch queue (IOHIDManagerSetDispatchQueue + IOHIDManagerActivate, teardown via IOHIDManagerCancel) and replaced the escaping Swift Array report buffer with a stable heap-allocated pointer. - Suppressed consecutive idle 0-touch frames in HostTrackpadBridge (emitting a single lift-off frame after active touch) and added TrackpadFrameCoalescer (serialized Data, max 1 in-flight @MainActor task per extension). - Made Keychain reads non-interactive when allowUserInteraction == false via LAContext.interactionNotAllowed = true, throwing HostAccountSecretError.interactionRequired instead of stalling. - Moved legacy Build Tracker config/Keychain migration into importLegacyBuildTrackerAccountsInBackground off @MainActor, checked both com.archipelago.extension.build-tracker and legacy pre-SDK com.archipelago.build-tracker Keychain services, surfaced a 1-click Import row when Keychain approval is needed, and replaced DisclosureGroup inside Form(.grouped) with a plain expandable header button. - Kept CLI accounts.migrateLegacy non-interactive and added interactionRequiredCount.
-Verification: - swift test --filter &quot;HostAccount|TracksABCIntegrationE2ETests|TrackpadBridgeTests&quot;: 17/17 passed. - cargo check --manifest-path crates/archipelago-cli/Cargo.toml: passed.
+<li><strong>stability:</strong> prevent crashes when hovering over Archipelago windows and unblock Keychain migration <code>85520053</code><p class="commit-desc">Fixes the v0.52.3 SIGTRAP crash (and underlying v0.52.2 _MovableLock freeze) when hovering over Archipelago&#x27;s own windows, and prevents non-interactive legacy Build Tracker Keychain checks from blocking on login.keychain-db ACL prompts.
+Technical changes: - From Archipelago-2026-12-31-224529.ips (thread 19, com.archipelago.host.cursor-ax): AXUIElementCopyElementAtPosition(AXUIElementCreateSystemWide(), ...) short-circuited in-process into NSHostingView.accessibilityHitTest -&gt; ViewRendererHost.updateViewGraph on a background thread, tripping _swift_task_checkIsolatedSwift (SIGTRAP). - Added HostCursorElementBridge.targetApplicationPID(at:windows:ownPID:) scanning front-to-back visible windows via CGWindowListCopyWindowInfo; returns nil for own PID (skipping transparent overlays with alpha &lt;= 0.01), switched to AXUIElementCreateApplication(targetPID), and verifies AXUIElementGetPid(element) != ownPID before reading attributes. - Updated KeychainAccountSecretBackend.readSecret to use attribute-only lookup (kSecReturnAttributes without kSecReturnData) when allowUserInteraction == false so CSSM login.keychain-db never enters SecurityServer::ClientSession::decrypt; throws HostAccountSecretError.interactionRequired when the item exists. Removed unused LocalAuthentication import. - Added testCursorElementBridgeNeverTargetsOwnProcessPID regression test.
+Verification: - swift test --filter &quot;HostAccount|TracksABCIntegrationE2ETests|TrackpadBridgeTests&quot;: 18/18 passed.
 Refs #460, #461, #466</p></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.52.3 <code>d4c14e5d</code></li>
+<li><strong>release:</strong> bump version to 0.52.4 <code>ef1c9b83</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13812980" type="application/x-apple-diskimage" sparkle:edSignature="vTspIHScJS3jaxW2XMcyDKbbkXImhzt0YvUSlYZkXPLVPxHlKfy96XDzj9YYOYsm9b4iAzh+zqglrhsII7vTCw==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13815028" type="application/x-apple-diskimage" sparkle:edSignature="mN8wXq+7RQfHfnfKD2Q/7nlCTs/FAqppc1cG13ni5Mj41Gya6zoE4jpnelVA6iGaIx3Gx0ALq8IF1k54BgXOAQ==" />
         </item>
     </channel>
 </rss>
