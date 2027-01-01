@@ -249,12 +249,12 @@ public enum HapticPulseStrength: String, Codable, Equatable, Sendable, CaseItera
     case firm
     case sharp
 
-    /// Known Force Touch `MTActuator` actuation IDs.
+    /// Verified Force Touch `MTActuator` actuation IDs (`tpad_act_plist`).
     public var actuationID: Int32 {
         switch self {
         case .whisper: return 1
-        case .soft: return 2
-        case .medium: return 3
+        case .soft: return 3
+        case .medium: return 4
         case .firm: return 5
         case .sharp: return 6
         }
