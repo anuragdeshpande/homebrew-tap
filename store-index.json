@@ -2409,10 +2409,74 @@
           "revoked": false
         }
       }
+    },
+    {
+      "id": "com.archipelago.trackpad-tools",
+      "name": "Trackpad Tools",
+      "subtitle": "",
+      "description": "",
+      "developer": "Archipelago",
+      "category": "Utilities",
+      "licenseSPDX": "Proprietary",
+      "pricingTier": "free",
+      "platforms": [
+        "macOS 26+"
+      ],
+      "supportedSurfaces": [],
+      "dependencies": [],
+      "usageFacts": {
+        "cpu": "Low",
+        "ram": "Low",
+        "gpu": "Insignificant",
+        "externalDownloads": []
+      },
+      "privacyAndAttributions": {
+        "hostCapabilities": [],
+        "attributions": []
+      },
+      "versionHistory": [
+        {
+          "version": "0.1.0",
+          "dateLabel": "Latest",
+          "changes": [
+            "Initial release: Multi-touch gestures, smart-learning palm rejection heatmap, Tactile OS haptics (Force Touch + Logitech MX Master 4), and 6 surface textures."
+          ]
+        }
+      ],
+      "previewScenes": [],
+      "version": "0.1.0",
+      "artifactFilename": "trackpad-tools-0.1.0.tar.gz",
+      "sizeBytes": 1315495,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-trackpad-tools-v0.1.0/trackpad-tools-0.1.0.tar.gz",
+      "platformArtifacts": {
+        "macos-universal": {
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-trackpad-tools-v0.1.0/trackpad-tools-0.1.0.tar.gz",
+          "sizeBytes": 1315495,
+          "sha256": "56233f8381719cc03411d63fafbc94827266d21369b9f2f4fd8777c55549d538"
+        }
+      },
+      "catalogEntry": {
+        "artifactID": "com.archipelago.trackpad-tools",
+        "version": {
+          "major": 0,
+          "minor": 1
+        },
+        "channel": "stable",
+        "artifactSHA256": "56233f8381719cc03411d63fafbc94827266d21369b9f2f4fd8777c55549d538",
+        "trust": {
+          "artifactID": "com.archipelago.trackpad-tools",
+          "artifactSHA256": "56233f8381719cc03411d63fafbc94827266d21369b9f2f4fd8777c55549d538",
+          "publisherID": "pub.archipelago",
+          "operatorKeyID": "op-key-1",
+          "trustAnchorID": "archipelago-operator-root",
+          "tier": "approved",
+          "revoked": false
+        }
+      }
     }
   ],
-  "revision": 112,
+  "revision": 113,
   "schemaVersion": 1,
-  "signature": "F/Ap/fUJHgOTRzWyGCoKM7rlDcniGL3nrn97qwjNAKe5CRtszsRWETQHZ1X76qGXXuFkKHCHVKs2zBFu9Q+cDw==",
+  "signature": "F/p/uuBaiuT8WbupLFj4bgc78cvxuPelpoZDnGG54donB6PO6L786LD7LfIS6ooEt8/WdcTHkpp8Q/1eH+W1Bw==",
   "signerKeyID": "op-key-1"
 }
