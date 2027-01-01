@@ -5,14 +5,14 @@ import Foundation
 /// or inherited and overridden on a per-Dock-Widget basis by built-in and third-party extensions.
 public struct SurfaceGlassProfile: Codable, Equatable, Sendable {
     public static let defaultTheme: ArchipelagoTheme = .dynamicGlass
-    public static let defaultFrostMode: ArchipelagoFrostMode = .custom
+    public static let defaultFrostMode: ArchipelagoFrostMode = .systemDefault
     public static let defaultFrostLevel: Double = 0.0
     public static let defaultDynamicGlassLevel: Double = 0.53
-    public static let defaultDynamicGlassTintDepth: Double = 0.38
-    public static let defaultGlassBlackTintAmount: Double = 0.18
+    public static let defaultDynamicGlassTintDepth: Double = 0.11
+    public static let defaultGlassBlackTintAmount: Double = 0.27
     public static let defaultGlassColorTintPreset: ArchipelagoGlassColorTintPreset = .none
     public static let defaultGlassColorTintHex: String = ""
-    public static let defaultLiquidGlassWallpaperBleed: Bool = false
+    public static let defaultLiquidGlassWallpaperBleed: Bool = true
     public static let defaultLiquidGlassTintMode: ArchipelagoLiquidGlassTintMode = .custom
     public static let defaultLiquidGlassCustomTintAmount: Double = 0.65
     public static let defaultLiquidGlassActiveTintEnabled: Bool = true

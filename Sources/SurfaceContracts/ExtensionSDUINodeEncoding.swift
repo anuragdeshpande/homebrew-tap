@@ -413,6 +413,9 @@ private extension ExtensionSDUINode {
         case .metricSparkline(_, let payload):
             try c.encode("metric_sparkline", forKey: .type)
             try c.encode(payload, forKey: .payload)
+        case .zoneGrid(_, let spec):
+            try c.encode("zone_grid", forKey: .type)
+            try c.encode(spec, forKey: .payload)
         default:
             break
         }

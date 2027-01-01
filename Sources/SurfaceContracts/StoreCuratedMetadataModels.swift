@@ -54,15 +54,22 @@ public struct StoreCuratedPrivacyAndAttributions: Codable, Equatable, Sendable {
     public let hostCapabilities: [StoreCuratedIconFact]
     public let attributions: [StoreCuratedIconFact]
     public let basedOn: ExtensionSourceRepositoryCredit?
+    public let upstreamContributions: [ExtensionUpstreamContribution]
+
+    public var acceptedUpstreamMergeCount: Int {
+        upstreamContributions.filter { $0.status == .merged }.count
+    }
 
     public init(
         hostCapabilities: [StoreCuratedIconFact] = [],
         attributions: [StoreCuratedIconFact] = [],
-        basedOn: ExtensionSourceRepositoryCredit? = nil
+        basedOn: ExtensionSourceRepositoryCredit? = nil,
+        upstreamContributions: [ExtensionUpstreamContribution] = []
     ) {
         self.hostCapabilities = hostCapabilities
         self.attributions = attributions
         self.basedOn = basedOn
+        self.upstreamContributions = upstreamContributions
     }
 
     public init(from decoder: Decoder) throws {
@@ -70,6 +77,7 @@ public struct StoreCuratedPrivacyAndAttributions: Codable, Equatable, Sendable {
         hostCapabilities = try container.decodeIfPresent([StoreCuratedIconFact].self, forKey: .hostCapabilities) ?? []
         attributions = try container.decodeIfPresent([StoreCuratedIconFact].self, forKey: .attributions) ?? []
         basedOn = try container.decodeIfPresent(ExtensionSourceRepositoryCredit.self, forKey: .basedOn)
+        upstreamContributions = try container.decodeIfPresent([ExtensionUpstreamContribution].self, forKey: .upstreamContributions) ?? []
     }
 }
 
