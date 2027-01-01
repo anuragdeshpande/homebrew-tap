@@ -78,5 +78,13 @@
     "license": "Protocol Reference",
     "url": "https://github.com/AprilNEA/OpenLogi",
     "summary": "Cited for Logitech MX Master 4 HID++ 2.0 feature 0x19B0 (hapticFeedback) function indices (0..4) and canonical waveforms (1 = DampStateChange, 4 = SubtleCollision) in HostLogitechHapticMouseLink. Clean-room implementation."
+  },
+  {
+    "id": "app.thesvg",
+    "title": "theSVG",
+    "author": "thesvg.org Contributors (glincker/thesvg)",
+    "license": "MIT (Brand trademarks belong to respective owners)",
+    "url": "https://thesvg.org",
+    "summary": "Official source for branded service and technology SVG icons across Archipelago Accounts and the on-demand Icons library pack (@thesvg/static). Code and packaging are MIT-licensed; individual brand logos remain trademarks of their respective owners and are used under nominative fair use for identification."
   }
 ]

@@ -44,6 +44,15 @@ public enum AccountProviderKind: String, Codable, Equatable, Sendable, CaseItera
         case .custom: return "server.rack"
         }
     }
+
+    /// Official `thesvg.org` brand slug bundled under `assets/Icons/brands/`.
+    public var brandSlug: String? {
+        switch self {
+        case .github: return "github"
+        case .gitlab: return "gitlab"
+        case .custom: return nil
+        }
+    }
 }
 
 public enum AccountSecretBackendKind: String, Codable, Equatable, Sendable, CaseIterable {
@@ -90,6 +99,7 @@ public struct HostAccountDescriptor: Codable, Equatable, Identifiable, Sendable 
     public let originatingExtensionId: String?
     public let syncedFromDevice: String?
     public var cliStatus: AccountCLILoginStatus
+    public var syncEnabled: Bool
     public let createdAt: String
     public var updatedAt: String
 
@@ -105,6 +115,7 @@ public struct HostAccountDescriptor: Codable, Equatable, Identifiable, Sendable 
         originatingExtensionId: String? = nil,
         syncedFromDevice: String? = nil,
         cliStatus: AccountCLILoginStatus = .notApplied,
+        syncEnabled: Bool = true,
         createdAt: String = ISO8601DateFormatter().string(from: Date()),
         updatedAt: String = ISO8601DateFormatter().string(from: Date())
     ) {
@@ -119,8 +130,27 @@ public struct HostAccountDescriptor: Codable, Equatable, Identifiable, Sendable 
         self.originatingExtensionId = originatingExtensionId
         self.syncedFromDevice = syncedFromDevice
         self.cliStatus = cliStatus
+        self.syncEnabled = syncEnabled
         self.createdAt = createdAt
         self.updatedAt = updatedAt
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        provider = try c.decode(AccountProviderKind.self, forKey: .provider)
+        host = try c.decode(String.self, forKey: .host)
+        baseURL = try c.decode(String.self, forKey: .baseURL)
+        username = try c.decode(String.self, forKey: .username)
+        displayLabel = try c.decode(String.self, forKey: .displayLabel)
+        secretBackend = try c.decodeIfPresent(AccountSecretBackendKind.self, forKey: .secretBackend) ?? .osVault
+        secretReference = try c.decodeIfPresent(String.self, forKey: .secretReference)
+        originatingExtensionId = try c.decodeIfPresent(String.self, forKey: .originatingExtensionId)
+        syncedFromDevice = try c.decodeIfPresent(String.self, forKey: .syncedFromDevice)
+        cliStatus = try c.decodeIfPresent(AccountCLILoginStatus.self, forKey: .cliStatus) ?? .notApplied
+        syncEnabled = try c.decodeIfPresent(Bool.self, forKey: .syncEnabled) ?? true
+        createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ISO8601DateFormatter().string(from: Date())
+        updatedAt = try c.decodeIfPresent(String.self, forKey: .updatedAt) ?? createdAt
     }
 
     public var hasValidSecretReference: Bool {
