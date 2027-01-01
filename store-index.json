@@ -2453,8 +2453,7 @@
       "usageFacts": {
         "cpu": "Low",
         "ram": "Low",
-        "gpu": "Insignificant",
-        "externalDownloads": []
+        "gpu": "Insignificant"
       },
       "privacyAndAttributions": {
         "hostCapabilities": [
@@ -2500,8 +2499,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.1.0",
+          "version": "0.1.2",
           "dateLabel": "Latest",
+          "changes": [
+            "Added missing multi-touch gestures (Rotate, TipTap, Corner Taps, Double-Tap, Vertical Edge Slides)",
+            "Replaced generic gesture icons with dedicated monochrome multi-touch icons",
+            "Fixed Test Tick button and added Tactile Haptics guidance"
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "dateLabel": "Previous",
           "changes": [
             "Initial release: Multi-touch gestures, smart-learning palm rejection heatmap, Tactile OS haptics (Force Touch + Logitech MX Master 4), and 6 surface textures."
           ]
@@ -2539,15 +2547,15 @@
           "hoverDetailValue": "Linen \u2022 Corduroy \u2022 Sand \u2022 Wood \u2022 Gravel \u2022 Knurl"
         }
       ],
-      "version": "0.1.0",
-      "artifactFilename": "trackpad-tools-0.1.0.tar.gz",
-      "sizeBytes": 1315495,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-trackpad-tools-v0.1.0/trackpad-tools-0.1.0.tar.gz",
+      "version": "0.1.2",
+      "artifactFilename": "trackpad-tools-0.1.2.tar.gz",
+      "sizeBytes": 1327586,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-trackpad-tools-v0.1.2/trackpad-tools-0.1.2.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-trackpad-tools-v0.1.0/trackpad-tools-0.1.0.tar.gz",
-          "sizeBytes": 1315495,
-          "sha256": "56233f8381719cc03411d63fafbc94827266d21369b9f2f4fd8777c55549d538"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-trackpad-tools-v0.1.2/trackpad-tools-0.1.2.tar.gz",
+          "sizeBytes": 1327586,
+          "sha256": "4a6499b9dc11ed95f2dd9d2b5055f80bc6c4dc1f98dd1145ac0dd6faddcdb054"
         }
       },
       "catalogEntry": {
@@ -2557,10 +2565,10 @@
           "minor": 1
         },
         "channel": "stable",
-        "artifactSHA256": "56233f8381719cc03411d63fafbc94827266d21369b9f2f4fd8777c55549d538",
+        "artifactSHA256": "4a6499b9dc11ed95f2dd9d2b5055f80bc6c4dc1f98dd1145ac0dd6faddcdb054",
         "trust": {
           "artifactID": "com.archipelago.trackpad-tools",
-          "artifactSHA256": "56233f8381719cc03411d63fafbc94827266d21369b9f2f4fd8777c55549d538",
+          "artifactSHA256": "4a6499b9dc11ed95f2dd9d2b5055f80bc6c4dc1f98dd1145ac0dd6faddcdb054",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -2715,8 +2723,8 @@
       }
     }
   ],
-  "revision": 119,
+  "revision": 120,
   "schemaVersion": 1,
-  "signature": "Yto/sHSucKOIK4oHyCuhJTg88HFL1iD6nq0u07BiX9R2M6rCmFRzZxGsn6F0Tgo1PYigYHneUtinLSz5w4CsDg==",
+  "signature": "8xq0tL2tHpnkVAglmxgjYB/LXY9ZQWVJlKHHNd6hv8OnGa9H33LnNYy6upSqZPyYpu5fbeZ86r0feyjv5kVQDA==",
   "signerKeyID": "op-key-1"
 }
