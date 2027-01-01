@@ -5,25 +5,23 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.52.6 (Build 943)</title>
-            <pubDate>Fri, 01 Jan 2027 07:04:25 +0000</pubDate>
-            <sparkle:version>943</sparkle:version>
-            <sparkle:shortVersionString>0.52.6</sparkle:shortVersionString>
+            <title>Archipelago 0.52.7 (Build 945)</title>
+            <pubDate>Fri, 01 Jan 2027 17:33:54 +0000</pubDate>
+            <sparkle:version>945</sparkle:version>
+            <sparkle:shortVersionString>0.52.7</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>d548b4c37a60681e8d52073bfabe4f08cb4d55b4db77808dd67b8b5a52621b23</sparkle:sha256>
-            <description><![CDATA[<h3>Bug Fixes</h3>
+            <sparkle:sha256>b85d08187b9638bda06f921e723c413a5eb1f108c84d1fcf999eed21f25b7eac</sparkle:sha256>
+            <description><![CDATA[<h3>Features</h3>
 <ul>
-<li><strong>credits:</strong> remove duplicate attributions in extension settings <code>35c58ee1</code><p class="commit-desc">Extension Settings -&gt; Attributions no longer lists the same open-source project twice when runtime credits and the Store catalog use slightly different names.
-Technical summary: - Added attributionMatchKeys(title:author:url:) in ArchipelagoAppAttributions.resolve to deduplicate runtime attributions against Store privacyAndAttributions across owner/repo prefixes, repo URLs, and trailing (License) suffixes, preserving the richer runtime entries. - Added testAttributionDedupHandlesOwnerRepoAndLicenseSuffixes in ExtensionCreditsAndLocalNetworkTests. - Verified with ExtensionCreditsAndLocalNetworkTests (18/18) and ExtensionUpstreamContributionsStoreTests (4/4).</p></li>
-<li><strong>store:</strong> fix extension update checks failing on catalog metadata <code>5242bd33</code><p class="commit-desc">Extension update checks now succeed even when a Store listing omits optional metadata fields or uses a newer preview surface label.
-Technical summary: - Live store-index.json (rev 120) failed StoreCuratedIndexDocument decoding on all 4 mirrors due to three gaps: com.archipelago.quill externalDownloads items omitted iconName, com.archipelago.trackpad-tools usageFacts omitted externalDownloads, and com.archipelago.badges previewScenes[1].surfaceKind used &#x27;liveActivity&#x27; (not a PreviewSurfaceKind case). - Added _normalize_store_entry_schema and stricter validation in scripts/publish_first_party_extension.py, normalizing all entries before signing so existing broken listings are healed on republish. - Hardened Swift (StoreCuratedMetadataModels.swift) and Rust (crates/archipelago-core/src/store/catalog.rs) decoders to default missing externalDownloads to [], missing iconName to &#x27;shippingbox&#x27;, and unknown surfaceKind values to notification. - Added regression tests in StoreCatalogVersionAndCacheTests (4/4 passed) and archipelago-core store::catalog (2/2 passed).</p></li>
+<li><strong>accounts:</strong> streamline connected accounts with brand logos and smarter controls <code>c076668b</code><p class="commit-desc">The Accounts screen now treats every provider equally with official brand logos, an icon-only role badge with hover-reveal refresh, a single color-coded CLI status button, automatic Relay sync with a per-account opt-out checkbox, and one unified Remove button.
+Technical summary: - Unified GitHub as a peer row inside ConnectedAccountsSectionView and removed the separate primary GitHub Account section (macOS + Windows). - Added AccountRowView, AccountBrandIconView, AccountRoleBadgeView (tooltip + hover-reveal Refresh Role button), and single color-coded AccountCLIStatusButton. - Removed redundant origin-extension Revoke rows and the Sync via Relay Mesh button; added per-account syncEnabled (default true, backward-compatible decode) across Swift, Rust, CLI (accounts.setSyncEnabled, accounts.remove), and Windows 11. - Bundled official @thesvg/static@4.1.12 brand SVGs (github-dark/light, gitlab, 1password-dark/light) in assets/Icons/brands/, added thesvg pack to Settings -&gt; Icons, and credited theSVG in attributions.md, app-attributions.json, and AttributionsCatalog.cs. - Verified with Swift tests (26/26), cargo test --workspace --locked (153/153), and archipelago-cli cargo check.
+Refs #460</p></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.52.6 <code>9101937d</code></li>
-<li><strong>agents:</strong> remove nano-coding skill and unlink from project docs <code>a70b0d2c</code></li>
+<li><strong>release:</strong> bump version to 0.52.7 <code>5f80477e</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13785844" type="application/x-apple-diskimage" sparkle:edSignature="LdsOtbFtP0mDBpMqeMX27iIO0r+R1sVE3BgEYPMoIvcqHqUQdWu4ZxiR4BngEC6csWRyXZYvGJb1O0XpM2FUBg==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13789940" type="application/x-apple-diskimage" sparkle:edSignature="I+vRsZIjb1DExiALvOB8h3jo3vZW0sN/MQFCCCJw3xGtBkeZ1UiBoMMNV779lzTO37WuZ6IJ2lTTB21WIFlfDA==" />
         </item>
     </channel>
 </rss>
