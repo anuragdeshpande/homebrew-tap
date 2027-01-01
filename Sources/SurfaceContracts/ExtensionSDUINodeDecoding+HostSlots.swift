@@ -90,6 +90,10 @@ internal extension ExtensionSDUINode {
             let payload = try c.decode(ExtensionSDUIMetricSparklinePayload.self, forKey: .payload)
             return .metricSparkline(id: id, payload: payload)
 
+        case "zone_grid", "zoneGrid":
+            let spec = try c.decode(SDUIZoneGridSpec.self, forKey: .payload)
+            return .zoneGrid(id: id, spec: spec)
+
         default:
             return nil
         }

@@ -54,5 +54,29 @@
     "license": "Apache-2.0",
     "url": "https://github.com/Automattic/harper",
     "summary": "Archipelago Writing Engine integrates harper-core (an offline, privacy-first Rust grammar and spell-checking library) as an out-of-process helper (archipelago-harper-helper) alongside Apple NSSpellChecker/NLTagger on macOS and as the default local writing engine on Windows 11. All dictionary and lint checks run locally without transmitting user text off-device, preserving Harper's Apache-2.0 license."
+  },
+  {
+    "id": "app.tactile",
+    "title": "Tactile",
+    "author": "Mason363",
+    "license": "MIT",
+    "url": "https://github.com/Mason363/Tactile",
+    "summary": "Referenced for the 3-gate cursor hover Accessibility lookup pipeline (60 Hz throttle, distance gate, skip-region cache) and Logitech Bolt/BT HID++ haptic pacing rules (30 ms gap, 80 ms stale drop) in HostCursorElementBridge and HostLogitechHapticMouseLink. Clean-room implementation."
+  },
+  {
+    "id": "app.textur",
+    "title": "textur",
+    "author": "adrbn",
+    "license": "MIT",
+    "url": "https://github.com/adrbn/textur",
+    "summary": "Referenced for spatial millimeter grain synthesis with directional axis weights, jitter, skipChance, and accent grains powering Trackpad Tools surface textures (Linen, Corduroy, Sand, Wood, Gravel, Knurl). Clean-room implementation."
+  },
+  {
+    "id": "app.openlogi",
+    "title": "OpenLogi",
+    "author": "AprilNEA",
+    "license": "Protocol Reference",
+    "url": "https://github.com/AprilNEA/OpenLogi",
+    "summary": "Cited for Logitech MX Master 4 HID++ 2.0 feature 0x19B0 (hapticFeedback) function indices (0..4) and canonical waveforms (1 = DampStateChange, 4 = SubtleCollision) in HostLogitechHapticMouseLink. Clean-room implementation."
   }
 ]

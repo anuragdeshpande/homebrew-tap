@@ -61,6 +61,7 @@ public extension ExtensionSDUINode {
         case .miniIconGrid: return "mini_icon_grid"
         case .folderGrid: return "folder_grid"
         case .metricSparkline: return "metric_sparkline"
+        case .zoneGrid: return "zone_grid"
         case .iconPicker: return "icon_picker"
         }
     }
@@ -148,6 +149,8 @@ public extension ExtensionSDUINode {
             return loadMoreActionId
         case .credentialPicker(_, let payload):
             return payload.selectActionId
+        case .zoneGrid(_, let spec):
+            return spec.actionId
         default:
             return nil
         }
