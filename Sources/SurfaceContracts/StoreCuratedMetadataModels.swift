@@ -27,6 +27,14 @@ public struct StoreCuratedIconFact: Codable, Equatable, Sendable {
         self.title = title
         self.detail = detail
     }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        iconName = try c.decodeIfPresent(String.self, forKey: .iconName) ?? "shippingbox"
+        title = try c.decode(String.self, forKey: .title)
+        detail = try c.decode(String.self, forKey: .detail)
+    }
 }
 
 /// Qualitative Usage Facts declared in the remote curated index.
@@ -46,6 +54,14 @@ public struct StoreCuratedUsageFacts: Codable, Equatable, Sendable {
         self.ram = ram
         self.gpu = gpu
         self.externalDownloads = externalDownloads
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        cpu = try c.decode(StoreCuratedImpactLevel.self, forKey: .cpu)
+        ram = try c.decode(StoreCuratedImpactLevel.self, forKey: .ram)
+        gpu = try c.decode(StoreCuratedImpactLevel.self, forKey: .gpu)
+        externalDownloads = try c.decodeIfPresent([StoreCuratedIconFact].self, forKey: .externalDownloads) ?? []
     }
 }
 
@@ -176,7 +192,8 @@ public struct StoreCuratedPreviewScene: Codable, Equatable, Identifiable, Sendab
         sliderProgress = try container.decodeIfPresent(Double.self, forKey: .sliderProgress)
         customMediaURL = try container.decodeIfPresent(String.self, forKey: .customMediaURL)
         isVideo = try container.decodeIfPresent(Bool.self, forKey: .isVideo) ?? false
-        surfaceKind = try container.decodeIfPresent(PreviewSurfaceKind.self, forKey: .surfaceKind) ?? .notification
+        surfaceKind = try container.decodeIfPresent(String.self, forKey: .surfaceKind)
+            .flatMap(PreviewSurfaceKind.init(rawValue:)) ?? .notification
         widgetKey = try container.decodeIfPresent(String.self, forKey: .widgetKey)
         surfaceStyleOverride = try container.decodeIfPresent(String.self, forKey: .surfaceStyleOverride)
     }
