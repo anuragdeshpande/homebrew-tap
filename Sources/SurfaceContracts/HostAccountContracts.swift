@@ -77,10 +77,10 @@ public enum AccountCLILoginStatus: String, Codable, Equatable, Sendable {
 
     public var displayLabel: String {
         switch self {
-        case .notInstalled: return "CLI Not Installed"
-        case .notApplied: return "Login Not Applied"
-        case .appliedAndVerified: return "Applied & Verified"
-        case .verificationFailed: return "Verification Failed"
+        case .notInstalled: return "Install & Login"
+        case .notApplied: return "Login"
+        case .appliedAndVerified: return "Logged in"
+        case .verificationFailed: return "Retry Login"
         }
     }
 }
@@ -285,5 +285,94 @@ public struct AccountMeshSyncEnvelope: Codable, Equatable, Sendable {
         self.senderDeviceName = senderDeviceName
         self.accounts = accounts
         self.requiresDualApprovalForSecrets = accounts.contains { $0.secretBackend != .onePassword }
+    }
+}
+
+public struct AccountActivityDay: Codable, Equatable, Sendable {
+    public let date: String
+    public let count: Int
+
+    public init(date: String, count: Int) {
+        self.date = date
+        self.count = count
+    }
+}
+
+public struct AccountActivityHeatmap: Codable, Equatable, Sendable {
+    public let accountId: String
+    public let totalContributions: Int
+    public let days: [AccountActivityDay]
+    public let fetchedAt: Date
+
+    public init(accountId: String, totalContributions: Int, days: [AccountActivityDay], fetchedAt: Date = Date()) {
+        self.accountId = accountId
+        self.totalContributions = totalContributions
+        self.days = days
+        self.fetchedAt = fetchedAt
+    }
+}
+
+public struct AccountTokenScopeInfo: Codable, Equatable, Identifiable, Sendable {
+    public var id: String { scope }
+    public let scope: String
+    public let description: String
+
+    public init(scope: String, description: String) {
+        self.scope = scope
+        self.description = description
+    }
+}
+
+public struct StoredAccountBadgeItem: Codable, Equatable, Identifiable, Sendable {
+    public let id: String
+    public let title: String
+    public let subtitle: String
+    public let accentHex: String
+    public let redacted: Bool
+    public let earnedAt: String
+
+    public init(id: String, title: String, subtitle: String, accentHex: String, redacted: Bool, earnedAt: String) {
+        self.id = id
+        self.title = title
+        self.subtitle = subtitle
+        self.accentHex = accentHex
+        self.redacted = redacted
+        self.earnedAt = earnedAt
+    }
+}
+
+/// Per-account badge line item nested inside the single parent OS Keychain entry.
+public struct StoredAccountBadgesRecord: Codable, Equatable, Identifiable, Sendable {
+    public var id: String { accountId }
+    public let accountId: String
+    public let provider: AccountProviderKind
+    public let username: String
+    public let privacyMode: String
+    public let totalContributions: Int
+    public let mergedCount: Int
+    public let distinctRepoCount: Int
+    public let analyzedAt: String
+    public let badges: [StoredAccountBadgeItem]
+
+    public init(
+        accountId: String,
+        provider: AccountProviderKind,
+        username: String,
+        privacyMode: String,
+        totalContributions: Int,
+        mergedCount: Int,
+        distinctRepoCount: Int,
+        analyzedAt: String = ISO8601DateFormatter().string(from: Date()),
+        badges: [StoredAccountBadgeItem]
+    ) {
+        self.accountId = accountId
+        self.provider = provider
+        self.username = username
+        self.privacyMode = privacyMode
+        self.totalContributions = totalContributions
+        self.mergedCount = mergedCount
+        self.distinctRepoCount = distinctRepoCount
+        self.analyzedAt = analyzedAt
+        self.badges = badges
     }
 }
