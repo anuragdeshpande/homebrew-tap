@@ -5,23 +5,22 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.52.7 (Build 945)</title>
-            <pubDate>Fri, 01 Jan 2027 17:33:54 +0000</pubDate>
-            <sparkle:version>945</sparkle:version>
-            <sparkle:shortVersionString>0.52.7</sparkle:shortVersionString>
+            <title>Archipelago 0.52.8 (Build 947)</title>
+            <pubDate>Fri, 01 Jan 2027 20:26:03 +0000</pubDate>
+            <sparkle:version>947</sparkle:version>
+            <sparkle:shortVersionString>0.52.8</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>b85d08187b9638bda06f921e723c413a5eb1f108c84d1fcf999eed21f25b7eac</sparkle:sha256>
+            <sparkle:sha256>9cc4a0c0489865c370bb92d565705f9e16c3b568650cdedcfc3058f471e67cce</sparkle:sha256>
             <description><![CDATA[<h3>Features</h3>
 <ul>
-<li><strong>accounts:</strong> streamline connected accounts with brand logos and smarter controls <code>c076668b</code><p class="commit-desc">The Accounts screen now treats every provider equally with official brand logos, an icon-only role badge with hover-reveal refresh, a single color-coded CLI status button, automatic Relay sync with a per-account opt-out checkbox, and one unified Remove button.
-Technical summary: - Unified GitHub as a peer row inside ConnectedAccountsSectionView and removed the separate primary GitHub Account section (macOS + Windows). - Added AccountRowView, AccountBrandIconView, AccountRoleBadgeView (tooltip + hover-reveal Refresh Role button), and single color-coded AccountCLIStatusButton. - Removed redundant origin-extension Revoke rows and the Sync via Relay Mesh button; added per-account syncEnabled (default true, backward-compatible decode) across Swift, Rust, CLI (accounts.setSyncEnabled, accounts.remove), and Windows 11. - Bundled official @thesvg/static@4.1.12 brand SVGs (github-dark/light, gitlab, 1password-dark/light) in assets/Icons/brands/, added thesvg pack to Settings -&gt; Icons, and credited theSVG in attributions.md, app-attributions.json, and AttributionsCatalog.cs. - Verified with Swift tests (26/26), cargo test --workspace --locked (153/153), and archipelago-cli cargo check.
+<li><strong>accounts:</strong> add account detail panels, activity heatmaps, and setup wizard <code>2561ffd7</code><p class="commit-desc">- Shorten status labels to Logged in / Login / Install &amp; Login / Retry Login; render Logged in as an icon-only green checkmark badge with hover tooltip (macOS + Windows parity in AccountsSettingsPage.cs). - Wrap plain hover tooltips in SDUIPopoverBubbleContainer so all hover tooltips and popovers show a bottom pointer arrow (SDUIHoverTooltip.swift). - Replace row Sync label with icon-only toggle and show an inline hover-only trash button without a container card (AccountRowView.swift). - Add per-account detail sub-panel (AccountDetailSubpanelView.swift, AccountSettingsPane.swift, ArchipelagoSettingsView.swift) with unique-palette GitHub/GitLab activity heatmaps (AccountActivityHeatmapCard.swift), Available Scopes descriptions (AccountScopeCatalog in HostAccountActivityService.swift), and Badges analysis/display when com.archipelago.badges is loaded. - Store earned account badges in a single-parent Keychain entry (service: com.archipelago.accounts.badges, account: Archipelago Earned Badges) via HostAccountBadgesKeychainStore.swift and clean up on account removal (HostAccountVaultManager.swift). - Replace AddAccountCardView.swift with a branded SVG icon grid popover (ConnectedAccountsSectionView.swift) launching a dedicated 3-step setup wizard window (AddAccountWizardWindowController.swift, AddAccountWizardView.swift). - Add Rule 18 (placeholder-guided inputs and contextual help) to docs/agents/visual-design.md and bestpractices.md §7. - Register CLI commands accounts.inspect, accounts.badges.list, and accounts.openWizard in Swift SurfaceCommandRegistry+AccountsCommands.swift and Rust crates/archipelago-core/src/control/accounts_commands.rs. - Add unit tests in HostAccountVaultTests.swift and IconLibraryNucleoTests.swift.
 Refs #460</p></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.52.7 <code>5f80477e</code></li>
+<li><strong>release:</strong> bump version to 0.52.8 <code>394babbd</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13789940" type="application/x-apple-diskimage" sparkle:edSignature="I+vRsZIjb1DExiALvOB8h3jo3vZW0sN/MQFCCCJw3xGtBkeZ1UiBoMMNV779lzTO37WuZ6IJ2lTTB21WIFlfDA==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13884147" type="application/x-apple-diskimage" sparkle:edSignature="AMK+FxgwRtPhajsWmjuowQRBAkCTg7PMfNzM9g1w3q2x/OhmHN8agK7AVHUHfQOXKTTLtbtlksTfJjM8thUFDw==" />
         </item>
     </channel>
 </rss>
