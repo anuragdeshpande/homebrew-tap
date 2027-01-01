@@ -284,7 +284,6 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
     case miniIconGrid(id: String, payload: ExtensionSDUIMiniIconGridPayload)
     case folderGrid(id: String, payload: ExtensionSDUIFolderGridPayload)
     case metricSparkline(id: String, payload: ExtensionSDUIMetricSparklinePayload)
-    case zoneGrid(id: String, spec: SDUIZoneGridSpec)
     case iconPicker(
         id: String,
         label: String,
@@ -355,7 +354,6 @@ public indirect enum ExtensionSDUINode: Equatable, Identifiable, Sendable {
         case .miniIconGrid(let id, _): return id
         case .folderGrid(let id, _): return id
         case .metricSparkline(let id, _): return id
-        case .zoneGrid(let id, _): return id
         case .iconPicker(let id, _, _, _, _, _, _): return id
         }
     }
