@@ -3,13 +3,17 @@ import Foundation
 public enum AccountProviderKind: String, Codable, Equatable, Sendable, CaseIterable {
     case github
     case gitlab
-    case custom
+    case linkedin
+    case google
+    case microsoft
 
     public var displayName: String {
         switch self {
         case .github: return "GitHub"
         case .gitlab: return "GitLab"
-        case .custom: return "Custom"
+        case .linkedin: return "LinkedIn"
+        case .google: return "Google"
+        case .microsoft: return "Microsoft"
         }
     }
 
@@ -17,7 +21,9 @@ public enum AccountProviderKind: String, Codable, Equatable, Sendable, CaseItera
         switch self {
         case .github: return "github.com"
         case .gitlab: return "gitlab.com"
-        case .custom: return ""
+        case .linkedin: return "linkedin.com"
+        case .google: return "google.com"
+        case .microsoft: return "microsoft.com"
         }
     }
 
@@ -25,7 +31,9 @@ public enum AccountProviderKind: String, Codable, Equatable, Sendable, CaseItera
         switch self {
         case .github: return "https://api.github.com"
         case .gitlab: return "https://gitlab.com"
-        case .custom: return ""
+        case .linkedin: return "https://api.linkedin.com"
+        case .google: return "https://www.googleapis.com"
+        case .microsoft: return "https://graph.microsoft.com"
         }
     }
 
@@ -33,7 +41,7 @@ public enum AccountProviderKind: String, Codable, Equatable, Sendable, CaseItera
         switch self {
         case .github: return "gh"
         case .gitlab: return "glab"
-        case .custom: return nil
+        case .linkedin, .google, .microsoft: return nil
         }
     }
 
@@ -41,7 +49,9 @@ public enum AccountProviderKind: String, Codable, Equatable, Sendable, CaseItera
         switch self {
         case .github: return "chevron.left.forwardslash.chevron.right"
         case .gitlab: return "arrow.triangle.branch"
-        case .custom: return "server.rack"
+        case .linkedin: return "person.crop.rectangle"
+        case .google: return "envelope.badge"
+        case .microsoft: return "building.2"
         }
     }
 
@@ -50,7 +60,9 @@ public enum AccountProviderKind: String, Codable, Equatable, Sendable, CaseItera
         switch self {
         case .github: return "github"
         case .gitlab: return "gitlab"
-        case .custom: return nil
+        case .linkedin: return "linkedin"
+        case .google: return "google"
+        case .microsoft: return "microsoft"
         }
     }
 }
@@ -159,6 +171,23 @@ public struct HostAccountDescriptor: Codable, Equatable, Identifiable, Sendable 
             return ref.hasPrefix("op://") && ref.count > 8
         }
         return true
+    }
+
+    /// Returns `true` for self-hosted / enterprise GitHub, GitLab, Google Workspace, or Microsoft Entra accounts.
+    public var isEnterpriseHost: Bool {
+        let normalized = host.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        switch provider {
+        case .github:
+            return !normalized.isEmpty && normalized != "github.com"
+        case .gitlab:
+            return !normalized.isEmpty && normalized != "gitlab.com"
+        case .google:
+            return !normalized.isEmpty && !["google.com", "gmail.com", "googlemail.com"].contains(normalized)
+        case .microsoft:
+            return !normalized.isEmpty && !["microsoft.com", "outlook.com", "live.com", "hotmail.com", "msn.com"].contains(normalized)
+        case .linkedin:
+            return false
+        }
     }
 }
 
@@ -291,10 +320,28 @@ public struct AccountMeshSyncEnvelope: Codable, Equatable, Sendable {
 public struct AccountActivityDay: Codable, Equatable, Sendable {
     public let date: String
     public let count: Int
+    public let commits: Int?
+    public let pullRequests: Int?
+    public let issues: Int?
+    public let reviews: Int?
+    public let comments: Int?
 
-    public init(date: String, count: Int) {
+    public init(
+        date: String,
+        count: Int,
+        commits: Int? = nil,
+        pullRequests: Int? = nil,
+        issues: Int? = nil,
+        reviews: Int? = nil,
+        comments: Int? = nil
+    ) {
         self.date = date
         self.count = count
+        self.commits = commits
+        self.pullRequests = pullRequests
+        self.issues = issues
+        self.reviews = reviews
+        self.comments = comments
     }
 }
 
@@ -330,14 +377,30 @@ public struct StoredAccountBadgeItem: Codable, Equatable, Identifiable, Sendable
     public let accentHex: String
     public let redacted: Bool
     public let earnedAt: String
+    public let tier: String?
+    public let count: Int?
+    public let descriptionText: String?
 
-    public init(id: String, title: String, subtitle: String, accentHex: String, redacted: Bool, earnedAt: String) {
+    public init(
+        id: String,
+        title: String,
+        subtitle: String,
+        accentHex: String,
+        redacted: Bool,
+        earnedAt: String,
+        tier: String? = nil,
+        count: Int? = nil,
+        descriptionText: String? = nil
+    ) {
         self.id = id
         self.title = title
         self.subtitle = subtitle
         self.accentHex = accentHex
         self.redacted = redacted
         self.earnedAt = earnedAt
+        self.tier = tier
+        self.count = count
+        self.descriptionText = descriptionText
     }
 }
 
@@ -353,6 +416,9 @@ public struct StoredAccountBadgesRecord: Codable, Equatable, Identifiable, Senda
     public let distinctRepoCount: Int
     public let analyzedAt: String
     public let badges: [StoredAccountBadgeItem]
+    public let languages: [String]?
+    public let firstCommitDate: String?
+    public let isEnterprise: Bool?
 
     public init(
         accountId: String,
@@ -363,7 +429,10 @@ public struct StoredAccountBadgesRecord: Codable, Equatable, Identifiable, Senda
         mergedCount: Int,
         distinctRepoCount: Int,
         analyzedAt: String = ISO8601DateFormatter().string(from: Date()),
-        badges: [StoredAccountBadgeItem]
+        badges: [StoredAccountBadgeItem],
+        languages: [String]? = nil,
+        firstCommitDate: String? = nil,
+        isEnterprise: Bool? = nil
     ) {
         self.accountId = accountId
         self.provider = provider
@@ -374,5 +443,8 @@ public struct StoredAccountBadgesRecord: Codable, Equatable, Identifiable, Senda
         self.distinctRepoCount = distinctRepoCount
         self.analyzedAt = analyzedAt
         self.badges = badges
+        self.languages = languages
+        self.firstCommitDate = firstCommitDate
+        self.isEnterprise = isEnterprise
     }
 }
