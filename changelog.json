@@ -1,89 +1,38 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2027-01-02T04:58:09Z",
+  "generatedAt": "2027-01-02T05:25:50Z",
   "latest": {
-    "version": "0.53.0",
-    "build": "953",
-    "tag": "v0.53.0-build.953",
+    "version": "0.53.1",
+    "build": "955",
+    "tag": "v0.53.1-build.955",
     "channel": "stable",
-    "commit": "4f6dc73a97d9ab2d04bb6d344c0730fbe81b92bd",
-    "shortCommit": "4f6dc73a",
-    "publishedAt": "2027-01-02T04:58:09Z",
+    "commit": "8fb424a7b35280a5e12093c54d3d619ae21d278a",
+    "shortCommit": "8fb424a7",
+    "publishedAt": "2027-01-02T05:25:50Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 14289651,
-    "sha256": "34dfcb96698df6d60546f2271d6d0c5ce2ed42080f52d92c988c3ae1e01de2cb",
+    "contentLength": 14291187,
+    "sha256": "92a2a9fa33f8ac444ec63dacab2403446f67200f78ed688a17de8452b8afe63c",
     "categories": [
       {
         "key": "feat",
         "title": "Features",
         "entries": [
           {
-            "sha": "ad22ae7a96dc4bef7868fc3477b2a8ee3caf23e2",
-            "short_sha": "ad22ae7a",
+            "sha": "3de0064a80d68c5ff2fd7b1458ef3ee36a4c69f5",
+            "short_sha": "3de0064a",
             "category": "feat",
             "commit_type": "feat",
-            "scope": "accounts",
-            "subject": "add Google, Microsoft, and LinkedIn sign-in with upgraded contribution badges",
-            "raw_subject": "feat(accounts): add Google, Microsoft, and LinkedIn sign-in with upgraded contribution badges",
+            "scope": "pill",
+            "subject": "show a live calibration border while configuring Pill placement",
+            "raw_subject": "feat(pill): show a live calibration border while configuring Pill placement",
             "breaking": false,
-            "date": "2027-01-01T21:26:49-07:00",
-            "description": "Adds one-click browser OAuth 2.0 sign-in for LinkedIn, Google (Gmail, Calendar, Tasks, and Drive), and Microsoft (unified Personal and Enterprise SSO via /common, plus optional /organizations Teams and Planner scopes), with PKCE and automatic Keychain token refresh. Also includes non-secret Cloudflare Worker templates and packaging hooks, hides Advanced settings on non-Git providers, removes the Custom provider across Swift/Rust/CLI, fixes main-thread freeze stalls in Accounts/Badges/Heatmaps, upgrades verified badge exports to 1080x1332 PNG with recipient name and Ed25519/OBv3 signatures, replaces social share buttons with credentialing platforms (Passport, Badgr, Credly, 1EdTech), adds heatmap per-day breakdown hover popovers, redesigns First Commit as a non-leveled Heritage seal, separates Enterprise vs. Open Source badge counts, removes 'Redacted' from badge titles/pills, and adds full unit test coverage.\nRefs #460",
-            "preview_surface": null,
+            "date": "2027-01-01T22:19:23-07:00",
+            "description": "Displays a live high-contrast border around the Pill while you adjust Top Offset, Cutout Width, and Cutout Height in Pill settings, and keeps the Pill visible even when Hide When Inactive is enabled.\nTechnical details: - macOS: Added PillCalibrationBorderOverlay (2.0 pt accent outer ring + 0.75 pt white inner hairline) attached to live Pill silhouettes, wired root-level lifecycle state on ArchipelagoSettingsWindowView (with windowWillClose fail-safe), and overrode Hide When Inactive during calibration in SurfacePresenters and NativeSurfaceHost+HitGeometry. - State & CLI parity: Added non-persisted isPillCalibrationBorderActive / is_pill_calibration_border_active across UniversalSurfaceEngine, SurfaceCommandRegistry (pillCalibrationBorder), and crates/archipelago-core. - Windows 11 host parity: Added PillCalibrationBorderActive parsing, idle auto-hide suppression, Composition/fallback border rendering in TransparentSystemBackdrop / IslandSurfaceWindow, and SettingsWindow open/render/hide/close sync. - Verified with SurfaceUITests (448/448), SurfaceCoreTests (269/269), SurfaceContractsTests (38/38), cargo test --workspace --locked, and cargo check on archipelago-cli.\nRefs #475",
+            "preview_surface": "notification",
             "bento_recipe": null,
-            "bento_title": null
-          },
-          {
-            "sha": "19a60be55b51be2cc6267a2e27701eda69a56228",
-            "short_sha": "19a60be5",
-            "category": "feat",
-            "commit_type": "feat",
-            "scope": "accounts",
-            "subject": "add bold activity heatmaps, combined badges, and metallic tiers",
-            "raw_subject": "feat(accounts): add bold activity heatmaps, combined badges, and metallic tiers",
-            "breaking": false,
-            "date": "2027-01-01T14:35:05-07:00",
-            "description": "- Show inline delete icon on account rows at all times with red hover highlight (AccountRowView.swift). - Query 12 monthly event windows in parallel when enterprise GitLab /calendar.json redirects, read X-Total header on merged MRs, and size heatmap cells responsively with trailing scroll anchor (HostAccountActivityService.swift, AccountActivityHeatmapCard.swift). - Upgrade heatmap palettes to 6 vivid color-wheel gradients with collision-free assignment and perceptual curve. - Add Combined Badges aggregate section with Analyze All / Re-analyze All across logged-in developer accounts (ConnectedAccountsSectionView.swift, HostAccountActivityService.swift). - Replace badge ramp with YouTube-inspired 6-tier metallic progression (Bronze, Silver, Gold, Platinum, Diamond, Ruby) with full SVG color-shift and Lv pills (AccountBadgeSVGRenderer.swift). - Move Copy/Save SVG to inline top-right icon-only buttons, add next-milestone progress bar, and keep Share on LinkedIn single-line (AccountBadgeGalleryView.swift). - Update unit tests in HostAccountVaultTests.swift.\nRefs #460",
-            "preview_surface": null,
-            "bento_recipe": null,
-            "bento_title": null
-          }
-        ]
-      },
-      {
-        "key": "fix",
-        "title": "Bug Fixes",
-        "entries": [
-          {
-            "sha": "6e965aae52cd1ec06d7303913d96f8a22b0dafc9",
-            "short_sha": "6e965aae",
-            "category": "fix",
-            "commit_type": "fix",
-            "scope": "accounts",
-            "subject": "render official gradient Google logo cleanly",
-            "raw_subject": "fix(accounts): render official gradient Google logo cleanly",
-            "breaking": false,
-            "date": "2027-01-01T21:51:19-07:00",
-            "description": "Fixes macOS CoreSVG rendering of the official thesvg.org Google gradient icon by separating the transform and clip-path onto nested <g> elements, inlining gradient stops without xlink:href, normalizing leading-zero stop offsets, and stripping unsupported <filter> tags. Verified visually via NSImage(contentsOf:).\nRefs #460",
-            "preview_surface": null,
-            "bento_recipe": null,
-            "bento_title": null
-          },
-          {
-            "sha": "d00efec913f3e3cd4536a2a9ef1543dfbde5f3e2",
-            "short_sha": "d00efec9",
-            "category": "fix",
-            "commit_type": "fix",
-            "scope": "accounts",
-            "subject": "fix settings back navigation, activity heatmaps, tooltips, and SVG badges",
-            "raw_subject": "fix(accounts): fix settings back navigation, activity heatmaps, tooltips, and SVG badges",
-            "breaking": false,
-            "date": "2027-01-01T14:20:38-07:00",
-            "description": "- Observe ArchipelagoAboutNavigationState, ArchipelagoAccountsNavigationState, and HostAccountVaultManager in ArchipelagoSettingsView so toolbar Back buttons and subpanel titles update immediately. - Strip conflicting ambient CLI auth env vars (GITLAB_TOKEN, GH_TOKEN, etc.) in AccountCLILoginCoordinator, retry glab login with HTTPS flags, and reconcile live CLI auth status in ConnectedAccountsSectionView. - Fix un-awaited async let fetches in AccountDetailSubpanelView and gate activity/scopes/badges on verified CLI login. - Normalize sparse calendars to a full Sunday-aligned 52-week grid and render horizontal month labels in AccountActivityHeatmapCard with a single shared hover tooltip. - Fix HoverWarmupCoordinator superseded exit dismissal and add single-active + click-outside/scroll/resign-key dismissal in SDUIHoverTooltip. - Add Open Pass-style rasterizable SVG medal renderer (AccountBadgeSVGRenderer), clickable gallery + detail sheet (AccountBadgeGalleryView), and official LinkedIn brand share button (assets/Icons/brands/linkedin.svg). - Add regression tests in HostAccountVaultTests, HoverWarmupCoordinatorTests, and IconLibraryNucleoTests.\nRefs #460",
-            "preview_surface": null,
-            "bento_recipe": null,
-            "bento_title": null
+            "bento_title": "Live Pill Calibration Border"
           }
         ]
       },
@@ -92,30 +41,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "4f6dc73a97d9ab2d04bb6d344c0730fbe81b92bd",
-            "short_sha": "4f6dc73a",
+            "sha": "8fb424a7b35280a5e12093c54d3d619ae21d278a",
+            "short_sha": "8fb424a7",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.53.0",
-            "raw_subject": "chore(release): bump version to 0.53.0",
+            "subject": "bump version to 0.53.1",
+            "raw_subject": "chore(release): bump version to 0.53.1",
             "breaking": false,
-            "date": "2027-01-01T21:51:37-07:00",
-            "description": "",
-            "preview_surface": null,
-            "bento_recipe": null,
-            "bento_title": null
-          },
-          {
-            "sha": "1d92334ab0cd1735c5cf362703958c900a087534",
-            "short_sha": "1d92334a",
-            "category": "maintenance",
-            "commit_type": "ci",
-            "scope": "release",
-            "subject": "wire public OAuth client IDs and exchange URLs into release builds",
-            "raw_subject": "ci(release): wire public OAuth client IDs and exchange URLs into release builds",
-            "breaking": false,
-            "date": "2027-01-01T21:51:36-07:00",
+            "date": "2027-01-01T22:19:33-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -126,98 +60,127 @@
     ],
     "commits": [
       {
-        "sha": "4f6dc73a97d9ab2d04bb6d344c0730fbe81b92bd",
-        "short_sha": "4f6dc73a",
+        "sha": "8fb424a7b35280a5e12093c54d3d619ae21d278a",
+        "short_sha": "8fb424a7",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.53.0",
-        "raw_subject": "chore(release): bump version to 0.53.0",
+        "subject": "bump version to 0.53.1",
+        "raw_subject": "chore(release): bump version to 0.53.1",
         "breaking": false,
-        "date": "2027-01-01T21:51:37-07:00",
+        "date": "2027-01-01T22:19:33-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "1d92334ab0cd1735c5cf362703958c900a087534",
-        "short_sha": "1d92334a",
-        "category": "maintenance",
-        "commit_type": "ci",
-        "scope": "release",
-        "subject": "wire public OAuth client IDs and exchange URLs into release builds",
-        "raw_subject": "ci(release): wire public OAuth client IDs and exchange URLs into release builds",
-        "breaking": false,
-        "date": "2027-01-01T21:51:36-07:00",
-        "description": "",
-        "preview_surface": null,
-        "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "6e965aae52cd1ec06d7303913d96f8a22b0dafc9",
-        "short_sha": "6e965aae",
-        "category": "fix",
-        "commit_type": "fix",
-        "scope": "accounts",
-        "subject": "render official gradient Google logo cleanly",
-        "raw_subject": "fix(accounts): render official gradient Google logo cleanly",
-        "breaking": false,
-        "date": "2027-01-01T21:51:19-07:00",
-        "description": "Fixes macOS CoreSVG rendering of the official thesvg.org Google gradient icon by separating the transform and clip-path onto nested <g> elements, inlining gradient stops without xlink:href, normalizing leading-zero stop offsets, and stripping unsupported <filter> tags. Verified visually via NSImage(contentsOf:).\nRefs #460",
-        "preview_surface": null,
-        "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "ad22ae7a96dc4bef7868fc3477b2a8ee3caf23e2",
-        "short_sha": "ad22ae7a",
+        "sha": "3de0064a80d68c5ff2fd7b1458ef3ee36a4c69f5",
+        "short_sha": "3de0064a",
         "category": "feat",
         "commit_type": "feat",
-        "scope": "accounts",
-        "subject": "add Google, Microsoft, and LinkedIn sign-in with upgraded contribution badges",
-        "raw_subject": "feat(accounts): add Google, Microsoft, and LinkedIn sign-in with upgraded contribution badges",
+        "scope": "pill",
+        "subject": "show a live calibration border while configuring Pill placement",
+        "raw_subject": "feat(pill): show a live calibration border while configuring Pill placement",
         "breaking": false,
-        "date": "2027-01-01T21:26:49-07:00",
-        "description": "Adds one-click browser OAuth 2.0 sign-in for LinkedIn, Google (Gmail, Calendar, Tasks, and Drive), and Microsoft (unified Personal and Enterprise SSO via /common, plus optional /organizations Teams and Planner scopes), with PKCE and automatic Keychain token refresh. Also includes non-secret Cloudflare Worker templates and packaging hooks, hides Advanced settings on non-Git providers, removes the Custom provider across Swift/Rust/CLI, fixes main-thread freeze stalls in Accounts/Badges/Heatmaps, upgrades verified badge exports to 1080x1332 PNG with recipient name and Ed25519/OBv3 signatures, replaces social share buttons with credentialing platforms (Passport, Badgr, Credly, 1EdTech), adds heatmap per-day breakdown hover popovers, redesigns First Commit as a non-leveled Heritage seal, separates Enterprise vs. Open Source badge counts, removes 'Redacted' from badge titles/pills, and adds full unit test coverage.\nRefs #460",
-        "preview_surface": null,
+        "date": "2027-01-01T22:19:23-07:00",
+        "description": "Displays a live high-contrast border around the Pill while you adjust Top Offset, Cutout Width, and Cutout Height in Pill settings, and keeps the Pill visible even when Hide When Inactive is enabled.\nTechnical details: - macOS: Added PillCalibrationBorderOverlay (2.0 pt accent outer ring + 0.75 pt white inner hairline) attached to live Pill silhouettes, wired root-level lifecycle state on ArchipelagoSettingsWindowView (with windowWillClose fail-safe), and overrode Hide When Inactive during calibration in SurfacePresenters and NativeSurfaceHost+HitGeometry. - State & CLI parity: Added non-persisted isPillCalibrationBorderActive / is_pill_calibration_border_active across UniversalSurfaceEngine, SurfaceCommandRegistry (pillCalibrationBorder), and crates/archipelago-core. - Windows 11 host parity: Added PillCalibrationBorderActive parsing, idle auto-hide suppression, Composition/fallback border rendering in TransparentSystemBackdrop / IslandSurfaceWindow, and SettingsWindow open/render/hide/close sync. - Verified with SurfaceUITests (448/448), SurfaceCoreTests (269/269), SurfaceContractsTests (38/38), cargo test --workspace --locked, and cargo check on archipelago-cli.\nRefs #475",
+        "preview_surface": "notification",
         "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "19a60be55b51be2cc6267a2e27701eda69a56228",
-        "short_sha": "19a60be5",
-        "category": "feat",
-        "commit_type": "feat",
-        "scope": "accounts",
-        "subject": "add bold activity heatmaps, combined badges, and metallic tiers",
-        "raw_subject": "feat(accounts): add bold activity heatmaps, combined badges, and metallic tiers",
-        "breaking": false,
-        "date": "2027-01-01T14:35:05-07:00",
-        "description": "- Show inline delete icon on account rows at all times with red hover highlight (AccountRowView.swift). - Query 12 monthly event windows in parallel when enterprise GitLab /calendar.json redirects, read X-Total header on merged MRs, and size heatmap cells responsively with trailing scroll anchor (HostAccountActivityService.swift, AccountActivityHeatmapCard.swift). - Upgrade heatmap palettes to 6 vivid color-wheel gradients with collision-free assignment and perceptual curve. - Add Combined Badges aggregate section with Analyze All / Re-analyze All across logged-in developer accounts (ConnectedAccountsSectionView.swift, HostAccountActivityService.swift). - Replace badge ramp with YouTube-inspired 6-tier metallic progression (Bronze, Silver, Gold, Platinum, Diamond, Ruby) with full SVG color-shift and Lv pills (AccountBadgeSVGRenderer.swift). - Move Copy/Save SVG to inline top-right icon-only buttons, add next-milestone progress bar, and keep Share on LinkedIn single-line (AccountBadgeGalleryView.swift). - Update unit tests in HostAccountVaultTests.swift.\nRefs #460",
-        "preview_surface": null,
-        "bento_recipe": null,
-        "bento_title": null
-      },
-      {
-        "sha": "d00efec913f3e3cd4536a2a9ef1543dfbde5f3e2",
-        "short_sha": "d00efec9",
-        "category": "fix",
-        "commit_type": "fix",
-        "scope": "accounts",
-        "subject": "fix settings back navigation, activity heatmaps, tooltips, and SVG badges",
-        "raw_subject": "fix(accounts): fix settings back navigation, activity heatmaps, tooltips, and SVG badges",
-        "breaking": false,
-        "date": "2027-01-01T14:20:38-07:00",
-        "description": "- Observe ArchipelagoAboutNavigationState, ArchipelagoAccountsNavigationState, and HostAccountVaultManager in ArchipelagoSettingsView so toolbar Back buttons and subpanel titles update immediately. - Strip conflicting ambient CLI auth env vars (GITLAB_TOKEN, GH_TOKEN, etc.) in AccountCLILoginCoordinator, retry glab login with HTTPS flags, and reconcile live CLI auth status in ConnectedAccountsSectionView. - Fix un-awaited async let fetches in AccountDetailSubpanelView and gate activity/scopes/badges on verified CLI login. - Normalize sparse calendars to a full Sunday-aligned 52-week grid and render horizontal month labels in AccountActivityHeatmapCard with a single shared hover tooltip. - Fix HoverWarmupCoordinator superseded exit dismissal and add single-active + click-outside/scroll/resign-key dismissal in SDUIHoverTooltip. - Add Open Pass-style rasterizable SVG medal renderer (AccountBadgeSVGRenderer), clickable gallery + detail sheet (AccountBadgeGalleryView), and official LinkedIn brand share button (assets/Icons/brands/linkedin.svg). - Add regression tests in HostAccountVaultTests, HoverWarmupCoordinatorTests, and IconLibraryNucleoTests.\nRefs #460",
-        "preview_surface": null,
-        "bento_recipe": null,
-        "bento_title": null
+        "bento_title": "Live Pill Calibration Border"
       }
     ]
   },
   "releases": [
+    {
+      "version": "0.53.1",
+      "build": "955",
+      "tag": "v0.53.1-build.955",
+      "channel": "stable",
+      "commit": "8fb424a7b35280a5e12093c54d3d619ae21d278a",
+      "shortCommit": "8fb424a7",
+      "publishedAt": "2027-01-02T05:25:50Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 14291187,
+      "sha256": "92a2a9fa33f8ac444ec63dacab2403446f67200f78ed688a17de8452b8afe63c",
+      "categories": [
+        {
+          "key": "feat",
+          "title": "Features",
+          "entries": [
+            {
+              "sha": "3de0064a80d68c5ff2fd7b1458ef3ee36a4c69f5",
+              "short_sha": "3de0064a",
+              "category": "feat",
+              "commit_type": "feat",
+              "scope": "pill",
+              "subject": "show a live calibration border while configuring Pill placement",
+              "raw_subject": "feat(pill): show a live calibration border while configuring Pill placement",
+              "breaking": false,
+              "date": "2027-01-01T22:19:23-07:00",
+              "description": "Displays a live high-contrast border around the Pill while you adjust Top Offset, Cutout Width, and Cutout Height in Pill settings, and keeps the Pill visible even when Hide When Inactive is enabled.\nTechnical details: - macOS: Added PillCalibrationBorderOverlay (2.0 pt accent outer ring + 0.75 pt white inner hairline) attached to live Pill silhouettes, wired root-level lifecycle state on ArchipelagoSettingsWindowView (with windowWillClose fail-safe), and overrode Hide When Inactive during calibration in SurfacePresenters and NativeSurfaceHost+HitGeometry. - State & CLI parity: Added non-persisted isPillCalibrationBorderActive / is_pill_calibration_border_active across UniversalSurfaceEngine, SurfaceCommandRegistry (pillCalibrationBorder), and crates/archipelago-core. - Windows 11 host parity: Added PillCalibrationBorderActive parsing, idle auto-hide suppression, Composition/fallback border rendering in TransparentSystemBackdrop / IslandSurfaceWindow, and SettingsWindow open/render/hide/close sync. - Verified with SurfaceUITests (448/448), SurfaceCoreTests (269/269), SurfaceContractsTests (38/38), cargo test --workspace --locked, and cargo check on archipelago-cli.\nRefs #475",
+              "preview_surface": "notification",
+              "bento_recipe": null,
+              "bento_title": "Live Pill Calibration Border"
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "8fb424a7b35280a5e12093c54d3d619ae21d278a",
+              "short_sha": "8fb424a7",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.53.1",
+              "raw_subject": "chore(release): bump version to 0.53.1",
+              "breaking": false,
+              "date": "2027-01-01T22:19:33-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "8fb424a7b35280a5e12093c54d3d619ae21d278a",
+          "short_sha": "8fb424a7",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.53.1",
+          "raw_subject": "chore(release): bump version to 0.53.1",
+          "breaking": false,
+          "date": "2027-01-01T22:19:33-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "3de0064a80d68c5ff2fd7b1458ef3ee36a4c69f5",
+          "short_sha": "3de0064a",
+          "category": "feat",
+          "commit_type": "feat",
+          "scope": "pill",
+          "subject": "show a live calibration border while configuring Pill placement",
+          "raw_subject": "feat(pill): show a live calibration border while configuring Pill placement",
+          "breaking": false,
+          "date": "2027-01-01T22:19:23-07:00",
+          "description": "Displays a live high-contrast border around the Pill while you adjust Top Offset, Cutout Width, and Cutout Height in Pill settings, and keeps the Pill visible even when Hide When Inactive is enabled.\nTechnical details: - macOS: Added PillCalibrationBorderOverlay (2.0 pt accent outer ring + 0.75 pt white inner hairline) attached to live Pill silhouettes, wired root-level lifecycle state on ArchipelagoSettingsWindowView (with windowWillClose fail-safe), and overrode Hide When Inactive during calibration in SurfacePresenters and NativeSurfaceHost+HitGeometry. - State & CLI parity: Added non-persisted isPillCalibrationBorderActive / is_pill_calibration_border_active across UniversalSurfaceEngine, SurfaceCommandRegistry (pillCalibrationBorder), and crates/archipelago-core. - Windows 11 host parity: Added PillCalibrationBorderActive parsing, idle auto-hide suppression, Composition/fallback border rendering in TransparentSystemBackdrop / IslandSurfaceWindow, and SettingsWindow open/render/hide/close sync. - Verified with SurfaceUITests (448/448), SurfaceCoreTests (269/269), SurfaceContractsTests (38/38), cargo test --workspace --locked, and cargo check on archipelago-cli.\nRefs #475",
+          "preview_surface": "notification",
+          "bento_recipe": null,
+          "bento_title": "Live Pill Calibration Border"
+        }
+      ]
+    },
     {
       "version": "0.53.0",
       "build": "953",
@@ -4448,95 +4411,6 @@
           "raw_subject": "fix(windows): import Archipelago.Host.Interop in TaskbarWidgetWindow.Detached",
           "breaking": false,
           "date": "2026-12-27T17:51:59-07:00",
-          "description": "",
-          "preview_surface": null,
-          "bento_recipe": null,
-          "bento_title": null
-        }
-      ]
-    },
-    {
-      "version": "0.43.0",
-      "build": "841",
-      "tag": "v0.43.0-build.841",
-      "channel": "stable",
-      "commit": "77b1b4a825d8c41136fd19b9a0bfeb8044b27d81",
-      "shortCommit": "77b1b4a",
-      "publishedAt": "2026-12-28T00:56:11Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 13009222,
-      "sha256": "8cd2a12e30b31a159d6e52f3f7a36c68b1dc6f66df6f3c1c5030e9b4b897c319",
-      "categories": [
-        {
-          "key": "feat",
-          "title": "Features",
-          "entries": [
-            {
-              "sha": "429f0d4023a180463d92eea835b503669bb85830",
-              "short_sha": "429f0d4",
-              "category": "feat",
-              "commit_type": "feat",
-              "scope": "dock-widgets",
-              "subject": "neighbor slide-down horizontal expansion and detachable pinnable widget windows (#401, #402)",
-              "raw_subject": "feat(dock-widgets): neighbor slide-down horizontal expansion and detachable pinnable widget windows (#401, #402)",
-              "breaking": false,
-              "date": "2026-12-27T17:44:41-07:00",
-              "description": "",
-              "preview_surface": null,
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        },
-        {
-          "key": "maintenance",
-          "title": "Maintenance & Tooling",
-          "entries": [
-            {
-              "sha": "77b1b4a825d8c41136fd19b9a0bfeb8044b27d81",
-              "short_sha": "77b1b4a",
-              "category": "maintenance",
-              "commit_type": "chore",
-              "scope": "release",
-              "subject": "bump version to 0.43.0",
-              "raw_subject": "chore(release): bump version to 0.43.0",
-              "breaking": false,
-              "date": "2026-12-27T17:44:49-07:00",
-              "description": "",
-              "preview_surface": null,
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "77b1b4a825d8c41136fd19b9a0bfeb8044b27d81",
-          "short_sha": "77b1b4a",
-          "category": "maintenance",
-          "commit_type": "chore",
-          "scope": "release",
-          "subject": "bump version to 0.43.0",
-          "raw_subject": "chore(release): bump version to 0.43.0",
-          "breaking": false,
-          "date": "2026-12-27T17:44:49-07:00",
-          "description": "",
-          "preview_surface": null,
-          "bento_recipe": null,
-          "bento_title": null
-        },
-        {
-          "sha": "429f0d4023a180463d92eea835b503669bb85830",
-          "short_sha": "429f0d4",
-          "category": "feat",
-          "commit_type": "feat",
-          "scope": "dock-widgets",
-          "subject": "neighbor slide-down horizontal expansion and detachable pinnable widget windows (#401, #402)",
-          "raw_subject": "feat(dock-widgets): neighbor slide-down horizontal expansion and detachable pinnable widget windows (#401, #402)",
-          "breaking": false,
-          "date": "2026-12-27T17:44:41-07:00",
           "description": "",
           "preview_surface": null,
           "bento_recipe": null,
