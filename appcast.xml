@@ -5,22 +5,32 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.52.8 (Build 947)</title>
-            <pubDate>Fri, 01 Jan 2027 20:26:03 +0000</pubDate>
-            <sparkle:version>947</sparkle:version>
-            <sparkle:shortVersionString>0.52.8</sparkle:shortVersionString>
+            <title>Archipelago 0.53.0 (Build 953)</title>
+            <pubDate>Sat, 02 Jan 2027 04:58:09 +0000</pubDate>
+            <sparkle:version>953</sparkle:version>
+            <sparkle:shortVersionString>0.53.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>9cc4a0c0489865c370bb92d565705f9e16c3b568650cdedcfc3058f471e67cce</sparkle:sha256>
+            <sparkle:sha256>34dfcb96698df6d60546f2271d6d0c5ce2ed42080f52d92c988c3ae1e01de2cb</sparkle:sha256>
             <description><![CDATA[<h3>Features</h3>
 <ul>
-<li><strong>accounts:</strong> add account detail panels, activity heatmaps, and setup wizard <code>2561ffd7</code><p class="commit-desc">- Shorten status labels to Logged in / Login / Install &amp; Login / Retry Login; render Logged in as an icon-only green checkmark badge with hover tooltip (macOS + Windows parity in AccountsSettingsPage.cs). - Wrap plain hover tooltips in SDUIPopoverBubbleContainer so all hover tooltips and popovers show a bottom pointer arrow (SDUIHoverTooltip.swift). - Replace row Sync label with icon-only toggle and show an inline hover-only trash button without a container card (AccountRowView.swift). - Add per-account detail sub-panel (AccountDetailSubpanelView.swift, AccountSettingsPane.swift, ArchipelagoSettingsView.swift) with unique-palette GitHub/GitLab activity heatmaps (AccountActivityHeatmapCard.swift), Available Scopes descriptions (AccountScopeCatalog in HostAccountActivityService.swift), and Badges analysis/display when com.archipelago.badges is loaded. - Store earned account badges in a single-parent Keychain entry (service: com.archipelago.accounts.badges, account: Archipelago Earned Badges) via HostAccountBadgesKeychainStore.swift and clean up on account removal (HostAccountVaultManager.swift). - Replace AddAccountCardView.swift with a branded SVG icon grid popover (ConnectedAccountsSectionView.swift) launching a dedicated 3-step setup wizard window (AddAccountWizardWindowController.swift, AddAccountWizardView.swift). - Add Rule 18 (placeholder-guided inputs and contextual help) to docs/agents/visual-design.md and bestpractices.md §7. - Register CLI commands accounts.inspect, accounts.badges.list, and accounts.openWizard in Swift SurfaceCommandRegistry+AccountsCommands.swift and Rust crates/archipelago-core/src/control/accounts_commands.rs. - Add unit tests in HostAccountVaultTests.swift and IconLibraryNucleoTests.swift.
+<li><strong>accounts:</strong> add Google, Microsoft, and LinkedIn sign-in with upgraded contribution badges <code>ad22ae7a</code><p class="commit-desc">Adds one-click browser OAuth 2.0 sign-in for LinkedIn, Google (Gmail, Calendar, Tasks, and Drive), and Microsoft (unified Personal and Enterprise SSO via /common, plus optional /organizations Teams and Planner scopes), with PKCE and automatic Keychain token refresh. Also includes non-secret Cloudflare Worker templates and packaging hooks, hides Advanced settings on non-Git providers, removes the Custom provider across Swift/Rust/CLI, fixes main-thread freeze stalls in Accounts/Badges/Heatmaps, upgrades verified badge exports to 1080x1332 PNG with recipient name and Ed25519/OBv3 signatures, replaces social share buttons with credentialing platforms (Passport, Badgr, Credly, 1EdTech), adds heatmap per-day breakdown hover popovers, redesigns First Commit as a non-leveled Heritage seal, separates Enterprise vs. Open Source badge counts, removes &#x27;Redacted&#x27; from badge titles/pills, and adds full unit test coverage.
+Refs #460</p></li>
+<li><strong>accounts:</strong> add bold activity heatmaps, combined badges, and metallic tiers <code>19a60be5</code><p class="commit-desc">- Show inline delete icon on account rows at all times with red hover highlight (AccountRowView.swift). - Query 12 monthly event windows in parallel when enterprise GitLab /calendar.json redirects, read X-Total header on merged MRs, and size heatmap cells responsively with trailing scroll anchor (HostAccountActivityService.swift, AccountActivityHeatmapCard.swift). - Upgrade heatmap palettes to 6 vivid color-wheel gradients with collision-free assignment and perceptual curve. - Add Combined Badges aggregate section with Analyze All / Re-analyze All across logged-in developer accounts (ConnectedAccountsSectionView.swift, HostAccountActivityService.swift). - Replace badge ramp with YouTube-inspired 6-tier metallic progression (Bronze, Silver, Gold, Platinum, Diamond, Ruby) with full SVG color-shift and Lv pills (AccountBadgeSVGRenderer.swift). - Move Copy/Save SVG to inline top-right icon-only buttons, add next-milestone progress bar, and keep Share on LinkedIn single-line (AccountBadgeGalleryView.swift). - Update unit tests in HostAccountVaultTests.swift.
+Refs #460</p></li>
+</ul>
+<h3>Bug Fixes</h3>
+<ul>
+<li><strong>accounts:</strong> render official gradient Google logo cleanly <code>6e965aae</code><p class="commit-desc">Fixes macOS CoreSVG rendering of the official thesvg.org Google gradient icon by separating the transform and clip-path onto nested &lt;g&gt; elements, inlining gradient stops without xlink:href, normalizing leading-zero stop offsets, and stripping unsupported &lt;filter&gt; tags. Verified visually via NSImage(contentsOf:).
+Refs #460</p></li>
+<li><strong>accounts:</strong> fix settings back navigation, activity heatmaps, tooltips, and SVG badges <code>d00efec9</code><p class="commit-desc">- Observe ArchipelagoAboutNavigationState, ArchipelagoAccountsNavigationState, and HostAccountVaultManager in ArchipelagoSettingsView so toolbar Back buttons and subpanel titles update immediately. - Strip conflicting ambient CLI auth env vars (GITLAB_TOKEN, GH_TOKEN, etc.) in AccountCLILoginCoordinator, retry glab login with HTTPS flags, and reconcile live CLI auth status in ConnectedAccountsSectionView. - Fix un-awaited async let fetches in AccountDetailSubpanelView and gate activity/scopes/badges on verified CLI login. - Normalize sparse calendars to a full Sunday-aligned 52-week grid and render horizontal month labels in AccountActivityHeatmapCard with a single shared hover tooltip. - Fix HoverWarmupCoordinator superseded exit dismissal and add single-active + click-outside/scroll/resign-key dismissal in SDUIHoverTooltip. - Add Open Pass-style rasterizable SVG medal renderer (AccountBadgeSVGRenderer), clickable gallery + detail sheet (AccountBadgeGalleryView), and official LinkedIn brand share button (assets/Icons/brands/linkedin.svg). - Add regression tests in HostAccountVaultTests, HoverWarmupCoordinatorTests, and IconLibraryNucleoTests.
 Refs #460</p></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.52.8 <code>394babbd</code></li>
+<li><strong>release:</strong> bump version to 0.53.0 <code>4f6dc73a</code></li>
+<li><strong>release:</strong> wire public OAuth client IDs and exchange URLs into release builds <code>1d92334a</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="13884147" type="application/x-apple-diskimage" sparkle:edSignature="AMK+FxgwRtPhajsWmjuowQRBAkCTg7PMfNzM9g1w3q2x/OhmHN8agK7AVHUHfQOXKTTLtbtlksTfJjM8thUFDw==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="14289651" type="application/x-apple-diskimage" sparkle:edSignature="8QxuOsb26/v4p674P6nZ1gVJSZx3ZjnOCrH34JyYGJvTEX/txrrfQsuapVHELbcr8sx11QOPPdOqz/d1906aAg==" />
         </item>
     </channel>
 </rss>
