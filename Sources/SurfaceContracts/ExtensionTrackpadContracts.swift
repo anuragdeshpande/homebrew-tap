@@ -436,6 +436,8 @@ public struct SDUIZoneGridSpec: Codable, Equatable, Sendable {
     public let bottomMargin: Double
     public let caption: String?
     public let actionId: String
+    public let calibrationPrompt: String?
+    public let enableCalibrationStudio: Bool
 
     enum CodingKeys: String, CodingKey {
         case gridWidth = "grid_width"
@@ -450,6 +452,8 @@ public struct SDUIZoneGridSpec: Codable, Equatable, Sendable {
         case bottomMargin = "bottom_margin"
         case caption
         case actionId = "action_id"
+        case calibrationPrompt = "calibration_prompt"
+        case enableCalibrationStudio = "enable_calibration_studio"
     }
 
     public init(
@@ -464,7 +468,9 @@ public struct SDUIZoneGridSpec: Codable, Equatable, Sendable {
         topMargin: Double = 0,
         bottomMargin: Double = 0,
         caption: String? = nil,
-        actionId: String
+        actionId: String,
+        calibrationPrompt: String? = nil,
+        enableCalibrationStudio: Bool = false
     ) {
         self.gridWidth = max(1, gridWidth)
         self.gridHeight = max(1, gridHeight)
@@ -479,5 +485,29 @@ public struct SDUIZoneGridSpec: Codable, Equatable, Sendable {
         self.bottomMargin = min(max(0, bottomMargin), 0.45)
         self.caption = caption
         self.actionId = actionId
+        self.calibrationPrompt = calibrationPrompt
+        self.enableCalibrationStudio = enableCalibrationStudio
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let width = try c.decodeIfPresent(Int.self, forKey: .gridWidth) ?? 32
+        let height = try c.decodeIfPresent(Int.self, forKey: .gridHeight) ?? 20
+        self.init(
+            gridWidth: width,
+            gridHeight: height,
+            heatValues: try c.decodeIfPresent([Double].self, forKey: .heatValues) ?? [],
+            maskCells: try c.decodeIfPresent([Bool].self, forKey: .maskCells) ?? [],
+            editable: try c.decodeIfPresent(Bool.self, forKey: .editable) ?? true,
+            showMargins: try c.decodeIfPresent(Bool.self, forKey: .showMargins) ?? true,
+            leftMargin: try c.decodeIfPresent(Double.self, forKey: .leftMargin) ?? 0,
+            rightMargin: try c.decodeIfPresent(Double.self, forKey: .rightMargin) ?? 0,
+            topMargin: try c.decodeIfPresent(Double.self, forKey: .topMargin) ?? 0,
+            bottomMargin: try c.decodeIfPresent(Double.self, forKey: .bottomMargin) ?? 0,
+            caption: try c.decodeIfPresent(String.self, forKey: .caption),
+            actionId: try c.decode(String.self, forKey: .actionId),
+            calibrationPrompt: try c.decodeIfPresent(String.self, forKey: .calibrationPrompt),
+            enableCalibrationStudio: try c.decodeIfPresent(Bool.self, forKey: .enableCalibrationStudio) ?? false
+        )
     }
 }

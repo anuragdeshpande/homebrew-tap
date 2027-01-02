@@ -254,6 +254,7 @@ public struct BrokeredAccountAPIRequest: Codable, Equatable, Sendable {
     public let queryItems: [String: String]
     public let headers: [String: String]
     public let body: String?
+    public let hostOverride: String?
 
     public init(
         requestId: String,
@@ -262,7 +263,8 @@ public struct BrokeredAccountAPIRequest: Codable, Equatable, Sendable {
         path: String,
         queryItems: [String: String] = [:],
         headers: [String: String] = [:],
-        body: String? = nil
+        body: String? = nil,
+        hostOverride: String? = nil
     ) {
         self.requestId = requestId
         self.accountId = accountId
@@ -271,6 +273,7 @@ public struct BrokeredAccountAPIRequest: Codable, Equatable, Sendable {
         self.queryItems = queryItems
         self.headers = headers
         self.body = body
+        self.hostOverride = hostOverride
     }
 }
 
