@@ -2945,8 +2945,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.1.0",
+          "version": "0.2.0",
           "dateLabel": "Latest",
+          "changes": [
+            "Add 4-step Archipelago-style onboarding walkthrough, native macOS menu bar with Settings (Cmd+,), opt-in per-account Mail/Calendar/Contacts sync controls, guided empty Inbox checklist, and flat high-resolution Albatross SVG icon suite."
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "dateLabel": "Previous",
           "changes": [
             "Initial Archipelago Dispatch v0.1.0 release (AGPL-3.0-only).",
             "Includes Email, Calendar, Contacts, Screener, Lenses, Tag Board, Command Palette, and sandboxed HTML reader.",
@@ -2962,7 +2969,7 @@
           "leadingIcon": "tray.fill",
           "leadingText": "Dispatch",
           "trailingIcon": "",
-          "trailingText": "v0.1.0",
+          "trailingText": "v0.2.0",
           "hoverDetailValue": "AGPL-3.0-only \u2022 Local Encrypted Store",
           "surfaceKind": "notification",
           "isVideo": false
@@ -2987,28 +2994,28 @@
       "bundledExtensions": [
         "com.archipelago.dispatch"
       ],
-      "version": "0.1.0",
-      "artifactFilename": "Dispatch_0.1.0_aarch64.dmg",
-      "sizeBytes": 5249908,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-dispatch-v0.1.0/Dispatch_0.1.0_aarch64.dmg",
+      "version": "0.2.0",
+      "artifactFilename": "Dispatch_0.2.0_aarch64.dmg",
+      "sizeBytes": 3553652,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-dispatch-v0.2.0/Dispatch_0.2.0_aarch64.dmg",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-dispatch-v0.1.0/Dispatch_0.1.0_aarch64.dmg",
-          "sizeBytes": 5249908,
-          "sha256": "723155553a17362dbbd70d5e04437989fe407945c0172ac91d891e12e0b75ec0"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-dispatch-v0.2.0/Dispatch_0.2.0_aarch64.dmg",
+          "sizeBytes": 3553652,
+          "sha256": "032f0af7d963525fb70e9b7d21b13b710abeb7622309ee9c30643ee4c22bd247"
         }
       },
       "catalogEntry": {
         "artifactID": "com.archipelago.dispatch.app",
         "version": {
           "major": 0,
-          "minor": 1
+          "minor": 2
         },
         "channel": "stable",
-        "artifactSHA256": "723155553a17362dbbd70d5e04437989fe407945c0172ac91d891e12e0b75ec0",
+        "artifactSHA256": "032f0af7d963525fb70e9b7d21b13b710abeb7622309ee9c30643ee4c22bd247",
         "trust": {
           "artifactID": "com.archipelago.dispatch.app",
-          "artifactSHA256": "723155553a17362dbbd70d5e04437989fe407945c0172ac91d891e12e0b75ec0",
+          "artifactSHA256": "032f0af7d963525fb70e9b7d21b13b710abeb7622309ee9c30643ee4c22bd247",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -3018,8 +3025,8 @@
       }
     }
   ],
-  "revision": 126,
+  "revision": 127,
   "schemaVersion": 1,
-  "signature": "piw6YhmuHh+QkD8YT4vr+MqxGtqzM1SgbysBv0oDANRrsKMcCMfBWaLExmGp9ILA6/mUiaEQ6AwO15yeXZ9dBQ==",
+  "signature": "z/Chi9N2DVQAEuyU91FuMr+235D1AI22pNmLhMsXWQ99+LH/uwjyRL8nFO/dOO+a9iZp36owG9YsPrvq9TQgBA==",
   "signerKeyID": "op-key-1"
 }
