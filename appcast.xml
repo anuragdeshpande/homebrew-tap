@@ -5,25 +5,31 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.53.3 (Build 959)</title>
-            <pubDate>Sat, 02 Jan 2027 06:42:57 +0000</pubDate>
-            <sparkle:version>959</sparkle:version>
-            <sparkle:shortVersionString>0.53.3</sparkle:shortVersionString>
+            <title>Archipelago 0.53.4 (Build 966)</title>
+            <pubDate>Sat, 02 Jan 2027 07:50:37 +0000</pubDate>
+            <sparkle:version>966</sparkle:version>
+            <sparkle:shortVersionString>0.53.4</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>ac3bd14f196571074c41fd7b0809b273f7264c52025349811481d0d4d7a84905</sparkle:sha256>
-            <description><![CDATA[<h3>Bug Fixes</h3>
+            <sparkle:sha256>686808e04eac9b04b29864da0751882a47cc77907fb12ce9d587fdcc3557d67f</sparkle:sha256>
+            <description><![CDATA[<h3>Features</h3>
 <ul>
-<li><strong>menubar:</strong> pause Dynamic Menu Bar cleanly when macOS menu bar background is on <code>adc7ade6</code><p class="commit-desc">Dynamic Menu Bar now detects macOS&#x27;s Show menu bar background setting, hides mismatched corner edges automatically, shows clear guidance in Settings, and notifies you with a live activity when paused or resumed.
-Root cause (macOS 27.4 26D5036l): - SLSGetMenuBarUseBlurredAppearance(SLSMainConnectionID()) reports true when Show menu bar background is enabled, making Window Server Menubar (wid=6, layer=24) 100% opaque (alpha=255) with blurred wallpaper and menu bar text/icons composited together. - All window levels -2147483626..24 are occluded behind wid=6 while level 25 covers menu text/icons, and NSScreen.visibleFrame shrinks by 1pt (33pt -&gt; 34pt), causing a dark 1-3pt seam and corner wings to leak beneath the menu bar while SCK captures kept running.
-Changes: - Added pure 4-state DynamicMenuBarBackgroundStateMachine (disabled, active, blockedAtEnable, pausedBySystemBackground) in SurfaceCore/MenuBarManager. - Added event-driven MenuBarSystemBackgroundMonitor soft-loading SkyLight (zero polling timers) with injectable probe for tests. - Added AdaptiveMenuBarCoordinator+SystemBackground to suppress SCK captures, clear panels when blocked/paused, post transient dynamic_menu_bar_paused (10s, .partial) and dynamic_menu_bar_resumed (2.5s, .minimal) Live Activities, and handle Turn Off Dynamic Menu Bar. - Added dedicated MenuBarPausedNoticeCard (432x132pt, zero truncation, amber Paused badge, full-width 2-line explanation, labeled Turn Off Dynamic Menu Bar + plain Dismiss actions). - Added MenuBarSystemBackgroundWarningBanner with Open Menu Bar Settings button in MenuBarSettingsPane and DynamicMenuBarSettingsPane, plus paused state in MenuBarLivePreviewCard. - Exposed systemMenuBarBackgroundEnabled, overlayBlockedBySystemBackground, and runtimeState in menuBar.inspect, registered menuBar.openSystemBackgroundSettings, and documented both in docs/agents/cli.md.
-Verification: - swift test --filter &quot;DynamicMenuBarBackgroundStateMachineTests|AdaptiveMenuBar&quot;: 45/45 passed (post-card redesign). - swift test --filter &quot;SurfaceCoreTests|SurfaceUITests&quot;: 733/733 passed (pre-card redesign). - cargo check --manifest-path crates/archipelago-cli/Cargo.toml and cargo test --workspace --locked passed. - python3 scripts/ci/check_agent_docs.py: PASS. - Live Developer ID build (/Applications/Archipelago.app) verified by user.
-Fixes #476</p></li>
+<li><strong>trackpad:</strong> live MacBook trackpad palm rejection studio and sculpted keycaps <code>75fabc72</code><p class="commit-desc">Redesign trackpad palm rejection with a clutter-free calibration studio, real-time Force Touch contact preview over bundled Space Black and Silver MacBook Pro deck artwork, and a reusable full-keyboard Apple Keycap combo strip.
+- Bundle aligned 1600x900 dark/light partial MacBook Pro Force Touch deck PNGs under assets/Hardware and copy them in scripts/package_app.sh with cached ArchipelagoBrandAssets.hardwareImage(named:). - Add HostTrackpadBridge live preview observers (zero idle streaming when unmounted), backward-compatible calibration_prompt / enable_calibration_studio fields on SDUIZoneGridSpec and Rust ZoneGridSpec, and CLI commands trackpad.livePreview.status &amp; trackpad.keycaps.catalog. - Add reusable AppleKeyCatalog, sculpted AppleKeycapView, and LivePressedKeysMonitor / AppleKeycapComboStripView under Sources/SurfaceUI/Components/Keycaps/. - Add PlatenTypingPromptView (ghost-to-solidify prompt, gliding coral caret, elliptical 32x20 palm footprint stamping), MacBookTrackpadLiveView, and PalmCalibrationStudioSheet; upgrade inline SDUIZoneGridView and add WinUI fallback card for zone_grid. - Verified with TrackpadBridgeTests (9/9), AppleKeycapCatalogTests (4/4), PalmTypingSessionTests (2/2), cargo test -p archipelago-contracts -p archipelago-sdk --locked (47/47), and cargo check on archipelago-cli.
+Refs #486</p></li>
+<li><strong>accounts:</strong> support contacts scopes and allowlisted API hosts for extensions <code>b89698d4</code><p class="commit-desc">Adds Google and Microsoft Contacts default OAuth scopes and a fail-closed brokered hostOverride allowlist across shared Rust contracts/core/SDK and Swift Host Accounts Vault (#478). Includes opt-in live bridge verification tests.</p></li>
+</ul>
+<h3>Bug Fixes</h3>
+<ul>
+<li><strong>windows:</strong> fix Accounts settings page compilation on Windows 11 <code>6140aecb</code><p class="commit-desc">Adds missing &#x27;using Archipelago.Host.Services;&#x27; in AccountsSettingsPage.cs so JsonElementExtensions.GetString(key, fallback) resolves cleanly, fixing all 13 CS1501 errors on Windows CI.</p></li>
+<li><strong>extensions:</strong> allow mailto links when extensions open external URLs <code>d9b97429</code><p class="commit-desc">Adds standard RFC 6068 mailto scheme to the open_external_url allowlist in ExtensionHostManager (#484).</p></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.53.3 <code>594e7985</code></li>
+<li><strong>release:</strong> bump version to 0.53.4 <code>a6595b9f</code></li>
+<li><strong>accounts:</strong> make Tracks A/B/C integration test self-contained on CI <code>436410e1</code><p class="commit-desc">Replaces the external sibling-repo lookup (../archipelago-ext-badges/extension-manifest.json) in TracksABCIntegrationE2ETests with an in-test tempDir fixture so macOS Swift &amp; Rust CI runs cleanly without checking out archipelago-ext-badges.</p></li>
+<li><strong>wayfinder:</strong> record Dispatch Epic #477 implementation and verification <code>0cd8b087</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="14265588" type="application/x-apple-diskimage" sparkle:edSignature="JqwwLUmsPl2he3IPMMRka/quV4smElSwVVEVs6TqIV76pCF0uQhZba/5+5YwOVY7kVwyDkxXVj00S/Tx9w4SBw==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="18316020" type="application/x-apple-diskimage" sparkle:edSignature="GcZA0YUlUNGxGQ3sKm4Te0ala2kO4T0osza/YVFvtLVIPcuFthGDtgMkpV2TvSm3OW2wGmcuRzEoeqlomPMvCg==" />
         </item>
     </channel>
 </rss>
