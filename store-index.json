@@ -2726,10 +2726,119 @@
           "revoked": false
         }
       }
+    },
+    {
+      "id": "com.archipelago.dispatch",
+      "name": "Dispatch",
+      "subtitle": "Zero-token mail, calendar & contacts bridge for Dispatch",
+      "description": "Connects the Dispatch desktop app to Archipelago's Zero-Token Host Accounts Vault, Host AI Providers, Dynamic Island Live Activities, OTP copy pills, and Dock Widgets without ever exposing raw OAuth tokens.",
+      "developer": "Archipelago",
+      "category": "Productivity",
+      "licenseSPDX": "AGPL-3.0-only",
+      "pricingTier": "free",
+      "platforms": [
+        "macOS 13+",
+        "Windows 11+"
+      ],
+      "supportedSurfaces": [
+        "Notch",
+        "Island",
+        "Dock Widget"
+      ],
+      "dependencies": [],
+      "usageFacts": {
+        "cpu": "Insignificant",
+        "ram": "Low",
+        "gpu": "Insignificant",
+        "externalDownloads": []
+      },
+      "privacyAndAttributions": {
+        "hostCapabilities": [
+          {
+            "id": "dp1",
+            "iconName": "lock.shield",
+            "title": "Zero-Token Accounts Vault",
+            "detail": "Proxies Gmail, Google Calendar/Contacts, and Microsoft Graph requests host-side after explicit consent; raw tokens never leave Archipelago."
+          },
+          {
+            "id": "dp2",
+            "iconName": "key.fill",
+            "title": "Local Nonce-Protected Bridge",
+            "detail": "Accepts connections from Dispatch exclusively over a 0600 local socket authenticated by a per-session cryptographic nonce."
+          }
+        ],
+        "attributions": [
+          {
+            "id": "da1",
+            "iconName": "doc.text",
+            "title": "Archipelago Dispatch (AGPL-3.0-only)",
+            "detail": "Companion extension for https://github.com/anuragdeshpande/archipelago-dispatch"
+          }
+        ],
+        "basedOn": {
+          "name": "Archipelago Dispatch",
+          "repository_url": "https://github.com/anuragdeshpande/archipelago-dispatch",
+          "author": "Anurag Deshpande & Archipelago Contributors",
+          "license": "AGPL-3.0-only",
+          "notes": "Companion extension bridging Dispatch to native Archipelago surfaces and the Zero-Token Host Accounts Vault."
+        }
+      },
+      "versionHistory": [
+        {
+          "version": "0.1.0",
+          "dateLabel": "Latest",
+          "changes": [
+            "Initial Dispatch companion extension v0.1.0 release with Zero-Token Accounts Vault bridge, Dynamic Island Live Activities, 3-state Dock Widget, and Meridian/MacroPad Action Intents."
+          ]
+        }
+      ],
+      "previewScenes": [
+        {
+          "id": "d1",
+          "title": "Dispatch Inbox",
+          "subtitle": "Zero-token Gmail & Microsoft Graph sync",
+          "leadingIcon": "tray.fill",
+          "leadingText": "Dispatch",
+          "trailingText": "Synced",
+          "trailingIcon": "",
+          "hoverDetailValue": "Local Encrypted Store \u2022 Zero Tokens",
+          "isVideo": false,
+          "surfaceKind": "dockWidget"
+        }
+      ],
+      "version": "0.1.0",
+      "artifactFilename": "dispatch-0.1.0.tar.gz",
+      "sizeBytes": 1508872,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-dispatch-v0.1.0/dispatch-0.1.0.tar.gz",
+      "platformArtifacts": {
+        "macos-universal": {
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-dispatch-v0.1.0/dispatch-0.1.0.tar.gz",
+          "sizeBytes": 1508872,
+          "sha256": "907b94dc01154e870ee29758cc2dd653104baf93648204fd994c5a992dc36ac0"
+        }
+      },
+      "catalogEntry": {
+        "artifactID": "com.archipelago.dispatch",
+        "version": {
+          "major": 0,
+          "minor": 1
+        },
+        "channel": "stable",
+        "artifactSHA256": "907b94dc01154e870ee29758cc2dd653104baf93648204fd994c5a992dc36ac0",
+        "trust": {
+          "artifactID": "com.archipelago.dispatch",
+          "artifactSHA256": "907b94dc01154e870ee29758cc2dd653104baf93648204fd994c5a992dc36ac0",
+          "publisherID": "pub.archipelago",
+          "operatorKeyID": "op-key-1",
+          "trustAnchorID": "archipelago-operator-root",
+          "tier": "approved",
+          "revoked": false
+        }
+      }
     }
   ],
-  "revision": 121,
+  "revision": 122,
   "schemaVersion": 1,
-  "signature": "TTE499XRlYcvj4qtUSl0XpYh9LN5iaHEEm1h+JDjGDRpQMfbv+iDxcFNwVGAFi0EookLnkbNYaEBesOCGetADQ==",
+  "signature": "ZkdgIElKR/jYyINUUA/A10tkeP/IIhO/lAzWSy/jgJozLYofMCnwFPdOAqNLL7Js3JxZ3asIaqP19mmy4UbwBg==",
   "signerKeyID": "op-key-1"
 }
