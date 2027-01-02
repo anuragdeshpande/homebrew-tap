@@ -5,23 +5,23 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.53.1 (Build 955)</title>
-            <pubDate>Sat, 02 Jan 2027 05:25:50 +0000</pubDate>
-            <sparkle:version>955</sparkle:version>
-            <sparkle:shortVersionString>0.53.1</sparkle:shortVersionString>
+            <title>Archipelago 0.53.2 (Build 957)</title>
+            <pubDate>Sat, 02 Jan 2027 06:35:54 +0000</pubDate>
+            <sparkle:version>957</sparkle:version>
+            <sparkle:shortVersionString>0.53.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>92a2a9fa33f8ac444ec63dacab2403446f67200f78ed688a17de8452b8afe63c</sparkle:sha256>
+            <sparkle:sha256>bcba0bccc702e99711c40e21ed0b32a6282c1a49d22514008510245cadac1596</sparkle:sha256>
             <description><![CDATA[<h3>Features</h3>
 <ul>
-<li><strong>pill:</strong> show a live calibration border while configuring Pill placement <code>3de0064a</code><p class="commit-desc">Displays a live high-contrast border around the Pill while you adjust Top Offset, Cutout Width, and Cutout Height in Pill settings, and keeps the Pill visible even when Hide When Inactive is enabled.
-Technical details: - macOS: Added PillCalibrationBorderOverlay (2.0 pt accent outer ring + 0.75 pt white inner hairline) attached to live Pill silhouettes, wired root-level lifecycle state on ArchipelagoSettingsWindowView (with windowWillClose fail-safe), and overrode Hide When Inactive during calibration in SurfacePresenters and NativeSurfaceHost+HitGeometry. - State &amp; CLI parity: Added non-persisted isPillCalibrationBorderActive / is_pill_calibration_border_active across UniversalSurfaceEngine, SurfaceCommandRegistry (pillCalibrationBorder), and crates/archipelago-core. - Windows 11 host parity: Added PillCalibrationBorderActive parsing, idle auto-hide suppression, Composition/fallback border rendering in TransparentSystemBackdrop / IslandSurfaceWindow, and SettingsWindow open/render/hide/close sync. - Verified with SurfaceUITests (448/448), SurfaceCoreTests (269/269), SurfaceContractsTests (38/38), cargo test --workspace --locked, and cargo check on archipelago-cli.
-Refs #475</p></li>
+<li><strong>accounts:</strong> host verifiable badge pages and keep only working share options <code>e8003c02</code><p class="commit-desc">Removes the dead-end Credly button and adds a live Ed25519-verified OpenBadges 3.0 hosting worker on Cloudflare Workers (https://archipelago-badges.archipelago-app.workers.dev) with KV storage so badge shares carry working verification URLs.
+- AccountBadgeCredentialSigner + AccountBadgeCredentialSigner+Publish: align OBv3 JSON-LD with nested credentialSubject.achievement, criteria.narrative, evidence array, and [.sortedKeys, .withoutEscapingSlashes] canonical JSON; add publishVerifiableBadge(). - LinkedInAuthCoordinator: append hosted verification URL to LinkedIn API badge share posts. - AccountBadgeShareBar, AccountBadgeDetailSheet, AccountBadgeGalleryView: remove Credly, add 1-click Verify Link, wire live certUrl into Add to LinkedIn, switch Open Badges Passport and Badgr exports to baked 1080x1332 OBv3 PNGs (plus hosted .json URL for Passport), and extract AccountBadgeTierLineupNodeView. - scripts/oauth/badges-verify-worker.js + wrangler.badges.toml: Cloudflare Worker verifying Ed25519 + visual SVG SHA-256 via WebCrypto and serving /v/&lt;id&gt;, /v/&lt;id&gt;.json, and sandboxed /v/&lt;id&gt;.svg. - Verified with HostAccountVaultTests + GoogleMicrosoftOAuthTests (17/17 passing) and live Cloudflare Worker E2E smoke test.
+Refs #460</p></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.53.1 <code>8fb424a7</code></li>
+<li><strong>release:</strong> bump version to 0.53.2 <code>bac3afda</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="14291187" type="application/x-apple-diskimage" sparkle:edSignature="vaTFdweyKe1MOTh1aZD85vA0MEbhGzQ9QC4DTWvxbKo5UpeBPwIoUrXhBI7rETvr/6qQp2m1Ci3p/20T9A+ADg==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="14298355" type="application/x-apple-diskimage" sparkle:edSignature="hlrQSAjDBflkB11bzuEM8DckXXQdHyT8LYTc4kHr4LKPdQ9YqkbZ671glRZfWQ2Gwi0rbZOTCCwdBeXJGfNIDA==" />
         </item>
     </channel>
 </rss>

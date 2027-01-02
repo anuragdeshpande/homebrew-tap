@@ -1,38 +1,38 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2027-01-02T05:25:50Z",
+  "generatedAt": "2027-01-02T06:35:53Z",
   "latest": {
-    "version": "0.53.1",
-    "build": "955",
-    "tag": "v0.53.1-build.955",
+    "version": "0.53.2",
+    "build": "957",
+    "tag": "v0.53.2-build.957",
     "channel": "stable",
-    "commit": "8fb424a7b35280a5e12093c54d3d619ae21d278a",
-    "shortCommit": "8fb424a7",
-    "publishedAt": "2027-01-02T05:25:50Z",
+    "commit": "bac3afda3b8b66a2940bd150d0575415541b82a1",
+    "shortCommit": "bac3afda",
+    "publishedAt": "2027-01-02T06:35:53Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 14291187,
-    "sha256": "92a2a9fa33f8ac444ec63dacab2403446f67200f78ed688a17de8452b8afe63c",
+    "contentLength": 14298355,
+    "sha256": "bcba0bccc702e99711c40e21ed0b32a6282c1a49d22514008510245cadac1596",
     "categories": [
       {
         "key": "feat",
         "title": "Features",
         "entries": [
           {
-            "sha": "3de0064a80d68c5ff2fd7b1458ef3ee36a4c69f5",
-            "short_sha": "3de0064a",
+            "sha": "e8003c0224789ca53ff9eedd2bc193edef0a4a47",
+            "short_sha": "e8003c02",
             "category": "feat",
             "commit_type": "feat",
-            "scope": "pill",
-            "subject": "show a live calibration border while configuring Pill placement",
-            "raw_subject": "feat(pill): show a live calibration border while configuring Pill placement",
+            "scope": "accounts",
+            "subject": "host verifiable badge pages and keep only working share options",
+            "raw_subject": "feat(accounts): host verifiable badge pages and keep only working share options",
             "breaking": false,
-            "date": "2027-01-01T22:19:23-07:00",
-            "description": "Displays a live high-contrast border around the Pill while you adjust Top Offset, Cutout Width, and Cutout Height in Pill settings, and keeps the Pill visible even when Hide When Inactive is enabled.\nTechnical details: - macOS: Added PillCalibrationBorderOverlay (2.0 pt accent outer ring + 0.75 pt white inner hairline) attached to live Pill silhouettes, wired root-level lifecycle state on ArchipelagoSettingsWindowView (with windowWillClose fail-safe), and overrode Hide When Inactive during calibration in SurfacePresenters and NativeSurfaceHost+HitGeometry. - State & CLI parity: Added non-persisted isPillCalibrationBorderActive / is_pill_calibration_border_active across UniversalSurfaceEngine, SurfaceCommandRegistry (pillCalibrationBorder), and crates/archipelago-core. - Windows 11 host parity: Added PillCalibrationBorderActive parsing, idle auto-hide suppression, Composition/fallback border rendering in TransparentSystemBackdrop / IslandSurfaceWindow, and SettingsWindow open/render/hide/close sync. - Verified with SurfaceUITests (448/448), SurfaceCoreTests (269/269), SurfaceContractsTests (38/38), cargo test --workspace --locked, and cargo check on archipelago-cli.\nRefs #475",
-            "preview_surface": "notification",
+            "date": "2027-01-01T23:29:01-07:00",
+            "description": "Removes the dead-end Credly button and adds a live Ed25519-verified OpenBadges 3.0 hosting worker on Cloudflare Workers (https://archipelago-badges.archipelago-app.workers.dev) with KV storage so badge shares carry working verification URLs.\n- AccountBadgeCredentialSigner + AccountBadgeCredentialSigner+Publish: align OBv3 JSON-LD with nested credentialSubject.achievement, criteria.narrative, evidence array, and [.sortedKeys, .withoutEscapingSlashes] canonical JSON; add publishVerifiableBadge(). - LinkedInAuthCoordinator: append hosted verification URL to LinkedIn API badge share posts. - AccountBadgeShareBar, AccountBadgeDetailSheet, AccountBadgeGalleryView: remove Credly, add 1-click Verify Link, wire live certUrl into Add to LinkedIn, switch Open Badges Passport and Badgr exports to baked 1080x1332 OBv3 PNGs (plus hosted .json URL for Passport), and extract AccountBadgeTierLineupNodeView. - scripts/oauth/badges-verify-worker.js + wrangler.badges.toml: Cloudflare Worker verifying Ed25519 + visual SVG SHA-256 via WebCrypto and serving /v/<id>, /v/<id>.json, and sandboxed /v/<id>.svg. - Verified with HostAccountVaultTests + GoogleMicrosoftOAuthTests (17/17 passing) and live Cloudflare Worker E2E smoke test.\nRefs #460",
+            "preview_surface": null,
             "bento_recipe": null,
-            "bento_title": "Live Pill Calibration Border"
+            "bento_title": null
           }
         ]
       },
@@ -41,15 +41,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "8fb424a7b35280a5e12093c54d3d619ae21d278a",
-            "short_sha": "8fb424a7",
+            "sha": "bac3afda3b8b66a2940bd150d0575415541b82a1",
+            "short_sha": "bac3afda",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.53.1",
-            "raw_subject": "chore(release): bump version to 0.53.1",
+            "subject": "bump version to 0.53.2",
+            "raw_subject": "chore(release): bump version to 0.53.2",
             "breaking": false,
-            "date": "2027-01-01T22:19:33-07:00",
+            "date": "2027-01-01T23:29:11-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -60,38 +60,127 @@
     ],
     "commits": [
       {
-        "sha": "8fb424a7b35280a5e12093c54d3d619ae21d278a",
-        "short_sha": "8fb424a7",
+        "sha": "bac3afda3b8b66a2940bd150d0575415541b82a1",
+        "short_sha": "bac3afda",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.53.1",
-        "raw_subject": "chore(release): bump version to 0.53.1",
+        "subject": "bump version to 0.53.2",
+        "raw_subject": "chore(release): bump version to 0.53.2",
         "breaking": false,
-        "date": "2027-01-01T22:19:33-07:00",
+        "date": "2027-01-01T23:29:11-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "3de0064a80d68c5ff2fd7b1458ef3ee36a4c69f5",
-        "short_sha": "3de0064a",
+        "sha": "e8003c0224789ca53ff9eedd2bc193edef0a4a47",
+        "short_sha": "e8003c02",
         "category": "feat",
         "commit_type": "feat",
-        "scope": "pill",
-        "subject": "show a live calibration border while configuring Pill placement",
-        "raw_subject": "feat(pill): show a live calibration border while configuring Pill placement",
+        "scope": "accounts",
+        "subject": "host verifiable badge pages and keep only working share options",
+        "raw_subject": "feat(accounts): host verifiable badge pages and keep only working share options",
         "breaking": false,
-        "date": "2027-01-01T22:19:23-07:00",
-        "description": "Displays a live high-contrast border around the Pill while you adjust Top Offset, Cutout Width, and Cutout Height in Pill settings, and keeps the Pill visible even when Hide When Inactive is enabled.\nTechnical details: - macOS: Added PillCalibrationBorderOverlay (2.0 pt accent outer ring + 0.75 pt white inner hairline) attached to live Pill silhouettes, wired root-level lifecycle state on ArchipelagoSettingsWindowView (with windowWillClose fail-safe), and overrode Hide When Inactive during calibration in SurfacePresenters and NativeSurfaceHost+HitGeometry. - State & CLI parity: Added non-persisted isPillCalibrationBorderActive / is_pill_calibration_border_active across UniversalSurfaceEngine, SurfaceCommandRegistry (pillCalibrationBorder), and crates/archipelago-core. - Windows 11 host parity: Added PillCalibrationBorderActive parsing, idle auto-hide suppression, Composition/fallback border rendering in TransparentSystemBackdrop / IslandSurfaceWindow, and SettingsWindow open/render/hide/close sync. - Verified with SurfaceUITests (448/448), SurfaceCoreTests (269/269), SurfaceContractsTests (38/38), cargo test --workspace --locked, and cargo check on archipelago-cli.\nRefs #475",
-        "preview_surface": "notification",
+        "date": "2027-01-01T23:29:01-07:00",
+        "description": "Removes the dead-end Credly button and adds a live Ed25519-verified OpenBadges 3.0 hosting worker on Cloudflare Workers (https://archipelago-badges.archipelago-app.workers.dev) with KV storage so badge shares carry working verification URLs.\n- AccountBadgeCredentialSigner + AccountBadgeCredentialSigner+Publish: align OBv3 JSON-LD with nested credentialSubject.achievement, criteria.narrative, evidence array, and [.sortedKeys, .withoutEscapingSlashes] canonical JSON; add publishVerifiableBadge(). - LinkedInAuthCoordinator: append hosted verification URL to LinkedIn API badge share posts. - AccountBadgeShareBar, AccountBadgeDetailSheet, AccountBadgeGalleryView: remove Credly, add 1-click Verify Link, wire live certUrl into Add to LinkedIn, switch Open Badges Passport and Badgr exports to baked 1080x1332 OBv3 PNGs (plus hosted .json URL for Passport), and extract AccountBadgeTierLineupNodeView. - scripts/oauth/badges-verify-worker.js + wrangler.badges.toml: Cloudflare Worker verifying Ed25519 + visual SVG SHA-256 via WebCrypto and serving /v/<id>, /v/<id>.json, and sandboxed /v/<id>.svg. - Verified with HostAccountVaultTests + GoogleMicrosoftOAuthTests (17/17 passing) and live Cloudflare Worker E2E smoke test.\nRefs #460",
+        "preview_surface": null,
         "bento_recipe": null,
-        "bento_title": "Live Pill Calibration Border"
+        "bento_title": null
       }
     ]
   },
   "releases": [
+    {
+      "version": "0.53.2",
+      "build": "957",
+      "tag": "v0.53.2-build.957",
+      "channel": "stable",
+      "commit": "bac3afda3b8b66a2940bd150d0575415541b82a1",
+      "shortCommit": "bac3afda",
+      "publishedAt": "2027-01-02T06:35:53Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 14298355,
+      "sha256": "bcba0bccc702e99711c40e21ed0b32a6282c1a49d22514008510245cadac1596",
+      "categories": [
+        {
+          "key": "feat",
+          "title": "Features",
+          "entries": [
+            {
+              "sha": "e8003c0224789ca53ff9eedd2bc193edef0a4a47",
+              "short_sha": "e8003c02",
+              "category": "feat",
+              "commit_type": "feat",
+              "scope": "accounts",
+              "subject": "host verifiable badge pages and keep only working share options",
+              "raw_subject": "feat(accounts): host verifiable badge pages and keep only working share options",
+              "breaking": false,
+              "date": "2027-01-01T23:29:01-07:00",
+              "description": "Removes the dead-end Credly button and adds a live Ed25519-verified OpenBadges 3.0 hosting worker on Cloudflare Workers (https://archipelago-badges.archipelago-app.workers.dev) with KV storage so badge shares carry working verification URLs.\n- AccountBadgeCredentialSigner + AccountBadgeCredentialSigner+Publish: align OBv3 JSON-LD with nested credentialSubject.achievement, criteria.narrative, evidence array, and [.sortedKeys, .withoutEscapingSlashes] canonical JSON; add publishVerifiableBadge(). - LinkedInAuthCoordinator: append hosted verification URL to LinkedIn API badge share posts. - AccountBadgeShareBar, AccountBadgeDetailSheet, AccountBadgeGalleryView: remove Credly, add 1-click Verify Link, wire live certUrl into Add to LinkedIn, switch Open Badges Passport and Badgr exports to baked 1080x1332 OBv3 PNGs (plus hosted .json URL for Passport), and extract AccountBadgeTierLineupNodeView. - scripts/oauth/badges-verify-worker.js + wrangler.badges.toml: Cloudflare Worker verifying Ed25519 + visual SVG SHA-256 via WebCrypto and serving /v/<id>, /v/<id>.json, and sandboxed /v/<id>.svg. - Verified with HostAccountVaultTests + GoogleMicrosoftOAuthTests (17/17 passing) and live Cloudflare Worker E2E smoke test.\nRefs #460",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "bac3afda3b8b66a2940bd150d0575415541b82a1",
+              "short_sha": "bac3afda",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.53.2",
+              "raw_subject": "chore(release): bump version to 0.53.2",
+              "breaking": false,
+              "date": "2027-01-01T23:29:11-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "bac3afda3b8b66a2940bd150d0575415541b82a1",
+          "short_sha": "bac3afda",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.53.2",
+          "raw_subject": "chore(release): bump version to 0.53.2",
+          "breaking": false,
+          "date": "2027-01-01T23:29:11-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "e8003c0224789ca53ff9eedd2bc193edef0a4a47",
+          "short_sha": "e8003c02",
+          "category": "feat",
+          "commit_type": "feat",
+          "scope": "accounts",
+          "subject": "host verifiable badge pages and keep only working share options",
+          "raw_subject": "feat(accounts): host verifiable badge pages and keep only working share options",
+          "breaking": false,
+          "date": "2027-01-01T23:29:01-07:00",
+          "description": "Removes the dead-end Credly button and adds a live Ed25519-verified OpenBadges 3.0 hosting worker on Cloudflare Workers (https://archipelago-badges.archipelago-app.workers.dev) with KV storage so badge shares carry working verification URLs.\n- AccountBadgeCredentialSigner + AccountBadgeCredentialSigner+Publish: align OBv3 JSON-LD with nested credentialSubject.achievement, criteria.narrative, evidence array, and [.sortedKeys, .withoutEscapingSlashes] canonical JSON; add publishVerifiableBadge(). - LinkedInAuthCoordinator: append hosted verification URL to LinkedIn API badge share posts. - AccountBadgeShareBar, AccountBadgeDetailSheet, AccountBadgeGalleryView: remove Credly, add 1-click Verify Link, wire live certUrl into Add to LinkedIn, switch Open Badges Passport and Badgr exports to baked 1080x1332 OBv3 PNGs (plus hosted .json URL for Passport), and extract AccountBadgeTierLineupNodeView. - scripts/oauth/badges-verify-worker.js + wrangler.badges.toml: Cloudflare Worker verifying Ed25519 + visual SVG SHA-256 via WebCrypto and serving /v/<id>, /v/<id>.json, and sandboxed /v/<id>.svg. - Verified with HostAccountVaultTests + GoogleMicrosoftOAuthTests (17/17 passing) and live Cloudflare Worker E2E smoke test.\nRefs #460",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.53.1",
       "build": "955",
@@ -4294,125 +4383,6 @@
           "date": "2026-12-27T19:55:51-07:00",
           "description": "Removes the redundant X close button from expanded dock widgets on macOS and Windows while keeping Escape, outside-click dismissal, and context-menu collapse intact.\nScrolling to resize a popped-out widget now pins the bottom edge and expands the top edge upward, clamping cleanly inside the visible screen bounds.\nAdds a Cove-inspired 60Hz in-place flight animation (340ms glide curve, subtle size settle, rising-then-fading shadow, and seamless alpha handoff) when popping a widget out of the Dock or minimizing it back into its Dock slot, with drag-out handoff from the ghost card, Reduce Motion snap fallback, and Windows 11 TaskbarWidgetWindow parity.",
           "preview_surface": "dockPreview",
-          "bento_recipe": null,
-          "bento_title": null
-        }
-      ]
-    },
-    {
-      "version": "0.43.1",
-      "build": "844",
-      "tag": "v0.43.1-build.844",
-      "channel": "stable",
-      "commit": "f1bb178f7e67a14d212ba15af5ce1b3cfe0dba1f",
-      "shortCommit": "f1bb178",
-      "publishedAt": "2026-12-28T01:40:27Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 13023324,
-      "sha256": "1bbd08676d9510a25fb02c6f0cb6c22c2ee3c1550e0e2274c7d5fdd867dab774",
-      "categories": [
-        {
-          "key": "fix",
-          "title": "Bug Fixes",
-          "entries": [
-            {
-              "sha": "5e0e6a96ff67a169236ae6d518c0d5afb51f1952",
-              "short_sha": "5e0e6a9",
-              "category": "fix",
-              "commit_type": "fix",
-              "scope": "dock-widgets",
-              "subject": "polish detached widget Liquid Glass chrome, hover pop-out blur, and scroll-to-resize (#402)",
-              "raw_subject": "fix(dock-widgets): polish detached widget Liquid Glass chrome, hover pop-out blur, and scroll-to-resize (#402)",
-              "breaking": false,
-              "date": "2026-12-27T18:29:32-07:00",
-              "description": "Detached dock widgets now use active Liquid Glass styling and theming matching docked widgets, replace the hard header divider with a seamless progressive-blur hover overlay, and support scroll-to-resize vertical expansion (1.0x to 1.5x) pinned to the top edge without auto-dismissing.\nThe hover-revealed Pop-Out button now anchors to the top-right corner with a soft radial-masked blur backdrop, mirrored on Windows 11 TaskbarWidgetWindow. Adds a distinct hue-arc Store icon gradient for Dock Folders, extends extension.dockWidget.inspect with hover badge/text metadata, and updates structural/animation E2E tests.",
-              "preview_surface": "dockPreview",
-              "bento_recipe": null,
-              "bento_title": null
-            },
-            {
-              "sha": "b79347e421e060ee2a131426d373eb03ee5e478d",
-              "short_sha": "b79347e",
-              "category": "fix",
-              "commit_type": "fix",
-              "scope": "windows",
-              "subject": "import Archipelago.Host.Interop in TaskbarWidgetWindow.Detached",
-              "raw_subject": "fix(windows): import Archipelago.Host.Interop in TaskbarWidgetWindow.Detached",
-              "breaking": false,
-              "date": "2026-12-27T17:51:59-07:00",
-              "description": "",
-              "preview_surface": null,
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        },
-        {
-          "key": "maintenance",
-          "title": "Maintenance & Tooling",
-          "entries": [
-            {
-              "sha": "f1bb178f7e67a14d212ba15af5ce1b3cfe0dba1f",
-              "short_sha": "f1bb178",
-              "category": "maintenance",
-              "commit_type": "chore",
-              "scope": "release",
-              "subject": "bump version to 0.43.1",
-              "raw_subject": "chore(release): bump version to 0.43.1",
-              "breaking": false,
-              "date": "2026-12-27T18:29:33-07:00",
-              "description": "",
-              "preview_surface": null,
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "f1bb178f7e67a14d212ba15af5ce1b3cfe0dba1f",
-          "short_sha": "f1bb178",
-          "category": "maintenance",
-          "commit_type": "chore",
-          "scope": "release",
-          "subject": "bump version to 0.43.1",
-          "raw_subject": "chore(release): bump version to 0.43.1",
-          "breaking": false,
-          "date": "2026-12-27T18:29:33-07:00",
-          "description": "",
-          "preview_surface": null,
-          "bento_recipe": null,
-          "bento_title": null
-        },
-        {
-          "sha": "5e0e6a96ff67a169236ae6d518c0d5afb51f1952",
-          "short_sha": "5e0e6a9",
-          "category": "fix",
-          "commit_type": "fix",
-          "scope": "dock-widgets",
-          "subject": "polish detached widget Liquid Glass chrome, hover pop-out blur, and scroll-to-resize (#402)",
-          "raw_subject": "fix(dock-widgets): polish detached widget Liquid Glass chrome, hover pop-out blur, and scroll-to-resize (#402)",
-          "breaking": false,
-          "date": "2026-12-27T18:29:32-07:00",
-          "description": "Detached dock widgets now use active Liquid Glass styling and theming matching docked widgets, replace the hard header divider with a seamless progressive-blur hover overlay, and support scroll-to-resize vertical expansion (1.0x to 1.5x) pinned to the top edge without auto-dismissing.\nThe hover-revealed Pop-Out button now anchors to the top-right corner with a soft radial-masked blur backdrop, mirrored on Windows 11 TaskbarWidgetWindow. Adds a distinct hue-arc Store icon gradient for Dock Folders, extends extension.dockWidget.inspect with hover badge/text metadata, and updates structural/animation E2E tests.",
-          "preview_surface": "dockPreview",
-          "bento_recipe": null,
-          "bento_title": null
-        },
-        {
-          "sha": "b79347e421e060ee2a131426d373eb03ee5e478d",
-          "short_sha": "b79347e",
-          "category": "fix",
-          "commit_type": "fix",
-          "scope": "windows",
-          "subject": "import Archipelago.Host.Interop in TaskbarWidgetWindow.Detached",
-          "raw_subject": "fix(windows): import Archipelago.Host.Interop in TaskbarWidgetWindow.Detached",
-          "breaking": false,
-          "date": "2026-12-27T17:51:59-07:00",
-          "description": "",
-          "preview_surface": null,
           "bento_recipe": null,
           "bento_title": null
         }
