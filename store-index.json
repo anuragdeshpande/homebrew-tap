@@ -2504,8 +2504,15 @@
       },
       "versionHistory": [
         {
-          "version": "0.1.2",
+          "version": "0.1.3",
           "dateLabel": "Latest",
+          "changes": [
+            "Streamlined Palm Rejection settings with progressive disclosure and live MacBook trackpad Calibration Studio integration"
+          ]
+        },
+        {
+          "version": "0.1.2",
+          "dateLabel": "Previous",
           "changes": [
             "Added missing multi-touch gestures (Rotate, TipTap, Corner Taps, Double-Tap, Vertical Edge Slides)",
             "Replaced generic gesture icons with dedicated monochrome multi-touch icons",
@@ -2552,15 +2559,15 @@
           "hoverDetailValue": "Linen \u2022 Corduroy \u2022 Sand \u2022 Wood \u2022 Gravel \u2022 Knurl"
         }
       ],
-      "version": "0.1.2",
-      "artifactFilename": "trackpad-tools-0.1.2.tar.gz",
-      "sizeBytes": 1327586,
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-trackpad-tools-v0.1.2/trackpad-tools-0.1.2.tar.gz",
+      "version": "0.1.3",
+      "artifactFilename": "trackpad-tools-0.1.3.tar.gz",
+      "sizeBytes": 1327189,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-trackpad-tools-v0.1.3/trackpad-tools-0.1.3.tar.gz",
       "platformArtifacts": {
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-trackpad-tools-v0.1.2/trackpad-tools-0.1.2.tar.gz",
-          "sizeBytes": 1327586,
-          "sha256": "4a6499b9dc11ed95f2dd9d2b5055f80bc6c4dc1f98dd1145ac0dd6faddcdb054"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-trackpad-tools-v0.1.3/trackpad-tools-0.1.3.tar.gz",
+          "sizeBytes": 1327189,
+          "sha256": "c3d395c3abca8012d23e871a8a30d6b9fb422743482cb97927b2f0781c6a0c9a"
         }
       },
       "catalogEntry": {
@@ -2570,10 +2577,10 @@
           "minor": 1
         },
         "channel": "stable",
-        "artifactSHA256": "4a6499b9dc11ed95f2dd9d2b5055f80bc6c4dc1f98dd1145ac0dd6faddcdb054",
+        "artifactSHA256": "c3d395c3abca8012d23e871a8a30d6b9fb422743482cb97927b2f0781c6a0c9a",
         "trust": {
           "artifactID": "com.archipelago.trackpad-tools",
-          "artifactSHA256": "4a6499b9dc11ed95f2dd9d2b5055f80bc6c4dc1f98dd1145ac0dd6faddcdb054",
+          "artifactSHA256": "c3d395c3abca8012d23e871a8a30d6b9fb422743482cb97927b2f0781c6a0c9a",
           "publisherID": "pub.archipelago",
           "operatorKeyID": "op-key-1",
           "trustAnchorID": "archipelago-operator-root",
@@ -2991,8 +2998,8 @@
       }
     }
   ],
-  "revision": 123,
+  "revision": 124,
   "schemaVersion": 1,
-  "signature": "oQZIZxzH6TkMDJdCtlvF0HicNKnDf2EZhuG36BnHsHgy0HUBMiXZF9PydZ3b1yyFJW6ha2RSz0lyIAXWA3gZBA==",
+  "signature": "q/nbePzEr/Pndg4PxtuCaIWl2t3YWsc9MRaV1qf/sCKK344EtbuvPa6JjCTEHfGloJC0o94m6/XmOGQZZL37Dw==",
   "signerKeyID": "op-key-1"
 }
