@@ -798,14 +798,14 @@
       "artifactFilename": "build-tracker-0.4.0.tar.gz"
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.11.0/relay-0.11.0-macos-universal.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.11.2/relay-0.11.2-macos-universal.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.relay",
-        "artifactSHA256": "6b9791c9cbe46ba0030f38919741989bbc98086b8a4468106a5b02d613a96ce2",
+        "artifactSHA256": "21e7c517eb2663fb4c1a2fb68f6edb42e6480c9eb3a053c0987ca808cbbe5970",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.relay",
-          "artifactSHA256": "6b9791c9cbe46ba0030f38919741989bbc98086b8a4468106a5b02d613a96ce2",
+          "artifactSHA256": "21e7c517eb2663fb4c1a2fb68f6edb42e6480c9eb3a053c0987ca808cbbe5970",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -826,19 +826,19 @@
       "name": "Relay",
       "platformArtifacts": {
         "linux-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.11.0/relay-0.11.0-linux-x64.tar.gz",
-          "sizeBytes": 14605513,
-          "sha256": "aadbc80049ea4ee6d593f6cbb09997def9fe8f7f53919aefdce1b69d8675e594"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.11.2/relay-0.11.2-linux-x64.tar.gz",
+          "sizeBytes": 14653371,
+          "sha256": "cd89f71e3f6d56131d1d4b682138603d5086764021811530767da5bd1f33a48b"
         },
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.11.0/relay-0.11.0-macos-universal.tar.gz",
-          "sizeBytes": 28456352,
-          "sha256": "6b9791c9cbe46ba0030f38919741989bbc98086b8a4468106a5b02d613a96ce2"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.11.2/relay-0.11.2-macos-universal.tar.gz",
+          "sizeBytes": 28516612,
+          "sha256": "21e7c517eb2663fb4c1a2fb68f6edb42e6480c9eb3a053c0987ca808cbbe5970"
         },
         "windows-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.11.0/relay-0.11.0-windows-x64.tar.gz",
-          "sizeBytes": 14018711,
-          "sha256": "58c782a16835f7d6254ab9b148d1287397fbcc1c235146ef2d118fc98b9b2d55"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.11.2/relay-0.11.2-windows-x64.tar.gz",
+          "sizeBytes": 14085652,
+          "sha256": "94f408e03670f6a78e7563b2b2ec5c89c1918712eb6abb0a0b6c7cd93169f14f"
         }
       },
       "platforms": [
@@ -921,7 +921,7 @@
           }
         ]
       },
-      "sizeBytes": 28456352,
+      "sizeBytes": 28516612,
       "subtitle": "Multi-device phone bridge for files, notifications, calls, clipboard & mirroring",
       "supportedSurfaces": [
         "Notch",
@@ -931,14 +931,25 @@
       ],
       "usageFacts": {
         "cpu": "Low",
-        "externalDownloads": [],
+        "ram": "Low",
         "gpu": "Insignificant",
-        "ram": "Low"
+        "externalDownloads": []
       },
       "versionHistory": [
         {
-          "version": "0.11.0",
+          "version": "0.11.2",
           "dateLabel": "Latest",
+          "changes": [
+            "- Faster multi-host file transfers with strict per-device routing",
+            "- Drop transferred files directly into ~/Downloads",
+            "- AirDrop-style transfer progress and Accept/Decline/Show in Finder alerts",
+            "- Multi-device Share Sheet picker and left/right device switcher pills in Files tab",
+            "- Keep Relay connections alive across sleep, wake, and extension updates"
+          ]
+        },
+        {
+          "version": "0.11.0",
+          "dateLabel": "Previous",
           "changes": [
             "Add Relay Remote Input: tap/hold desktop shortcut for mobile keyboard and push-to-talk voice dictation into active text boxes",
             "Add dynamic no-focus Live Activity with Copy to Clipboard (primary) and live Insert Here on focus gain",
@@ -1086,8 +1097,8 @@
           "version": "0.1.0"
         }
       ],
-      "version": "0.11.0",
-      "artifactFilename": "relay-0.11.0-macos-universal.tar.gz"
+      "version": "0.11.2",
+      "artifactFilename": "relay-0.11.2-macos-universal.tar.gz"
     },
     {
       "id": "com.archipelago.launcher-extensions",
@@ -2998,8 +3009,8 @@
       }
     }
   ],
-  "revision": 124,
+  "revision": 125,
   "schemaVersion": 1,
-  "signature": "q/nbePzEr/Pndg4PxtuCaIWl2t3YWsc9MRaV1qf/sCKK344EtbuvPa6JjCTEHfGloJC0o94m6/XmOGQZZL37Dw==",
+  "signature": "q8wLwLYDt0Du6g7v9+GF842GkJne6ppmp+jf9xRPLd0bWif0u3Rm0lMTiFv+PSKutQ/y8kJbAQ2ZcmHoaOuFBA==",
   "signerKeyID": "op-key-1"
 }
