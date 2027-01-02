@@ -5,31 +5,23 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.53.4 (Build 966)</title>
-            <pubDate>Sat, 02 Jan 2027 07:50:37 +0000</pubDate>
-            <sparkle:version>966</sparkle:version>
-            <sparkle:shortVersionString>0.53.4</sparkle:shortVersionString>
+            <title>Archipelago 0.53.5 (Build 968)</title>
+            <pubDate>Sat, 02 Jan 2027 08:03:04 +0000</pubDate>
+            <sparkle:version>968</sparkle:version>
+            <sparkle:shortVersionString>0.53.5</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>686808e04eac9b04b29864da0751882a47cc77907fb12ce9d587fdcc3557d67f</sparkle:sha256>
-            <description><![CDATA[<h3>Features</h3>
+            <sparkle:sha256>ab8ca901ede8c250522b87debda45c9749f357dd5d030f28a63a59ff397d3596</sparkle:sha256>
+            <description><![CDATA[<h3>Bug Fixes</h3>
 <ul>
-<li><strong>trackpad:</strong> live MacBook trackpad palm rejection studio and sculpted keycaps <code>75fabc72</code><p class="commit-desc">Redesign trackpad palm rejection with a clutter-free calibration studio, real-time Force Touch contact preview over bundled Space Black and Silver MacBook Pro deck artwork, and a reusable full-keyboard Apple Keycap combo strip.
-- Bundle aligned 1600x900 dark/light partial MacBook Pro Force Touch deck PNGs under assets/Hardware and copy them in scripts/package_app.sh with cached ArchipelagoBrandAssets.hardwareImage(named:). - Add HostTrackpadBridge live preview observers (zero idle streaming when unmounted), backward-compatible calibration_prompt / enable_calibration_studio fields on SDUIZoneGridSpec and Rust ZoneGridSpec, and CLI commands trackpad.livePreview.status &amp; trackpad.keycaps.catalog. - Add reusable AppleKeyCatalog, sculpted AppleKeycapView, and LivePressedKeysMonitor / AppleKeycapComboStripView under Sources/SurfaceUI/Components/Keycaps/. - Add PlatenTypingPromptView (ghost-to-solidify prompt, gliding coral caret, elliptical 32x20 palm footprint stamping), MacBookTrackpadLiveView, and PalmCalibrationStudioSheet; upgrade inline SDUIZoneGridView and add WinUI fallback card for zone_grid. - Verified with TrackpadBridgeTests (9/9), AppleKeycapCatalogTests (4/4), PalmTypingSessionTests (2/2), cargo test -p archipelago-contracts -p archipelago-sdk --locked (47/47), and cargo check on archipelago-cli.
-Refs #486</p></li>
-<li><strong>accounts:</strong> support contacts scopes and allowlisted API hosts for extensions <code>b89698d4</code><p class="commit-desc">Adds Google and Microsoft Contacts default OAuth scopes and a fail-closed brokered hostOverride allowlist across shared Rust contracts/core/SDK and Swift Host Accounts Vault (#478). Includes opt-in live bridge verification tests.</p></li>
-</ul>
-<h3>Bug Fixes</h3>
-<ul>
-<li><strong>windows:</strong> fix Accounts settings page compilation on Windows 11 <code>6140aecb</code><p class="commit-desc">Adds missing &#x27;using Archipelago.Host.Services;&#x27; in AccountsSettingsPage.cs so JsonElementExtensions.GetString(key, fallback) resolves cleanly, fixing all 13 CS1501 errors on Windows CI.</p></li>
-<li><strong>extensions:</strong> allow mailto links when extensions open external URLs <code>d9b97429</code><p class="commit-desc">Adds standard RFC 6068 mailto scheme to the open_external_url allowlist in ExtensionHostManager (#484).</p></li>
+<li><strong>extensions:</strong> keep extensions running cleanly after updates and Mac wake <code>c78a50f4</code><p class="commit-desc">Store updates now stop running non-standalone extensions before extracting and wait for clean exit before restarting, and wake notifications verify non-standalone extensions stay running.
+Technical changes: - ExtensionHostManager+ProcessLifecycle.swift: add restartExtension(extensionId:) polling up to 400ms for clean exit before ensureStarted. - StorePrototypeController.swift &amp; StorePrototypeController+BatchUpdates.swift: stop running non-standalone extension prior to extraction and restart afterward. - UniversalSurfaceManager.swift: subscribe to AppPowerLifecycleMonitor.didWakeNotification to re-ensure Store-installed non-standalone extensions are started.
+Refs #487</p></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.53.4 <code>a6595b9f</code></li>
-<li><strong>accounts:</strong> make Tracks A/B/C integration test self-contained on CI <code>436410e1</code><p class="commit-desc">Replaces the external sibling-repo lookup (../archipelago-ext-badges/extension-manifest.json) in TracksABCIntegrationE2ETests with an in-test tempDir fixture so macOS Swift &amp; Rust CI runs cleanly without checking out archipelago-ext-badges.</p></li>
-<li><strong>wayfinder:</strong> record Dispatch Epic #477 implementation and verification <code>0cd8b087</code></li>
+<li><strong>release:</strong> bump version to 0.53.5 <code>d86a8bfe</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="18316020" type="application/x-apple-diskimage" sparkle:edSignature="GcZA0YUlUNGxGQ3sKm4Te0ala2kO4T0osza/YVFvtLVIPcuFthGDtgMkpV2TvSm3OW2wGmcuRzEoeqlomPMvCg==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="18314996" type="application/x-apple-diskimage" sparkle:edSignature="6x8IHtpLn0RU4sgy/yX0rTck17KGW+TbnY/1lv80qgkZetUucdtyqjwWJQBxZOFKIxdCSUYjW/lCbsiI/txGCQ==" />
         </item>
     </channel>
 </rss>
