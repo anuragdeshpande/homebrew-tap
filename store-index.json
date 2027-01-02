@@ -798,14 +798,14 @@
       "artifactFilename": "build-tracker-0.4.0.tar.gz"
     },
     {
-      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.11.2/relay-0.11.2-macos-universal.tar.gz",
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.11.3/relay-0.11.3-macos-universal.tar.gz",
       "catalogEntry": {
         "artifactID": "com.archipelago.relay",
-        "artifactSHA256": "21e7c517eb2663fb4c1a2fb68f6edb42e6480c9eb3a053c0987ca808cbbe5970",
+        "artifactSHA256": "6b1556ca5dd7cfeb6b39092b5463d71d317ded89b70e8bb2ec059de281c532ca",
         "channel": "stable",
         "trust": {
           "artifactID": "com.archipelago.relay",
-          "artifactSHA256": "21e7c517eb2663fb4c1a2fb68f6edb42e6480c9eb3a053c0987ca808cbbe5970",
+          "artifactSHA256": "6b1556ca5dd7cfeb6b39092b5463d71d317ded89b70e8bb2ec059de281c532ca",
           "operatorKeyID": "op-key-1",
           "publisherID": "pub.archipelago",
           "revoked": false,
@@ -826,19 +826,19 @@
       "name": "Relay",
       "platformArtifacts": {
         "linux-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.11.2/relay-0.11.2-linux-x64.tar.gz",
-          "sizeBytes": 14653371,
-          "sha256": "cd89f71e3f6d56131d1d4b682138603d5086764021811530767da5bd1f33a48b"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.11.3/relay-0.11.3-linux-x64.tar.gz",
+          "sizeBytes": 14722463,
+          "sha256": "80c0ab96b783c677088c398636fe6bf6bdfdfc19704973fa2bff73defae47ef9"
         },
         "macos-universal": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.11.2/relay-0.11.2-macos-universal.tar.gz",
-          "sizeBytes": 28516612,
-          "sha256": "21e7c517eb2663fb4c1a2fb68f6edb42e6480c9eb3a053c0987ca808cbbe5970"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.11.3/relay-0.11.3-macos-universal.tar.gz",
+          "sizeBytes": 28725242,
+          "sha256": "6b1556ca5dd7cfeb6b39092b5463d71d317ded89b70e8bb2ec059de281c532ca"
         },
         "windows-x64": {
-          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.11.2/relay-0.11.2-windows-x64.tar.gz",
-          "sizeBytes": 14085652,
-          "sha256": "94f408e03670f6a78e7563b2b2ec5c89c1918712eb6abb0a0b6c7cd93169f14f"
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/ext-relay-v0.11.3/relay-0.11.3-windows-x64.tar.gz",
+          "sizeBytes": 14151124,
+          "sha256": "debf0a675a9e88d87e5bbeadd60bd06c9c595f27eea0e7b10a19530a79d5cb84"
         }
       },
       "platforms": [
@@ -921,7 +921,7 @@
           }
         ]
       },
-      "sizeBytes": 28516612,
+      "sizeBytes": 28725242,
       "subtitle": "Multi-device phone bridge for files, notifications, calls, clipboard & mirroring",
       "supportedSurfaces": [
         "Notch",
@@ -937,8 +937,17 @@
       },
       "versionHistory": [
         {
-          "version": "0.11.2",
+          "version": "0.11.3",
           "dateLabel": "Latest",
+          "changes": [
+            "- Copy shared images directly to your Mac clipboard instead of Downloads",
+            "- Clean Material 3 dropdown pickers in Share Sheet and Remote Input",
+            "- Fix vertical status wrapping in Files tab device switcher menu"
+          ]
+        },
+        {
+          "version": "0.11.2",
+          "dateLabel": "Previous",
           "changes": [
             "- Faster multi-host file transfers with strict per-device routing",
             "- Drop transferred files directly into ~/Downloads",
@@ -1097,8 +1106,8 @@
           "version": "0.1.0"
         }
       ],
-      "version": "0.11.2",
-      "artifactFilename": "relay-0.11.2-macos-universal.tar.gz"
+      "version": "0.11.3",
+      "artifactFilename": "relay-0.11.3-macos-universal.tar.gz"
     },
     {
       "id": "com.archipelago.launcher-extensions",
@@ -3009,8 +3018,8 @@
       }
     }
   ],
-  "revision": 125,
+  "revision": 126,
   "schemaVersion": 1,
-  "signature": "q8wLwLYDt0Du6g7v9+GF842GkJne6ppmp+jf9xRPLd0bWif0u3Rm0lMTiFv+PSKutQ/y8kJbAQ2ZcmHoaOuFBA==",
+  "signature": "piw6YhmuHh+QkD8YT4vr+MqxGtqzM1SgbysBv0oDANRrsKMcCMfBWaLExmGp9ILA6/mUiaEQ6AwO15yeXZ9dBQ==",
   "signerKeyID": "op-key-1"
 }
