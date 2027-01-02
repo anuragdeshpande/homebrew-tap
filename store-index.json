@@ -2835,10 +2835,164 @@
           "revoked": false
         }
       }
+    },
+    {
+      "id": "com.archipelago.dispatch.app",
+      "name": "Dispatch",
+      "subtitle": "Cross-platform Email, Calendar & Contacts powered by the Zero-Token Vault",
+      "description": "Open-source AGPL-3.0-only Tauri v2 + Rust email, calendar, and contacts client with encrypted local FTS5 storage, PII-masked Host AI drafting, Screener, Lenses, Tag Board, OTP auto-copy pills, and bundled Archipelago companion extension.",
+      "developer": "Archipelago",
+      "category": "Productivity",
+      "licenseSPDX": "AGPL-3.0-only",
+      "pricingTier": "free",
+      "platforms": [
+        "macOS 13+"
+      ],
+      "supportedSurfaces": [],
+      "dependencies": [],
+      "usageFacts": {
+        "cpu": "Low",
+        "ram": "Low",
+        "gpu": "Insignificant",
+        "externalDownloads": []
+      },
+      "privacyAndAttributions": {
+        "hostCapabilities": [],
+        "attributions": [
+          {
+            "id": "da1",
+            "iconName": "doc.text",
+            "title": "Slim Email (formerly Comail)",
+            "detail": "AGPL-3.0-only \u2022 https://github.com/DeanOpen/slim-email"
+          },
+          {
+            "id": "da2",
+            "iconName": "doc.text",
+            "title": "EmailOps",
+            "detail": "Apache-2.0 \u2022 https://github.com/emailops/emailops"
+          },
+          {
+            "id": "da3",
+            "iconName": "doc.text",
+            "title": "Hyperbox",
+            "detail": "GPL-3.0-or-later \u2022 https://github.com/daedlock/hyperbox"
+          },
+          {
+            "id": "da4",
+            "iconName": "doc.text",
+            "title": "OpenWren",
+            "detail": "Apache-2.0 \u2022 https://github.com/VinceGHER/openwren"
+          },
+          {
+            "id": "da5",
+            "iconName": "doc.text",
+            "title": "ohmail",
+            "detail": "AGPL-3.0-only \u2022 https://github.com/trafficflowhq/ohmail"
+          },
+          {
+            "id": "da6",
+            "iconName": "doc.text",
+            "title": "inlark",
+            "detail": "AGPL-3.0-only \u2022 https://github.com/inlark/inlark"
+          },
+          {
+            "id": "da7",
+            "iconName": "doc.text",
+            "title": "Godwit",
+            "detail": "Apache-2.0 \u2022 https://github.com/godwit-email/godwit"
+          },
+          {
+            "id": "da8",
+            "iconName": "doc.text",
+            "title": "Mailflare for macOS",
+            "detail": "AGPL-3.0 \u2022 https://github.com/hieunc229/mailflare-macos"
+          }
+        ],
+        "basedOn": {
+          "name": "Archipelago Dispatch",
+          "repositoryURL": "https://github.com/anuragdeshpande/archipelago-dispatch",
+          "author": "Anurag Deshpande & Archipelago Contributors",
+          "license": "AGPL-3.0-only",
+          "notes": "Dispatch synthesizes ideas and seams from 8 open-source projects pinned in UPSTREAM-MANIFEST.json, preserving LICENSE, NOTICE, and in-app Credits."
+        }
+      },
+      "versionHistory": [
+        {
+          "version": "0.1.0",
+          "dateLabel": "Latest",
+          "changes": [
+            "Initial Archipelago Dispatch v0.1.0 release (AGPL-3.0-only).",
+            "Includes Email, Calendar, Contacts, Screener, Lenses, Tag Board, Command Palette, and sandboxed HTML reader.",
+            "Bundles com.archipelago.dispatch companion extension for Zero-Token Vault, Dynamic Island pills, Dock Widget, and Meridian intents."
+          ]
+        }
+      ],
+      "previewScenes": [
+        {
+          "id": "dpv1",
+          "title": "Dispatch Inbox & Lenses",
+          "subtitle": "Zero-token Gmail & Microsoft Graph mail, calendar & contacts",
+          "leadingIcon": "tray.fill",
+          "leadingText": "Dispatch",
+          "trailingIcon": "",
+          "trailingText": "v0.1.0",
+          "hoverDetailValue": "AGPL-3.0-only \u2022 Local Encrypted Store",
+          "surfaceKind": "notification",
+          "isVideo": false
+        }
+      ],
+      "packageKind": "standaloneApp",
+      "standaloneApp": {
+        "bundleId": "com.archipelago.dispatch.app",
+        "appBundleName": "Dispatch.app",
+        "artifactFormat": "dmg",
+        "installScope": "applications",
+        "launchURIScheme": "dispatch",
+        "sourceCodeUrl": "https://github.com/anuragdeshpande/archipelago-dispatch",
+        "archipelagoEnhancements": [
+          "Zero-Token Host Accounts Vault Bridge (No Raw OAuth Tokens)",
+          "Encrypted Local SQLite + FTS5 Storage & Offline Semantic Search",
+          "PII-Masked Host AI Drafting with OTP/PGP Hard-Block",
+          "Bundled Dynamic Island, Dock Widget & Meridian Companion Extension",
+          "Developer ID Signed macOS ARM64 Bundle"
+        ]
+      },
+      "bundledExtensions": [
+        "com.archipelago.dispatch"
+      ],
+      "version": "0.1.0",
+      "artifactFilename": "Dispatch_0.1.0_aarch64.dmg",
+      "sizeBytes": 5249908,
+      "artifactURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-dispatch-v0.1.0/Dispatch_0.1.0_aarch64.dmg",
+      "platformArtifacts": {
+        "macos-universal": {
+          "url": "https://github.com/anuragdeshpande/homebrew-tap/releases/download/app-dispatch-v0.1.0/Dispatch_0.1.0_aarch64.dmg",
+          "sizeBytes": 5249908,
+          "sha256": "723155553a17362dbbd70d5e04437989fe407945c0172ac91d891e12e0b75ec0"
+        }
+      },
+      "catalogEntry": {
+        "artifactID": "com.archipelago.dispatch.app",
+        "version": {
+          "major": 0,
+          "minor": 1
+        },
+        "channel": "stable",
+        "artifactSHA256": "723155553a17362dbbd70d5e04437989fe407945c0172ac91d891e12e0b75ec0",
+        "trust": {
+          "artifactID": "com.archipelago.dispatch.app",
+          "artifactSHA256": "723155553a17362dbbd70d5e04437989fe407945c0172ac91d891e12e0b75ec0",
+          "publisherID": "pub.archipelago",
+          "operatorKeyID": "op-key-1",
+          "trustAnchorID": "archipelago-operator-root",
+          "tier": "approved",
+          "revoked": false
+        }
+      }
     }
   ],
-  "revision": 122,
+  "revision": 123,
   "schemaVersion": 1,
-  "signature": "ZkdgIElKR/jYyINUUA/A10tkeP/IIhO/lAzWSy/jgJozLYofMCnwFPdOAqNLL7Js3JxZ3asIaqP19mmy4UbwBg==",
+  "signature": "oQZIZxzH6TkMDJdCtlvF0HicNKnDf2EZhuG36BnHsHgy0HUBMiXZF9PydZ3b1yyFJW6ha2RSz0lyIAXWA3gZBA==",
   "signerKeyID": "op-key-1"
 }
