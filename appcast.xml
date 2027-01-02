@@ -5,23 +5,25 @@
         <description>Sparkle update feed for Archipelago</description>
         <language>en</language>
         <item>
-            <title>Archipelago 0.53.2 (Build 957)</title>
-            <pubDate>Sat, 02 Jan 2027 06:35:54 +0000</pubDate>
-            <sparkle:version>957</sparkle:version>
-            <sparkle:shortVersionString>0.53.2</sparkle:shortVersionString>
+            <title>Archipelago 0.53.3 (Build 959)</title>
+            <pubDate>Sat, 02 Jan 2027 06:42:57 +0000</pubDate>
+            <sparkle:version>959</sparkle:version>
+            <sparkle:shortVersionString>0.53.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:sha256>bcba0bccc702e99711c40e21ed0b32a6282c1a49d22514008510245cadac1596</sparkle:sha256>
-            <description><![CDATA[<h3>Features</h3>
+            <sparkle:sha256>ac3bd14f196571074c41fd7b0809b273f7264c52025349811481d0d4d7a84905</sparkle:sha256>
+            <description><![CDATA[<h3>Bug Fixes</h3>
 <ul>
-<li><strong>accounts:</strong> host verifiable badge pages and keep only working share options <code>e8003c02</code><p class="commit-desc">Removes the dead-end Credly button and adds a live Ed25519-verified OpenBadges 3.0 hosting worker on Cloudflare Workers (https://archipelago-badges.archipelago-app.workers.dev) with KV storage so badge shares carry working verification URLs.
-- AccountBadgeCredentialSigner + AccountBadgeCredentialSigner+Publish: align OBv3 JSON-LD with nested credentialSubject.achievement, criteria.narrative, evidence array, and [.sortedKeys, .withoutEscapingSlashes] canonical JSON; add publishVerifiableBadge(). - LinkedInAuthCoordinator: append hosted verification URL to LinkedIn API badge share posts. - AccountBadgeShareBar, AccountBadgeDetailSheet, AccountBadgeGalleryView: remove Credly, add 1-click Verify Link, wire live certUrl into Add to LinkedIn, switch Open Badges Passport and Badgr exports to baked 1080x1332 OBv3 PNGs (plus hosted .json URL for Passport), and extract AccountBadgeTierLineupNodeView. - scripts/oauth/badges-verify-worker.js + wrangler.badges.toml: Cloudflare Worker verifying Ed25519 + visual SVG SHA-256 via WebCrypto and serving /v/&lt;id&gt;, /v/&lt;id&gt;.json, and sandboxed /v/&lt;id&gt;.svg. - Verified with HostAccountVaultTests + GoogleMicrosoftOAuthTests (17/17 passing) and live Cloudflare Worker E2E smoke test.
-Refs #460</p></li>
+<li><strong>menubar:</strong> pause Dynamic Menu Bar cleanly when macOS menu bar background is on <code>adc7ade6</code><p class="commit-desc">Dynamic Menu Bar now detects macOS&#x27;s Show menu bar background setting, hides mismatched corner edges automatically, shows clear guidance in Settings, and notifies you with a live activity when paused or resumed.
+Root cause (macOS 27.4 26D5036l): - SLSGetMenuBarUseBlurredAppearance(SLSMainConnectionID()) reports true when Show menu bar background is enabled, making Window Server Menubar (wid=6, layer=24) 100% opaque (alpha=255) with blurred wallpaper and menu bar text/icons composited together. - All window levels -2147483626..24 are occluded behind wid=6 while level 25 covers menu text/icons, and NSScreen.visibleFrame shrinks by 1pt (33pt -&gt; 34pt), causing a dark 1-3pt seam and corner wings to leak beneath the menu bar while SCK captures kept running.
+Changes: - Added pure 4-state DynamicMenuBarBackgroundStateMachine (disabled, active, blockedAtEnable, pausedBySystemBackground) in SurfaceCore/MenuBarManager. - Added event-driven MenuBarSystemBackgroundMonitor soft-loading SkyLight (zero polling timers) with injectable probe for tests. - Added AdaptiveMenuBarCoordinator+SystemBackground to suppress SCK captures, clear panels when blocked/paused, post transient dynamic_menu_bar_paused (10s, .partial) and dynamic_menu_bar_resumed (2.5s, .minimal) Live Activities, and handle Turn Off Dynamic Menu Bar. - Added dedicated MenuBarPausedNoticeCard (432x132pt, zero truncation, amber Paused badge, full-width 2-line explanation, labeled Turn Off Dynamic Menu Bar + plain Dismiss actions). - Added MenuBarSystemBackgroundWarningBanner with Open Menu Bar Settings button in MenuBarSettingsPane and DynamicMenuBarSettingsPane, plus paused state in MenuBarLivePreviewCard. - Exposed systemMenuBarBackgroundEnabled, overlayBlockedBySystemBackground, and runtimeState in menuBar.inspect, registered menuBar.openSystemBackgroundSettings, and documented both in docs/agents/cli.md.
+Verification: - swift test --filter &quot;DynamicMenuBarBackgroundStateMachineTests|AdaptiveMenuBar&quot;: 45/45 passed (post-card redesign). - swift test --filter &quot;SurfaceCoreTests|SurfaceUITests&quot;: 733/733 passed (pre-card redesign). - cargo check --manifest-path crates/archipelago-cli/Cargo.toml and cargo test --workspace --locked passed. - python3 scripts/ci/check_agent_docs.py: PASS. - Live Developer ID build (/Applications/Archipelago.app) verified by user.
+Fixes #476</p></li>
 </ul>
 <h3>Maintenance &amp; Tooling</h3>
 <ul>
-<li><strong>release:</strong> bump version to 0.53.2 <code>bac3afda</code></li>
+<li><strong>release:</strong> bump version to 0.53.3 <code>594e7985</code></li>
 </ul>]]></description>
-            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="14298355" type="application/x-apple-diskimage" sparkle:edSignature="hlrQSAjDBflkB11bzuEM8DckXXQdHyT8LYTc4kHr4LKPdQ9YqkbZ671glRZfWQ2Gwi0rbZOTCCwdBeXJGfNIDA==" />
+            <enclosure url="https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg" length="14265588" type="application/x-apple-diskimage" sparkle:edSignature="JqwwLUmsPl2he3IPMMRka/quV4smElSwVVEVs6TqIV76pCF0uQhZba/5+5YwOVY7kVwyDkxXVj00S/Tx9w4SBw==" />
         </item>
     </channel>
 </rss>

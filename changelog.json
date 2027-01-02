@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
   "product": "Archipelago",
-  "generatedAt": "2027-01-02T06:35:53Z",
+  "generatedAt": "2027-01-02T06:42:56Z",
   "latest": {
-    "version": "0.53.2",
-    "build": "957",
-    "tag": "v0.53.2-build.957",
+    "version": "0.53.3",
+    "build": "959",
+    "tag": "v0.53.3-build.959",
     "channel": "stable",
-    "commit": "bac3afda3b8b66a2940bd150d0575415541b82a1",
-    "shortCommit": "bac3afda",
-    "publishedAt": "2027-01-02T06:35:53Z",
+    "commit": "594e79858e9e8d402f8d9f6d3eefd3a5e8ce4930",
+    "shortCommit": "594e7985",
+    "publishedAt": "2027-01-02T06:42:56Z",
     "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
     "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-    "contentLength": 14298355,
-    "sha256": "bcba0bccc702e99711c40e21ed0b32a6282c1a49d22514008510245cadac1596",
+    "contentLength": 14265588,
+    "sha256": "ac3bd14f196571074c41fd7b0809b273f7264c52025349811481d0d4d7a84905",
     "categories": [
       {
-        "key": "feat",
-        "title": "Features",
+        "key": "fix",
+        "title": "Bug Fixes",
         "entries": [
           {
-            "sha": "e8003c0224789ca53ff9eedd2bc193edef0a4a47",
-            "short_sha": "e8003c02",
-            "category": "feat",
-            "commit_type": "feat",
-            "scope": "accounts",
-            "subject": "host verifiable badge pages and keep only working share options",
-            "raw_subject": "feat(accounts): host verifiable badge pages and keep only working share options",
+            "sha": "adc7ade6eb6ee42b68c4693e9706078a916309c5",
+            "short_sha": "adc7ade6",
+            "category": "fix",
+            "commit_type": "fix",
+            "scope": "menubar",
+            "subject": "pause Dynamic Menu Bar cleanly when macOS menu bar background is on",
+            "raw_subject": "fix(menubar): pause Dynamic Menu Bar cleanly when macOS menu bar background is on",
             "breaking": false,
-            "date": "2027-01-01T23:29:01-07:00",
-            "description": "Removes the dead-end Credly button and adds a live Ed25519-verified OpenBadges 3.0 hosting worker on Cloudflare Workers (https://archipelago-badges.archipelago-app.workers.dev) with KV storage so badge shares carry working verification URLs.\n- AccountBadgeCredentialSigner + AccountBadgeCredentialSigner+Publish: align OBv3 JSON-LD with nested credentialSubject.achievement, criteria.narrative, evidence array, and [.sortedKeys, .withoutEscapingSlashes] canonical JSON; add publishVerifiableBadge(). - LinkedInAuthCoordinator: append hosted verification URL to LinkedIn API badge share posts. - AccountBadgeShareBar, AccountBadgeDetailSheet, AccountBadgeGalleryView: remove Credly, add 1-click Verify Link, wire live certUrl into Add to LinkedIn, switch Open Badges Passport and Badgr exports to baked 1080x1332 OBv3 PNGs (plus hosted .json URL for Passport), and extract AccountBadgeTierLineupNodeView. - scripts/oauth/badges-verify-worker.js + wrangler.badges.toml: Cloudflare Worker verifying Ed25519 + visual SVG SHA-256 via WebCrypto and serving /v/<id>, /v/<id>.json, and sandboxed /v/<id>.svg. - Verified with HostAccountVaultTests + GoogleMicrosoftOAuthTests (17/17 passing) and live Cloudflare Worker E2E smoke test.\nRefs #460",
-            "preview_surface": null,
+            "date": "2027-01-01T23:29:54-07:00",
+            "description": "Dynamic Menu Bar now detects macOS's Show menu bar background setting, hides mismatched corner edges automatically, shows clear guidance in Settings, and notifies you with a live activity when paused or resumed.\nRoot cause (macOS 27.4 26D5036l): - SLSGetMenuBarUseBlurredAppearance(SLSMainConnectionID()) reports true when Show menu bar background is enabled, making Window Server Menubar (wid=6, layer=24) 100% opaque (alpha=255) with blurred wallpaper and menu bar text/icons composited together. - All window levels -2147483626..24 are occluded behind wid=6 while level 25 covers menu text/icons, and NSScreen.visibleFrame shrinks by 1pt (33pt -> 34pt), causing a dark 1-3pt seam and corner wings to leak beneath the menu bar while SCK captures kept running.\nChanges: - Added pure 4-state DynamicMenuBarBackgroundStateMachine (disabled, active, blockedAtEnable, pausedBySystemBackground) in SurfaceCore/MenuBarManager. - Added event-driven MenuBarSystemBackgroundMonitor soft-loading SkyLight (zero polling timers) with injectable probe for tests. - Added AdaptiveMenuBarCoordinator+SystemBackground to suppress SCK captures, clear panels when blocked/paused, post transient dynamic_menu_bar_paused (10s, .partial) and dynamic_menu_bar_resumed (2.5s, .minimal) Live Activities, and handle Turn Off Dynamic Menu Bar. - Added dedicated MenuBarPausedNoticeCard (432x132pt, zero truncation, amber Paused badge, full-width 2-line explanation, labeled Turn Off Dynamic Menu Bar + plain Dismiss actions). - Added MenuBarSystemBackgroundWarningBanner with Open Menu Bar Settings button in MenuBarSettingsPane and DynamicMenuBarSettingsPane, plus paused state in MenuBarLivePreviewCard. - Exposed systemMenuBarBackgroundEnabled, overlayBlockedBySystemBackground, and runtimeState in menuBar.inspect, registered menuBar.openSystemBackgroundSettings, and documented both in docs/agents/cli.md.\nVerification: - swift test --filter \"DynamicMenuBarBackgroundStateMachineTests|AdaptiveMenuBar\": 45/45 passed (post-card redesign). - swift test --filter \"SurfaceCoreTests|SurfaceUITests\": 733/733 passed (pre-card redesign). - cargo check --manifest-path crates/archipelago-cli/Cargo.toml and cargo test --workspace --locked passed. - python3 scripts/ci/check_agent_docs.py: PASS. - Live Developer ID build (/Applications/Archipelago.app) verified by user.\nFixes #476",
+            "preview_surface": "menuBarVisualizer",
             "bento_recipe": null,
             "bento_title": null
           }
@@ -41,15 +41,15 @@
         "title": "Maintenance & Tooling",
         "entries": [
           {
-            "sha": "bac3afda3b8b66a2940bd150d0575415541b82a1",
-            "short_sha": "bac3afda",
+            "sha": "594e79858e9e8d402f8d9f6d3eefd3a5e8ce4930",
+            "short_sha": "594e7985",
             "category": "maintenance",
             "commit_type": "chore",
             "scope": "release",
-            "subject": "bump version to 0.53.2",
-            "raw_subject": "chore(release): bump version to 0.53.2",
+            "subject": "bump version to 0.53.3",
+            "raw_subject": "chore(release): bump version to 0.53.3",
             "breaking": false,
-            "date": "2027-01-01T23:29:11-07:00",
+            "date": "2027-01-01T23:30:03-07:00",
             "description": "",
             "preview_surface": null,
             "bento_recipe": null,
@@ -60,38 +60,127 @@
     ],
     "commits": [
       {
-        "sha": "bac3afda3b8b66a2940bd150d0575415541b82a1",
-        "short_sha": "bac3afda",
+        "sha": "594e79858e9e8d402f8d9f6d3eefd3a5e8ce4930",
+        "short_sha": "594e7985",
         "category": "maintenance",
         "commit_type": "chore",
         "scope": "release",
-        "subject": "bump version to 0.53.2",
-        "raw_subject": "chore(release): bump version to 0.53.2",
+        "subject": "bump version to 0.53.3",
+        "raw_subject": "chore(release): bump version to 0.53.3",
         "breaking": false,
-        "date": "2027-01-01T23:29:11-07:00",
+        "date": "2027-01-01T23:30:03-07:00",
         "description": "",
         "preview_surface": null,
         "bento_recipe": null,
         "bento_title": null
       },
       {
-        "sha": "e8003c0224789ca53ff9eedd2bc193edef0a4a47",
-        "short_sha": "e8003c02",
-        "category": "feat",
-        "commit_type": "feat",
-        "scope": "accounts",
-        "subject": "host verifiable badge pages and keep only working share options",
-        "raw_subject": "feat(accounts): host verifiable badge pages and keep only working share options",
+        "sha": "adc7ade6eb6ee42b68c4693e9706078a916309c5",
+        "short_sha": "adc7ade6",
+        "category": "fix",
+        "commit_type": "fix",
+        "scope": "menubar",
+        "subject": "pause Dynamic Menu Bar cleanly when macOS menu bar background is on",
+        "raw_subject": "fix(menubar): pause Dynamic Menu Bar cleanly when macOS menu bar background is on",
         "breaking": false,
-        "date": "2027-01-01T23:29:01-07:00",
-        "description": "Removes the dead-end Credly button and adds a live Ed25519-verified OpenBadges 3.0 hosting worker on Cloudflare Workers (https://archipelago-badges.archipelago-app.workers.dev) with KV storage so badge shares carry working verification URLs.\n- AccountBadgeCredentialSigner + AccountBadgeCredentialSigner+Publish: align OBv3 JSON-LD with nested credentialSubject.achievement, criteria.narrative, evidence array, and [.sortedKeys, .withoutEscapingSlashes] canonical JSON; add publishVerifiableBadge(). - LinkedInAuthCoordinator: append hosted verification URL to LinkedIn API badge share posts. - AccountBadgeShareBar, AccountBadgeDetailSheet, AccountBadgeGalleryView: remove Credly, add 1-click Verify Link, wire live certUrl into Add to LinkedIn, switch Open Badges Passport and Badgr exports to baked 1080x1332 OBv3 PNGs (plus hosted .json URL for Passport), and extract AccountBadgeTierLineupNodeView. - scripts/oauth/badges-verify-worker.js + wrangler.badges.toml: Cloudflare Worker verifying Ed25519 + visual SVG SHA-256 via WebCrypto and serving /v/<id>, /v/<id>.json, and sandboxed /v/<id>.svg. - Verified with HostAccountVaultTests + GoogleMicrosoftOAuthTests (17/17 passing) and live Cloudflare Worker E2E smoke test.\nRefs #460",
-        "preview_surface": null,
+        "date": "2027-01-01T23:29:54-07:00",
+        "description": "Dynamic Menu Bar now detects macOS's Show menu bar background setting, hides mismatched corner edges automatically, shows clear guidance in Settings, and notifies you with a live activity when paused or resumed.\nRoot cause (macOS 27.4 26D5036l): - SLSGetMenuBarUseBlurredAppearance(SLSMainConnectionID()) reports true when Show menu bar background is enabled, making Window Server Menubar (wid=6, layer=24) 100% opaque (alpha=255) with blurred wallpaper and menu bar text/icons composited together. - All window levels -2147483626..24 are occluded behind wid=6 while level 25 covers menu text/icons, and NSScreen.visibleFrame shrinks by 1pt (33pt -> 34pt), causing a dark 1-3pt seam and corner wings to leak beneath the menu bar while SCK captures kept running.\nChanges: - Added pure 4-state DynamicMenuBarBackgroundStateMachine (disabled, active, blockedAtEnable, pausedBySystemBackground) in SurfaceCore/MenuBarManager. - Added event-driven MenuBarSystemBackgroundMonitor soft-loading SkyLight (zero polling timers) with injectable probe for tests. - Added AdaptiveMenuBarCoordinator+SystemBackground to suppress SCK captures, clear panels when blocked/paused, post transient dynamic_menu_bar_paused (10s, .partial) and dynamic_menu_bar_resumed (2.5s, .minimal) Live Activities, and handle Turn Off Dynamic Menu Bar. - Added dedicated MenuBarPausedNoticeCard (432x132pt, zero truncation, amber Paused badge, full-width 2-line explanation, labeled Turn Off Dynamic Menu Bar + plain Dismiss actions). - Added MenuBarSystemBackgroundWarningBanner with Open Menu Bar Settings button in MenuBarSettingsPane and DynamicMenuBarSettingsPane, plus paused state in MenuBarLivePreviewCard. - Exposed systemMenuBarBackgroundEnabled, overlayBlockedBySystemBackground, and runtimeState in menuBar.inspect, registered menuBar.openSystemBackgroundSettings, and documented both in docs/agents/cli.md.\nVerification: - swift test --filter \"DynamicMenuBarBackgroundStateMachineTests|AdaptiveMenuBar\": 45/45 passed (post-card redesign). - swift test --filter \"SurfaceCoreTests|SurfaceUITests\": 733/733 passed (pre-card redesign). - cargo check --manifest-path crates/archipelago-cli/Cargo.toml and cargo test --workspace --locked passed. - python3 scripts/ci/check_agent_docs.py: PASS. - Live Developer ID build (/Applications/Archipelago.app) verified by user.\nFixes #476",
+        "preview_surface": "menuBarVisualizer",
         "bento_recipe": null,
         "bento_title": null
       }
     ]
   },
   "releases": [
+    {
+      "version": "0.53.3",
+      "build": "959",
+      "tag": "v0.53.3-build.959",
+      "channel": "stable",
+      "commit": "594e79858e9e8d402f8d9f6d3eefd3a5e8ce4930",
+      "shortCommit": "594e7985",
+      "publishedAt": "2027-01-02T06:42:56Z",
+      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
+      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
+      "contentLength": 14265588,
+      "sha256": "ac3bd14f196571074c41fd7b0809b273f7264c52025349811481d0d4d7a84905",
+      "categories": [
+        {
+          "key": "fix",
+          "title": "Bug Fixes",
+          "entries": [
+            {
+              "sha": "adc7ade6eb6ee42b68c4693e9706078a916309c5",
+              "short_sha": "adc7ade6",
+              "category": "fix",
+              "commit_type": "fix",
+              "scope": "menubar",
+              "subject": "pause Dynamic Menu Bar cleanly when macOS menu bar background is on",
+              "raw_subject": "fix(menubar): pause Dynamic Menu Bar cleanly when macOS menu bar background is on",
+              "breaking": false,
+              "date": "2027-01-01T23:29:54-07:00",
+              "description": "Dynamic Menu Bar now detects macOS's Show menu bar background setting, hides mismatched corner edges automatically, shows clear guidance in Settings, and notifies you with a live activity when paused or resumed.\nRoot cause (macOS 27.4 26D5036l): - SLSGetMenuBarUseBlurredAppearance(SLSMainConnectionID()) reports true when Show menu bar background is enabled, making Window Server Menubar (wid=6, layer=24) 100% opaque (alpha=255) with blurred wallpaper and menu bar text/icons composited together. - All window levels -2147483626..24 are occluded behind wid=6 while level 25 covers menu text/icons, and NSScreen.visibleFrame shrinks by 1pt (33pt -> 34pt), causing a dark 1-3pt seam and corner wings to leak beneath the menu bar while SCK captures kept running.\nChanges: - Added pure 4-state DynamicMenuBarBackgroundStateMachine (disabled, active, blockedAtEnable, pausedBySystemBackground) in SurfaceCore/MenuBarManager. - Added event-driven MenuBarSystemBackgroundMonitor soft-loading SkyLight (zero polling timers) with injectable probe for tests. - Added AdaptiveMenuBarCoordinator+SystemBackground to suppress SCK captures, clear panels when blocked/paused, post transient dynamic_menu_bar_paused (10s, .partial) and dynamic_menu_bar_resumed (2.5s, .minimal) Live Activities, and handle Turn Off Dynamic Menu Bar. - Added dedicated MenuBarPausedNoticeCard (432x132pt, zero truncation, amber Paused badge, full-width 2-line explanation, labeled Turn Off Dynamic Menu Bar + plain Dismiss actions). - Added MenuBarSystemBackgroundWarningBanner with Open Menu Bar Settings button in MenuBarSettingsPane and DynamicMenuBarSettingsPane, plus paused state in MenuBarLivePreviewCard. - Exposed systemMenuBarBackgroundEnabled, overlayBlockedBySystemBackground, and runtimeState in menuBar.inspect, registered menuBar.openSystemBackgroundSettings, and documented both in docs/agents/cli.md.\nVerification: - swift test --filter \"DynamicMenuBarBackgroundStateMachineTests|AdaptiveMenuBar\": 45/45 passed (post-card redesign). - swift test --filter \"SurfaceCoreTests|SurfaceUITests\": 733/733 passed (pre-card redesign). - cargo check --manifest-path crates/archipelago-cli/Cargo.toml and cargo test --workspace --locked passed. - python3 scripts/ci/check_agent_docs.py: PASS. - Live Developer ID build (/Applications/Archipelago.app) verified by user.\nFixes #476",
+              "preview_surface": "menuBarVisualizer",
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "title": "Maintenance & Tooling",
+          "entries": [
+            {
+              "sha": "594e79858e9e8d402f8d9f6d3eefd3a5e8ce4930",
+              "short_sha": "594e7985",
+              "category": "maintenance",
+              "commit_type": "chore",
+              "scope": "release",
+              "subject": "bump version to 0.53.3",
+              "raw_subject": "chore(release): bump version to 0.53.3",
+              "breaking": false,
+              "date": "2027-01-01T23:30:03-07:00",
+              "description": "",
+              "preview_surface": null,
+              "bento_recipe": null,
+              "bento_title": null
+            }
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "sha": "594e79858e9e8d402f8d9f6d3eefd3a5e8ce4930",
+          "short_sha": "594e7985",
+          "category": "maintenance",
+          "commit_type": "chore",
+          "scope": "release",
+          "subject": "bump version to 0.53.3",
+          "raw_subject": "chore(release): bump version to 0.53.3",
+          "breaking": false,
+          "date": "2027-01-01T23:30:03-07:00",
+          "description": "",
+          "preview_surface": null,
+          "bento_recipe": null,
+          "bento_title": null
+        },
+        {
+          "sha": "adc7ade6eb6ee42b68c4693e9706078a916309c5",
+          "short_sha": "adc7ade6",
+          "category": "fix",
+          "commit_type": "fix",
+          "scope": "menubar",
+          "subject": "pause Dynamic Menu Bar cleanly when macOS menu bar background is on",
+          "raw_subject": "fix(menubar): pause Dynamic Menu Bar cleanly when macOS menu bar background is on",
+          "breaking": false,
+          "date": "2027-01-01T23:29:54-07:00",
+          "description": "Dynamic Menu Bar now detects macOS's Show menu bar background setting, hides mismatched corner edges automatically, shows clear guidance in Settings, and notifies you with a live activity when paused or resumed.\nRoot cause (macOS 27.4 26D5036l): - SLSGetMenuBarUseBlurredAppearance(SLSMainConnectionID()) reports true when Show menu bar background is enabled, making Window Server Menubar (wid=6, layer=24) 100% opaque (alpha=255) with blurred wallpaper and menu bar text/icons composited together. - All window levels -2147483626..24 are occluded behind wid=6 while level 25 covers menu text/icons, and NSScreen.visibleFrame shrinks by 1pt (33pt -> 34pt), causing a dark 1-3pt seam and corner wings to leak beneath the menu bar while SCK captures kept running.\nChanges: - Added pure 4-state DynamicMenuBarBackgroundStateMachine (disabled, active, blockedAtEnable, pausedBySystemBackground) in SurfaceCore/MenuBarManager. - Added event-driven MenuBarSystemBackgroundMonitor soft-loading SkyLight (zero polling timers) with injectable probe for tests. - Added AdaptiveMenuBarCoordinator+SystemBackground to suppress SCK captures, clear panels when blocked/paused, post transient dynamic_menu_bar_paused (10s, .partial) and dynamic_menu_bar_resumed (2.5s, .minimal) Live Activities, and handle Turn Off Dynamic Menu Bar. - Added dedicated MenuBarPausedNoticeCard (432x132pt, zero truncation, amber Paused badge, full-width 2-line explanation, labeled Turn Off Dynamic Menu Bar + plain Dismiss actions). - Added MenuBarSystemBackgroundWarningBanner with Open Menu Bar Settings button in MenuBarSettingsPane and DynamicMenuBarSettingsPane, plus paused state in MenuBarLivePreviewCard. - Exposed systemMenuBarBackgroundEnabled, overlayBlockedBySystemBackground, and runtimeState in menuBar.inspect, registered menuBar.openSystemBackgroundSettings, and documented both in docs/agents/cli.md.\nVerification: - swift test --filter \"DynamicMenuBarBackgroundStateMachineTests|AdaptiveMenuBar\": 45/45 passed (post-card redesign). - swift test --filter \"SurfaceCoreTests|SurfaceUITests\": 733/733 passed (pre-card redesign). - cargo check --manifest-path crates/archipelago-cli/Cargo.toml and cargo test --workspace --locked passed. - python3 scripts/ci/check_agent_docs.py: PASS. - Live Developer ID build (/Applications/Archipelago.app) verified by user.\nFixes #476",
+          "preview_surface": "menuBarVisualizer",
+          "bento_recipe": null,
+          "bento_title": null
+        }
+      ]
+    },
     {
       "version": "0.53.2",
       "build": "957",
@@ -4293,95 +4382,6 @@
           "breaking": false,
           "date": "2026-12-27T21:14:17-07:00",
           "description": "The hover-revealed Pop-Out button arrow now points toward the center of the screen (up-left when right of center, up-right when left of center) with a subtle directional hover nudge on macOS and Windows.\nMinimizing a detached widget back to the Dock now stages through its horizontal preview expansion at the original Dock slot (sliding right-hand neighbors out of the way to make room), pauses briefly, and then runs the native collapse animation back into the compact tile so neighbors return smoothly into place.\nAdds a user-selectable Pop-Out & Dock Animation setting (Glide vs. Genie) in Dock Settings, CLI (dockWidget.setDetachAnimation and dockWidget.status), shared Rust core, and Windows 11 Taskbar Settings. Genie mode uses a lazy, clean-room GPU Metal 2-phase curved-funnel vertex warp with pixel-exact corner alignment, rounded-rect SDF clipping, and automatic VRAM release on teardown.",
-          "preview_surface": "dockPreview",
-          "bento_recipe": null,
-          "bento_title": null
-        }
-      ]
-    },
-    {
-      "version": "0.43.2",
-      "build": "846",
-      "tag": "v0.43.2-build.846",
-      "channel": "stable",
-      "commit": "a7dccebc15aa56a0e233f5cacabe4bbb6306857d",
-      "shortCommit": "a7dcceb",
-      "publishedAt": "2026-12-28T03:01:35Z",
-      "downloadURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/Archipelago.dmg",
-      "appcastURL": "https://github.com/anuragdeshpande/homebrew-tap/releases/latest/download/appcast.xml",
-      "contentLength": 13019631,
-      "sha256": "5964d108d3824bc487ff5ebf70b508c71864ccd8b16ec58abefbe2853a1d90f7",
-      "categories": [
-        {
-          "key": "fix",
-          "title": "Bug Fixes",
-          "entries": [
-            {
-              "sha": "5ab9990c2e117890a543ae3f7c1c8743c954a6b1",
-              "short_sha": "5ab9990",
-              "category": "fix",
-              "commit_type": "fix",
-              "scope": "dock-widgets",
-              "subject": "remove expanded close X, expand detached top edge upward, and add Cove-style pop-out/redock flight animation (#402)",
-              "raw_subject": "fix(dock-widgets): remove expanded close X, expand detached top edge upward, and add Cove-style pop-out/redock flight animation (#402)",
-              "breaking": false,
-              "date": "2026-12-27T19:55:51-07:00",
-              "description": "Removes the redundant X close button from expanded dock widgets on macOS and Windows while keeping Escape, outside-click dismissal, and context-menu collapse intact.\nScrolling to resize a popped-out widget now pins the bottom edge and expands the top edge upward, clamping cleanly inside the visible screen bounds.\nAdds a Cove-inspired 60Hz in-place flight animation (340ms glide curve, subtle size settle, rising-then-fading shadow, and seamless alpha handoff) when popping a widget out of the Dock or minimizing it back into its Dock slot, with drag-out handoff from the ghost card, Reduce Motion snap fallback, and Windows 11 TaskbarWidgetWindow parity.",
-              "preview_surface": "dockPreview",
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        },
-        {
-          "key": "maintenance",
-          "title": "Maintenance & Tooling",
-          "entries": [
-            {
-              "sha": "a7dccebc15aa56a0e233f5cacabe4bbb6306857d",
-              "short_sha": "a7dcceb",
-              "category": "maintenance",
-              "commit_type": "chore",
-              "scope": "release",
-              "subject": "bump version to 0.43.2",
-              "raw_subject": "chore(release): bump version to 0.43.2",
-              "breaking": false,
-              "date": "2026-12-27T19:55:53-07:00",
-              "description": "",
-              "preview_surface": null,
-              "bento_recipe": null,
-              "bento_title": null
-            }
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "sha": "a7dccebc15aa56a0e233f5cacabe4bbb6306857d",
-          "short_sha": "a7dcceb",
-          "category": "maintenance",
-          "commit_type": "chore",
-          "scope": "release",
-          "subject": "bump version to 0.43.2",
-          "raw_subject": "chore(release): bump version to 0.43.2",
-          "breaking": false,
-          "date": "2026-12-27T19:55:53-07:00",
-          "description": "",
-          "preview_surface": null,
-          "bento_recipe": null,
-          "bento_title": null
-        },
-        {
-          "sha": "5ab9990c2e117890a543ae3f7c1c8743c954a6b1",
-          "short_sha": "5ab9990",
-          "category": "fix",
-          "commit_type": "fix",
-          "scope": "dock-widgets",
-          "subject": "remove expanded close X, expand detached top edge upward, and add Cove-style pop-out/redock flight animation (#402)",
-          "raw_subject": "fix(dock-widgets): remove expanded close X, expand detached top edge upward, and add Cove-style pop-out/redock flight animation (#402)",
-          "breaking": false,
-          "date": "2026-12-27T19:55:51-07:00",
-          "description": "Removes the redundant X close button from expanded dock widgets on macOS and Windows while keeping Escape, outside-click dismissal, and context-menu collapse intact.\nScrolling to resize a popped-out widget now pins the bottom edge and expands the top edge upward, clamping cleanly inside the visible screen bounds.\nAdds a Cove-inspired 60Hz in-place flight animation (340ms glide curve, subtle size settle, rising-then-fading shadow, and seamless alpha handoff) when popping a widget out of the Dock or minimizing it back into its Dock slot, with drag-out handoff from the ghost card, Reduce Motion snap fallback, and Windows 11 TaskbarWidgetWindow parity.",
           "preview_surface": "dockPreview",
           "bento_recipe": null,
           "bento_title": null
